@@ -428,12 +428,6 @@ def update_file(
     task_scheduling_service.update_by_id(file_id, update_file_request)
 
 
-class GetFileLanguageTranslations(BaseModel):
-    confidence: float
-    language: str
-    text: str
-
-
 class RenderedFile(BaseModel):
     image_file_id: str | None = None
     office_pdf_file_id: str | None = None
@@ -446,7 +440,7 @@ class GetFileResponse(BaseModel):
     content: str
     name: str
     full_path: str
-    language_translations: list[GetFileLanguageTranslations]
+    translation: str | None
     detected_language: str | None
     raw: str
     summary: str | None
@@ -464,16 +458,7 @@ class GetFileResponse(BaseModel):
             content=str(file.content if file.content is not None else ""),
             name=str(file.short_name),
             full_path=str(file.full_path),
-            language_translations=list(
-                map(
-                    lambda t: GetFileLanguageTranslations(
-                        confidence=t.confidence,
-                        language=t.language,
-                        text=t.text,
-                    ),
-                    file.translations,
-                )
-            ),
+            translation=file.translation.text if file.translation else None,
             raw=file.model_dump_json(
                 exclude={
                     "tasks",
@@ -482,7 +467,7 @@ class GetFileResponse(BaseModel):
                     "failed_task_names",
                     "embeddings",
                     "content",
-                    "translations",
+                    "translation",
                     "attachments",
                 },
                 exclude_none=True,
@@ -607,20 +592,14 @@ def get_file_preview(
         if not _want(field_id):
             continue
 
-        if field_spec.path == "translations":
-            # translations is a list of objects; preview the last entry's text
-            if not file.translations:
-                continue
-            text = str(file.translations[-1].text)
+        obj = traverse_attr_path(file, field_spec.path)
+        if obj is None:
+            continue
+        if isinstance(obj, list):
+            parts_text = [str(v) for v in obj if v is not None]
+            text = ", ".join(parts_text) if parts_text else ""
         else:
-            obj = traverse_attr_path(file, field_spec.path)
-            if obj is None:
-                continue
-            if isinstance(obj, list):
-                parts_text = [str(v) for v in obj if v is not None]
-                text = ", ".join(parts_text) if parts_text else ""
-            else:
-                text = str(obj)
+            text = str(obj)
 
         if not text:
             continue
@@ -727,20 +706,12 @@ def index_file(
     )
 
 
-class TranslateFileRequest(BaseModel):
-    lang: str
-
-
 @router.post("/{file_id}/translate", status_code=202)
 def translate_file(
     file_id: UUID,
-    translation_request: TranslateFileRequest,
     task_scheduling_service: TaskSchedulingService = default_task_scheduling_service,
 ):
-    task_scheduling_service.dispatch_translate_file(
-        file_id=file_id,
-        lang=translation_request.lang,
-    )
+    task_scheduling_service.dispatch_translate_file(file_id=file_id)
 
 
 class SummarizeFileRequest(BaseModel):

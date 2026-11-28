@@ -59,9 +59,6 @@ llm:
     model: qwen2.5:0.5b
     thinking: false
 
-  language_detection:
-    model: qwen2.5:0.5b
-
   translation:
     model: qwen2.5:0.5b
 

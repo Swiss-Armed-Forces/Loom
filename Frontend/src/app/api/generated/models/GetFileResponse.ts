@@ -35,13 +35,6 @@ import {
     RenderedFileToJSON,
     RenderedFileToJSONTyped,
 } from "./RenderedFile";
-import type { GetFileLanguageTranslations } from "./GetFileLanguageTranslations";
-import {
-    GetFileLanguageTranslationsFromJSON,
-    GetFileLanguageTranslationsFromJSONTyped,
-    GetFileLanguageTranslationsToJSON,
-    GetFileLanguageTranslationsToJSONTyped,
-} from "./GetFileLanguageTranslations";
 
 /**
  *
@@ -81,10 +74,10 @@ export interface GetFileResponse {
     fullPath: string;
     /**
      *
-     * @type {Array<GetFileLanguageTranslations>}
+     * @type {string}
      * @memberof GetFileResponse
      */
-    languageTranslations: Array<GetFileLanguageTranslations>;
+    translation?: string;
     /**
      *
      * @type {string}
@@ -157,14 +150,6 @@ export function instanceOfGetFileResponse(
             (value as Record<string, any>)["full_path"] === undefined)
     )
         return false;
-    if (
-        (!("languageTranslations" in (value as Record<string, any>)) &&
-            !("language_translations" in (value as Record<string, any>))) ||
-        ((value as Record<string, any>)["languageTranslations"] === undefined &&
-            (value as Record<string, any>)["language_translations"] ===
-                undefined)
-    )
-        return false;
     if (!("raw" in value) || value["raw"] === undefined) return false;
     if (
         (!("renderedFile" in (value as Record<string, any>)) &&
@@ -194,9 +179,8 @@ export function GetFileResponseFromJSONTyped(
         content: json["content"],
         name: json["name"],
         fullPath: json["full_path"],
-        languageTranslations: (json["language_translations"] as Array<any>).map(
-            GetFileLanguageTranslationsFromJSON,
-        ),
+        translation:
+            json["translation"] == null ? undefined : json["translation"],
         detectedLanguage:
             json["detected_language"] == null
                 ? undefined
@@ -232,9 +216,7 @@ export function GetFileResponseToJSONTyped(
         content: value["content"],
         name: value["name"],
         full_path: value["fullPath"],
-        language_translations: (
-            value["languageTranslations"] as Array<any>
-        ).map(GetFileLanguageTranslationsToJSON),
+        translation: value["translation"],
         detected_language: value["detectedLanguage"],
         raw: value["raw"],
         summary: value["summary"],

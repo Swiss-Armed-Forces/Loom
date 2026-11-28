@@ -224,16 +224,11 @@ export const documentPreview = (
                   },
               }
             : {}),
-        ...(document.translations.length > 0
+        ...(document.translation
             ? {
                   translation_preview: {
-                      value: document.translations[
-                          document.translations.length - 1
-                      ].text.slice(0, 1000),
-                      isTruncated:
-                          document.translations[
-                              document.translations.length - 1
-                          ].text.length > 1000,
+                      value: document.translation.slice(0, 1000),
+                      isTruncated: document.translation.length > 1000,
                   },
               }
             : {}),
@@ -426,7 +421,7 @@ export const documentDetail = (
     content: document.content,
     name: document.name,
     fullPath: document.path,
-    languageTranslations: document.translations,
+    translation: document.translation,
     detectedLanguage: document.language,
     raw: documentRaw(document),
     summary: document.summary,

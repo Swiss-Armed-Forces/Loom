@@ -295,7 +295,7 @@ class BulkToolService:
         )
 
     def bulk_translate(
-        self, ctx: RunContext[AgentDeps], query_string: str, source_language: str
+        self, ctx: RunContext[AgentDeps], query_string: str
     ) -> BulkDispatchResult:
         """Queue AI translation for every file a query matches.
 
@@ -306,15 +306,11 @@ class BulkToolService:
         Args:
             query_string: A valid Elasticsearch Lucene query string, as returned by
                 suggest_queries, selecting the files to translate.
-            source_language: BCP 47 / ISO 639-1 language code the matched documents
-                are written in, e.g. "de", "fr", "en".
         """
         approved = self._approved_query(
             ctx, BulkEnrichmentAction.TRANSLATE, query_string
         )
-        self._task_scheduling_service.dispatch_translate_files(
-            query=approved.query, lang=source_language
-        )
+        self._task_scheduling_service.dispatch_translate_files(query=approved.query)
         return BulkDispatchResult(
             action=BulkEnrichmentAction.TRANSLATE,
             query_string=query_string,

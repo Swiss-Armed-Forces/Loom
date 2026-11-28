@@ -46,6 +46,9 @@ from worker.index_file.tasks import (
 from worker.index_file.tasks.create_embedding import (
     signature as create_embedding_signature,
 )
+from worker.index_file.tasks.detect_language import (
+    signature as detect_language_signature,
+)
 from worker.index_file.tasks.schedule_attachments import schedule_attachments
 from worker.index_file.tasks.secret_scan import signature as secret_scan_signature
 from worker.index_file.tasks.summarize import signature as summarize_signature
@@ -114,8 +117,8 @@ def _degraded_tika_facet(file: File, facet: str) -> str:
     """Give up on an optional tika facet rather than failing the file over it.
 
     The empty string is already this service's answer for an empty document, and the
-    language and file type are search facets: losing one costs less than failing the
-    whole indexing chain for a document tika will never parse.
+    file type is a search facet: losing it costs less than failing the whole indexing
+    chain for a document tika will never parse.
     """
     logger.warning(
         "Tika %s detection failed, indexing without it (file=%s sha256=%s)",
@@ -360,6 +363,7 @@ def signature(
                                     extract_text_from_lazy_tika_result.s(),
                                     group(
                                         summarize_signature(file),
+                                        detect_language_signature(file),
                                         translate_signature(file),
                                         create_embedding_signature(file),
                                         secret_scan_signature(file),
@@ -370,10 +374,6 @@ def signature(
                     ),
                 ),
             ),
-        ),
-        chain(
-            tika_get_language_task.s(file_content, file),
-            persist_tika_language_task.s(file.id_),
         ),
         chain(
             tika_get_file_type_task.s(file_content, file),
@@ -613,35 +613,6 @@ def _infer_ocr_language(
 ) -> InferredOcrLanguage:
     logger.info("Getting language for %s with LLM call", full_name)
     return InferredOcrLanguage(file_type, infer_ocr_language(full_name))
-
-
-@app.task(  # type: ignore[call-overload]
-    base=FileIndexingTask,
-    bind=True,
-    autoretry_for=TIKA_RETRY_EXCEPTIONS,
-    max_retries=TIKA_MAX_RETRIES,
-    retry_backoff=True,
-)
-@cache(key_function=lambda _, __, file: file.sha256)
-def tika_get_language_task(
-    self: FileIndexingTask, file_content: TempLazyBytes, file: File
-) -> str:
-    """Task to get the tika detected language."""
-    logger.info("Getting language for %s with tika", file.full_name)
-    file_generator = get_lazybytes_service().load_generator(file_content)
-    try:
-        return get_tika_service().get_language_from_generator(file_generator)
-    except TikaTransientError:
-        if not self.is_last_attempt:
-            raise
-        return _degraded_tika_facet(file, "language")
-    except TikaError:
-        return _degraded_tika_facet(file, "language")
-
-
-@persisting_task(app, IndexingPersister)
-def persist_tika_language_task(persister: IndexingPersister, tika_language: str):
-    persister.set_tika_language(tika_language)
 
 
 @app.task(  # type: ignore[call-overload]

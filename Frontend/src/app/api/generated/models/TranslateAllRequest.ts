@@ -30,12 +30,6 @@ import {
 export interface TranslateAllRequest {
     /**
      *
-     * @type {string}
-     * @memberof TranslateAllRequest
-     */
-    lang: string;
-    /**
-     *
      * @type {QueryParameters}
      * @memberof TranslateAllRequest
      */
@@ -48,7 +42,6 @@ export interface TranslateAllRequest {
 export function instanceOfTranslateAllRequest(
     value: object,
 ): value is TranslateAllRequest {
-    if (!("lang" in value) || value["lang"] === undefined) return false;
     if (!("query" in value) || value["query"] === undefined) return false;
     return true;
 }
@@ -65,7 +58,6 @@ export function TranslateAllRequestFromJSONTyped(
         return json;
     }
     return {
-        lang: json["lang"],
         query: QueryParametersFromJSON(json["query"]),
     };
 }
@@ -83,7 +75,6 @@ export function TranslateAllRequestToJSONTyped(
     }
 
     return {
-        lang: value["lang"],
         query: QueryParametersToJSON(value["query"]),
     };
 }

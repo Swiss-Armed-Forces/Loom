@@ -127,7 +127,7 @@ const runAutoActionsForFile = async (
             () => {},
         );
     if (prefs.translate)
-        scheduleSingleFileTranslation("", filePreview.fileId).catch(() => {});
+        scheduleSingleFileTranslation(filePreview.fileId).catch(() => {});
 
     const optimisticUpdates: Partial<GetFilePreviewResponse> = {};
     const writes: Promise<unknown>[] = [];

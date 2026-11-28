@@ -91,18 +91,16 @@ class TestCliFind:
         tmp_path: Path,
         file_storage_service_inmemory: InMemoryFileStorageLazyBytesService,
     ) -> None:
-        # translations is a list of nested objects — test filtering on the whole subtree
+        # translation is a nested object — test filtering on the whole subtree
         entries = [
             _make_entry(
                 "with_translation.pdf",
-                translations=[
-                    TranslatedLanguage(confidence=0.9, language="de", text="Hallo")
-                ],
+                translation=TranslatedLanguage(text="Hallo"),
             ),
             _make_entry("no_translation.pdf"),
         ]
         archive_dir = build_archive(tmp_path, entries, file_storage_service_inmemory)
-        result = _run(archive_dir, ["find", "-attr", "translations"])
+        result = _run(archive_dir, ["find", "-attr", "translation"])
 
         assert result.returncode == 0
         assert "with_translation.pdf" in result.stdout

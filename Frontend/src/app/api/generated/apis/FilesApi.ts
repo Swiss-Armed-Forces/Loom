@@ -95,11 +95,6 @@ import {
     TermsStatisticsModelToJSON,
 } from "../models/TermsStatisticsModel";
 import {
-    type TranslateFileRequest,
-    TranslateFileRequestFromJSON,
-    TranslateFileRequestToJSON,
-} from "../models/TranslateFileRequest";
-import {
     type TreeDepthLimitsModel,
     TreeDepthLimitsModelFromJSON,
     TreeDepthLimitsModelToJSON,
@@ -244,7 +239,6 @@ export interface SummarizeFileV1FilesFileIdSummarizePostRequest {
 
 export interface TranslateFileV1FilesFileIdTranslatePostRequest {
     fileId: string;
-    translateFileRequest: TranslateFileRequest;
 }
 
 export interface UpdateFileV1FilesFileIdPutRequest {
@@ -1897,18 +1891,9 @@ export class FilesApi extends runtime.BaseAPI {
             );
         }
 
-        if (requestParameters["translateFileRequest"] == null) {
-            throw new runtime.RequiredError(
-                "translateFileRequest",
-                'Required parameter "translateFileRequest" was null or undefined when calling translateFileV1FilesFileIdTranslatePost().',
-            );
-        }
-
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters["Content-Type"] = "application/json";
 
         let urlPath = `/v1/files/{file_id}/translate`;
         urlPath = urlPath.replace(
@@ -1921,9 +1906,6 @@ export class FilesApi extends runtime.BaseAPI {
             method: "POST",
             headers: headerParameters,
             query: queryParameters,
-            body: TranslateFileRequestToJSON(
-                requestParameters["translateFileRequest"],
-            ),
         };
     }
 

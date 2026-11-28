@@ -523,22 +523,19 @@ class ToolService:
         return result
 
     def translate_file(
-        self, ctx: RunContext[AgentDeps], file_id: str, source_language: str
+        self, ctx: RunContext[AgentDeps], file_id: str
     ) -> TranslateFileResult:
         """Translate a file and return the translated text.
 
         Blocks until translation is complete. The translation target language is
-        configured server-side. source_language is the BCP 47 / ISO 639-1 code
-        of the document's current language (e.g. "de", "fr", "en").
+        configured server-side.
 
         Args:
             file_id: UUID string of the file to translate.
-            source_language: BCP 47 / ISO 639-1 language code of the document's
-                current language.
         """
         try:
             result = self._task_call_service.call_translate_file_tool(
-                ctx.deps.context.id_, file_id, source_language
+                ctx.deps.context.id_, file_id
             )
         except ValueError as exc:
             raise ModelRetry(str(exc)) from exc

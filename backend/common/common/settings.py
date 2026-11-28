@@ -186,11 +186,6 @@ class LLMVisionSettings(LLMClientSettings):
     thinking: bool | None = False
 
 
-class LLMLanguageDetectionSettings(LLMClientSettings):
-    system_prompt: str | None = "You are a language detection service."
-    thinking: bool | None = False
-
-
 class LLMTranslationSettings(LLMClientSettings):
     system_prompt: str | None = """
 You are a translation service.
@@ -244,10 +239,9 @@ class LLMSystemOneClientsSettings(BaseModel):
     Every entry always names a model. Switching a use case off is a separate decision
     from pointing it at a service, and it is made where the rest of the pipeline's
     switches are -- `pipeline.skip_ocr_language_detection_while_indexing` for the OCR
-    question, and `pipeline.skip_translate_while_indexing` for the translation one,
-    which switches translation off wholesale. A client that is reachable but never
-    asked and a client that is asked but unreachable are different states, and one key
-    cannot mean both.
+    question, and `pipeline.skip_language_detection_while_indexing` for the one that
+    writes `detected_language`. A client that is reachable but never asked and a client
+    that is asked but unreachable are different states, and one key cannot mean both.
     """
 
     rag_rerank: LLMSystemOneSettings = LLMSystemOneSettings()
@@ -330,7 +324,6 @@ class LLMSettings(BaseModel):
     rag_hyde: LLMRagHydeSettings = LLMRagHydeSettings()
     rag_synthesize: LLMRagSynthesizeSettings = LLMRagSynthesizeSettings()
     vision: LLMVisionSettings = LLMVisionSettings()
-    language_detection: LLMLanguageDetectionSettings = LLMLanguageDetectionSettings()
     translation: LLMTranslationSettings = LLMTranslationSettings()
 
 
@@ -353,6 +346,8 @@ class Settings(BaseSettings):
     # see: https://docs.python.org/3/library/codecs.html#error-handlers
     decode_error_handler: str = "backslashreplace"
     encode_error_handler: str = "backslashreplace"
+    # The language every translation is rendered into, deployment-wide: no caller names
+    # one. Set it through `pipeline.translate_target`.
     translate_target: str = "en"
     tempfile_dir: Path = Path.home() / ".loomcache"
 

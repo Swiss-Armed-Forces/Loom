@@ -356,12 +356,10 @@ export const deleteArchive = async (archiveId: string): Promise<void> => {
 };
 
 export const scheduleFileTranslation = async (
-    lang: string,
     query: SearchQuery,
 ): Promise<void> => {
     return translationApi.translateFilesOnDemandV1FilesTranslationPost({
         translateAllRequest: {
-            lang: lang,
             query: {
                 queryId: query.id ?? undefined,
                 keepAlive: query.keepAlive ?? undefined,
@@ -372,14 +370,10 @@ export const scheduleFileTranslation = async (
 };
 
 export const scheduleSingleFileTranslation = async (
-    lang: string,
     fileId: string,
 ): Promise<void> => {
     return filesApi.translateFileV1FilesFileIdTranslatePost({
         fileId: fileId,
-        translateFileRequest: {
-            lang: lang,
-        },
     });
 };
 

@@ -14,14 +14,7 @@ import {
     searchDocuments,
 } from "../repository";
 
-import {
-    empty,
-    error,
-    json,
-    objectValue,
-    parseBody,
-    stringValue,
-} from "./shared";
+import { empty, error, json, objectValue, parseBody } from "./shared";
 
 const summarizationPromptHandler = http.get(
     /\/api\/v1\/files\/summarization\/system_prompt$/,
@@ -47,9 +40,7 @@ const bulkTaskHandler = http.post(
         )?.[1];
         let task: DemoTask;
         if (operation === "translation") {
-            const language = stringValue(parsed.value.lang)?.trim();
-            if (!language) return error("lang is required", 422);
-            task = { kind: "translate", language };
+            task = { kind: "translate" };
         } else if (operation === "summarization") {
             task = { kind: "summarize" };
         } else if (operation === "image_description") {

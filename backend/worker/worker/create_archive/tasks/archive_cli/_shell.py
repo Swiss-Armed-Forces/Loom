@@ -10,7 +10,7 @@ import traceback
 from collections.abc import Callable
 from pathlib import Path
 from types import ModuleType
-from typing import NamedTuple, cast
+from typing import NamedTuple
 
 from ._color import Colors, color_mode, print_error, set_color_mode, stdout_colors
 from ._commands import _dispatch, build_parser
@@ -223,14 +223,12 @@ class ShellCompleter:
     ) -> list[str] | None:
         """Return completions for flag-value arguments, or None to fall through."""
         leading = len(line) - len(line.lstrip())
-        if cmd in ("info", "translate"):
+        if cmd == "info":
             cmd_end = leading + len(cmd)
             after_cmd = line[cmd_end:begidx]
             try:
                 if shlex.split(after_cmd):
-                    if cmd == "info":
-                        return self._complete_field(line, cmd_end, begidx, text)
-                    return self._complete_language(line, cmd_end, begidx, text)
+                    return self._complete_field(line, cmd_end, begidx, text)
             except ValueError:
                 pass  # unclosed quote → still typing the path
             return None
@@ -281,20 +279,6 @@ class ShellCompleter:
         if meta is None:
             return []
         return [kp for kp, _ in _iter_values(meta) if kp.startswith(text)]
-
-    def _complete_language(
-        self, line: str, cmd_end: int, begidx: int, text: str
-    ) -> list[str]:
-        meta = self._load_meta_for_path(line, cmd_end, begidx)
-        if meta is None:
-            return []
-        translations = cast(list[dict[str, object]], meta.get("translations") or [])
-        return [
-            str(t["language"])
-            for t in translations
-            if isinstance(t.get("language"), str)
-            and str(t["language"]).startswith(text)
-        ]
 
     def _complete_global_field(self, text: str) -> list[str]:
         """Return field key-paths from a sample of files under cwd matching text."""

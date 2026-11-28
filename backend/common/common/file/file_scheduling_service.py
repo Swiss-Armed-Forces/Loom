@@ -233,14 +233,14 @@ class FileSchedulingService:
             priority=priority,
         )
 
-    def translate_file(self, file_id: UUID, lang: str):
+    def translate_file(self, file_id: UUID):
         # update status
         file_to_translate = self._file_repository.get_by_id(file_id)
         if not file_to_translate:
             raise FileNotFoundException("No file to translate found")
 
         logger.info("Scheduling translation of file '%s'", file_to_translate.full_name)
-        self._task_scheduling_service.translate_files_by_id(file_id, lang)
+        self._task_scheduling_service.translate_files_by_id(file_id)
 
     def summarize_file(self, file_id: UUID, system_prompt: str | None = None):
         # update status

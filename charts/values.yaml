@@ -232,12 +232,6 @@ externalSecrets:
       remoteRef:
         key: ""
         property: ""
-    llm__language_detection__api_key:
-      enabled: false
-      name: loom-llm-language-detection-api-key
-      remoteRef:
-        key: ""
-        property: ""
     llm__translation__api_key:
       enabled: false
       name: loom-llm-translation-api-key
@@ -367,13 +361,14 @@ pipeline:
   max_reindex_count: null
   skip_summarize_while_indexing: null
   skip_translate_while_indexing: null
+  translate_target: null
   skip_image_description_while_indexing: null
   skip_embedding_while_indexing: null
   skip_auto_tag_file_while_indexing: null
   skip_ocr_language_detection_while_indexing: null
+  skip_language_detection_while_indexing: null
   persist_success_tasks: null
   persist_retry_tasks: null
-  min_language_detection_confidence: null
   min_language_detection_system_one_confidence: null
   max_no_of_persisted_succeeded_tasks: null
   max_no_of_persisted_retried_tasks: null
@@ -468,10 +463,6 @@ llm:
     <<: *llm-defaults
     system_prompt: null
 
-  language_detection:
-    <<: *llm-defaults
-    system_prompt: null
-
   translation:
     <<: *llm-defaults
 
@@ -499,9 +490,9 @@ _llmSystemOneDefaults: &llm-system-one-defaults
 # Every entry names a model, and nulling one is refused while the chart renders.
 # Switching a use case off is a separate decision from pointing it at a service, and it
 # is made under `pipeline`: skip_ocr_language_detection_while_indexing for the OCR
-# question, and skip_translate_while_indexing for the translation one, which switches
-# translation off wholesale. A client that is reachable but never asked and a client
-# that is asked but unreachable are different states, and one key cannot mean both.
+# question, and skip_language_detection_while_indexing for the one that writes
+# detected_language. A client that is reachable but never asked and a client that is
+# asked but unreachable are different states, and one key cannot mean both.
 llm_system_one:
   rag_rerank:
     <<: *llm-system-one-defaults

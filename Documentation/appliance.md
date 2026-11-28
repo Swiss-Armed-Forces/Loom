@@ -55,9 +55,10 @@ days and the queue never drains. A box that shipped it anyway would look like it
 So `gpuVendor` in `nixos/platforms/<id>.nix` decides: the Spark and the EVO-X2 declare one, and only the
 NUC 12 does not. That one passes `--disable-ai` to `up.sh`, which stops the service being deployed **and**
 stops the indexing pipeline calling it. Gone: summaries, translation, image descriptions, auto-tagging,
-embeddings, and with them semantic search and RAG. Kept: full-text search, OCR, metadata extraction and
-archive import. The console session also drops its assistant pane, because that pane is an `opencode`
-pointed at the cluster's own Ollama and would have nothing to talk to.
+embeddings, and with them semantic search and RAG, plus document language detection and with it the
+language facet. Kept: full-text search, OCR, metadata extraction and archive import. The console
+session also drops its assistant pane, because that pane is an `opencode` pointed at the cluster's
+own Ollama and would have nothing to talk to.
 
 It is stated on the login banner, so a box without AI is never a silent surprise. A platform can override the
 rule — a CPU-only box somebody has measured and is happy with sets `runsAiServices = true` — but nobody has.

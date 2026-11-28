@@ -45,7 +45,6 @@ import {
     parseBody,
     queryFromUrl,
     stringArrayValue,
-    stringValue,
 } from "./shared";
 import {
     AVAILABLE_HISTOGRAM_STATS,
@@ -522,11 +521,7 @@ const taskHandler = http.post(
         const operation = match?.[2];
         let task: DemoTask;
         if (operation === "translate") {
-            const parsed = await parseBody(request);
-            if (!parsed.ok) return parsed.response;
-            const language = stringValue(parsed.value.lang)?.trim();
-            if (!language) return error("lang is required", 422);
-            task = { kind: "translate", language };
+            task = { kind: "translate" };
         } else if (operation === "summarize") {
             task = { kind: "summarize" };
         } else if (operation === "image_description") {

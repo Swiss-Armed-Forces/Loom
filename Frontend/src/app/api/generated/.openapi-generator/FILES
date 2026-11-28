@@ -42,7 +42,6 @@ models/ContextHiddenResponse.ts
 models/ContextHistoryResponse.ts
 models/ContextSummary.ts
 models/EncryptionKeyResponse.ts
-models/GetFileLanguageTranslations.ts
 models/GetFilePreviewResponse.ts
 models/GetFileResponse.ts
 models/GetFilesCountResponse.ts
@@ -92,7 +91,6 @@ models/TaskRun.ts
 models/TermsStatisticsModel.ts
 models/ToolCallActivityEntry.ts
 models/TranslateAllRequest.ts
-models/TranslateFileRequest.ts
 models/TreeDepthLimitsModel.ts
 models/TreeNodeModel.ts
 models/UpdateArchiveRequest.ts
