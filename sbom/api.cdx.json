@@ -5804,7 +5804,7 @@
       "version": "3.1.2"
     },
     {
-      "bom-ref": "pkg:pypi/common@0.1.0?package-id=9c4defb99d02a483",
+      "bom-ref": "pkg:pypi/common@0.1.0?package-id=23def9974a8da0fb",
       "cpe": "cpe:2.3:a:python-common:python-common:0.1.0:*:*:*:*:*:*:*",
       "externalReferences": [
         {
@@ -10725,137 +10725,6 @@
       "purl": "pkg:pypi/idna@3.19",
       "type": "library",
       "version": "3.19"
-    },
-    {
-      "author": "Menno Finlay-Smits <hello@menno.io>",
-      "bom-ref": "pkg:pypi/imapclient@4.0.1?package-id=12d0afa89809ad21",
-      "cpe": "cpe:2.3:a:menno_finlay_smits_\\<hello_project:python-imapclient:4.0.1:*:*:*:*:*:*:*",
-      "name": "imapclient",
-      "properties": [
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:imapclient:imapclient:4.0.1:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:imapclient:python-imapclient:4.0.1:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:imapclient:python_imapclient:4.0.1:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:menno-finlay-smits-\\<hello:imapclient:4.0.1:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:menno-finlay-smits-\\<hello:python-imapclient:4.0.1:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:menno-finlay-smits-\\<hello:python_imapclient:4.0.1:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:menno_finlay_smits_\\<hello:imapclient:4.0.1:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:menno_finlay_smits_\\<hello:python-imapclient:4.0.1:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:menno_finlay_smits_\\<hello:python_imapclient:4.0.1:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:menno_finlay_smits_\\<hello_project:imapclient:4.0.1:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:menno_finlay_smits_\\<hello_project:python_imapclient:4.0.1:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:menno_finlay_smits_\\<helloproject:imapclient:4.0.1:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:menno_finlay_smits_\\<helloproject:python-imapclient:4.0.1:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:menno_finlay_smits_\\<helloproject:python_imapclient:4.0.1:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python-imapclient:imapclient:4.0.1:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python-imapclient:python-imapclient:4.0.1:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python-imapclient:python_imapclient:4.0.1:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python:imapclient:4.0.1:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python:python-imapclient:4.0.1:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python:python_imapclient:4.0.1:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python_imapclient:imapclient:4.0.1:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python_imapclient:python-imapclient:4.0.1:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python_imapclient:python_imapclient:4.0.1:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:location:0:path",
-          "value": "/code/.venv/lib/python3.14/site-packages/imapclient-4.0.1.dist-info/METADATA"
-        },
-        {
-          "name": "syft:location:1:path",
-          "value": "/code/.venv/lib/python3.14/site-packages/imapclient-4.0.1.dist-info/RECORD"
-        },
-        {
-          "name": "syft:location:2:path",
-          "value": "/code/.venv/lib/python3.14/site-packages/imapclient-4.0.1.dist-info/top_level.txt"
-        },
-        {
-          "name": "syft:package:foundBy",
-          "value": "python-installed-package-cataloger"
-        },
-        {
-          "name": "syft:package:language",
-          "value": "python"
-        },
-        {
-          "name": "syft:package:metadataType",
-          "value": "python-package"
-        },
-        {
-          "name": "syft:package:type",
-          "value": "python"
-        }
-      ],
-      "purl": "pkg:pypi/imapclient@4.0.1",
-      "type": "library",
-      "version": "4.0.1"
     },
     {
       "bom-ref": "pkg:deb/debian/init-system-helpers@1.65.2%2Bdeb12u1?arch=all&distro=debian-12.15&package-id=bc67df4e4ad2e833",
@@ -34775,7 +34644,6 @@
         "pkg:pypi/elasticsearch@9.4.1?package-id=779e585047f18d8b",
         "pkg:pypi/fastapi@0.141.1?package-id=16022d81d4c3cd64",
         "pkg:pypi/httpx2@2.13.0?package-id=745e96265322b306",
-        "pkg:pypi/imapclient@4.0.1?package-id=12d0afa89809ad21",
         "pkg:pypi/luqum@0.14.0?package-id=5c586ded7050c1af",
         "pkg:pypi/openai@3.31.0?package-id=cb07e5fe0db2afee",
         "pkg:pypi/pycryptodome@3.23.0?package-id=0c486bbb9c3bccfa",
@@ -34787,7 +34655,7 @@
         "pkg:pypi/types-redis@4.6.0.20241004?package-id=d8e88f4e9357b08e",
         "pkg:pypi/types-requests@2.33.0.20260906?package-id=0c738869fb27875f"
       ],
-      "ref": "pkg:pypi/common@0.1.0?package-id=9c4defb99d02a483"
+      "ref": "pkg:pypi/common@0.1.0?package-id=23def9974a8da0fb"
     },
     {
       "dependsOn": [
@@ -35001,9 +34869,6 @@
     },
     {
       "ref": "pkg:pypi/idna@3.19?package-id=656356e36ee4d720"
-    },
-    {
-      "ref": "pkg:pypi/imapclient@4.0.1?package-id=12d0afa89809ad21"
     },
     {
       "dependsOn": [
@@ -35650,7 +35515,7 @@
     "properties": [
       {
         "name": "loom:lock-key",
-        "value": "lic-8efba69ad6d1bf4941710902c1a49079bb1aa7c1094266b876db3ace683f2817"
+        "value": "lic-41bd449ef74287e093ef2ac97bea02d7f3c7a64014df9d4ec2eba5aa0f058863"
       }
     ],
     "tools": {
@@ -35664,7 +35529,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:89a8c790-fe16-56cd-90cb-c715764654d1",
+  "serialNumber": "urn:uuid:92988aa9-5c1d-56fa-b707-9e071fd4ed04",
   "version": 1,
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",

@@ -103,7 +103,6 @@ export const TriggerScheduledTaskV1BeatScheduleNamePostScheduleNameEnum = {
     ReindexLostFilesOnIdle: "reindex-lost-files-on-idle",
     HideOldUploadedFiles: "hide-old-uploaded-files",
     FlushRootTaskInfoOnIdle: "flush-root-task-info-on-idle",
-    UnsubscribeOldImapFolders: "unsubscribe-old-imap-folders",
     SeaweedfsFixReplicationOnIdle: "seaweedfs-fix-replication-on-idle",
     SeaweedfsBalanceOnIdle: "seaweedfs-balance-on-idle",
     SeaweedfsScrubOnIdle: "seaweedfs-scrub-on-idle",

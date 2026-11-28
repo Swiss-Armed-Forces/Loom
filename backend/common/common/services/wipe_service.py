@@ -12,7 +12,6 @@ from common.celery_app import BaseTask
 from common.messages.pubsub_service import PubSubService
 from common.models.es_repository import ES_REPOSITORY_TYPES
 from common.services.celery_inspect_service import CeleryInspectService
-from common.services.imap_service import IMAPService
 from common.services.lazybytes_service import LazyBytesService
 from common.services.query_builder import QueryBuilder
 from common.services.queues_service import (
@@ -62,7 +61,6 @@ class WipeService:
         s3_intake_client: Minio,
         file_storage_service: LazyBytesService,
         lazybytes_service: LazyBytesService,
-        imap_service: IMAPService,
         celery_inspect_service: CeleryInspectService,
         queues_service: QueuesService,
     ):
@@ -75,7 +73,6 @@ class WipeService:
         self._s3_intake_client = s3_intake_client
         self._file_storage_service = file_storage_service
         self._lazybytes_service = lazybytes_service
-        self._imap_service = imap_service
         self._celery_inspect_service = celery_inspect_service
         self._queues_service = queues_service
 
@@ -150,10 +147,6 @@ class WipeService:
     def wipe_lazybytes(self) -> None:
         logger.info("Wiping: lazybytes service")
         self._lazybytes_service.flush()
-
-    def wipe_imap(self) -> None:
-        logger.info("Wiping: IMAP")
-        self._imap_service.wipe()
 
     def wipe_rabbit(self) -> None:
         """Purge every queue the broker names, regardless of its reported depth.

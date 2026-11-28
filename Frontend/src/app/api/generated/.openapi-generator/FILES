@@ -8,7 +8,6 @@ apis/CeleryInspectApi.ts
 apis/CompleteEstimateApi.ts
 apis/FilesApi.ts
 apis/ImageDescriptionApi.ts
-apis/ImapApi.ts
 apis/IndexApi.ts
 apis/InitApi.ts
 apis/MetricsApi.ts
@@ -57,7 +56,6 @@ models/HiddenUpdate.ts
 models/HitsPerGroupEntryModel.ts
 models/ImageDescriptionFileRequest.ts
 models/ImageDescriptionRequest.ts
-models/ImapInfo.ts
 models/IndexAllRequest.ts
 models/ListContextsResponse.ts
 models/LocationInner.ts

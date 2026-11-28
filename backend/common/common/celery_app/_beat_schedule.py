@@ -61,12 +61,6 @@ def get_beat_schedule() -> dict:
             ),
             "schedule": crontab(minute="0", hour="3"),
         },
-        "unsubscribe-old-imap-folders": {
-            "task": (
-                "worker.periodic.unsubscribe_old_imap_folders_periodically_task.unsubscribe_old_imap_folders_periodically_task"  # noqa: E501 pylint: disable=line-too-long
-            ),
-            "schedule": crontab(minute="30", hour="0"),
-        },
         # SeaweedFS Maintenance Tasks - frequent "on-idle" variants (check_idle=True)
         "seaweedfs-fix-replication-on-idle": {
             "task": (

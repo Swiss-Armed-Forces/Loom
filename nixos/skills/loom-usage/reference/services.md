@@ -45,14 +45,7 @@ These are internal. They answer directly, but there is rarely a reason to use th
 | `gotenberg.loom` | Document rendering to PDF |
 | `ollama.loom` | The local LLM inference server, behind `/v1` |
 | `elasticsearch.loom` | The search index itself |
-
-## Mail ingest
-
-| Address | What it is |
-| --- | --- |
-| `roundcube.loom` | Webmail |
-| `dovecot.loom` | IMAP |
-| `rspamd.loom`, `rspamd-worker.loom` | Mail filtering |
+| `rspamd.loom`, `rspamd-worker.loom` | Spam scoring for indexed email |
 
 ## Names with no web page
 

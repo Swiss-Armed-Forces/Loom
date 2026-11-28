@@ -9,7 +9,6 @@ Multiple services that are useful for production and development purposes are st
 | Service       | Url                                                          | Description                         | Remarks                                        |
 |---------------|--------------------------------------------------------------|-------------------------------------|------------------------------------------------|
 | Frontend      | [https://frontend.loom](https://frontend.loom)               | The Loom frontend                   |                                                |
-| Roundcube     | [https://roundcube.loom](https://roundcube.loom)             | Email web interface                 |                                                |
 | SeaweedFS     | [https://seaweedfs.loom](https://seaweedfs.loom)             | Admin UI for cluster management     |                                                |
 | S3            | [https://s3.loom](https://s3.loom)                           | S3-compatible storage API           |                                                |
 | API           | [https://api.loom](https://api.loom)                         | The Loom API                        | Swagger documentation: <https://api.loom/docs> |
@@ -22,7 +21,6 @@ Multiple services that are useful for production and development purposes are st
 | Grafana       | [https://grafana.loom](https://grafana.loom)                 | Statistics, dashboards and alerting |                                                |
 | Traefik       | [https://traefik.loom](https://traefik.loom)                 | Traefik reverse proxy               |                                                |
 | Apache Tika   | [https://tika.loom](https://tika.loom)                       | Tika content extraction engine      |                                                |
-| Dovecot       | [imaps://dovecot.loom:443](imaps://dovecot.loom:443)         | IMAP server                         | user: `user` password: `pass`                  |
 | Ollama        | [https://ollama.loom](https://ollama.loom)                   | AI server                           |                                                |
 | Gotenberg     | [https://gotenberg.loom](https://gotenberg.loom)             | Document rendering                  |                                                |
 

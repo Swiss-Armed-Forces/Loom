@@ -23,9 +23,8 @@
 #
 # Checking the annotation rather than comparing key sets is what keeps this
 # honest through the chart's own shapes: `rabbit.ingress.http` sits a level
-# deeper than the rest, and `dovecot.ingress.imaps` shares the same values
-# anchor while rendering an IngressRouteTCP whose entrypoint its template pins.
-# A textual comparison has to special-case both; this sees neither.
+# deeper than the rest. A textual comparison has to special-case it; this does
+# not see it at all.
 #
 # The redirect halves are not a formality in either direction.
 # templates/global-http-redirect/ingress.yaml matches `*.<domain>` on `web` and

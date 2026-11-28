@@ -49,9 +49,6 @@ ports:
     transport:
       respondingTimeouts:
         readTimeout: "0s"
-  imap:
-    port: 31143
-    hostPort: 31143
   amqp:
     port: 5672
     hostPort: 5672
@@ -66,7 +63,6 @@ ports:
     port: 9090
 
 additionalArguments:
-  - "--entrypoints.imap.address=:31143"
   - "--entrypoints.amqp.address=:5672"
   - "--entrypoints.redis.address=:6379"
   - "--entrypoints.redis-cache.address=:6380"

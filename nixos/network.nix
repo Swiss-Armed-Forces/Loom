@@ -141,8 +141,8 @@ let
   # The ports a visitor may reach on the appliance address.
   #
   # Exactly the two the firewall opens, and deliberately not the rest of what
-  # traefik's Service carries (imap 143, amqp 5672, redis 6379/6380, prometheus
-  # 9090 -- traefik/values.yaml). This list is the decision, not the firewall.
+  # traefik's Service carries (amqp 5672, redis 6379/6380, prometheus 9090 --
+  # traefik/values.yaml). This list is the decision, not the firewall.
   exposedPorts = [
     80
     443
@@ -445,10 +445,10 @@ in
           no-resolv = true;
           # Load-bearing rather than tidy, given the wildcard above:
           # dnsmasq(8) says /etc/hosts overrides `address=` per name, and
-          # box.nix pins all 22 *.loom names at the minikube node in /etc/hosts
-          # for the box's own use. Without this a client would be handed those
-          # entries, and `frontend.loom` would resolve to an address it has no
-          # route to.
+          # box.nix pins every *.loom name from vars.sh at the minikube node in
+          # /etc/hosts for the box's own use. Without this a client would be
+          # handed those entries, and `frontend.loom` would resolve to an
+          # address it has no route to.
           no-hosts = true;
           # A DHCP lease also overrides `address=` for the name in it, so a
           # visitor whose laptop calls itself `portal` or `wpad` could otherwise

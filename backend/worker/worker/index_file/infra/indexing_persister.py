@@ -5,7 +5,6 @@ from common.file.file_repository import (
     Attachment,
     Embedding,
     File,
-    ImapInfo,
     MimeTypeGroup,
     Secret,
     Tag,
@@ -132,10 +131,6 @@ def _set_is_spam(obj: File, is_spam: bool) -> None:
     obj.is_spam = is_spam
 
 
-def _set_imap_info(obj: File, imap_info: ImapInfo) -> None:
-    obj.imap = imap_info
-
-
 def _add_or_replace_attachment(obj: File, attachment: Attachment) -> None:
     # remove previous attachment with same name
     filtered_attachments = [
@@ -219,7 +214,6 @@ class IndexingPersister(PersisterBase[File]):
     set_tika_handled_by = mutation(_set_tika_handled_by)
     set_tika_degradation_reasons = mutation(_set_tika_degradation_reasons)
     set_is_spam = mutation(_set_is_spam)
-    set_imap_info = mutation(_set_imap_info)
     add_or_replace_attachment = mutation(_add_or_replace_attachment)
     add_archive = mutation(_add_archive)
     set_hidden = mutation(_set_hidden)

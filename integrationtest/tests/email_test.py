@@ -9,23 +9,19 @@ from uuid import UUID
 
 import pytest
 import requests
-from common.dependencies import get_imap_service
-from common.services.imap_service import IMAPService
 
 from utils.consts import FILES_ENDPOINT, REQUEST_TIMEOUT
 from utils.fetch_from_api import get_file_by_name
 from utils.upload_asset import upload_asset, upload_bytes_asset
 
-# pylint: disable=redefined-outer-name
-
 # test_email_nested_with_long_filename waits for an idle worker, and beat traffic keeps
 # is_idle() false for as long as it runs.
 pytestmark = pytest.mark.usefixtures("disable_periodic_tasks")
 
-EMAIL_ASSET_NAMES = [
-    "basic_email.eml",
-    "unicode_email.eml",
-]
+# sova
+# basic_email.eml is rendered by renderer_test.py's class corpus; this is the
+# only test that puts a non-ASCII email through the chain.
+UNICODE_EMAIL_ASSET_NAME = "unicode_email.eml"
 
 A4_HEIGHT_POINTS = 841.89
 MEDIABOX_PATTERN = re.compile(rb"/MediaBox\s*\[([^\]]*)\]")
@@ -80,46 +76,16 @@ def create_nested_eml(filenames, depth=0):
     return msg
 
 
-@pytest.fixture()
-def imap_service() -> IMAPService:
-    return get_imap_service()
+def test_unicode_email_rendered_after_indexing():
+    """Non-ASCII headers and body survive the chromium render."""
+    upload_asset(UNICODE_EMAIL_ASSET_NAME)
+
+    indexed_email = get_file_by_name(UNICODE_EMAIL_ASSET_NAME)
+    assert indexed_email.rendered_file.browser_pdf_file_id is not None
 
 
-@pytest.mark.parametrize(
-    "email",
-    EMAIL_ASSET_NAMES,
-)
-def test_email_not_seen_after_indexing(imap_service: IMAPService, email: str):
-    upload_asset(email)
-
-    indexed_email = get_file_by_name(email)
-    assert indexed_email.imap is not None
-    indexed_email_full_path = imap_service.get_folder(indexed_email.imap.folder)
-    unseen_messages = list(
-        imap_service.get_emails(
-            folder=indexed_email_full_path,
-            search_criteria=["UNSEEN"],
-        )
-    )
-    assert len(unseen_messages) == 1
-    assert unseen_messages[0] == indexed_email.imap
-
-
-@pytest.mark.parametrize(
-    "email",
-    EMAIL_ASSET_NAMES,
-)
-def test_email_folder_subscribed_after_indexing(imap_service: IMAPService, email: str):
-    upload_asset(email)
-
-    indexed_email = get_file_by_name(email)
-    assert indexed_email.imap is not None
-    subscribed_folders = imap_service.list_subscribed_folders()
-    assert len(subscribed_folders) == 1
-    assert indexed_email.imap.folder in subscribed_folders
-
-
-def test_email_nested_with_long_filename(imap_service: IMAPService):
+def test_email_nested_with_long_filename():
+    """A 100-codepoint emoji filename survives nesting and still renders."""
     nested_filenames = ["💩" * 100 + ".eml", "attachment.eml"]
     eml_name = "has_nested.eml"
     eml = create_nested_eml(nested_filenames)
@@ -130,14 +96,7 @@ def test_email_nested_with_long_filename(imap_service: IMAPService):
 
     for name in [eml_name] + nested_filenames:
         indexed_email = get_file_by_name(name, wait_for_celery_idle=True)
-        assert indexed_email.imap is not None
-        # Check if rendered correctly
         assert indexed_email.rendered_file.browser_pdf_file_id is not None
-
-    subscribed_folders = imap_service.list_subscribed_folders()
-    assert (
-        len(subscribed_folders) == len(nested_filenames) + 1
-    )  # one for api-upload, and the rest for each nested attachment
 
 
 def test_long_email_renders_as_one_continuous_page():

@@ -15,7 +15,6 @@ from common.file.file_repository import (
     Attachment,
     File,
     FileRepository,
-    ImapInfo,
     MimeTypeGroup,
     Tag,
 )
@@ -452,7 +451,6 @@ class GetFileResponse(BaseModel):
     summary: str | None
     image_description: str | None
     type: str | None
-    imap: ImapInfo | None
     rendered_file: RenderedFile
     tasks: list[TaskRecord]
 
@@ -492,7 +490,6 @@ class GetFileResponse(BaseModel):
             image_description=file.image_description,
             type=file.magic_file_type,
             detected_language=file.detected_language,
-            imap=file.imap,
             rendered_file=RenderedFile(
                 image_file_id=service_id(file.rendered_file.image_data),
                 browser_pdf_file_id=service_id(file.rendered_file.browser_pdf_data),

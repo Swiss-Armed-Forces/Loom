@@ -43,9 +43,6 @@ data:
     {{- if ne .Values.pipeline.lazy_threshold_bytes nil }}
     lazy_threshold_bytes: {{ .Values.pipeline.lazy_threshold_bytes | quote }}
     {{- end }}
-    {{- if ne .Values.pipeline.imap_folder_days_before_unsubscribe nil }}
-    imap_folder_days_before_unsubscribe: {{ .Values.pipeline.imap_folder_days_before_unsubscribe | quote }}
-    {{- end }}
     {{- if ne .Values.pipeline.reindex_lost_files_max_files nil }}
     reindex_lost_files_max_files: {{ .Values.pipeline.reindex_lost_files_max_files | quote }}
     {{- end }}
@@ -206,7 +203,6 @@ data:
 
     api_host: http://{{ include "app.fullname" . }}-api:{{ .Values.api.service.port }}
     ws_host: ws://{{ include "app.fullname" . }}-api:{{ .Values.api.service.port }}
-    imap_host: imap://{{ include "app.fullname" . }}-dovecot:{{ .Values.dovecot.service.port.imap }}
     s3_host: &s3-host {{ include "app.fullname" . }}-seaweedfs-filer:{{ .Values.seaweedfs.s3.port }}
     gotenberg_host: http://{{ include "app.fullname" . }}-gotenberg:{{ .Values.gotenberg.service.port }}
     seaweedfs_master_host: http://{{ include "app.fullname" . }}-seaweedfs-master:{{ .Values.seaweedfs.master.port }}

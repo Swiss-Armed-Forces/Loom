@@ -14,13 +14,6 @@
  */
 
 import { mapValues } from "../runtime";
-import type { ImapInfo } from "./ImapInfo";
-import {
-    ImapInfoFromJSON,
-    ImapInfoFromJSONTyped,
-    ImapInfoToJSON,
-    ImapInfoToJSONTyped,
-} from "./ImapInfo";
 import type { TaskRecord } from "./TaskRecord";
 import {
     TaskRecordFromJSON,
@@ -117,12 +110,6 @@ export interface GetFileResponse {
     type?: string;
     /**
      *
-     * @type {ImapInfo}
-     * @memberof GetFileResponse
-     */
-    imap?: ImapInfo;
-    /**
-     *
      * @type {RenderedFile}
      * @memberof GetFileResponse
      */
@@ -208,7 +195,6 @@ export function GetFileResponseFromJSONTyped(
                 ? undefined
                 : json["image_description"],
         type: json["type"] == null ? undefined : json["type"],
-        imap: json["imap"] == null ? undefined : ImapInfoFromJSON(json["imap"]),
         renderedFile: RenderedFileFromJSON(json["rendered_file"]),
         tasks: (json["tasks"] as Array<any>).map(TaskRecordFromJSON),
     };
@@ -240,7 +226,6 @@ export function GetFileResponseToJSONTyped(
         summary: value["summary"],
         image_description: value["imageDescription"],
         type: value["type"],
-        imap: ImapInfoToJSON(value["imap"]),
         rendered_file: RenderedFileToJSON(value["renderedFile"]),
         tasks: (value["tasks"] as Array<any>).map(TaskRecordToJSON),
     };

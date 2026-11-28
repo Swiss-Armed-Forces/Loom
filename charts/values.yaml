@@ -48,7 +48,6 @@ hostnames:
   # if the two disagree.
   ingress:
     - api
-    - dovecot
     - elasticsearch
     - elasticvue
     - frontend
@@ -58,7 +57,6 @@ hostnames:
     - prometheus
     - rabbit
     - redisinsight
-    - roundcube
     - rspamd
     - rspamd-worker
     - s3
@@ -361,7 +359,6 @@ pipeline:
   task_time_limit_seconds: null
   lazy_threshold_bytes: null
   uploaded_files_days_before_hidden: null
-  imap_folder_days_before_unsubscribe: null
   reindex_lost_files_max_files: null
   flush_file_storage_service_max_objects: null
   max_reindex_count: null
@@ -1271,74 +1268,6 @@ ollama:
   # app-tier: ml
   # service-type: llm
 
-
-dovecot:
-  replicaCount: 1
-  priorityClass: infrastructure
-  image:
-    repository: swiss-armed-forces/cyber-command/cea/loom/dovecot
-  service:
-    port:
-      imap: 31143
-  pvc:
-    storage: 10Gi
-    storageClass: null
-    customLabels: {}
-    customAnnotations: {}
-  ingress:
-    imaps: *default-ingress-config
-    imap:
-      enabled: false
-      className: traefik
-  resources:
-    requests:
-      cpu: "0.1"
-      memory: "100Mi"
-    limits:
-      cpu: "0.5"
-      memory: "500Mi"
-  readinessProbe:
-    enabled: true
-  livenessProbe:
-    enabled: true
-  initContainer:
-    image:
-      repository: swiss-armed-forces/cyber-command/cea/loom/alpine
-    resources:
-      requests:
-        cpu: "0.05"
-        memory: "50Mi"
-      limits:
-        cpu: "0.1"
-        memory: "100Mi"
-  # Custom labels specific to dovecot resources
-  customLabels: {}
-  customAnnotations: {}
-  # Example:
-  # app-tier: email
-  # service-type: imap
-
-roundcube:
-  replicaCount: 1
-  priorityClass: null
-  image:
-    repository: swiss-armed-forces/cyber-command/cea/loom/roundcube
-  service:
-    port: 80
-  ingress: *default-ingress-config
-  resources:
-    requests:
-      cpu: "0.1"
-      memory: "100Mi"
-    limits:
-      cpu: "0.5"
-      memory: "500Mi"
-  # Custom labels specific to roundcube resources
-  customLabels: {}
-  customAnnotations: {}
-  # Example:
-  # app-tier: frontend
-  # service-type: webmail
 
 prometheus:
   enabled: true

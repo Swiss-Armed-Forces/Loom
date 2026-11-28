@@ -218,11 +218,6 @@ ollama:
   pvc:
     enabled: false
 
-dovecot:
-  ingress:
-    imap:
-      enabled: true
-
 redis: &redis
   ingress:
     enabled: true

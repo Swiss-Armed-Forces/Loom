@@ -29,7 +29,6 @@ from common.file.file_scheduling_service import FileSchedulingService
 from common.messages.pubsub_service import PubSubService
 from common.services.celery_inspect_service import CeleryInspectService
 from common.services.complete_estimate_service import CompleteEstimateService
-from common.services.imap_service import IMAPService
 from common.services.lazybytes_service import (
     FileStorageLazyBytesService,
     TempLazyBytesService,
@@ -61,7 +60,6 @@ _file_storage_service: FileStorageLazyBytesService | None = None
 _root_task_information_repository: RootTaskInformationRepository | None = None
 _s3_lazybytes_client: Minio | None = None
 _lazybytes_service: TempLazyBytesService | None = None
-_imap_service: IMAPService | None = None
 _s3_intake_client: Minio | None = None
 _celery_app: Optional["Celery[BaseTask]"] = None
 _queues_service: QueuesService | None = None
@@ -231,11 +229,6 @@ def init():
         threshold_bytes=settings.lazy_threshold_bytes,
     )
 
-    global _imap_service
-    _imap_service = IMAPService(
-        settings.imap_host, settings.imap_user, settings.imap_password
-    )
-
     global _s3_intake_client
     _s3_intake_client = Minio(
         settings.intake_storage.host,
@@ -326,7 +319,6 @@ def init():
         s3_intake_client=_s3_intake_client,
         file_storage_service=_file_storage_service,
         lazybytes_service=_lazybytes_service,
-        imap_service=_imap_service,
         celery_inspect_service=_celery_inspect_service,
         queues_service=_queues_service,
     )
@@ -369,9 +361,6 @@ def mock_init():
 
     global _lazybytes_service
     _lazybytes_service = MagicMock(spec=TempLazyBytesService)
-
-    global _imap_service
-    _imap_service = MagicMock(spec=IMAPService)
 
     global _s3_intake_client
     _s3_intake_client = MagicMock(spec=Minio)
@@ -467,12 +456,6 @@ def get_lazybytes_service() -> TempLazyBytesService:
     if _lazybytes_service is None:
         raise DependencyException("Lazybytes Service missing")
     return _lazybytes_service
-
-
-def get_imap_service() -> IMAPService:
-    if _imap_service is None:
-        raise DependencyException("IMAP Service missing")
-    return _imap_service
 
 
 def get_s3_file_storage_client() -> Minio:

@@ -42,11 +42,9 @@
 # asserted by cicd/check_https_only.sh, which fails the commit when the two
 # drift apart.
 #
-# The IngressRoute CRDs -- dovecot (IMAPS), rabbit (AMQP), redis -- are absent
-# on purpose: they carry TCP rather than HTTP and pin `entryPoints` in their own
-# templates, so a values override cannot move them and moving them would mean
-# nothing. `dovecot.ingress.imaps` shares the anchor in values.yaml and is
-# nonetheless one of these.
+# The IngressRoute CRDs -- rabbit (AMQP), redis -- are absent on purpose: they
+# carry TCP rather than HTTP and pin `entryPoints` in their own templates, so a
+# values override cannot move them and moving them would mean nothing.
 ingress: &default-ingress-config
   annotations:
     traefik.ingress.kubernetes.io/router.entrypoints: web, websecure
@@ -76,9 +74,6 @@ seaweedfs:
     ingress: *default-ingress-config
 
 ollama:
-  ingress: *default-ingress-config
-
-roundcube:
   ingress: *default-ingress-config
 
 prometheus:

@@ -44,8 +44,7 @@ them too. The kind matters as much as the name -- half of these are StatefulSets
 | `prometheus` | StatefulSet | Metrics |
 | `grafana`, `kube-state-metrics` | Deployment | Dashboards and cluster metrics |
 | `elasticvue`, `redisinsight` | Deployment | Browsers for Elasticsearch and Redis |
-| `dovecot` | StatefulSet | The mail store |
-| `roundcube`, `rspamd` | Deployment | The rest of the mail ingest path |
+| `rspamd` | Deployment | Spam scanning for indexed email |
 | `persister` | StatefulSet | Housekeeping |
 | `reaper` | Deployment | Housekeeping |
 

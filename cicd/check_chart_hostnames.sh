@@ -82,11 +82,10 @@ JQ
 
 # The same question for TCP routes, asked of both halves. `websecure` is the
 # only entrypoint traefik terminates TLS on (traefik/values.yaml), so a route
-# on any of the others -- amqp, redis, redis-cache, imap, prometheus -- is a
-# plain listener the requirement cannot reach. And a route that *is* on
-# `websecure` with `tls` unset terminates none either, which is one value away
-# in charts/templates/dovecot/ingressRoute.yaml and would pass a check that
-# only looked at the entrypoint.
+# on any of the others -- amqp, redis, redis-cache, prometheus -- is a plain
+# listener the requirement cannot reach. And a route that *is* on `websecure`
+# with `tls` unset terminates none either, which would pass a check that only
+# looked at the entrypoint.
 UNSECURED_TCP_ROUTE_PROGRAM="$(cat <<'JQ'
 select(.kind == "IngressRouteTCP")
 | . as $route
@@ -114,7 +113,8 @@ JQ
 #
 # An Ingress with *no* entrypoints annotation counts as being on websecure, and
 # that is not a technicality: traefik attaches such a router to every default
-# entrypoint, and traefik/values.yaml marks none of its seven as non-default.
+# entrypoint, and traefik/values.yaml marks none of its entrypoints as
+# non-default.
 # Reading a missing annotation as "not websecure" would skip exactly the
 # template that forgot to say where it belongs.
 UNGUARDED_INGRESS_PROGRAM="$(cat <<'JQ'

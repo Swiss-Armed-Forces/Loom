@@ -21,7 +21,6 @@ class WipeComponent(StrEnum):
     INTAKE = "intake"
     FILE_STORAGE = "file_storage"
     LAZYBYTES = "lazybytes"
-    IMAP = "imap"
     RABBIT = "rabbit"
 
 
@@ -32,7 +31,6 @@ _WIPE_DISPATCH: dict[WipeComponent, Callable[[WipeService], None]] = {
     WipeComponent.INTAKE: lambda s: s.wipe_intake(),
     WipeComponent.FILE_STORAGE: lambda s: s.wipe_file_storage(),
     WipeComponent.LAZYBYTES: lambda s: s.wipe_lazybytes(),
-    WipeComponent.IMAP: lambda s: s.wipe_imap(),
     WipeComponent.RABBIT: lambda s: s.wipe_rabbit(),
 }
 
