@@ -327,6 +327,16 @@ All commands below are provided by devenv scripts (run `devenv-help` to see full
   back to software emulation — correct, and five to ten times slower. With neither this nor
   `--kvm` (which fails rather than taking the slow path) the script probes `/dev/kvm` and says
   which way it went. This is what lets the tests run on a CI runner with no nested virtualisation
+- `appliance-test --log-dir DIR` - Write each target's full output to `DIR/<test>-<platform>.log`
+  and cut the stream down to the test driver's own milestones — the `[*] Running:` headers,
+  `subtest:`, `(finished: …, in N seconds)`, the heartbeat it prints while waiting for a guest's
+  root shell, the verdicts and the summary — plus the last 200 lines
+  of any target that failed, so a failure is diagnosable without opening a file. What this is for
+  is a CI trace: the driver mirrors every guest's console, and a complete run passes the runner's
+  `output_limit` (4 MiB by default) partway through the boot-and-test targets, taking the end of
+  the run with it — the later targets, every verdict after the cut and the summary. `appliance_test`
+  passes `--log-dir appliance-logs` and collects that directory as an artifact. Without the flag
+  everything streams, which is what an operator watches
 - `appliance-vm box` - Boot the appliance in a VM for manual testing. Fast (a minute, no tag, no
   image build) and shows everything above the disk: the console session, the branding, the units,
   the banner. Not the bootloader, the LUKS root or the installer — nixpkgs' qemu-vm module
