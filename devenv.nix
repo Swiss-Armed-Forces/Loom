@@ -982,8 +982,7 @@ in
     #
     # Renders the chart and reads the annotation each Ingress ends up with,
     # rather than comparing key sets: rabbit's path is a level deeper than the
-    # rest and dovecot shares the same values anchor while rendering a TCP
-    # route, so a textual comparison has to special-case both.
+    # rest, so a textual comparison has to special-case it.
     #
     # `traefik/` is in the pattern because the dashboard route is declared
     # there, outside the chart this renders, and is read straight out of its

@@ -21,7 +21,6 @@ const getHost = (host: string): URL => {
 };
 
 export const frontendHost = getHost("frontend");
-export const roundcubeHost = getHost("roundcube");
 export const seaweedfsHost = getHost("seaweedfs");
 export const s3Host = getHost("s3");
 export const apiHost = getHost("api");

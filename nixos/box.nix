@@ -331,7 +331,7 @@ in
   # Name resolution -- mirrors up.sh `install_host_entries` (up.sh:936-996).
   #
   # The host list is generated from vars.sh by the build script, so vars.sh stays
-  # the single source of truth and the 22 names are never duplicated in Nix.
+  # the single source of truth and the names are never duplicated in Nix.
   #
   # Declaring them here also avoids up.sh's `sudo cp --remove-destination` hack
   # (up.sh:963-977), which breaks /etc/hosts out of the Nix store on immutable

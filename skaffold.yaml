@@ -200,28 +200,6 @@ build:
       hooks:
         after:
           - command: ["./cicd/tag_latest.sh"]
-    - image: registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/dovecot
-      context: dovecot
-      docker:
-        dockerfile: Dockerfile
-        buildArgs:
-          DOCKER_REGISTRY: "{{or .CI_DEPENDENCY_PROXY_DIRECT_GROUP_IMAGE_PREFIX \"docker.io\"}}"
-        cacheFrom:
-          - "registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/dovecot"
-      hooks:
-        after:
-          - command: ["./cicd/tag_latest.sh"]
-    - image: registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/roundcube
-      context: roundcube
-      docker:
-        dockerfile: Dockerfile
-        buildArgs:
-          DOCKER_REGISTRY: "{{or .CI_DEPENDENCY_PROXY_DIRECT_GROUP_IMAGE_PREFIX \"docker.io\"}}"
-        cacheFrom:
-          - "registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/roundcube"
-      hooks:
-        after:
-          - command: ["./cicd/tag_latest.sh"]
     - image: registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/seaweedfs
       context: seaweedfs
       docker:

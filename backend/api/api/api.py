@@ -23,7 +23,6 @@ from api.routers import (
     docs,
     files,
     image_description,
-    imap,
     index,
     init_elasticsearch,
     metrics,
@@ -124,7 +123,6 @@ def init_api(collect_metrics=True) -> FastAPI:
     )
     api.include_router(ai.router, prefix="/v1/ai", tags=["ai"])
     api.include_router(files.router, prefix="/v1/files", tags=["files"])
-    api.include_router(imap.router, prefix="/v1/imap", tags=["imap"])
     api.include_router(beat.router, prefix="/v1/beat", tags=["beat"])
     api.include_router(wipe_data.router, prefix="/v1/wipe-data", tags=["wipe-data"])
     api.include_router(

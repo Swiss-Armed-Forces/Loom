@@ -37,7 +37,6 @@ export * from "./HiddenUpdate";
 export * from "./HitsPerGroupEntryModel";
 export * from "./ImageDescriptionFileRequest";
 export * from "./ImageDescriptionRequest";
-export * from "./ImapInfo";
 export * from "./IndexAllRequest";
 export * from "./ListContextsResponse";
 export * from "./LocationInner";

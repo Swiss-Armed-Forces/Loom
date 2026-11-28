@@ -1,7 +1,6 @@
 import {
     Description,
     Download,
-    Email,
     FitScreen,
     FormatListBulleted,
     Fullscreen,
@@ -17,25 +16,23 @@ import { Box, IconButton, Tooltip, Typography } from "@mui/material";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { ImapInfo, RenderedFile } from "@app/api";
+import { RenderedFile } from "@app/api";
 import { useAppDispatch, useAppSelector } from "@app/hooks";
 import {
     selectPendingFullscreenFileId,
     setPendingFullscreenFileId,
 } from "@app/slices/searchSlice";
 import { ScrollableToolbar } from "@features/common/components/ScrollableToolbar/ScrollableToolbar";
-import { roundcubeHost, webApiGetFileRendered } from "@features/common/urls";
+import { webApiGetFileRendered } from "@features/common/urls";
 import { FileRendererType } from "@features/common/utils/enums";
 
 import { ContentRendererRef } from "./contentRendererRef";
-import { FileEmailRenderer } from "./FileEmailRenderer";
 import { FileImageRenderer } from "./FileImageRenderer";
 import { FilePdfRenderer } from "./FilePdfRenderer";
 
 interface FileRendererProps {
     fileId: string;
     renderedFile: RenderedFile;
-    imap?: ImapInfo;
 }
 
 const MODES = [
@@ -54,11 +51,6 @@ const MODES = [
         icon: <ImageIcon fontSize="small" />,
         label: "Image",
     },
-    {
-        value: FileRendererType.Email,
-        icon: <Email fontSize="small" />,
-        label: "Email",
-    },
 ];
 
 const toolbarButtonSx = (active: boolean) => ({
@@ -70,11 +62,7 @@ const toolbarButtonSx = (active: boolean) => ({
     "&:hover": { transform: "scale(1.1)", opacity: 0.8 },
 });
 
-export const FileRenderer = ({
-    fileId,
-    renderedFile,
-    imap,
-}: FileRendererProps) => {
+export const FileRenderer = ({ fileId, renderedFile }: FileRendererProps) => {
     const { t } = useTranslation();
     const dispatch = useAppDispatch();
     const isThisFilePending = useAppSelector(
@@ -88,8 +76,6 @@ export const FileRenderer = ({
                 return !!renderedFile.browserPdfFileId;
             case FileRendererType.Office:
                 return !!renderedFile.officePdfFileId;
-            case FileRendererType.Email:
-                return !!imap;
             default:
                 return false;
         }
@@ -100,7 +86,6 @@ export const FileRenderer = ({
             FileRendererType.Image,
     );
 
-    const canZoomRotate = type !== FileRendererType.Email;
     const isPdfRenderer =
         type === FileRendererType.Browser || type === FileRendererType.Office;
 
@@ -202,15 +187,6 @@ export const FileRenderer = ({
                     />
                 ) : (
                     <div>Office renderer not available</div>
-                );
-            case FileRendererType.Email:
-                return imap ? (
-                    <FileEmailRenderer
-                        ref={rendererRef}
-                        src={`${roundcubeHost}?_task=mail&_extwin=1&_action=show&_uid=${imap.uid}&_mbox=${encodeURIComponent(imap.folderUtf7)}`}
-                    />
-                ) : (
-                    <div>Email renderer not available</div>
                 );
             default:
                 return null;
@@ -338,7 +314,6 @@ export const FileRenderer = ({
                             <span>
                                 <IconButton
                                     size="small"
-                                    disabled={!canZoomRotate}
                                     onClick={() =>
                                         rendererRef.current?.zoomOut()
                                     }
@@ -352,7 +327,6 @@ export const FileRenderer = ({
                             <span>
                                 <IconButton
                                     size="small"
-                                    disabled={!canZoomRotate}
                                     onClick={() =>
                                         rendererRef.current?.zoomReset()
                                     }
@@ -366,7 +340,6 @@ export const FileRenderer = ({
                             <span>
                                 <IconButton
                                     size="small"
-                                    disabled={!canZoomRotate}
                                     onClick={() =>
                                         rendererRef.current?.zoomIn()
                                     }
@@ -380,7 +353,6 @@ export const FileRenderer = ({
                             <span>
                                 <IconButton
                                     size="small"
-                                    disabled={!canZoomRotate}
                                     onClick={() =>
                                         rendererRef.current?.rotate()
                                     }

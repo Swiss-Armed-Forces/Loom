@@ -31,7 +31,6 @@ import {
     s3Host,
     prometheusHost,
     rabbitHost,
-    roundcubeHost,
     rspamdHost,
     traefikHost,
     redisInsightHost,
@@ -91,11 +90,6 @@ export const BurgerMenu = memo(() => {
     };
 
     const menuItems = [
-        {
-            link: roundcubeHost,
-            text: "Roundcube",
-            icon: <MailOutlineOutlined />,
-        },
         {
             link: seaweedfsHost,
             text: "SeaweedFS",

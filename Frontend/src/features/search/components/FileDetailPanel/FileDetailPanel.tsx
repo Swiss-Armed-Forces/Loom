@@ -533,7 +533,6 @@ const renderTabContent = (
                 <FileRenderer
                     fileId={file.fileId}
                     renderedFile={file.renderedFile}
-                    imap={file.imap}
                 />
             );
     }

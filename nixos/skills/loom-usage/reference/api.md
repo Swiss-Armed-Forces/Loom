@@ -49,7 +49,6 @@ Everything is under `/v1`. The routes are grouped by what they act on:
 | `/v1/queues`, `/v1/celery-inspect` | Queue depths and task inspection |
 | `/v1/metrics` | Metrics |
 | `/v1/caching` | The cache |
-| `/v1/imap` | Mail ingest |
 | `/v1/beat` | Scheduled tasks |
 | `/v1/websocket` | Live updates |
 | `/v1/wipe-data` | Destroys all indexed data |

@@ -18,7 +18,6 @@ from typing import (
 )
 from uuid import UUID
 
-import imapclient.imap_utf7
 from elasticsearch.dsl import (
     A,
     Agg,
@@ -35,7 +34,6 @@ from elasticsearch.dsl import (
     Search,
     Text,
 )
-from elasticsearch.dsl.query import Query
 from elasticsearch.dsl.response import Response
 from pydantic import (
     BaseModel,
@@ -169,57 +167,6 @@ class TranslatedLanguage(BaseModel):
 
 class _EsTranslatedLanguage(InnerDoc):
     text = Text(term_vector="with_positions_offsets")
-
-
-class ImapPurePath(PurePosixPath):
-    """IMAP path - behaves like PurePosixPath but works with Pydantic."""
-
-    @classmethod
-    def __get_pydantic_core_schema__(cls, _: Any, __):
-
-        return core_schema.no_info_after_validator_function(
-            cls,
-            core_schema.union_schema(
-                [
-                    core_schema.is_instance_schema(cls),
-                    core_schema.str_schema(),
-                ]
-            ),
-            # spellchecker:off
-            serialization=core_schema.plain_serializer_function_ser_schema(
-                str,
-                return_schema=core_schema.str_schema(),
-            ),
-            # spellchecker:on
-        )
-
-
-class ImapInfo(BaseModel):
-    model_config = ConfigDict(frozen=True)
-
-    uid: int
-    folder: ImapPurePath
-
-    @computed_field  # type: ignore[misc]
-    @property
-    def folder_utf7(self) -> str:
-        data = imapclient.imap_utf7.encode(str(self.folder))
-        return data.decode()
-
-
-class _EsImapInfo(InnerDoc):
-    uid = Long()
-    folder = Text(
-        fielddata=True,
-        fields={
-            "tree": Text(
-                analyzer="path_analyzer",
-                fielddata=True,
-            ),
-            "keyword": Keyword(),
-        },
-    )
-    folder_utf7 = Keyword()
 
 
 class _EsLazyBytes(InnerDoc):
@@ -571,10 +518,6 @@ class File(RepositoryTaskObject):
     embeddings: list[Embedding] = []
     trufflehog_secrets: list[Secret] | None = None
     ripsecrets_secrets: list[Secret] | None = None
-    imap: ImapInfo | None = Field(
-        default=None,
-        description="IMAP server locator: UID and folder path of the email on the mail server",
-    )
     flagged: Annotated[bool, BooleanTermsStat()] = Field(
         default=False, description="Whether the file has been flagged by a user"
     )
@@ -672,7 +615,6 @@ class _EsFile(_EsTaskDocument):
     embeddings = Nested(_EsEmbedding)
     trufflehog_secrets = Object(_EsSecret, multi=True)
     ripsecrets_secrets = Object(_EsSecret, multi=True)
-    imap = Object(_EsImapInfo)
     flagged = Boolean()
     seen = Boolean()
 
@@ -1981,92 +1923,3 @@ class FileRepository(BaseEsRepository[_EsFile, File]):
             flagged_bucket=path.flagged,
             direct_children_count=0,
         )
-
-    def _build_email_filter(self) -> Query:
-        email_filters = []
-
-        if EMAIL_MIMETYPES:
-            email_filters.append(Q("terms", tika_file_type=EMAIL_MIMETYPES))
-
-        if EMAIL_EXTENSIONS:
-            email_filters.append(Q("terms", extension=EMAIL_EXTENSIONS))
-
-        return Q("bool", should=email_filters, minimum_should_match=1)
-
-    def get_emails(
-        self,
-        query: QueryParameters,
-        pagination_params: PaginationParameters | None = None,
-        sort_params: SortingParameters | None = None,
-    ) -> Generator[File, None, None]:
-        if sort_params is None:
-            sort_params = SortingParameters()
-
-        search: Search[_EsFile] = (
-            self._document_type.search(using=self._elasticsearch)
-            .extra(pit={"id": query.query_id, "keep_alive": query.keep_alive})
-            .index()
-        )
-
-        filter_query = self._build_email_filter()
-
-        if query.search_string:
-            query_string = Q(
-                "query_string",
-                query=self._query_builder.build(query),
-                default_operator="AND",
-                lenient=True,
-            )
-
-            search = search.query(
-                Q(
-                    "bool",
-                    must=[
-                        filter_query,
-                        query_string,
-                    ],
-                )
-            )
-        else:
-            search = search.query(
-                Q(
-                    "bool",
-                    must=[filter_query],
-                )
-            )
-
-        def page_handler(result: Response[_EsFile]):
-            for hit in result.hits:
-                yield self._document_to_object(hit)
-
-        yield from self._paginate_search(
-            search=search,
-            query=query,
-            sort_params=sort_params,
-            pagination_params=pagination_params,
-            per_page_callback=page_handler,
-        )
-
-    def get_emails_from_imap_info(self, imap_info: ImapInfo) -> list[UUID]:
-
-        search: Search[_EsFile] = self._document_type.search(using=self._elasticsearch)
-
-        email_filter = self._build_email_filter()
-
-        imap_filter = Q(
-            "bool",
-            must=[
-                Q("term", imap__uid=imap_info.uid),
-                Q("term", imap__folder__keyword=str(imap_info.folder)),
-            ],
-        )
-
-        final_query = Q(
-            "bool",
-            must=[email_filter, imap_filter],
-        )
-
-        search = search.query(final_query).source(False)
-        result = search.execute()
-
-        return [UUID(hit.meta.id) for hit in result.hits]

@@ -37,7 +37,6 @@ from common.file.file_repository import (
     Embedding,
     File,
     FileRepository,
-    ImapInfo,
     RenderedFile,
     Secret,
     TikaMeta,
@@ -45,7 +44,6 @@ from common.file.file_repository import (
     _EsAttachment,
     _EsEmbedding,
     _EsFile,
-    _EsImapInfo,
     _EsLazyBytes,
     _EsRenderedFile,
     _EsSecret,
@@ -341,10 +339,6 @@ ES_REPOSITORY_TEST_INSTANCES: dict[type[BaseEsRepository], list[_TestInstances]]
                         text=TestValueDefaults.test_str,
                     ),
                 ],
-                imap=ImapInfo(
-                    uid=TestValueDefaults.test_int,
-                    folder=TestValueDefaults.test_imappure_path,
-                ),
                 flagged=TestValueDefaults.test_bool,
                 seen=TestValueDefaults.test_bool,
             ),
@@ -537,13 +531,6 @@ ES_REPOSITORY_TEST_INSTANCES: dict[type[BaseEsRepository], list[_TestInstances]]
                         text=TestValueDefaults.test_str,
                     ),
                 ],
-                imap=_EsImapInfo(
-                    uid=TestValueDefaults.test_int,
-                    folder=str(TestValueDefaults.test_imappure_path),
-                    folder_utf7=str(
-                        TestValueDefaults.test_imappure_path
-                    ),  # no unicode chars so it matches folder
-                ),
                 flagged=TestValueDefaults.test_bool,
                 seen=TestValueDefaults.test_bool,
             ),

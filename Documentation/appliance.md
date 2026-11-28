@@ -863,7 +863,7 @@ Nothing about `websecure` demands a certificate on its own. The requirement is c
 Ingress templates one copy at a time. A router can terminate TLS perfectly well and still demand
 nothing, which is what an Ingress copied from a sibling without those three lines would do. The
 other shape is an `IngressRouteTCP` on an entrypoint that terminates no TLS at all (`amqp`, `redis`,
-`redis-cache`, `imap`, `prometheus`), where there is nothing for the option to attach to. Neither
+`redis-cache`, `prometheus`), where there is nothing for the option to attach to. Neither
 exists in this chart today, and the templates for the second are in it, switched off by its default
 values. `cicd/check_chart_hostnames.sh` renders the chart with the requirement set and fails if
 either appears.
@@ -1887,7 +1887,7 @@ minikube node, where Traefik binds those ports directly. `--expose` does the sam
 combined, because the DNAT happens before the kernel would hand a packet to a tunnel's socket. If you do want
 the tunnel for some reason, stop `loom-expose` first.
 
-Only 80 and 443 are published, which is all the firewall opens. Nothing else Traefik carries (IMAP, AMQP,
+Only 80 and 443 are published, which is all the firewall opens. Nothing else Traefik carries (AMQP,
 Redis, Prometheus) is reachable from the network port.
 
 ## Wiping a box

@@ -142,25 +142,6 @@ images:
       # with it. The script itself pins nothing.
       - pull_models.sh
 
-  registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/dovecot:
-    not_keyed:
-      - auth.conf
-      - dovecot.conf
-      - fts.conf
-      - storage.conf
-
-  registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/roundcube:
-    # The build runs the upstream entrypoint, which composer-requires the plugins
-    # named in ROUNDCUBEMAIL_COMPOSER_PLUGINS. There is no composer.lock in the
-    # context, so the resolved versions are whatever Packagist serves - this
-    # image's inventory is not reproducible from repository content, and only a
-    # --refresh run can notice it drifting.
-    files:
-      - roundcube/plugins/alwayslogon/composer.json
-    not_keyed:
-      - config.inc.php
-      - plugins/alwayslogon/
-
   registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/seaweedfs: {}
 
   registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/alpine: {}

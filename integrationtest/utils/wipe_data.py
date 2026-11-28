@@ -8,7 +8,7 @@ from utils.consts import WIPE_DATA_ENDPOINT
 
 logger = logging.getLogger(__name__)
 
-# A wipe drains Celery, Elasticsearch, Redis, S3 and IMAP in one synchronous request and
+# A wipe drains Celery, Elasticsearch, Redis and S3 in one synchronous request and
 # reports nothing until it is done. This must exceed WIPE_CELERY_TIMEOUT__S so the
 # server's 504 wins the race — otherwise the caller sees an opaque client-side read
 # timeout instead of a diagnostic naming how many messages were left behind.

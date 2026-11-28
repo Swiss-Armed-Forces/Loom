@@ -17,7 +17,6 @@
 !include <logos/sqlite>
 !include <logos/kubernetes>
 
-!include <office/Concepts/email>
 !include <office/Concepts/anti_spam>
 !include <office/Servers/reverse_proxy>
 !include <office/Databases/database>
@@ -36,7 +35,6 @@ System_Boundary(loom, "") {
 
     'System_Boundary(frontend_services, "Frontend Services"){
         Container(frontend, "Frontend", "React, Material UI, Redux", "User interaction", $sprite="react", $tags="exposed")
-        Container(email_client, "Email Client", "Roundcube", "Visualizes Emails", $sprite="email", $tags="exposed")
 
         Container(api, "API", "Python FastAPI", "REST-API", $sprite="python", $tags="exposed")
     '}
@@ -53,8 +51,6 @@ System_Boundary(loom, "") {
         Container(beat, "Beat", "Python", "Schedules Periodic Tasks", $sprite="&clock,scale=5")
 
         Container(worker, "Worker | Reaper | Persister", "Python Celery", "Processes Tasks", $sprite="python")
-
-        Container(imap, "Imap Server", "Dovecot", "Stores Email", $sprite="email", $tags="exposed")
 
         Container(rspamd, "Rspamd", "Spam Filter", "Detect SPAM", $sprite="anti_spam", $tags="exposed")
 
@@ -91,10 +87,6 @@ Rel(api, seaweedfs_filer, "")
 Rel(crawler, rabbit, "")
 Rel(crawler, seaweedfs_filer, "")
 
-Rel(ai_ui, ai, "")
-
-Rel(imap, email_client, "")
-
 Rel(rabbit, worker, "")
 
 Rel(beat, rabbit, "")
@@ -104,7 +96,6 @@ Rel(worker, es, "")
 Rel(worker, tika, "")
 Rel(worker, gotenberg, "")
 Rel(worker, ai, "")
-Rel(worker, imap, "")
 Rel(worker, rspamd, "")
 Rel(worker, seaweedfs_filer, "")
 
@@ -121,8 +112,6 @@ Rel(gotenberg, prometheus, "")
 Rel(seaweedfs_master, prometheus, "")
 Rel(kubeStateMetrics, prometheus, "")
 Rel(api, prometheus, "")
-
-Rel(gotenberg, email_client, "")
 
 SHOW_LEGEND(true)
 

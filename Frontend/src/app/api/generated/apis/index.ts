@@ -10,7 +10,6 @@ export * from "./CeleryInspectApi";
 export * from "./CompleteEstimateApi";
 export * from "./FilesApi";
 export * from "./ImageDescriptionApi";
-export * from "./ImapApi";
 export * from "./IndexApi";
 export * from "./InitApi";
 export * from "./MetricsApi";

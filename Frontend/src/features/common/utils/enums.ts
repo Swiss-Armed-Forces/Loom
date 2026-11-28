@@ -50,7 +50,6 @@ export const FileRendererType = {
     Image: 0,
     Browser: 1,
     Office: 2,
-    Email: 3,
 };
 export type FileRendererType =
     (typeof FileRendererType)[keyof typeof FileRendererType];

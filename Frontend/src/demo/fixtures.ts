@@ -91,7 +91,7 @@ export const createDemoDocuments = (): DemoDocument[] => {
             language: "en",
             authors: ["Mikel Lindsaar", "test@lindsaar.net"],
             secrets: [],
-            source: "imap",
+            source: "api-upload",
             messageFrom: "Mikel Lindsaar <test@lindsaar.net>",
             messageTo: "test@test.lindsaar.net",
             dcTitle: "Testing 123",

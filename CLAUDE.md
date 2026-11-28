@@ -26,7 +26,7 @@ The backend is organized into four Poetry-managed packages in `backend/`:
 1. **common** - Shared infrastructure used by all other packages:
     - Celery app configuration and task infrastructure
     - Repository patterns (Elasticsearch via `es_repository.py`)
-    - Services: file storage, encryption, queuing, IMAP
+    - Services: file storage, encryption, queuing
     - Models and domain objects
     - Message queue integration (RabbitMQ via `pubsub_service.py`)
 
@@ -491,9 +491,8 @@ All commands below are provided by devenv scripts (run `devenv-help` to see full
   source is either keyed or listed as `not_keyed`, because the alternative fails silently: a
   licence document that no longer describes what the image ships. Pass `--refresh` to rescan every
   image regardless of the lock, which is the only way to notice inventories no file hash can track
-  - `roundcube` composer-requires its plugins at build time with no lockfile, `alpine` uses `~=`
-  apk pins, `worker` and `tika` use apt version wildcards, and `ollama-models` pulls mutable model
-  tags.
+  - `alpine` uses `~=` apk pins, `worker` and `tika` use apt version wildcards, and
+  `ollama-models` pulls mutable model tags.
   **The generated files are merged by keeping the copy of the branch being merged into**, through the
   `keep-ours` driver `.gitattributes` names and `cicd/set_generated_file_merge_driver.sh`
   configures on devenv entry. A pipeline commits them on every branch, so two branches that have

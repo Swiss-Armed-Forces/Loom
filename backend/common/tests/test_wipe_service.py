@@ -51,7 +51,6 @@ def wipe_service(
         s3_intake_client=MagicMock(),
         file_storage_service=MagicMock(),
         lazybytes_service=MagicMock(),
-        imap_service=MagicMock(),
         celery_inspect_service=celery_inspect_service,
         queues_service=queues_service,
     )
