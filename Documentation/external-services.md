@@ -138,7 +138,6 @@ configuration. Both are covered under
 | `rag_hyde` | worker | Hypothetical-document generation |
 | `rag_synthesize` | worker | The final grounded answer |
 | `vision` | worker | Image description |
-| `language_detection` | worker | Language detection |
 | `translation` | worker | Translation |
 
 `agent` is the only one built in the api pod. The rest are constructed in the worker image, which
@@ -158,7 +157,7 @@ works.
 | Client | Dialled by | What it does |
 | ------ | ---------- | ------------ |
 | `rag_rerank` | worker | Per-chunk relevance scoring |
-| `translation_language_detection` | worker | Language detection, as a first pass before `language_detection` |
+| `translation_language_detection` | worker | Language detection |
 | `ocr_language_detection` | worker | The OCR language guessed from a path |
 | `index_prioritization` | **crawler** | Intake indexing-priority scoring |
 
@@ -259,8 +258,6 @@ llm:
   rag_synthesize:
     <<: *external-llm
   vision:
-    <<: *external-llm
-  language_detection:
     <<: *external-llm
   translation:
     <<: *external-llm

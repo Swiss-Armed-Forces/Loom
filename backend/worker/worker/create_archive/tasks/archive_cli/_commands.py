@@ -278,23 +278,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     translate_parser = subparsers.add_parser(
         "translate",
-        help="Print a translation of a file",
-        description=(
-            "Print a stored translation of a file. "
-            "Without LANGUAGE, lists the available language codes and their confidence scores. "
-            "With LANGUAGE, prints the translated text for that language."
-        ),
+        help="Print the translation of a file",
+        description="Print the stored translation of a file.",
         parents=[color_parent],
     )
     translate_parser.add_argument(
         "name",
         help="Human-readable file name (full path, suffix, or glob pattern)",
-    )
-    translate_parser.add_argument(
-        "language",
-        nargs="?",
-        default=None,
-        help="Language code to print (e.g. en, de, fr); omit to list available languages",
     )
 
     subparsers.add_parser(

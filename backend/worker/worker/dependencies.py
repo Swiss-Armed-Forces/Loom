@@ -13,7 +13,6 @@ from common.dependencies import (
 from common.llm.agent import build_agent, build_system_one_agent
 from common.llm.embedder import build_embedder
 from common.llm.return_types import (
-    DetectedLanguage,
     DetectedLanguageChoice,
     ElasticsearchQuery,
     ImageDescriptionResult,
@@ -48,7 +47,6 @@ _llm_rag_synthesize_agent: Agent[None, str] | None = None
 _llm_vision_agent: Agent[None, ImageDescriptionResult] | None = None
 _llm_suggest_queries_agent: Agent[None, ElasticsearchQuery] | None = None
 _llm_translation_agent: Agent[None, TranslationResult] | None = None
-_llm_language_detection_agent: Agent[None, list[DetectedLanguage]] | None = None
 _llm_translation_language_detection_so_agent: (
     Agent[None, DetectedLanguageChoice] | None
 ) = None
@@ -155,11 +153,6 @@ def init():
         NoneType, TranslationResult, settings.llm.translation
     )
 
-    global _llm_language_detection_agent
-    _llm_language_detection_agent = build_agent(
-        NoneType, list[DetectedLanguage], settings.llm.language_detection
-    )
-
     global _llm_summarization_key_points_agent
     _llm_summarization_key_points_agent = build_agent(
         NoneType, SummarizationResult, settings.llm.summarization_key_points
@@ -216,11 +209,6 @@ def mock_init():
 
     global _llm_translation_agent
     _llm_translation_agent = MagicMock(spec=Agent[NoneType, TranslationResult])
-
-    global _llm_language_detection_agent
-    _llm_language_detection_agent = MagicMock(
-        spec=Agent[NoneType, list[DetectedLanguage]]
-    )
 
     global _llm_translation_language_detection_so_agent
     _llm_translation_language_detection_so_agent = MagicMock(
@@ -316,12 +304,6 @@ def get_llm_translation_agent() -> Agent[None, TranslationResult]:
     if _llm_translation_agent is None:
         raise DependencyException("LLM translation agent missing")
     return _llm_translation_agent
-
-
-def get_llm_language_detection_agent() -> Agent[None, list[DetectedLanguage]]:
-    if _llm_language_detection_agent is None:
-        raise DependencyException("LLM language detection agent missing")
-    return _llm_language_detection_agent
 
 
 def get_llm_translation_language_detection_so_agent() -> (

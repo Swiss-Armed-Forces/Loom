@@ -75,48 +75,6 @@ class TestTikaService:
         )
         assert result == "application/pdf"
 
-    def test_language_empty(
-        self,
-    ):
-        result = get_tika_service().get_language_from_generator((b for b in []))
-        assert result == ""
-
-    def test_language_english_txt(
-        self,
-    ):
-        txt = "text.txt"
-        result = get_tika_service().get_language_from_generator(
-            yield_bytes(ASSETS_DIR / txt)
-        )
-        assert result == "en"
-
-    def test_language_german_txt(
-        self,
-    ):
-        txt = "text_de.txt"
-        result = get_tika_service().get_language_from_generator(
-            yield_bytes(ASSETS_DIR / txt)
-        )
-        assert result == "de"
-
-    def test_language_english_eml(
-        self,
-    ):
-        eml = "basic_email.eml"
-        result = get_tika_service().get_language_from_generator(
-            yield_bytes(ASSETS_DIR / eml)
-        )
-        assert result == "en"
-
-    def test_language_english_pdf(
-        self,
-    ):
-        pdf = "home.pdf"
-        result = get_tika_service().get_language_from_generator(
-            yield_bytes(ASSETS_DIR / pdf)
-        )
-        assert result == "en"
-
     def test_parse_empty(
         self,
     ):

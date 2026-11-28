@@ -173,7 +173,7 @@ def test_an_approved_action_dispatches_the_snapshot_it_counted(
     file_repository_mock.count_by_query.assert_not_called()
 
 
-def test_bulk_translate_dispatches_with_the_source_language(
+def test_bulk_translate_dispatches_the_approved_query(
     bulk_tool_service: BulkToolService,
     task_scheduling_service_mock: MagicMock,
     deps: AgentDeps,
@@ -189,10 +189,10 @@ def test_bulk_translate_dispatches_with_the_source_language(
         deps,
     )
 
-    bulk_tool_service.bulk_translate(_approved_ctx(deps), "content:rhine", "de")
+    bulk_tool_service.bulk_translate(_approved_ctx(deps), "content:rhine")
 
     task_scheduling_service_mock.dispatch_translate_files.assert_called_once_with(
-        query=_approved_query_parameters(), lang="de"
+        query=_approved_query_parameters()
     )
 
 

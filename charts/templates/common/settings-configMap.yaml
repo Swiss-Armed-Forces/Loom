@@ -64,6 +64,9 @@ data:
     {{- if ne .Values.pipeline.skip_translate_while_indexing nil }}
     skip_translate_while_indexing: {{ .Values.pipeline.skip_translate_while_indexing | quote }}
     {{- end }}
+    {{- if ne .Values.pipeline.translate_target nil }}
+    translate_target: {{ .Values.pipeline.translate_target | quote }}
+    {{- end }}
     {{- if ne .Values.pipeline.skip_embedding_while_indexing nil }}
     skip_embedding_while_indexing: {{ .Values.pipeline.skip_embedding_while_indexing | quote }}
     {{- end }}
@@ -73,14 +76,14 @@ data:
     {{- if ne .Values.pipeline.skip_ocr_language_detection_while_indexing nil }}
     skip_ocr_language_detection_while_indexing: {{ .Values.pipeline.skip_ocr_language_detection_while_indexing | quote }}
     {{- end }}
+    {{- if ne .Values.pipeline.skip_language_detection_while_indexing nil }}
+    skip_language_detection_while_indexing: {{ .Values.pipeline.skip_language_detection_while_indexing | quote }}
+    {{- end }}
     {{- if ne .Values.pipeline.persist_success_tasks nil }}
     persist_success_tasks: {{ .Values.pipeline.persist_success_tasks | quote }}
     {{- end }}
     {{- if ne .Values.pipeline.persist_retry_tasks nil }}
     persist_retry_tasks: {{ .Values.pipeline.persist_retry_tasks | quote }}
-    {{- end }}
-    {{- if ne .Values.pipeline.min_language_detection_confidence nil }}
-    min_language_detection_confidence: {{ .Values.pipeline.min_language_detection_confidence | quote }}
     {{- end }}
     {{- if ne .Values.pipeline.min_language_detection_system_one_confidence nil }}
     min_language_detection_system_one_confidence: {{ .Values.pipeline.min_language_detection_system_one_confidence | quote }}
@@ -625,42 +628,6 @@ data:
     {{- end }}
     {{- if ne .Values.llm.vision.max_sentences nil }}
     llm__vision__max_sentences: {{ .Values.llm.vision.max_sentences | quote }}
-    {{- end }}
-
-    # llm language_detection
-    {{- if ne .Values.llm.language_detection.provider nil }}
-    llm__language_detection__provider: {{ .Values.llm.language_detection.provider | quote }}
-    {{- end }}
-    llm__language_detection__endpoint: {{ .Values.llm.language_detection.endpoint | default $ollamaEndpoint | quote }}
-    {{- if and (not .Values.externalSecrets.secrets.llm__language_detection__api_key.enabled) (ne .Values.llm.language_detection.api_key nil) }}
-    llm__language_detection__api_key: {{ .Values.llm.language_detection.api_key | quote }}
-    {{- end }}
-    {{- if ne .Values.llm.language_detection.model nil }}
-    llm__language_detection__model: {{ .Values.llm.language_detection.model | quote }}
-    {{- end }}
-    {{- if ne .Values.llm.language_detection.temperature nil }}
-    llm__language_detection__temperature: {{ .Values.llm.language_detection.temperature | quote }}
-    {{- end }}
-    {{- if ne .Values.llm.language_detection.thinking nil }}
-    llm__language_detection__thinking: {{ .Values.llm.language_detection.thinking | quote }}
-    {{- end }}
-    {{- if .Values.llm.language_detection.extra_headers }}
-    llm__language_detection__extra_headers: {{ .Values.llm.language_detection.extra_headers | toJson | quote }}
-    {{- end }}
-    {{- if .Values.llm.language_detection.extra_body }}
-    llm__language_detection__extra_body: {{ .Values.llm.language_detection.extra_body | toJson | quote }}
-    {{- end }}
-    {{- if ne .Values.llm.language_detection.timeout nil }}
-    llm__language_detection__timeout: {{ .Values.llm.language_detection.timeout | quote }}
-    {{- end }}
-    {{- if ne .Values.llm.language_detection.system_prompt nil }}
-    llm__language_detection__system_prompt: {{ .Values.llm.language_detection.system_prompt | quote }}
-    {{- end }}
-    {{- if ne .Values.llm.language_detection.max_tokens nil }}
-    llm__language_detection__max_tokens: {{ .Values.llm.language_detection.max_tokens | quote }}
-    {{- end }}
-    {{- if ne .Values.llm.language_detection.max_sentences nil }}
-    llm__language_detection__max_sentences: {{ .Values.llm.language_detection.max_sentences | quote }}
     {{- end }}
 
     # llm translation

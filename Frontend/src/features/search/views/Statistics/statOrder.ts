@@ -6,8 +6,6 @@ export const TERMS_STAT_ORDER = [
     "magic_file_type",
     "tika_meta.content_type.keyword",
     "detected_language",
-    "tika_language",
-    "translations.language",
     "tika_meta.dc_creator.keyword",
     "tika_meta.dc_subject.keyword",
     "tika_meta.meta_last_author.keyword",

@@ -20,7 +20,6 @@ default_task_scheduling_service = Depends(get_task_scheduling_service)
 class TranslateAllRequest(BaseModel):
     """Query to filter files."""
 
-    lang: str
     query: QueryParameters
 
 
@@ -29,7 +28,4 @@ def translate_files_on_demand(
     translation_request: TranslateAllRequest,
     task_scheduling_service: TaskSchedulingService = default_task_scheduling_service,
 ):
-    task_scheduling_service.dispatch_translate_files(
-        query=translation_request.query,
-        lang=translation_request.lang,
-    )
+    task_scheduling_service.dispatch_translate_files(query=translation_request.query)

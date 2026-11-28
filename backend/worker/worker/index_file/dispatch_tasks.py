@@ -95,25 +95,19 @@ def dispatch_reindex_file(
 
 
 @app.task(autoretry_for=SCAN_RETRY_FOR, retry_backoff=True)
-def dispatch_translate_files(query: QueryParameters, lang: str):
+def dispatch_translate_files(query: QueryParameters):
     logger.info("Dispatching tasks to translate files with query '%s'", query)
     file_repository = get_file_repository()
     for file in file_repository.get_id_generator_by_query(
         query=build_scan_query(file_repository, query)
     ):
-        dispatch_translate_file.s(
-            file_id=file.id_,
-            lang=lang,
-        ).delay().forget()
+        dispatch_translate_file.s(file_id=file.id_).delay().forget()
 
 
 @app.task()
-def dispatch_translate_file(file_id: UUID, lang: str):
+def dispatch_translate_file(file_id: UUID):
     logger.info("Dispatching tasks to translate files with id '%s'", file_id)
-    get_file_scheduling_service().translate_file(
-        file_id=file_id,
-        lang=lang,
-    )
+    get_file_scheduling_service().translate_file(file_id=file_id)
 
 
 @app.task(autoretry_for=SCAN_RETRY_FOR, retry_backoff=True)

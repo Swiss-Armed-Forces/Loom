@@ -25,12 +25,16 @@ ollama:
 # PDF waits out that budget before being OCR'd with tika_ocr_languages alone,
 # which is what it would have been OCR'd with anyway.
 #
+# Language detection defaults to on as well, and it asks a decision model once
+# per indexed document with a retry budget of its own, so without this every file
+# waits that budget out before being indexed with no language at all.
+#
 # The other decision models are left on. index_prioritization runs in the
 # crawler, which asks once per intake object, catches the failure and dispatches
-# at the default priority; translation_language_detection sits behind
-# skip_translate_while_indexing, which already defaults to true; rag_rerank runs
-# in the chatbot rather than while indexing.
+# at the default priority; rag_rerank runs in the chatbot rather than while
+# indexing.
 pipeline:
   skip_embedding_while_indexing: true
   skip_auto_tag_file_while_indexing: true
   skip_ocr_language_detection_while_indexing: true
+  skip_language_detection_while_indexing: true

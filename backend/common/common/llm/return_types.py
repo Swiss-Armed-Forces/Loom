@@ -1,5 +1,4 @@
 from enum import IntEnum, StrEnum
-from typing import Annotated
 
 from pydantic import BaseModel, Field
 from pydantic_ai import UseEnumMemberDocstrings
@@ -15,14 +14,6 @@ class ElasticsearchQuery(BaseModel):
 
 class TranslationResult(BaseModel):
     text: str
-
-
-class DetectedLanguage(BaseModel, frozen=True):
-    confidence: Annotated[
-        float,
-        Field(ge=0, le=100),
-    ]
-    language: str
 
 
 class SummarizationResult(BaseModel):

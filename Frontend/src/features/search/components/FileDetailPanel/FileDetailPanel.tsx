@@ -207,7 +207,7 @@ export const FileDetailPanel = ({
         if (prefs.describeImage)
             scheduleSingleImageDescription(fileId, null).catch(() => {});
         if (prefs.translate)
-            scheduleSingleFileTranslation("", fileId).catch(() => {});
+            scheduleSingleFileTranslation(fileId).catch(() => {});
     }, [
         tabKind,
         isActive,
@@ -288,7 +288,7 @@ export const FileDetailPanel = ({
                 !!file?.highlight && Object.keys(file.highlight).length > 0,
             hasSummary: !!file?.summary?.trim(),
             hasImageDescription: !!file?.imageDescription?.trim(),
-            hasTranslations: (file?.languageTranslations?.length ?? 0) > 0,
+            hasTranslations: !!file?.translation?.trim(),
         }),
         [file],
     );
@@ -520,11 +520,7 @@ const renderTabContent = (
                 />
             );
         case FileDetailTab.Translations:
-            return (
-                <FileTranslations
-                    translations={file.languageTranslations ?? []}
-                />
-            );
+            return <FileTranslations translation={file.translation} />;
         case FileDetailTab.Tasks:
             return (
                 <Box sx={{ overflow: "auto", flex: 1 }}>

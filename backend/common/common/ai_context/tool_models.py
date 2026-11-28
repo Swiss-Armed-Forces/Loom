@@ -135,7 +135,6 @@ class SummarizeFileResult(ToolResult):
 
 class TranslateFileResult(ToolResult):
     file_id: str
-    source_language: str
     translation: str
 
 

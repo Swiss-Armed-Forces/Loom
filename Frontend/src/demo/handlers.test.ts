@@ -20,7 +20,11 @@ import {
 
 import { ATTACHMENT_EMAIL_ID, PDF_ATTACHMENT_ID } from "./fixtures";
 import { handlers, resetDemoHandlerState } from "./handlers";
-import { clearDemoTimers, resetDemoRepository } from "./repository";
+import {
+    clearDemoTimers,
+    resetDemoRepository,
+    searchDocuments,
+} from "./repository";
 
 interface TreeNodeResponse {
     nodes: Array<{
@@ -492,7 +496,6 @@ describe("demo API handlers", () => {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
-                        lang: "de",
                         query: { search_string: "tags:interesting" },
                     }),
                 },
@@ -501,12 +504,8 @@ describe("demo API handlers", () => {
             expect(scheduled.status).toBe(202);
             await vi.advanceTimersByTimeAsync(2_100);
 
-            const translated = await fetch(
-                "http://loom.test/api/v1/files/count?search_string=detected_language%3Ade%20AND%20tags%3Ainteresting",
-            ).then((response) =>
-                responseJson<{ total_files: number }>(response),
-            );
-            expect(translated.total_files).toBe(1);
+            const [document] = searchDocuments("tags:interesting");
+            expect(document.translation).toBeDefined();
         } finally {
             clearDemoTimers();
             vi.useRealTimers();

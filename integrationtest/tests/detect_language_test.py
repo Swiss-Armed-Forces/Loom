@@ -3,11 +3,13 @@ from uuid import uuid4
 import pytest
 from common.dependencies import get_celery_app, get_lazybytes_service
 from common.file.file_repository import File
-from worker.index_file.tasks.translate import (
-    LanguageDetection,
-    detect_language_system_one_task,
-    translate_detect_language_task,
-)
+from worker.index_file.tasks.detect_language import detect_language_system_one_task
+from worker.settings import settings
+
+from utils.fetch_from_api import get_file_by_name
+from utils.upload_asset import upload_asset
+
+pytestmark = pytest.mark.usefixtures("disable_periodic_tasks")
 
 GET_TIMEOUT = 720
 
@@ -58,35 +60,28 @@ def test_detect_language_system_one_task(expected_language: str, text: str):
         .get(timeout=GET_TIMEOUT)
     )
 
-    assert result[1][0].language == expected_language
+    assert result == expected_language
 
 
-@pytest.mark.skip(reason="Requires larger model")
-def test_translate_detect_language_task_answers_an_unlisted_language():
-    """The generative fallback, which is the only path that can answer `pl`.
+@pytest.mark.skipif(
+    settings.skip_language_detection_while_indexing,
+    reason="this deployment indexes without asking which language a document is in",
+)
+def test_an_indexed_document_carries_its_detected_language():
+    """Detection reached through indexing rather than through the broker.
 
-    `LanguagesToDetect` has no Polish member, so the system-one pass cannot: this sends
-    a detection the decision model declined and asserts the fallback picks it up.
+    What the task itself answers is covered above; this covers the wiring around it --
+    the signature in the indexing group, the chain into `persist_detected_language` and
+    the persister's write -- none of which a `send_task` can reach.
     """
-    text = """Szwajcaria to piękny kraj, ponieważ zachwyca majestatycznymi Alpami,
-    krystalicznie czystymi jeziorami i malowniczymi miasteczkami.
-    Można tu podziwiać niezwykłe widoki, spacerować po górskich szlakach
-    i odpoczywać nad wodą. Uroku dodają jej także zadbane miasta, urokliwe
-    wioski oraz zmieniające się wraz z porami roku krajobrazy.
-    """
+    expected_language = "de"
+    file_name = "text_de.txt"
+    upload_asset(file_name)
 
-    text_lazy = get_lazybytes_service().from_bytes(text.encode())
-
-    result = (
-        get_celery_app()
-        .send_task(
-            translate_detect_language_task.name,
-            args=[
-                LanguageDetection(text_lazy, None),
-                File(full_name="pl", source="", sha256=str(uuid4()), size=0),
-            ],
-        )
-        .get(timeout=GET_TIMEOUT)
+    file = get_file_by_name(
+        file_name,
+        wait_for_celery_idle=True,
+        checker=lambda indexed: indexed.detected_language is not None,
     )
 
-    assert result[1][0].language == "pl"
+    assert file.detected_language == expected_language

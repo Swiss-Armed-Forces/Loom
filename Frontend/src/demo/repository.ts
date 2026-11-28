@@ -3,12 +3,6 @@ import type { TaskRecord } from "@app/api/generated";
 import { createDemoDocuments, INITIAL_ARCHIVE_ID } from "./fixtures";
 import { parseDemoQuery } from "./query";
 
-export interface DemoTranslation {
-    confidence: number;
-    language: string;
-    text: string;
-}
-
 export interface DemoDocument {
     id: string;
     name: string;
@@ -35,7 +29,7 @@ export interface DemoDocument {
     contentTruncated?: boolean;
     attachmentsSkipped?: boolean;
     imageDescription?: string;
-    translations: DemoTranslation[];
+    translation?: string;
     dcTitle?: string;
     dcDescription?: string;
     dcSubject?: string | string[];
@@ -90,7 +84,7 @@ export interface DemoArchive {
 
 export type DemoTask =
     | { kind: "summarize" }
-    | { kind: "translate"; language: string }
+    | { kind: "translate" }
     | { kind: "image_description" }
     | { kind: "index" };
 
@@ -305,19 +299,9 @@ export const scheduleTask = (id: string, task: DemoTask): boolean => {
     enqueueDemoTask(() => {
         if (task.kind === "summarize")
             document.summary = `Demo-generated summary: ${document.summary}`;
-        if (task.kind === "translate") {
-            document.language = task.language;
-            document.translations = [
-                ...document.translations.filter(
-                    (t) => t.language !== task.language,
-                ),
-                {
-                    confidence: 100,
-                    language: task.language,
-                    text: "(Demo-generated translation of the document content.)",
-                },
-            ];
-        }
+        if (task.kind === "translate")
+            document.translation =
+                "(Demo-generated translation of the document content.)";
         if (task.kind === "image_description")
             document.imageDescription ??=
                 "A locally generated description of the sample image.";

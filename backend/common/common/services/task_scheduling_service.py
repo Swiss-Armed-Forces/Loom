@@ -232,23 +232,23 @@ class TaskSchedulingService(TaskService):
             root_id=str(root_task_id),
         ).forget()
 
-    def dispatch_translate_files(self, query: QueryParameters, lang: str):
+    def dispatch_translate_files(self, query: QueryParameters):
         root_task_id = uuid4()
         self._send_task(
             "worker.index_file.dispatch_tasks.dispatch_translate_files",
-            args=[query, lang],
+            args=[query],
             root_id=str(root_task_id),
         ).forget()
 
-    def dispatch_translate_file(self, file_id: UUID, lang: str):
+    def dispatch_translate_file(self, file_id: UUID):
         root_task_id = uuid4()
         self._send_task(
             "worker.index_file.dispatch_tasks.dispatch_translate_file",
-            args=[file_id, lang],
+            args=[file_id],
             root_id=str(root_task_id),
         ).forget()
 
-    def translate_files_by_id(self, file_id: UUID, lang: str):
+    def translate_files_by_id(self, file_id: UUID):
         root_task_id = uuid4()
         self._root_task_information_repository.save(
             RootTaskInformation(
@@ -258,7 +258,7 @@ class TaskSchedulingService(TaskService):
         )
         self._send_task(
             "worker.index_file.translate_file_task.translate_file_task",
-            args=[lang, file_id],
+            args=[file_id],
             root_id=str(root_task_id),
             task_id=str(root_task_id),
         ).forget()

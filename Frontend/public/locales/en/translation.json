@@ -98,8 +98,8 @@
                 "description": "Choose a rendering mode (Office PDF, Browser PDF, Image, or Email) to control how the document is displayed; if one mode looks wrong, try another. For PDF modes, toggle a page outline or thumbnail strip to navigate long documents. You can also zoom, rotate, or go full-screen."
             },
             "detailTranslations": {
-                "title": "Machine translations",
-                "description": "The Translations tab shows automatically translated versions of the document text. Select a language to read the translation in the editor below."
+                "title": "Machine translation",
+                "description": "The Translations tab shows the document text translated into the language this deployment is configured for."
             },
             "detailHighlights": {
                 "title": "Query match highlights",
@@ -267,7 +267,7 @@
             },
             "archiveCliDemo": {
                 "title": "Browse, search, and extract offline",
-                "description": "The CLI surfaces everything Loom produced: extracted text, metadata, translations, and rendered previews. Navigate the archive as a virtual filesystem with <code>cd</code>. Commands like <code>cat</code> and <code>grep</code> work relative to your current directory, and the prompt updates to reflect where you are.<pre class=\"loom-tour-terminal\" data-loom-cli-demo>loom> ls\n  reports/annual.pdf\n  photos/field-ops.jpg\nloom> cd reports/\nloom/reports> cat annual.pdf\n  Jahresbericht 2024 — Dieser Bericht\n  enthält vertrauliche Finanzdaten...\nloom/reports> translate annual.pdf en\n  Annual Report 2024 — This report\n  contains confidential financial data...\nloom/reports> cd ..\nloom> tree\n  .\n  ├── photos/\n  │   └── field-ops.jpg\n  └── reports/\n      └── annual.pdf</pre>"
+                "description": "The CLI surfaces everything Loom produced: extracted text, metadata, translations, and rendered previews. Navigate the archive as a virtual filesystem with <code>cd</code>. Commands like <code>cat</code> and <code>grep</code> work relative to your current directory, and the prompt updates to reflect where you are.<pre class=\"loom-tour-terminal\" data-loom-cli-demo>loom> ls\n  reports/annual.pdf\n  photos/field-ops.jpg\nloom> cd reports/\nloom/reports> cat annual.pdf\n  Jahresbericht 2024 — Dieser Bericht\n  enthält vertrauliche Finanzdaten...\nloom/reports> translate annual.pdf\n  Annual Report 2024 — This report\n  contains confidential financial data...\nloom/reports> cd ..\nloom> tree\n  .\n  ├── photos/\n  │   └── field-ops.jpg\n  └── reports/\n      └── annual.pdf</pre>"
             },
             "menu": {
                 "title": "More tools",
@@ -385,8 +385,7 @@
     "translateFilesDialog": {
         "title": "Translate",
         "executeButton": "Translate",
-        "languageInput": "Translate from...",
-        "languageInputTo": "Translate to...",
+        "confirmation": "Translate into the language this deployment is configured for?",
         "scheduledToast": "Translation successfully scheduled, this might take a while",
         "scheduledErrorToast": "Can not translate files. Code: {{err.status}}, Text: {{err.text}}"
     },
@@ -798,7 +797,6 @@
         "sourceTitle": "Source",
         "tagsTitle": "Tags",
         "magic_file_typeTitle": "Filetype (Magic)",
-        "tika_languageTitle": "Language (Tika)",
         "detected_languageTitle": "Language (detected)",
         "tika_mime_type_groupTitle": "Media type (Tika)",
         "magic_mime_type_groupTitle": "Media type (Magic)",
@@ -832,7 +830,6 @@
         "tika_meta_dcterms_modifiedTitle": "Modified Date",
         "tika_meta_pdf_docinfo_createdTitle": "PDF Created Date",
         "tika_meta_pdf_docinfo_modifiedTitle": "PDF Modified Date",
-        "translations_languageTitle": "Translation Language",
         "sizeTitle": "File Size",
         "thumbnail_total_framesTitle": "Frame Count",
         "path_depthTitle": "Path Depth",

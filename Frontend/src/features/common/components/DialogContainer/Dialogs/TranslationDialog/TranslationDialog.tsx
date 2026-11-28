@@ -1,5 +1,5 @@
 import { Close, TranslateOutlined } from "@mui/icons-material";
-import { Button, TextField } from "@mui/material";
+import { Button } from "@mui/material";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
@@ -33,22 +33,18 @@ export const TranslationDialog = ({
 }: TranslationDialogProps) => {
     const { t } = useTranslation();
     const dispatch = useAppDispatch();
-    const [languageCode, setLanguageCode] = useState<string>("");
     const [isLoading, setIsLoading] = useState(false);
 
     const startTranslation = async () => {
-        if (!searchQuery || !languageCode.trim()) return;
+        if (!searchQuery) return;
 
         setIsLoading(true);
         dispatch(setBackgroundTaskSpinnerActive());
         try {
             if (fileId) {
-                await scheduleSingleFileTranslation(
-                    languageCode.trim(),
-                    fileId,
-                );
+                await scheduleSingleFileTranslation(fileId);
             } else {
-                await scheduleFileTranslation(languageCode.trim(), {
+                await scheduleFileTranslation({
                     ...searchQuery,
                     id: null,
                 });
@@ -84,21 +80,16 @@ export const TranslationDialog = ({
                         onClick={startTranslation}
                         color="primary"
                         variant="contained"
-                        disabled={!languageCode.trim() || isLoading}
+                        disabled={isLoading}
                     >
                         {t("translateFilesDialog.executeButton")}
                     </Button>
                 </>
             }
         >
-            <TextField
-                className={styles.addTranslationDialogContent}
-                autoFocus
-                label={t("translateFilesDialog.languageInput")}
-                value={languageCode}
-                onChange={(e) => setLanguageCode(e.target.value)}
-                placeholder="e.g. en, de, fr"
-            />
+            <div className={styles.addTranslationDialogContent}>
+                {t("translateFilesDialog.confirmation")}
+            </div>
         </DialogBase>
     );
 };

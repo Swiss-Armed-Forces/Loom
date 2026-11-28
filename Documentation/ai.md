@@ -206,7 +206,7 @@ service, not something an operator chooses.
 #### Structured output
 
 Clients whose agent returns a model rather than a string — summarization, translation, vision,
-`suggest_queries`, `language_detection` — need the answer to arrive in a shape that can
+`suggest_queries` — need the answer to arrive in a shape that can
 be validated. pydantic-ai offers two channels for that, and `common/llm/provider.py` picks between
 them from the model name:
 
@@ -286,7 +286,7 @@ Three things to know:
 
 Defaults are set per client in `LLMClientSettings` subclasses: on for `summarization`,
 `summarization_refine`, `rag_synthesize` and `agent`; off for `summarization_key_points`,
-`rag_hyde`, `suggest_queries`, `vision`, `language_detection` and `translation`. The system-one
+`rag_hyde`, `suggest_queries`, `vision` and `translation`. The system-one
 clients have no `thinking` at all — nothing they do generates text. Clients that reason spend part
 of `max_tokens` on reasoning tokens — see #287.
 
@@ -385,10 +385,14 @@ that is reachable but never asked and a client that is asked but unreachable nee
 So a use case is switched off under `pipeline`, where the rest of the indexing switches are.
 `pipeline.skip_ocr_language_detection_while_indexing` stops asking the OCR question and OCRs with
 `pipeline.tika_ocr_languages` alone — `charts/values-disable-ai-services.yaml` sets it, for the
-reason below. The translation question is behind `pipeline.skip_translate_while_indexing`, which
-switches translation off wholesale and defaults to on. `rag_rerank` and `index_prioritization` have
-no such switch: nothing but `rag_rerank` can rank a chunk against a question, and nothing but
-`index_prioritization` ranks an intake object.
+reason below. `pipeline.skip_language_detection_while_indexing` stops asking which language a
+document is written in and indexes it with no `detected_language`; that profile sets it too.
+Translation reads neither answer and is switched off on its own, with
+`pipeline.skip_translate_while_indexing`, which defaults to on. Nothing asks a translation what
+language to produce either: `pipeline.translate_target` (`en` by default) is what every translation
+is rendered into, deployment-wide, and it is the only setting that decides what a translation is.
+`rag_rerank` and `index_prioritization` have no such switch: nothing but `rag_rerank` can rank a
+chunk against a question, and nothing but `index_prioritization` ranks an intake object.
 
 Being asked is not the same as being answered, and each has different stakes when the service is not
 there. None of them fails the thing it is part of:
@@ -406,10 +410,15 @@ there. None of them fails the thing it is part of:
 - `ocr_language_detection` heads the tika chain, so it retries on a transient failure and then
   indexes the file with `pipeline.tika_ocr_languages` alone rather than costing it its extraction.
   An `"other"` answer takes the same path: it says the name carries no language signal.
+- `translation_language_detection` retries on a transient failure and then indexes the file with no
+  `detected_language`. It is a branch of its own in the indexing chain, so nothing else is lost
+  with it; an `"other"` answer, and a distribution where nothing clears
+  `pipeline.min_language_detection_system_one_confidence`, take the same path.
 
-A deployment with no inference service behind it should set the skip flag rather than rely on that
-last degradation — the retry budget is `TIKA_MAX_RETRIES` with exponential backoff, paid per image
-and PDF, to reach the answer the flag gives immediately.
+A deployment with no inference service behind it should set both skip flags rather than rely on
+those last two degradations — `TIKA_MAX_RETRIES` with exponential backoff per image and PDF for the
+OCR question, `DETECT_LANGUAGE_MAX_RETRIES` per document for the language one, to reach the answer
+the flags give immediately.
 
 > ⚠️ Whatever tag you set has to be one the Ollama image pulls. `cicd/check_ollama_models.sh`
 > asserts that for every `llm_system_one.<client>.model` in `charts/values.yaml`, because an

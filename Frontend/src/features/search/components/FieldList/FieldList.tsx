@@ -13,7 +13,7 @@ const PRIORITIES = [
     /^full_name$/,
     /^short_name$/,
     /^content/,
-    /^translations/,
+    /^translation/,
     null, // Fallback for unmatched fields
     /^tika_meta/,
     /^tasks/,

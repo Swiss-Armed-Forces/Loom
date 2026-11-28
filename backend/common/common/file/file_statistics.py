@@ -82,9 +82,9 @@ class PreviewableField:
 
     Attributes:
         label: Human-readable label; auto-derived from the field name if empty.
-        id: Preview field ID sent to the client; defaults to the field name.
-            Set explicitly when the Python field name differs from the desired
-            preview key (e.g. ``translations`` → ``"translation_preview"``).
+        id: Preview field ID sent to the client; defaults to the dotted model path.
+            Set explicitly when that path differs from the desired preview key
+            (e.g. ``translation.text`` → ``"translation_preview"``).
     """
 
     label: str = ""

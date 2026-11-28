@@ -260,33 +260,6 @@ class TikaService:
             ) as zipfile:
                 return self._parse(zipfile)
 
-    def get_language_from_generator(
-        self, data_generator: Generator[bytes, None, None]
-    ) -> str:
-        """Detect the document language.
-
-        Raises TikaTransientError or TikaPermanentError on failures.
-        """
-        data_iterable = self._peek_and_chain(data_generator)
-        if data_iterable is None:
-            return ""
-
-        uri = f"{str(settings.tika_server_host).rstrip('/')}/language/string"
-        headers: Mapping[str, str] = {
-            "Accept": "text/plain",
-            "X-Tika-Timeout-Millis": str(self.timeout * 1000**1),
-        }
-        with _as_tika_error():
-            response = requests.put(
-                uri,
-                data_iterable,
-                headers=headers,
-                timeout=self.timeout,
-                verify=TIKA_VERIFY_TLS,
-            )
-            response.raise_for_status()
-            return response.text
-
     def get_file_type_from_generator(
         self, data_generator: Generator[bytes, None, None]
     ) -> str:

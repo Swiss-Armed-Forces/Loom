@@ -277,17 +277,18 @@ Under `up -d` and `up --integrationtest` there is a sixth: skaffold's dev profil
   and Prometheus cluster-metrics handoff to central monitoring infrastructure.
 - **[`values-disable-ai-services.yaml`](../charts/values-disable-ai-services.yaml)** — Use this when
   you want to skip AI features entirely. It stops deploying Ollama **and** switches off the
-  indexing steps that would otherwise call it — embedding, auto-tagging and OCR language
-  detection — so nothing retries against an inference service that is not there. That last one
-  matters most: `infer_language_via_llm_task` heads the tika chain and retries on a transient
-  failure, and a refused connection is one, so without
+  indexing steps that would otherwise call it — embedding, auto-tagging, OCR language detection
+  and document language detection — so nothing retries against an inference service that is not
+  there. The language ones matter most, because they default to on and retry before they
+  give up: `infer_language_via_llm_task` heads the tika chain, so without
   `pipeline.skip_ocr_language_detection_while_indexing` every image and PDF would wait out
   `TIKA_MAX_RETRIES` backed-off calls before being OCR'd with `pipeline.tika_ocr_languages`
-  alone — which is what it would have been OCR'd with anyway.
-  The remaining decision models are not reached while indexing: `translation_language_detection`
-  sits behind `skip_translate_while_indexing`, which already defaults to on, and `rag_rerank`
-  runs in the chatbot. `index_prioritization` runs in the **crawler**, which asks once per intake
-  object, catches the failure and dispatches at the default priority.
+  alone — which is what it would have been OCR'd with anyway — and without
+  `pipeline.skip_language_detection_while_indexing` every document would wait out its own budget
+  before being indexed with no `detected_language`.
+  The remaining decision models are not reached while indexing: `rag_rerank` runs in the chatbot,
+  and `index_prioritization` runs in the **crawler**, which asks once per intake object, catches
+  the failure and dispatches at the default priority.
   **It is not how you point Loom at an external endpoint**: with embedding skipped, RAG
   retrieves from an empty set and nothing says so. That case wants `ollama.enabled: false` on its
   own — see
@@ -516,6 +517,13 @@ subnet is taken, which is why the node is pinned rather than discovered. **On a 
 `192.168.49.0/24`, change the value in `charts/values.yaml`** — an override in `values-overwrites.yaml`
 moves the policy but not the node, and `up.sh` will stop on the disagreement.
 
+### Translation target language
+
+`pipeline.translate_target` is the language every translation is rendered into, as the inference
+model names it — `en` by default. It is deployment-wide: no API call, archive CLI command or
+frontend dialog names a language, so this value alone decides what a translation is. Changing it
+does not retranslate what is already indexed.
+
 ### Worker concurrency
 
 `worker.concurrency` pins the worker to a fixed concurrency. (See also [#211](https://gitlab.com/swiss-armed-forces/cyber-command/cea/loom/-/issues/211).)
@@ -681,7 +689,7 @@ model is small, and the decision model (`llm_system_one`) is small too. **Size t
 chat model and the decision model resident at once.** The chat model alone wants a card with at
 least 20 GB of VRAM; with less, Ollama offloads layers to the CPU and generation slows down
 sharply. The indexing path then alternates between the two within a single document —
-`ocr_language_detection` → tika → summarize → `translation_language_detection` → translate — so on
+`ocr_language_detection` → tika → `translation_language_detection`, summarize and translate — so on
 a card that cannot hold both, every alternation evicts one and reloads the other off the models
 volume. `keepAlive` does not prevent that: it governs idle unloading, not eviction under memory
 pressure.

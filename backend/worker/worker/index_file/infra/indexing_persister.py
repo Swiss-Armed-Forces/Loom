@@ -94,26 +94,12 @@ def _set_tika_file_type(obj: File, file_type: str) -> None:
     obj.tika_mime_type_group = _extract_mime_type_group(file_type)
 
 
-def _set_tika_language(obj: File, language: str) -> None:
-    obj.tika_language = language
-
-
 def _set_detected_language(obj: File, language: str) -> None:
     obj.detected_language = language
 
 
-def _add_or_replace_translated_language(
-    obj: File, translated_language: TranslatedLanguage
-) -> None:
-    # remove filter previous translation
-    filtered_translations = [
-        translation
-        for translation in obj.translations
-        if translation.language != translated_language.language
-    ]
-    obj.translations = filtered_translations
-    # add new translation
-    obj.translations.append(translated_language)
+def _set_translation(obj: File, translation: TranslatedLanguage) -> None:
+    obj.translation = translation
 
 
 def _set_tika_meta(obj: File, meta: TikaMeta) -> None:
@@ -212,9 +198,8 @@ class IndexingPersister(PersisterBase[File]):
     set_attachments_skipped = mutation(_set_attachments_skipped)
     set_magic_file_type = mutation(_set_magic_file_type)
     set_tika_file_type = mutation(_set_tika_file_type)
-    set_tika_language = mutation(_set_tika_language)
     set_detected_language = mutation(_set_detected_language)
-    add_or_replace_translated_language = mutation(_add_or_replace_translated_language)
+    set_translation = mutation(_set_translation)
     set_tika_meta = mutation(_set_tika_meta)
     set_tika_handled_by = mutation(_set_tika_handled_by)
     set_tika_degradation_reasons = mutation(_set_tika_degradation_reasons)

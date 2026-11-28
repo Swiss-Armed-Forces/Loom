@@ -30,8 +30,7 @@ python cli.py find -attr summary -attr tags         # must have both (AND)
 python cli.py cat report.pdf                        # print the text content of a file
 python cli.py info report.pdf                       # show all metadata for a file
 python cli.py info report.pdf content               # print a specific metadata field
-python cli.py translate report.pdf                  # list available translations
-python cli.py translate report.pdf en               # print the English translation
+python cli.py translate report.pdf                  # print the stored translation
 python cli.py grep "search term"                    # search across all file metadata
 python cli.py grep "alice" -f tika_meta.dc_creator  # search only one field
 python cli.py grep "secret" -f content -f summary   # search two fields (OR)

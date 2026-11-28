@@ -244,14 +244,16 @@ class Settings(CommonSettings):
     # This is how such a deployment declines to ask; the OCR itself still runs, with
     # `tika_ocr_languages` alone.
     skip_ocr_language_detection_while_indexing: bool = False
-    min_language_detection_confidence: float = 95.0
-    # Lower than its generative sibling because the two numbers are not comparable: a
-    # decision model reports a calibrated distribution over the members of
-    # `LanguagesToDetect`, so 75% of the mass on one language is a firm answer, while a
-    # generated confidence is a number the model wrote down. What is behind the gate is
-    # the same either way -- a
-    # detected language puts the file through `translate_task`, which is one LLM call
-    # per 2000 characters, per language -- so raise this rather than lower it.
+    # The decision model that writes `detected_language`. A deployment with no
+    # inference service behind it pays DETECT_LANGUAGE_MAX_RETRIES backed-off calls per
+    # document before the file is indexed without a language; this is how it declines
+    # to ask. Translation does not read the answer, so switching this off costs the
+    # language facet and nothing else.
+    skip_language_detection_while_indexing: bool = False
+    # A decision model reports a calibrated distribution over the members of
+    # `LanguagesToDetect`, so 75% of the mass on one language is a firm answer. Below
+    # this the document is recorded with no language at all, which is the honest answer
+    # for text the model cannot place.
     min_language_detection_system_one_confidence: float = 75.0
     persist_success_tasks: bool = True
     persist_retry_tasks: bool = True

@@ -25,7 +25,6 @@ from elasticsearch.dsl import (
     Boolean,
     Date,
     DenseVector,
-    Float,
     InnerDoc,
     Keyword,
     Long,
@@ -157,14 +156,18 @@ class _EsSecret(InnerDoc):
 
 
 class TranslatedLanguage(BaseModel):
-    confidence: float
-    language: Annotated[str, TermsStat()]
-    text: str
+    """A document rendered into `pipeline.translate_target`.
+
+    Carries the text alone: the target is a deployment-wide setting and the source
+    language is never asked for, so there is nothing else about a translation to record.
+    """
+
+    text: Annotated[
+        str, PreviewableField(id="translation_preview", label="Translation")
+    ]
 
 
 class _EsTranslatedLanguage(InnerDoc):
-    confidence = Float()
-    language = Keyword()
     text = Text(term_vector="with_positions_offsets")
 
 
@@ -534,14 +537,10 @@ class File(RepositoryTaskObject):
     magic_mime_type_group: Annotated[
         MimeTypeGroup | None, TermsStat(label="Media type (Magic)")
     ] = None
-    tika_language: Annotated[str | None, TermsStat()] = None
     detected_language: Annotated[
         str | None, TermsStat(), PreviewableField(label="Language")
     ] = Field(default=None, description="Detected language of the document content")
-    translations: Annotated[
-        list[TranslatedLanguage],
-        PreviewableField(id="translation_preview", label="Translation"),
-    ] = Field(default_factory=list)
+    translation: TranslatedLanguage | None = None
     is_spam: Annotated[bool | None, BooleanTermsStat()] = Field(
         default=None, description="Whether the email was classified as spam"
     )
@@ -642,9 +641,8 @@ class _EsFile(_EsTaskDocument):
     tags = Keyword(multi=True)
     magic_file_type = Keyword()
     magic_mime_type_group = Keyword()
-    tika_language = Keyword()
     detected_language = Keyword()
-    translations = Object(_EsTranslatedLanguage, multi=True)
+    translation = Object(_EsTranslatedLanguage)
     is_spam = Boolean()
     tika_file_type = Keyword()
     tika_mime_type_group = Keyword()

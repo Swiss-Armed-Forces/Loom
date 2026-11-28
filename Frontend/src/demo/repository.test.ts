@@ -267,19 +267,16 @@ describe("demo repository", () => {
         expect(getMetrics().messagesInQueues).toBe(0);
     });
 
-    it("adds a translation entry and updates language for translation tasks", () => {
+    it("stores one translation and leaves the detected language alone", () => {
         const document = searchDocuments("tags:security")[0];
+        const language = document.language;
 
-        scheduleTask(document.id, { kind: "translate", language: "de" });
+        scheduleTask(document.id, { kind: "translate" });
         vi.advanceTimersByTime(2_100);
 
         const updated = getDocument(document.id);
-        expect(updated?.language).toBe("de");
-        expect(updated?.translations).toHaveLength(1);
-        expect(updated?.translations[0]).toMatchObject({
-            confidence: 100,
-            language: "de",
-        });
+        expect(updated?.language).toBe(language);
+        expect(updated?.translation).toContain("Demo-generated translation");
         expect(updated?.content).not.toContain("Translated");
     });
 });

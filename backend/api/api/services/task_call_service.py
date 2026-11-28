@@ -118,19 +118,15 @@ class TaskCallService(TaskService):
         return SummarizeFileResult(file_id=file_id, summary=result or "")
 
     def call_translate_file_tool(
-        self, context_id: UUID, file_id: str, source_language: str
+        self, context_id: UUID, file_id: str
     ) -> TranslateFileResult:
         result = self._send_task(
             "worker.ai.tasks.translate_file_tool.translate_file_tool_task",
-            args=[file_id, source_language, context_id],
+            args=[file_id, context_id],
             root_id=str(uuid4()),
         ).get()
-        translation = (
-            TranslatedLanguage.model_validate(result[0]).text if result else ""
-        )
-        return TranslateFileResult(
-            file_id=file_id, source_language=source_language, translation=translation
-        )
+        translation = TranslatedLanguage.model_validate(result).text if result else ""
+        return TranslateFileResult(file_id=file_id, translation=translation)
 
     def call_describe_image_tool(
         self, context_id: UUID, file_id: str

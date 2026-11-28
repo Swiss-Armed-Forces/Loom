@@ -75,7 +75,6 @@ from common.models.es_repository import (
 )
 from common.services.lazybytes_service import LazyBytes
 from common.services.query_builder import QueryBuilder, QueryParameters
-from common.settings import settings
 from common.task_object.root_task_information_repository import (
     RootTaskInformation,
     RootTaskInformationRepository,
@@ -269,15 +268,8 @@ ES_REPOSITORY_TEST_INSTANCES: dict[type[BaseEsRepository], list[_TestInstances]]
                 tags=TestValueDefaults.test_str_list_no_duplicates,
                 magic_file_type=TestValueDefaults.test_str,
                 magic_mime_type_group=TestValueDefaults.test_mime_type_group,
-                tika_language=TestValueDefaults.test_str,
                 detected_language=TestValueDefaults.test_str,
-                translations=[
-                    TranslatedLanguage(
-                        confidence=TestValueDefaults.test_float,
-                        language=settings.translate_target,
-                        text=TestValueDefaults.test_str,
-                    )
-                ],
+                translation=TranslatedLanguage(text=TestValueDefaults.test_str),
                 is_spam=TestValueDefaults.test_bool,
                 tika_file_type=TestValueDefaults.test_str,
                 tika_mime_type_group=TestValueDefaults.test_mime_type_group,
@@ -472,15 +464,8 @@ ES_REPOSITORY_TEST_INSTANCES: dict[type[BaseEsRepository], list[_TestInstances]]
                 tags=TestValueDefaults.test_str_list_no_duplicates,
                 magic_file_type=TestValueDefaults.test_str,
                 magic_mime_type_group=TestValueDefaults.test_mime_type_group,
-                tika_language=TestValueDefaults.test_str,
                 detected_language=TestValueDefaults.test_str,
-                translations=[
-                    _EsTranslatedLanguage(
-                        confidence=TestValueDefaults.test_float,
-                        language=settings.translate_target,
-                        text=TestValueDefaults.test_str,
-                    )
-                ],
+                translation=_EsTranslatedLanguage(text=TestValueDefaults.test_str),
                 is_spam=TestValueDefaults.test_bool,
                 tika_file_type=TestValueDefaults.test_str,
                 tika_mime_type_group=TestValueDefaults.test_mime_type_group,
