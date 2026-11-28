@@ -50,6 +50,55 @@ with_retry() {
   done
 }
 
+# Where the devenv steps below keep their output, as a path relative to the
+# job's working directory so that .gitlab-ci.yml can collect it as an artifact.
+#
+# One directory per job, because no job here declares `dependencies:` and
+# GitLab's default is that a job downloads the artifacts of every job in an
+# earlier stage and re-uploads whatever it did not overwrite. Under one flat
+# `devenv-logs/devenv-venv.log` that means a later job's artifact holds an
+# earlier job's failure, with nothing in the file to say so.
+#
+# `devenv-logs` is the prefix .gitlab-ci.yml collects and .gitignore ignores,
+# so an override that moves off it is neither collected nor ignored.
+DEVENV_LOG_DIR="${DEVENV_LOG_DIR:-devenv-logs/${CI_JOB_NAME_SLUG:-local}}"
+
+# How much of a failed step's log goes into the job trace.
+DEVENV_LOG_TAIL_LINES=200
+
+# Run a command with its output in DEVENV_LOG_DIR/<name>.log, answering with
+# its status and printing the tail of that log when it fails.
+#
+# Building the devenv profile is around a megabyte of a job's output, almost
+# all of it `pkgs.buildEnv warning: colliding subpath (ignored)`, in every job
+# in the pipeline. The runner stops collecting a trace at `output_limit`
+# (4 MiB by default) and the job carries on invisibly, so output nothing reads
+# is output that costs a later job's verdict.
+#
+# Usage: logged_step NAME COMMAND [ARGS...]
+logged_step() {
+  step_name="${1}" && shift
+  # Checked, because an unwritable directory makes the redirection below fail
+  # before the command runs at all -- and the caller reads that status as the
+  # command's own verdict and goes on to repair something that is not broken.
+  if ! mkdir -p "${DEVENV_LOG_DIR}"; then
+    echo "[!] ${step_name}: cannot create ${DEVENV_LOG_DIR}" >&2
+    return 1
+  fi
+  step_log="${DEVENV_LOG_DIR}/${step_name}.log"
+  if "$@" > "${step_log}" 2>&1; then
+    # Nothing reads a successful step's log -- the tail below is its only
+    # reader -- and it would be collected from every job in the pipeline.
+    rm -f "${step_log}"
+    return 0
+  else
+    step_status=$?
+    echo "[!] ${step_name} failed (exit ${step_status}); last ${DEVENV_LOG_TAIL_LINES} lines of ${step_log}:" >&2
+    tail -n "${DEVENV_LOG_TAIL_LINES}" "${step_log}" >&2
+    return "${step_status}"
+  fi
+}
+
 # Enter the devenv shell, retrying once with the nix fetcher cache dropped,
 # which is how a cache that has outlived the store paths it names is cleared.
 #
@@ -74,14 +123,19 @@ with_retry() {
 # covers the other way an evaluation fails here, a source it has to fetch over
 # the network.
 devenv_shell_ready() {
-  if devenv shell -- echo "[*] devenv shell ready"; then
+  if logged_step devenv-shell devenv shell -- true; then
+    echo "[*] devenv shell ready"
     return 0
   fi
 
   echo "[*] Entering the devenv shell failed - dropping the nix fetcher cache and evaluating again" >&2
   rm -f "${XDG_CACHE_HOME:-${HOME}/.cache}"/nix/fetcher-cache-v*.sqlite*
 
-  devenv shell -- echo "[*] devenv shell ready (after dropping the fetcher cache)"
+  if logged_step devenv-shell-retry devenv shell -- true; then
+    echo "[*] devenv shell ready (after dropping the fetcher cache)"
+    return 0
+  fi
+  return 1
 }
 
 # Rebuild .venv when the cache restored it short of files.
@@ -104,13 +158,18 @@ devenv_shell_ready() {
 # braces: a freshly built virtualenv that is still short is a different fault,
 # and the job should stop on it rather than carry on and fail on an import.
 devenv_venv_ready() {
-  if devenv shell -- python cicd/verify_venv.py; then
+  if logged_step devenv-venv devenv shell -- python cicd/verify_venv.py; then
+    echo "[*] The virtualenv is complete"
     return 0
   fi
 
   echo "[*] The virtualenv is incomplete - rebuilding it from poetry.lock" >&2
   rm -rf .venv
 
-  devenv shell -- echo "[*] devenv shell ready (after rebuilding the virtualenv)" \
-    && devenv shell -- python cicd/verify_venv.py
+  if logged_step devenv-venv-rebuild devenv shell -- true \
+    && logged_step devenv-venv-verify devenv shell -- python cicd/verify_venv.py; then
+    echo "[*] devenv shell ready and the virtualenv complete (after rebuilding it)"
+    return 0
+  fi
+  return 1
 }

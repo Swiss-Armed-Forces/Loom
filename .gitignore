@@ -409,6 +409,8 @@ fork-logs/
 dmesg.txt
 logs/
 changed-files/
+devenv-logs/
+appliance-logs/
 
 # AI context folders
 .loom_*/

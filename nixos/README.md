@@ -878,11 +878,24 @@ the two type checks can run, and the one that runs on every commit is worth more
 The script picks the platform matching the host architecture, passes the `*.loom` host list, the
 namespace and the chat model from `vars.sh` — `tests/appliance.nix` asserts the appliance restates
 those correctly, so defaults would fail the test for the wrong reason — and asks nix to collect
-garbage rather than run the disk out (see **Disk budget** below). `--platform`, `--min-free`, `--max-free`, `--gc`, `--kvm`, `--no-kvm`, `--nixpkgs` and
+garbage rather than run the disk out (see **Disk budget** below). `--platform`, `--min-free`, `--max-free`, `--gc`, `--kvm`, `--no-kvm`, `--log-dir`, `--nixpkgs` and
 `--nixos-hardware` are the flags; `appliance-test --help` lists them. `--no-kvm` is the one to know
 about: it builds without the `kvm` system feature, so qemu falls back to software emulation —
 correct, and five to ten times slower — which is what lets these run on a CI runner with no nested
 virtualisation.
+
+`--log-dir DIR` is the other one worth knowing, and it is for CI rather than for a terminal. The
+test driver mirrors every guest's kernel and systemd output, so a complete run is tens of thousands
+of lines; a GitLab runner stops collecting a trace at `output_limit` (4 MiB by default) and the job
+carries on invisibly, which drops exactly the end of the run — the later targets, every verdict
+after the cut, and the summary. With the flag each target writes the whole of its output to
+`DIR/<test>-<platform>.log` and the stream keeps the driver's own milestones: the `[*] Running:`
+header, `subtest:`, `(finished: …, in N seconds)`, nix's `error:` lines, the driver's heartbeat
+while it waits for a guest's root shell, the per-target verdict and the summary. A target that
+fails also prints the last 200 lines of its own log inline, so the job page is enough to diagnose
+one. Without the flag everything streams and nothing is kept, which is what an operator watches —
+each target is still tee'd to a temporary file, which is how a stalled host is told from a failed
+assertion, and that file is removed again.
 
 `hardware`, `units` and `skills` are the exceptions to everything in this section: they boot
 nothing, reading the evaluated configuration and exiting, so none of them needs KVM or builds the
@@ -966,7 +979,9 @@ Two jobs in `.gitlab-ci.yml`, split along the same line as the two scripts:
   chat model from), `devenv.nix` and `devenv.lock`. It holds a shared runner for minutes with KVM and potentially hours without, and
   those are the files that can change what it asserts. A path missing from that list is what
   `appliance_check` is there to catch; outside a merge request the job is `when: manual`, because
-  GitLab counts every file as changed on a tag or a new branch.
+  GitLab counts every file as changed on a tag or a new branch. It passes
+  `--log-dir appliance-logs`, so its trace carries the verdicts and the artifact carries the
+  consoles — see the `--log-dir` paragraph above for why a full stream does not survive the job.
 
 `appliance_check` prints one line naming the runner's architecture, whether `/dev/kvm` is usable and
 the free space on the store. That line is how the KVM question gets answered for a runner nobody can

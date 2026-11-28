@@ -117,6 +117,18 @@ MAX_FREE_GB=100
 # needed was borrowed rather than spare.
 COLLECT_GARBAGE=false
 
+# Where each target's full output is kept. Empty means everything streams to
+# stdout, which is what an operator watches. Given a directory, each target
+# writes <name>-<platform>.log there and the stream is cut down to the driver's
+# own milestones -- a complete run is then a few hundred lines rather than the
+# tens of thousands of mirrored guest console lines that a CI trace is
+# truncated at.
+LOG_DIR=""
+
+# How much of a failed target's log goes into the stream, so that a failure is
+# diagnosable without opening the file.
+FAIL_TAIL_LINES=200
+
 VERBOSE=false
 
 # variables defined in vars.sh, here for shellcheck:
@@ -149,6 +161,55 @@ test_attribute(){
         debug)              printf 'tests.applianceDebug'             ;;
         *)                  return 1                                  ;;
     esac
+}
+
+# What a --log-dir run leaves in the stream: the test driver's own step
+# boundaries, which is where a verdict is read from, and its heartbeat, which
+# is the only thing said during the wait that can run for an hour.
+#
+# `nested()` closes a step with `(finished: <message>, in N seconds)` and
+# `subtest()` is a nested step with the name prefixed, so `subtest: ` and
+# `(finished: ` between them keep every closing boundary -- an opening one is
+# kept only when it is a subtest's. `log_test_error()` prefixes `!!! `.
+# `error: ` is nix's own, which is how a target that never reached the driver
+# says so. `did not produce any data yet` is the driver's 30-second heartbeat
+# while it waits for a guest's root shell, which is the stall `run_test` runs a
+# target a second time for: without it the known-worst run is a stream that
+# says nothing at all for the driver's whole global timeout.
+#
+# Matched on content rather than anchored: the driver colours an opening step,
+# so the line begins with an escape sequence, and prefixes a machine's lines
+# with its name. Everything that does not match -- every mirrored guest
+# console line, every `copying path` and `building` -- is in the target's log.
+readonly MILESTONE_PATTERN='subtest: |\(finished: |error: |!!! |did not produce any data yet'
+
+# The stdout end of a target's pipeline.
+#
+# It must not be able to fail: `pipefail` reports the rightmost non-zero
+# status, and the one worth having is nix-build's. `grep` answers 1 for a run
+# that produced no milestone at all, which is exactly a target that failed
+# before the driver started.
+#
+# `--text` because a boot console emits NUL bytes and the driver passes them
+# through: on the first one GNU grep classifies the input as binary, prints
+# `binary file matches` in place of every remaining match and still exits 0, so
+# the end of the run -- the verdicts this filter exists to rescue -- is gone
+# with nothing to say it went.
+trace_sink(){
+    if [[ -z "${LOG_DIR}" ]]; then
+        cat || true
+    else
+        grep --text --line-buffered --extended-regexp "${MILESTONE_PATTERN}" || true
+    fi
+}
+
+# A target's log, once there is nothing left to read out of it. The temporary
+# one goes; the one --log-dir asked for stays, because collecting it is the
+# whole point of the flag.
+discard_log(){
+    if [[ -z "${LOG_DIR}" ]]; then
+        rm --force "${1}"
+    fi
 }
 
 #
@@ -301,15 +362,24 @@ run_test(){
     else
         echo "[*] Running: ${name} (${attribute}, ${platform})"
     fi
-    # Through `tee` so the run is still printed as it happens -- this is what an
-    # operator watches and what CI keeps -- while leaving a copy to tell a
-    # stalled host from a failed assertion. `pipefail` is on, so the status is
-    # still nix-build's.
+    # Through `tee` so there is a copy to tell a stalled host from a failed
+    # assertion, and so that a --log-dir run keeps the whole of it. What the
+    # other end of the pipe does with the run is `trace_sink`'s decision.
+    # `pipefail` is on and that end cannot fail, so the status is nix-build's.
     local log attempt
-    log="$(mktemp --tmpdir "loom-appliance-${name}-XXXXXX.log")"
+    if [[ -n "${LOG_DIR}" ]]; then
+        log="${LOG_DIR}/${name}-${platform}.log"
+    else
+        log="$(mktemp --tmpdir "loom-appliance-${name}-XXXXXX.log")"
+    fi
+    # Appended to, so that a retried target keeps the attempt that stalled --
+    # that attempt is the whole of the evidence for the stall, and the filtered
+    # stream carries only its milestones. Truncated once here rather than by
+    # `tee`, so a second run of the script does not accumulate.
+    : > "${log}"
     for attempt in 1 2; do
-        if nix-build "${args[@]}" 2>&1 | tee "${log}"; then
-            rm --force "${log}"
+        if nix-build "${args[@]}" 2>&1 | tee --append "${log}" | trace_sink; then
+            discard_log "${log}"
             return 0
         fi
         if (( attempt == 1 )) &&
@@ -321,9 +391,15 @@ run_test(){
         fi
         break
     done
-    rm --force "${log}"
     FAILED+=("${label}")
     echo "[!] Failed: ${label}"
+    # The reason, inline, so a filtered stream is still enough to diagnose one.
+    # The whole of it is in the file beside this tail.
+    if [[ -n "${LOG_DIR}" ]]; then
+        echo "[!] Last ${FAIL_TAIL_LINES} lines of ${log}:"
+        tail --lines="${FAIL_TAIL_LINES}" "${log}" || true
+    fi
+    discard_log "${log}"
 }
 
 collect_garbage(){
@@ -360,6 +436,10 @@ usage(){
     echo "                                during the build, 0 to not ask (default: ${MIN_FREE_GB})"
     echo "  --max-free GB                 how far a collection goes once it starts (default: ${MAX_FREE_GB})"
     echo "  --gc                          collect garbage after the tests have run"
+    echo "  --log-dir DIR                 write each target's full output to"
+    echo "                                DIR/<test>-<platform>.log and print only the driver's"
+    echo "                                milestones, plus the tail of a failed target's log"
+    echo "                                (default: stream everything, keep nothing)"
     echo "  --nixpkgs NIXPKGS             nixpkgs source (required; 'appliance-test' passes it)"
     echo "  --nixos-hardware PATH         nixos-hardware source (required; passed the same way)"
 }
@@ -414,6 +494,15 @@ while [[ $# -gt 0 ]]; do
         ;;
         --gc)
             COLLECT_GARBAGE=true
+            shift
+        ;;
+        --log-dir)
+            shift
+            # `:?` rather than `?`: an empty DIR -- `--log-dir "${SOME_VAR}"`
+            # with the variable unset -- is indistinguishable downstream from
+            # the flag not being given, so it would silently stream everything
+            # and keep nothing.
+            LOG_DIR="${1:?Missing DIR}"
             shift
         ;;
         --nixpkgs)
@@ -507,6 +596,13 @@ NIX_SYSTEM="$(platform_system "${PLATFORMS[0]}")"
 
 validate_environment
 resolve_loom_values
+
+# Before the first target rather than inside run_test, so that a directory
+# that cannot be created is an error now rather than after the first build.
+if [[ -n "${LOG_DIR}" ]]; then
+    mkdir --parents "${LOG_DIR}"
+    echo "[*] Per-target logs: ${LOG_DIR}/<test>-<platform>.log"
+fi
 
 # Once for the run, not once per test: the answer cannot change between them.
 warn_if_disk_budget_inert "${MIN_FREE_GB}"

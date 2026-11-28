@@ -148,8 +148,13 @@ default:
       - changed-files/
       # for: integrationtest
       - logs/
+      # for: every job that uses this artifact declaration, written by
+      # devenv_shell_ready and devenv_venv_ready into a subdirectory named
+      # after the job (a job that redeclares artifacts, such as backend_test,
+      # has to repeat this path)
+      - devenv-logs/
       # for: appliance_test
-      - appliance-test.log
+      - appliance-logs/
     expire_in: 1 week
     when: always
   # Dependency caching
@@ -419,7 +424,16 @@ backend_test:
   script:
     - devenv shell -- backend-test
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
+  # GitLab replaces `default: artifacts:` rather than merging into it, so the
+  # paths this job needs are repeated here. See the NOTE above that block for
+  # why it cannot be `!reference`d.
   artifacts:
+    paths:
+      - fork-logs/
+      - changed-files/
+      - devenv-logs/
+    expire_in: 1 week
+    when: always
     reports:
       coverage_report:
         coverage_format: cobertura
@@ -516,14 +530,13 @@ appliance_test:
     # sharing and nothing survives, so it is collected to a smaller margin than
     # a workstation's.
     #
-    # Kept as an artifact as well as printed. The driver logs every machine's
-    # console, which passes GitLab's 4 MB trace ceiling partway through the
+    # --log-dir because the driver mirrors every machine's console, which on
+    # its own passes the runner's 4 MiB `output_limit` partway through the
     # boot-and-test targets -- and what is dropped is the end, where the
-    # per-target verdicts and the summary are. `pipefail` so the pipeline's
-    # status is the test run's rather than tee's.
-    - |
-      set -o pipefail
-      devenv shell -- appliance-test --platform evo-x2 --min-free 10 --max-free 20 2>&1 | tee appliance-test.log
+    # per-target verdicts and the summary are. The trace keeps the driver's
+    # milestones and the tail of whatever failed; appliance-logs/ is collected
+    # as an artifact and holds the whole of every target.
+    - devenv shell -- appliance-test --platform evo-x2 --min-free 10 --max-free 20 --log-dir appliance-logs
 
 aitools_test:
   stage: test
