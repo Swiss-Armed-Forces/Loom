@@ -1,4 +1,5 @@
 import logging
+from collections.abc import Mapping
 from datetime import datetime, timezone
 from typing import Annotated, Any, List, Literal, cast
 from uuid import UUID
@@ -18,7 +19,12 @@ from common.file.file_repository import (
     MimeTypeGroup,
     Tag,
 )
-from common.file.file_statistics import AvailableStat
+from common.file.file_statistics import (
+    AvailableStat,
+    Stat,
+    UnknownStatError,
+    require_stat,
+)
 from common.models.cursor_pagination import SearchAfterCursor
 from common.models.es_repository import (
     InvalidSortFieldExceptions,
@@ -364,6 +370,16 @@ def get_available_stats_by_type(
     ]
 
 
+def _require_known_stat(
+    registry: Mapping[str, Stat], value: str, argument: str
+) -> None:
+    """Reject a stat id the registry does not carry, as a 422 naming the valid ones."""
+    try:
+        require_stat(registry, value, argument)
+    except UnknownStatError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
 class GetStatsQuery(QueryParameters):
     size: int = 5
 
@@ -375,8 +391,7 @@ def get_terms_stats(
     file_repository: FileRepository = default_file_repository,
 ) -> TermsStatisticsModel:
     logger.info("Get %s stats with query: '%s'", stat, query)
-    if stat not in TERMS_STAT_REGISTRY:
-        raise HTTPException(status_code=422, detail=f"Invalid stat: {stat!r}")
+    _require_known_stat(TERMS_STAT_REGISTRY, stat, "terms stat")
     stats = file_repository.get_stat_terms(query=query, stat=stat, size=query.size)
     return TermsStatisticsModel.from_terms_statistics(stats)
 
@@ -388,8 +403,7 @@ def get_histogram_stats(
     file_repository: FileRepository = default_file_repository,
 ) -> TermsStatisticsModel:
     logger.info("Get %s histogram stats with query: '%s'", stat, query)
-    if stat not in HISTOGRAM_STAT_REGISTRY:
-        raise HTTPException(status_code=422, detail=f"Invalid stat: {stat!r}")
+    _require_known_stat(HISTOGRAM_STAT_REGISTRY, stat, "histogram stat")
     stats = file_repository.get_stat_histogram(query=query, stat=stat)
     return TermsStatisticsModel.from_terms_statistics(stats)
 
@@ -401,13 +415,8 @@ def get_histogram_stats_grouped(
     query: Annotated[QueryParameters, Query()],
     file_repository: FileRepository = default_file_repository,
 ) -> GroupedHistogramStatisticsModel:
-    if group_by not in TERMS_STAT_REGISTRY:
-        raise HTTPException(status_code=422, detail=f"Invalid group_by: {group_by!r}")
-    if stat not in HISTOGRAM_STAT_REGISTRY:
-        raise HTTPException(
-            status_code=422,
-            detail=f"Stat {stat!r} must be a date or number type",
-        )
+    _require_known_stat(TERMS_STAT_REGISTRY, group_by, "group_by")
+    _require_known_stat(HISTOGRAM_STAT_REGISTRY, stat, "histogram stat")
     logger.info("Get %s grouped by %s stats with query: '%s'", stat, group_by, query)
     stats = file_repository.get_stat_histogram_grouped(
         query=query, stat=stat, group_by=group_by

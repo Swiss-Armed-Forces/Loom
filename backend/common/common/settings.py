@@ -35,6 +35,11 @@ TREE_PATH_MAX_ELEMENT_COUNT = 50
 # already the sum of them.
 MAX_RAG_HYDE_DOCUMENTS = 20
 
+# Highest bucket count an operator may configure for the terms statistics tool. A
+# terms aggregation takes any size, and a high-cardinality field answers an
+# unbounded request with a bucket list larger than the model's own context.
+MAX_TERMS_STAT_SIZE = 100
+
 
 def _get_persister_id_from_hostname() -> int:
     """Extract persister ID from StatefulSet pod hostname.
@@ -303,11 +308,27 @@ class RagSearchToolSettings(BaseModel):
     max_chunks_for_reranking: int = Field(default=20, ge=1)
 
 
+class StatisticsToolSettings(BaseModel):
+    """Settings for the corpus statistics AI tools.
+
+    Attributes:
+        terms_size: Buckets one terms statistic returns, and the most the agent may
+            ask for.  It is also the width of the terms breakdown inside a grouped
+            histogram the agent asks for.  The repository takes any size, so a
+            high-cardinality field — a sender address or a folder path — would
+            otherwise answer a single call with a bucket list larger than the
+            model's own context.
+    """
+
+    terms_size: int = Field(default=10, ge=1, le=MAX_TERMS_STAT_SIZE)
+
+
 class ToolSettings(BaseModel):
     suggest_queries: SuggestQueriesToolSettings = SuggestQueriesToolSettings()
     execute_query: ExecuteQueryToolSettings = ExecuteQueryToolSettings()
     browse: BrowseToolsSettings = BrowseToolsSettings()
     rag_search: RagSearchToolSettings = RagSearchToolSettings()
+    statistics: StatisticsToolSettings = StatisticsToolSettings()
 
 
 class LLMSettings(BaseModel):

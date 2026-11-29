@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import logging
+from collections.abc import Mapping
 from datetime import datetime, timezone
 from pathlib import PurePosixPath
 from typing import (
@@ -14,6 +15,7 @@ from typing import (
     NamedTuple,
     Protocol,
     Sequence,
+    TypeVar,
     cast,
 )
 from uuid import UUID
@@ -53,11 +55,14 @@ from common.file.file_statistics import (
     HistogramStat,
     NumberHistogramStat,
     PreviewableField,
+    Stat,
     StatisticsEntry,
     TermsStat,
     TermsStatistics,
+    UnknownStatError,
     discover_preview_fields,
     discover_stats,
+    require_stat,
 )
 from common.messages.pubsub_service import PubSubService
 from common.models.cursor_pagination import SearchAfterCursor
@@ -822,10 +827,12 @@ TERMS_STAT_REGISTRY = discover_stats(File, TermsStat)
 HISTOGRAM_STAT_REGISTRY = discover_stats(File, HistogramStat)
 PREVIEW_FIELDS_REGISTRY = discover_preview_fields(File)
 
-# Maximum number of distinct group values returned by the terms sub-aggregation
-# inside grouped histogram queries (date and number variants).  Capped here so
-# the three call sites stay in sync; raise this value to expose more groups.
+# Distinct group values the terms sub-aggregation inside a grouped histogram returns
+# when the caller names no width.  Capped here so the call sites stay in sync; raise
+# this value to expose more groups.
 GROUP_SUB_AGG_SIZE = 100
+
+_StatT = TypeVar("_StatT", bound=Stat)
 
 
 class FileRepository(BaseEsRepository[_EsFile, File]):
@@ -883,20 +890,28 @@ class FileRepository(BaseEsRepository[_EsFile, File]):
         # this also prevents dataclass validation errors for int since None != 0
         return res if res is not None else default
 
+    @staticmethod
+    def _stat_definition(
+        registry: Mapping[str, _StatT], value: str, argument: str
+    ) -> _StatT:
+        """Look a stat id up, as the exception this repository's callers expect."""
+        try:
+            return require_stat(registry, value, argument)
+        except UnknownStatError as exc:
+            raise FileRepositoryException(str(exc)) from exc
+
     def get_stat_terms(
         self, query: QueryParameters, stat: str, size: int = 5
     ) -> TermsStatistics:
-        if stat not in TERMS_STAT_REGISTRY:
-            raise FileRepositoryException(f"Unknown terms stat: {stat!r}")
-
-        defn = TERMS_STAT_REGISTRY[stat]
+        defn = self._stat_definition(TERMS_STAT_REGISTRY, stat, "terms stat")
         agg_name = f"all_{stat.replace('.', '_')}"
 
         search = self._get_search_by_query(query=query)
         search = search[0:0]  # do not fetch hits
         search = search.extra(track_total_hits=True)
-        missing = {} if isinstance(defn, BooleanTermsStat) else {"missing": "(none)"}
-        search.aggs.metric(agg_name, "terms", field=stat, size=size, **missing)
+        search.aggs.metric(
+            agg_name, "terms", field=stat, size=size, **self._missing_bucket(defn)
+        )
 
         result = self._execute_search_with_query(search=search, query=query)
 
@@ -918,9 +933,9 @@ class FileRepository(BaseEsRepository[_EsFile, File]):
         return stats
 
     def get_stat_histogram(self, query: QueryParameters, stat: str) -> TermsStatistics:
-        stat_defn = HISTOGRAM_STAT_REGISTRY.get(stat)
-        if stat_defn is None:
-            raise FileRepositoryException(f"Unknown histogram stat: {stat!r}")
+        stat_defn = self._stat_definition(
+            HISTOGRAM_STAT_REGISTRY, stat, "histogram stat"
+        )
         if isinstance(stat_defn, DateHistogramStat):
             return self._get_stat_date_histogram(query, stat)
         return self._get_stat_number_histogram(query, stat)
@@ -960,34 +975,71 @@ class FileRepository(BaseEsRepository[_EsFile, File]):
             )
         return stats
 
-    def _extract_sub_groups(
-        self, bucket: Any, sub_agg_name: str, terms_defn: TermsStat
-    ) -> dict[str, int]:
-        """Parse a histogram bucket's terms sub-aggregation into a group→count map."""
+    @staticmethod
+    def _missing_bucket(defn: TermsStat) -> dict[str, str]:
+        """The ``missing`` parameter a terms aggregation on ``defn`` takes.
+
+        Elasticsearch rejects a non-boolean ``missing`` value on a boolean field, so a
+        boolean stat passes none and files carrying no value are absent rather than
+        counted under ``(none)``.
+        """
+        return {} if isinstance(defn, BooleanTermsStat) else {"missing": "(none)"}
+
+    def _grouped_entry(
+        self,
+        bucket: Any,
+        name: str,
+        hits_count: int,
+        sub_agg_name: str,
+        terms_defn: TermsStat,
+    ) -> GroupedStatisticsEntry:
+        """One histogram bucket with its terms sub-aggregation read out.
+
+        ``sum_other_doc_count`` is carried along with the groups: a sub-aggregation is a
+        top-N of its own, and a breakdown that does not say what it left out reads as
+        the whole of the bucket.
+        """
+        if sub_agg_name not in bucket:
+            return GroupedStatisticsEntry(name=name, groups={}, hits_count=hits_count)
+        sub_agg = bucket[sub_agg_name]
         groups: dict[str, int] = {}
-        for sub_bucket in (
-            bucket[sub_agg_name]["buckets"] if sub_agg_name in bucket else []
-        ):
+        for sub_bucket in sub_agg["buckets"]:
             group_name = str(sub_bucket["key"])
             if terms_defn.transform is not None:
                 group_name = terms_defn.transform(group_name)
             groups[group_name] = int(sub_bucket["doc_count"])
-        return groups
+        return GroupedStatisticsEntry(
+            name=name,
+            groups=groups,
+            hits_count=hits_count,
+            others_count=(
+                int(sub_agg["sum_other_doc_count"])
+                if "sum_other_doc_count" in sub_agg
+                else 0
+            ),
+        )
 
     def get_stat_histogram_grouped(
-        self, query: QueryParameters, stat: str, group_by: str
+        self,
+        query: QueryParameters,
+        stat: str,
+        group_by: str,
+        group_size: int = GROUP_SUB_AGG_SIZE,
     ) -> GroupedHistogramStatistics:
-        stat_defn = HISTOGRAM_STAT_REGISTRY.get(stat)
-        if stat_defn is None:
-            raise FileRepositoryException(f"Unknown histogram stat: {stat!r}")
-        if group_by not in TERMS_STAT_REGISTRY:
-            raise FileRepositoryException(f"Unknown terms stat: {group_by!r}")
+        stat_defn = self._stat_definition(
+            HISTOGRAM_STAT_REGISTRY, stat, "histogram stat"
+        )
+        self._stat_definition(TERMS_STAT_REGISTRY, group_by, "terms stat")
         if isinstance(stat_defn, DateHistogramStat):
-            return self._get_stat_date_histogram_grouped(query, stat, group_by)
-        return self._get_stat_number_histogram_grouped(query, stat, group_by)
+            return self._get_stat_date_histogram_grouped(
+                query, stat, group_by, group_size
+            )
+        return self._get_stat_number_histogram_grouped(
+            query, stat, group_by, group_size
+        )
 
     def _get_stat_date_histogram_grouped(
-        self, query: QueryParameters, stat: str, group_by: str
+        self, query: QueryParameters, stat: str, group_by: str, group_size: int
     ) -> GroupedHistogramStatistics:
         terms_defn = TERMS_STAT_REGISTRY[group_by]
 
@@ -998,15 +1050,12 @@ class FileRepository(BaseEsRepository[_EsFile, File]):
         search = search[0:0]
         search.aggs.metric("total_no_of_files", "value_count", field=stat)
         search.aggs.metric(agg_name, "auto_date_histogram", field=stat, buckets=24)
-        missing = (
-            {} if isinstance(terms_defn, BooleanTermsStat) else {"missing": "(none)"}
-        )
         search.aggs[agg_name].metric(
             sub_agg_name,
             "terms",
             field=group_by,
-            size=GROUP_SUB_AGG_SIZE,
-            **missing,
+            size=group_size,
+            **self._missing_bucket(terms_defn),
         )
         search.aggs.metric("min_val", "min", field=stat)
         search.aggs.metric("max_val", "max", field=stat)
@@ -1028,10 +1077,12 @@ class FileRepository(BaseEsRepository[_EsFile, File]):
         )
         for bucket in self.get_aggr(result, [agg_name, "buckets"], []):
             grouped.data.append(
-                GroupedStatisticsEntry(
-                    name=self._bucket_key(bucket),
-                    groups=self._extract_sub_groups(bucket, sub_agg_name, terms_defn),
-                    hits_count=int(bucket["doc_count"]),
+                self._grouped_entry(
+                    bucket,
+                    self._bucket_key(bucket),
+                    int(bucket["doc_count"]),
+                    sub_agg_name,
+                    terms_defn,
                 )
             )
         return grouped
@@ -1099,7 +1150,7 @@ class FileRepository(BaseEsRepository[_EsFile, File]):
         return stats
 
     def _get_stat_number_histogram_grouped(
-        self, query: QueryParameters, stat: str, group_by: str
+        self, query: QueryParameters, stat: str, group_by: str, group_size: int
     ) -> GroupedHistogramStatistics:
         terms_defn = TERMS_STAT_REGISTRY[group_by]
 
@@ -1134,17 +1185,12 @@ class FileRepository(BaseEsRepository[_EsFile, File]):
             # Run a flat terms aggregation to get the group breakdown.
             search = self._get_search_by_query(query=query)
             search = search[0:0]
-            missing = (
-                {}
-                if isinstance(terms_defn, BooleanTermsStat)
-                else {"missing": "(none)"}
-            )
             search.aggs.metric(
                 "groups",
                 "terms",
                 field=group_by,
-                size=GROUP_SUB_AGG_SIZE,
-                **missing,
+                size=group_size,
+                **self._missing_bucket(terms_defn),
             )
             return GroupedHistogramStatistics(
                 stat=stat,
@@ -1152,24 +1198,14 @@ class FileRepository(BaseEsRepository[_EsFile, File]):
                 key=stat,
                 histogram_type="number",
                 data=[
-                    GroupedStatisticsEntry(
-                        name=str(min_val),
-                        groups=self._extract_sub_groups(
-                            {
-                                "groups": {
-                                    "buckets": self.get_aggr(
-                                        self._execute_search_with_query(
-                                            search=search, query=query
-                                        ),
-                                        ["groups", "buckets"],
-                                        [],
-                                    )
-                                }
-                            },
-                            "groups",
-                            terms_defn,
-                        ),
-                        hits_count=total,
+                    self._grouped_entry(
+                        self._execute_search_with_query(
+                            search=search, query=query
+                        ).aggregations,
+                        str(min_val),
+                        total,
+                        "groups",
+                        terms_defn,
                     )
                 ],
                 total_no_of_files=total,
@@ -1186,15 +1222,12 @@ class FileRepository(BaseEsRepository[_EsFile, File]):
             field=stat,
             interval=max(1, round((max_val - min_val) / 24)),
         )
-        missing = (
-            {} if isinstance(terms_defn, BooleanTermsStat) else {"missing": "(none)"}
-        )
         search.aggs[agg_name].metric(
             f"by_{group_by.replace('.', '_')}",
             "terms",
             field=group_by,
-            size=GROUP_SUB_AGG_SIZE,
-            **missing,
+            size=group_size,
+            **self._missing_bucket(terms_defn),
         )
 
         result2 = self._execute_search_with_query(search=search, query=query)
@@ -1211,12 +1244,12 @@ class FileRepository(BaseEsRepository[_EsFile, File]):
         )
         for bucket in self.get_aggr(result2, [agg_name, "buckets"], []):
             grouped.data.append(
-                GroupedStatisticsEntry(
-                    name=str(bucket["key"]),
-                    groups=self._extract_sub_groups(
-                        bucket, f"by_{group_by.replace('.', '_')}", terms_defn
-                    ),
-                    hits_count=int(bucket["doc_count"]),
+                self._grouped_entry(
+                    bucket,
+                    str(bucket["key"]),
+                    int(bucket["doc_count"]),
+                    f"by_{group_by.replace('.', '_')}",
+                    terms_defn,
                 )
             )
         return grouped

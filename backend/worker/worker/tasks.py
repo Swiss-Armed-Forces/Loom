@@ -16,6 +16,11 @@ from worker.ai.tasks.persist_processing_done import persist_processing_done_task
 from worker.ai.tasks.persist_question import persist_question_task
 from worker.ai.tasks.rag_tool import rag_pipeline_task, rag_search_tool_task
 from worker.ai.tasks.search_by_filename_tool import search_by_filename_tool_task
+from worker.ai.tasks.statistics_tool import (
+    count_files_tool_task,
+    histogram_statistics_tool_task,
+    terms_statistics_tool_task,
+)
 from worker.ai.tasks.suggest_queries_tool import suggest_queries_task
 from worker.ai.tasks.summarize_file_tool import summarize_file_tool_task
 from worker.ai.tasks.translate_file_tool import translate_file_tool_task
@@ -91,6 +96,9 @@ tasks = [
     update_file_tool_task,
     list_folder_contents_tool_task,
     search_by_filename_tool_task,
+    terms_statistics_tool_task,
+    histogram_statistics_tool_task,
+    count_files_tool_task,
     autoretry_test_task,
     canvas_test_task,
     sigkill_pgroup_task,

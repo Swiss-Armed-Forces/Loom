@@ -16,6 +16,7 @@ _MAX_CONTEXTS = 100
 class CapabilityId(StrEnum):
     RESEARCH = "research"
     SEARCH_AND_BROWSE = "search_and_browse"
+    CORPUS_ANALYTICS = "corpus_analytics"
     ENRICHMENT = "enrichment"
     UI_INTERACTION = "ui_interaction"
 

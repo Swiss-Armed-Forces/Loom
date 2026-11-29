@@ -12,22 +12,12 @@ from common.models.cursor_pagination import (
 from common.models.es_repository import (
     PagedSearchResult,
 )
-from elastic_transport import ApiResponseMeta
-from elasticsearch import BadRequestError
+from conftest import bad_request_error
 
 from worker.ai.tasks.execute_query_tool import execute_query_work_task
 from worker.settings import settings
 
 _PAGE_SIZE = settings.tool.execute_query.page_size
-
-
-def _bad_request_error() -> BadRequestError:
-    """The error ES raises for an illegal_argument_exception, whatever caused it."""
-    return BadRequestError(
-        "illegal_argument_exception",
-        cast(ApiResponseMeta, MagicMock(status=400)),
-        None,
-    )
 
 
 def _make_file(name: str = "report.pdf") -> File:
@@ -238,7 +228,7 @@ def test_a_cursor_for_another_folder_path_is_rejected():
 
 def test_a_rejected_query_tells_the_caller_to_build_a_new_one():
     file_repository = _set_page(objs=[], total_hits=0, next_sort_id=None)
-    file_repository.get_page_by_query.side_effect = _bad_request_error()
+    file_repository.get_page_by_query.side_effect = bad_request_error()
 
     with pytest.raises(ValueError, match="suggest_queries") as exc_info:
         _run(_QUERY)
@@ -250,7 +240,7 @@ def test_a_rejected_point_in_time_is_not_blamed_on_the_query():
     """ES rejects a malformed point-in-time id with the same error as a malformed query,
     and telling the model to rebuild a valid query gets paging nowhere."""
     file_repository = _set_page(objs=[], total_hits=0, next_sort_id=None)
-    file_repository.get_page_by_query.side_effect = _bad_request_error()
+    file_repository.get_page_by_query.side_effect = bad_request_error()
 
     with pytest.raises(InvalidPaginationCursorError):
         _run(_QUERY, after_cursor=_make_cursor(pit="corrupted-pit"))

@@ -19,7 +19,7 @@ from common.models.es_repository import (
     SortingParameters,
 )
 from common.services.query_builder import INVALID_QUERY_ERRORS, invalid_query_message
-from common.utils.lucene import escape_lucene_phrase
+from common.utils.lucene import scoped_search_string
 
 from worker.ai.infra.ai_context_processing_task import AiContextProcessingTask
 from worker.ai.infra.snapshot_query import build_snapshot_bound_query
@@ -80,11 +80,7 @@ def execute_query_work_task(
     after_cursor: SearchAfterCursor | None = None,
 ) -> ExecuteQueryResult:
     file_repository = get_file_repository()
-    search_string = (
-        f'full_path.tree:"{escape_lucene_phrase(folder_path)}" AND ({query_string})'
-        if folder_path
-        else query_string
-    )
+    search_string = scoped_search_string(query_string, folder_path)
     # search_string already folds in folder_path, so a cursor replayed with a
     # different folder_path does not resume against an unfiltered query.
     digest = SearchAfterCursor.digest(search_string)

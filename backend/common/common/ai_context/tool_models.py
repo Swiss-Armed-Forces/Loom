@@ -1,12 +1,13 @@
 """Shared result types for AI tool calls."""
 
 from enum import StrEnum
-from typing import Literal, NewType, Self
+from typing import Annotated, Literal, NewType, Self
 from uuid import UUID
 
 from pydantic import BaseModel, Field
 
 from common.file.file_repository import Tag
+from common.file.file_statistics import GroupedHistogramStatistics, TermsStatistics
 from common.models.cursor_pagination import SearchAfterCursor
 
 CursorHandle = NewType("CursorHandle", str)
@@ -189,6 +190,73 @@ class SearchByFilenameResult(_SearchByFilenameFields, PaginatedToolResult):
 
 class SearchByFilenameAgentResult(_SearchByFilenameFields, PaginatedAgentResult):
     """What the search_by_filename tool returns to the agent."""
+
+
+class TermsStatisticsResult(TermsStatistics, ToolResult):
+    """One statistic over every file a query matched.
+
+    The same aggregation the facet panel reads, so a tool answer and the chart beside it
+    agree.  ``others_count`` is the summed document count of the value buckets not
+    returned, which is what tells a truncated top-N from a complete list.
+
+    ``result_kind`` says which of the two statistics shapes this is, so the caller reads
+    the answer off the payload rather than off the arguments it sent.
+    """
+
+    result_kind: Literal["terms"] = "terms"
+
+    @classmethod
+    def from_statistics(cls, statistics: TermsStatistics) -> "TermsStatisticsResult":
+        """Retype a repository statistic as the result the tool returns."""
+        return cls(
+            stat=statistics.stat,
+            key=statistics.key,
+            data=statistics.data,
+            total_no_of_files=statistics.total_no_of_files,
+            others_count=statistics.others_count,
+            min_value=statistics.min_value,
+            max_value=statistics.max_value,
+        )
+
+
+class GroupedStatisticsResult(GroupedHistogramStatistics, ToolResult):
+    """A histogram statistic cross-tabulated by the values of a terms stat."""
+
+    result_kind: Literal["grouped"] = "grouped"
+
+    @classmethod
+    def from_statistics(
+        cls, statistics: GroupedHistogramStatistics
+    ) -> "GroupedStatisticsResult":
+        """Retype a repository statistic as the result the tool returns."""
+        return cls(
+            stat=statistics.stat,
+            group_by=statistics.group_by,
+            key=statistics.key,
+            histogram_type=statistics.histogram_type,
+            data=statistics.data,
+            total_no_of_files=statistics.total_no_of_files,
+            min_value=statistics.min_value,
+            max_value=statistics.max_value,
+        )
+
+
+StatisticsToolResult = Annotated[
+    TermsStatisticsResult | GroupedStatisticsResult,
+    Field(discriminator="result_kind"),
+]
+"""Either shape get_histogram_statistics answers with, told apart by the payload."""
+
+
+class CountFilesResult(ToolResult):
+    """How many files a query matches, counted exactly.
+
+    ``query_string`` echoes what was counted, folder scope excluded: the scope is a
+    separate argument and the agent passes it back unchanged.
+    """
+
+    query_string: str
+    count: int
 
 
 class AddTagsToFileResult(ToolResult):

@@ -890,6 +890,9 @@
             "bulk_update_files": "Updating matched files",
             "list_folder_contents": "Browsing folder",
             "search_by_filename": "Searching by filename",
+            "get_terms_statistics": "Counting by field",
+            "get_histogram_statistics": "Charting over time",
+            "count_files": "Counting matches",
             "load_capability": "Loading capability"
         },
         "bulkActions": {

@@ -10,7 +10,7 @@ from common.dependencies import (
 )
 from common.file.file_repository import File
 from common.services.query_builder import QueryParameters
-from common.utils.lucene import escape_lucene_phrase
+from common.utils.lucene import scoped_search_string
 
 from worker.ai.file_fields import iter_described_fields
 from worker.ai.infra.ai_context_processing_task import AiContextProcessingTask
@@ -142,11 +142,7 @@ def suggest_queries_generate_task(
     try:
         file_repository = get_file_repository()
         pit_id = file_repository.open_point_in_time()
-        search_string = (
-            f'full_path.tree:"{escape_lucene_phrase(folder_path)}" AND ({query_string})'
-            if folder_path
-            else query_string
-        )
+        search_string = scoped_search_string(query_string, folder_path)
         query = QueryParameters(query_id=pit_id, search_string=search_string)
         stats = file_repository.count_and_score_stats_by_query(query)
     except Exception:  # pylint: disable=broad-except

@@ -13,6 +13,7 @@ from common.ai_context.ai_context_repository import (
 )
 from common.ai_context.tool_models import (
     AddTagsToFileResult,
+    CountFilesResult,
     CursorHandle,
     ExecuteQueryResult,
     ExecuteQueryResultFile,
@@ -24,6 +25,7 @@ from common.ai_context.tool_models import (
     RagSearchResult,
     SearchByFilenameResult,
     SuggestQueriesResult,
+    TermsStatisticsResult,
     ToolSource,
     UpdateFileResult,
 )
@@ -438,6 +440,135 @@ def test_execute_query_passes_folder_path(
 
 
 # ---------------------------------------------------------------------------
+# corpus analytics
+# ---------------------------------------------------------------------------
+
+
+def test_terms_statistics_rejects_a_stat_no_registry_entry_answers_to(
+    tool_service: ToolService,
+    task_call_service_mock: MagicMock,
+    deps: AgentDeps,
+):
+    """An invented stat has to come back with the ids that do exist, the way get_file
+    reports a file's fields before get_file_field reads one."""
+    with pytest.raises(ModelRetry, match="extension") as exc_info:
+        tool_service.get_terms_statistics(_make_ctx(deps), "colour")
+
+    assert "colour" in str(exc_info.value)
+    task_call_service_mock.call_terms_statistics_tool.assert_not_called()
+
+
+def test_histogram_statistics_rejects_a_terms_stat_as_the_histogram_field(
+    tool_service: ToolService,
+    task_call_service_mock: MagicMock,
+    deps: AgentDeps,
+):
+    """The two registries are disjoint, so a valid terms id is still the wrong argument
+    here — and the histogram ids are what the model needs back."""
+    with pytest.raises(ModelRetry, match="uploaded_datetime"):
+        tool_service.get_histogram_statistics(_make_ctx(deps), "extension")
+
+    task_call_service_mock.call_histogram_statistics_tool.assert_not_called()
+
+
+def test_histogram_statistics_rejects_an_unknown_group_by(
+    tool_service: ToolService,
+    task_call_service_mock: MagicMock,
+    deps: AgentDeps,
+):
+    with pytest.raises(ModelRetry, match="group_by"):
+        tool_service.get_histogram_statistics(
+            _make_ctx(deps), "uploaded_datetime", group_by="colour"
+        )
+
+    task_call_service_mock.call_histogram_statistics_tool.assert_not_called()
+
+
+def test_statistics_tools_cite_nothing(
+    tool_service: ToolService,
+    task_call_service_mock: MagicMock,
+    deps: AgentDeps,
+):
+    """An aggregation names no file, so there is nothing to cite — a source collected
+    here would attach a citation to a document the answer never read."""
+    task_call_service_mock.call_terms_statistics_tool.return_value = (
+        TermsStatisticsResult(
+            stat="extension", key="extension", data=[], total_no_of_files=0
+        )
+    )
+    task_call_service_mock.call_count_files_tool.return_value = CountFilesResult(
+        query_string="content:hello", count=12345
+    )
+
+    ctx = _make_ctx(deps)
+    tool_service.get_terms_statistics(ctx, "extension", folder_path="//docs")
+    tool_service.count_files(ctx, "content:hello")
+
+    task_call_service_mock.call_terms_statistics_tool.assert_called_once_with(
+        deps.context.id_, "extension", "*", "//docs", None
+    )
+    task_call_service_mock.call_count_files_tool.assert_called_once_with(
+        deps.context.id_, "content:hello", None
+    )
+    assert deps.source_collector == []
+
+
+@pytest.mark.parametrize(
+    "call_attribute,call",
+    [
+        (
+            "call_terms_statistics_tool",
+            lambda service, ctx: service.get_terms_statistics(ctx, "extension"),
+        ),
+        (
+            "call_histogram_statistics_tool",
+            lambda service, ctx: service.get_histogram_statistics(
+                ctx, "uploaded_datetime"
+            ),
+        ),
+        (
+            "call_count_files_tool",
+            lambda service, ctx: service.count_files(ctx, "]invalid["),
+        ),
+    ],
+    ids=["terms", "histogram", "count"],
+)
+def test_statistics_tools_turn_a_rejected_query_into_a_model_retry(
+    tool_service: ToolService,
+    task_call_service_mock: MagicMock,
+    deps: AgentDeps,
+    call_attribute: str,
+    call,
+):
+    """The worker reports a query the agent composed as a ValueError, and every one of
+    these tools has to let the agent fix it rather than failing the call."""
+    getattr(task_call_service_mock, call_attribute).side_effect = ValueError(
+        "bad query syntax"
+    )
+
+    with pytest.raises(ModelRetry, match="bad query syntax"):
+        call(tool_service, _make_ctx(deps))
+
+
+def test_the_stat_ids_ride_in_the_tool_description(
+    tool_service: ToolService,
+):
+    """The registries are built from the File model at import time, so the ids cannot be
+    written into a docstring — and the capability is deferred, so the list costs a run
+    nothing until the agent loads it."""
+    analytics = next(
+        c
+        for c in tool_service.capabilities_for_mode(ModeId.RESEARCH)
+        if c.id == CapabilityId.CORPUS_ANALYTICS
+    )
+    descriptions = {t.name: t.description or "" for t in analytics.tools}
+
+    assert "extension" in descriptions["get_terms_statistics"]
+    assert "uploaded_datetime" in descriptions["get_histogram_statistics"]
+    assert analytics.defer_loading
+
+
+# ---------------------------------------------------------------------------
 # capabilities property
 # ---------------------------------------------------------------------------
 
@@ -480,6 +611,7 @@ def test_research_mode_shares_the_read_capability_with_work(
     caps = tool_service.capabilities_for_mode(ModeId.RESEARCH)
     assert {c.id for c in caps} == {
         CapabilityId.SEARCH_AND_BROWSE,
+        CapabilityId.CORPUS_ANALYTICS,
         CapabilityId.RESEARCH,
     }
 

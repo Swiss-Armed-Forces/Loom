@@ -1,6 +1,7 @@
 """File statistics."""
 
 import dataclasses
+from collections.abc import Mapping
 from typing import Callable, Literal, TypeVar
 
 from pydantic import BaseModel
@@ -156,6 +157,25 @@ def discover_stats(
     return result
 
 
+class UnknownStatError(ValueError):
+    """A stat id no registry entry answers to."""
+
+
+def require_stat(registry: Mapping[str, _T], value: str, argument: str = "stat") -> _T:
+    """Return the registry entry for ``value``, or name the ids that do exist.
+
+    Every layer that takes a stat id from outside rejects an unknown one, so the
+    membership check and the list of valid ids are rendered here and each layer maps
+    ``UnknownStatError`` to the error its own transport speaks.
+    """
+    try:
+        return registry[value]
+    except KeyError as exc:
+        raise UnknownStatError(
+            f"Unknown {argument} {value!r}. Valid values are: {', '.join(registry)}."
+        ) from exc
+
+
 class StatisticsEntry(BaseModel):
     """Stats about a single tag or extension."""
 
@@ -176,11 +196,16 @@ class TermsStatistics(BaseModel):
 
 
 class GroupedStatisticsEntry(BaseModel):
-    """One time bucket in a grouped date-histogram stat."""
+    """One time bucket in a grouped date-histogram stat.
+
+    ``others_count`` is the summed document count of the group buckets this entry does
+    not list, which is what tells a truncated breakdown from a complete one.
+    """
 
     name: str
     groups: dict[str, int]
     hits_count: int
+    others_count: int = 0
 
 
 class GroupedHistogramStatistics(BaseModel):

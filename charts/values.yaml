@@ -518,6 +518,12 @@ tool:
     # The chunks fetched per file derive from this and files_per_probe together, so
     # raising it widens retrieval as well as the reranking budget.
     max_chunks_for_reranking: null
+  statistics:
+    # Buckets one terms statistic returns, and the most the agent may ask for. Also
+    # the width of the terms breakdown inside a grouped histogram the agent asks
+    # for. A high-cardinality field answers an unbounded request with a bucket list
+    # larger than the model's own context.
+    terms_size: null
 
 preInstall:
   image:

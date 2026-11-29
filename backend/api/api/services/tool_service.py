@@ -1,6 +1,7 @@
 """Tool functions that dispatch work to Celery tasks."""
 
 import secrets
+from collections.abc import Mapping
 from typing import NamedTuple
 from uuid import UUID
 
@@ -12,19 +13,27 @@ from common.ai_context.ai_context_repository import (
 )
 from common.ai_context.tool_models import (
     AddTagsToFileResult,
+    CountFilesResult,
     CursorHandle,
     DescribeImageResult,
     ExecuteQueryAgentResult,
+    GroupedStatisticsResult,
     ListFolderContentsAgentResult,
     RagSearchResult,
     SearchByFilenameAgentResult,
     SuggestQueriesResult,
     SummarizeFileResult,
+    TermsStatisticsResult,
     ToolSource,
     TranslateFileResult,
     UpdateFileResult,
 )
-from common.file.file_repository import Tags
+from common.file.file_repository import (
+    HISTOGRAM_STAT_REGISTRY,
+    TERMS_STAT_REGISTRY,
+    Tags,
+)
+from common.file.file_statistics import Stat, UnknownStatError, require_stat
 from common.models.cursor_pagination import CursorSource, SearchAfterCursor
 from common.services.query_builder import AI_PIT_KEEPALIVE, convert_keepalive_to_seconds
 from common.services.task_scheduling_service import UpdateFileRequest
@@ -51,10 +60,12 @@ _MAX_CITATION_CHARS = 300
 # the capability that acts on files is work-mode only.
 _RESEARCH_CAPABILITIES = (
     CapabilityId.SEARCH_AND_BROWSE,
+    CapabilityId.CORPUS_ANALYTICS,
     CapabilityId.RESEARCH,
 )
 _WORK_CAPABILITIES = (
     CapabilityId.SEARCH_AND_BROWSE,
+    CapabilityId.CORPUS_ANALYTICS,
     CapabilityId.ENRICHMENT,
     CapabilityId.UI_INTERACTION,
 )
@@ -69,6 +80,70 @@ _HIGHLIGHT_FILE_EVENT = "highlight_file"
 class RoutedTools(NamedTuple):
     always_on: list[AGUITool]
     capabilities: list[Capability[AgentDeps]]
+
+
+def _stat_catalogue(registry: Mapping[str, Stat]) -> str:
+    """One line per stat, as the id has to be spelled and what it holds."""
+    return "\n".join(f"- {stat_id}: {defn.label}" for stat_id, defn in registry.items())
+
+
+def _terms_statistics_description() -> str:
+    """The description of get_terms_statistics, with the ids it accepts.
+
+    The registry is derived from the File model at import time, so the list cannot be
+    written out by hand and cannot change within a run.  It rides in the description of
+    a deferred capability, which is what keeps it out of every prompt.
+    """
+    maximum = settings.tool.statistics.terms_size
+    return (
+        "Count the files a query matches, grouped by the values of one field — the "
+        "top senders, file types, sources or folders of a result set, over every "
+        "matched file rather than over a page of them.\n\n"
+        "The answer carries one bucket per value with its document count, "
+        "total_no_of_files, and others_count: the summed document count of the "
+        "value buckets not returned. others_count above 0 means the list is a top-N "
+        "and not the whole picture. A file carrying several values for the field "
+        "(tags, recipients) is counted once per value, so bucket counts and "
+        "others_count can sum to more than total_no_of_files.\n\n"
+        "Bucket counts come from a terms aggregation, which is approximate on an "
+        "index with more than one shard: the top-N ordering and the counts in it "
+        "are close rather than exact. Use count_files for a number that has to be "
+        "exact.\n\n"
+        "Files that carry no value for the field are counted under the bucket "
+        "'(none)', which is a placeholder and not a value occurring in the data. "
+        "Boolean fields come back as 'true' and 'false'.\n\n"
+        f"At most {maximum} buckets come back; a larger size is reduced to "
+        f"{maximum} rather than refused.\n\n"
+        "Valid stat ids:\n" + _stat_catalogue(TERMS_STAT_REGISTRY)
+    )
+
+
+def _histogram_statistics_description() -> str:
+    """The description of get_histogram_statistics, with both registries it reads."""
+    return (
+        "Chart how the files a query matches are distributed over a date or a "
+        "number — when they were created, uploaded or modified, how large they are, "
+        "how deep they sit in the tree.\n\n"
+        "Date stats come back as at most 24 buckets spanning the matched range, "
+        "each named by the moment it starts; number stats are bucketed by an "
+        "interval computed from the range, which also only approximates 24. "
+        "min_value and max_value bound the data itself, so a single bucket means "
+        "every matched file shares one value — and for a date stat they are Unix "
+        "epoch milliseconds, not the ISO strings the buckets are named by.\n\n"
+        "total_no_of_files here counts values of the bucketed field, not matched "
+        "files: a file carrying no value for it is not counted, and one carrying "
+        "several is counted several times. Use count_files for the number of "
+        "matched files.\n\n"
+        "With group_by set to a terms stat, each bucket is broken down by that "
+        "field instead — document volume per month per source, say. A group named "
+        "'(none)' counts the files carrying no value for the grouping field, and "
+        "each bucket's others_count is the summed document count of the groups left "
+        "out of its breakdown.\n\n"
+        "Valid stat ids:\n"
+        + _stat_catalogue(HISTOGRAM_STAT_REGISTRY)
+        + "\n\nValid group_by ids:\n"
+        + _stat_catalogue(TERMS_STAT_REGISTRY)
+    )
 
 
 class ToolService:
@@ -135,6 +210,44 @@ class ToolService:
             defer_loading=True,
         )
 
+        corpus_analytics = Capability[AgentDeps](
+            id=CapabilityId.CORPUS_ANALYTICS,
+            description=(
+                "Measure a result set instead of reading it: how many files a "
+                "query matches exactly, how they break down by any indexed field, "
+                "and how they are spread over time, size or depth."
+            ),
+            instructions=(
+                "Characterise a result set before you page into it. count_files is "
+                "the exact one: execute_query's total_count stops counting at 10000 "
+                "and reports count_relation 'gte', so use count_files whenever the "
+                "answer is a quantity you will state. get_terms_statistics and "
+                "get_histogram_statistics read every matched file rather than the "
+                "page you have read, which is what makes them the honest way to "
+                "describe a corpus — but their bucket counts come from "
+                "aggregations that are approximate on a sharded index, so report "
+                "them as the shape of the data and not as exact totals. Use them "
+                "to decide which narrower query is worth spending turns on, then "
+                "read those documents. Each call is one aggregation and returns no "
+                "file, so none of this can be cited: go back to execute_query for "
+                "the evidence behind a number."
+            ),
+            tools=[
+                PydanticTool(self.count_files, timeout=t),
+                PydanticTool(
+                    self.get_terms_statistics,
+                    timeout=t,
+                    description=_terms_statistics_description(),
+                ),
+                PydanticTool(
+                    self.get_histogram_statistics,
+                    timeout=t,
+                    description=_histogram_statistics_description(),
+                ),
+            ],
+            defer_loading=True,
+        )
+
         ui_interaction = Capability[AgentDeps](
             id=CapabilityId.UI_INTERACTION,
             description=(
@@ -153,6 +266,7 @@ class ToolService:
 
         self._capabilities: dict[CapabilityId, Capability[AgentDeps]] = {
             CapabilityId.RESEARCH: research,
+            CapabilityId.CORPUS_ANALYTICS: corpus_analytics,
             CapabilityId.ENRICHMENT: enrichment,
             CapabilityId.UI_INTERACTION: ui_interaction,
         }
@@ -429,6 +543,110 @@ class ToolService:
                 ctx, _SET_SEARCH_QUERY_EVENT, {"query": query_string}
             ),
         )
+
+    @staticmethod
+    def _require_stat(value: str, registry: Mapping[str, Stat], argument: str) -> None:
+        """Reject a stat id no registry entry answers to, naming the ones that do.
+
+        The ids are in the tool description already, but a model that invents one gets
+        them back beside its mistake rather than an empty aggregation.
+        """
+        try:
+            require_stat(registry, value, argument)
+        except UnknownStatError as exc:
+            raise ModelRetry(str(exc)) from exc
+
+    def get_terms_statistics(
+        self,
+        ctx: RunContext[AgentDeps],
+        stat: str,
+        query_string: str = "*",
+        folder_path: str | None = None,
+        size: int | None = None,
+    ) -> TermsStatisticsResult:
+        """Count the files a query matches, grouped by the values of one field.
+
+        What the model reads is built from the stat registry at startup, so the ids
+        this accepts are listed there rather than here — see
+        ``_terms_statistics_description``.
+
+        Args:
+            stat: Id of the field to group by, from the list in this tool's
+                description.
+            query_string: Elasticsearch Lucene query the counted files have to
+                match, as returned by suggest_queries. Defaults to "*", the whole
+                index.
+            folder_path: Optional absolute folder path restricting the count to a
+                subtree, e.g. "/" or "//source/subfolder".
+            size: How many buckets to return, largest first. Defaults to the
+                server-side maximum, which also caps it.
+        """
+        self._require_stat(stat, TERMS_STAT_REGISTRY, "stat")
+        try:
+            return self._task_call_service.call_terms_statistics_tool(
+                ctx.deps.context.id_, stat, query_string, folder_path, size
+            )
+        except ValueError as exc:
+            raise ModelRetry(str(exc)) from exc
+
+    def get_histogram_statistics(
+        self,
+        ctx: RunContext[AgentDeps],
+        stat: str,
+        query_string: str = "*",
+        folder_path: str | None = None,
+        group_by: str | None = None,
+    ) -> TermsStatisticsResult | GroupedStatisticsResult:
+        """Chart the files a query matches over a date or a number.
+
+        What the model reads is built from the stat registries at startup, so the
+        ids this accepts are listed there rather than here — see
+        ``_histogram_statistics_description``.
+
+        Args:
+            stat: Id of the date or number field to bucket by, from the list in
+                this tool's description.
+            query_string: Elasticsearch Lucene query the counted files have to
+                match, as returned by suggest_queries. Defaults to "*", the whole
+                index.
+            folder_path: Optional absolute folder path restricting the histogram to
+                a subtree, e.g. "/" or "//source/subfolder".
+            group_by: Optional id of a terms stat to break each bucket down by.
+        """
+        self._require_stat(stat, HISTOGRAM_STAT_REGISTRY, "stat")
+        if group_by is not None:
+            self._require_stat(group_by, TERMS_STAT_REGISTRY, "group_by")
+        try:
+            return self._task_call_service.call_histogram_statistics_tool(
+                ctx.deps.context.id_, stat, query_string, folder_path, group_by
+            )
+        except ValueError as exc:
+            raise ModelRetry(str(exc)) from exc
+
+    def count_files(
+        self,
+        ctx: RunContext[AgentDeps],
+        query_string: str,
+        folder_path: str | None = None,
+    ) -> CountFilesResult:
+        """Count exactly how many files a Lucene query matches.
+
+        Use this whenever the answer is a quantity. execute_query stops counting at
+        10000 and then reports count_relation "gte", so a total_count of 10000 from
+        it means "at least"; this tool has no such ceiling and returns no files.
+
+        Args:
+            query_string: Elasticsearch Lucene query to count, as returned by
+                suggest_queries.
+            folder_path: Optional absolute folder path restricting the count to a
+                subtree, e.g. "/" or "//source/subfolder".
+        """
+        try:
+            return self._task_call_service.call_count_files_tool(
+                ctx.deps.context.id_, query_string, folder_path
+            )
+        except ValueError as exc:
+            raise ModelRetry(str(exc)) from exc
 
     def get_file(self, ctx: RunContext[AgentDeps], file_id: str) -> ToolReturn:
         """Get the full path and available fields for a file by its UUID.
