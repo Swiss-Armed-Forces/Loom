@@ -261,6 +261,28 @@ export const addTagsToFiles = async (
     });
 };
 
+/**
+ * Takes the given tags off every file the query matches, and off nothing else.
+ *
+ * Not to be confused with `deleteTagFromFiles`, which removes a tag from the
+ * whole corpus regardless of what is currently being looked at.
+ */
+export const removeTagsFromFiles = async (
+    query: SearchQuery,
+    tags: string[],
+): Promise<void> => {
+    return tagsApi.removeTagsV1FilesTagsRemovePost({
+        removeTagsByQueryRequest: {
+            tags: tags,
+            query: {
+                queryId: query.id ?? undefined,
+                keepAlive: query.keepAlive ?? undefined,
+                searchString: query.query,
+            },
+        },
+    });
+};
+
 export const deleteTagFromFiles = async (tagName: string): Promise<void> => {
     return tagsApi.deleteTagV1FilesTagsTagToDeleteDelete({
         tagToDelete: tagName,

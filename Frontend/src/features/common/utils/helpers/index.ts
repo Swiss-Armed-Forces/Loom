@@ -5,6 +5,7 @@ import {
     getColorFromString,
     getFontColorFromBackGroundColor,
 } from "./getColorFromString";
+import { getErrorMessage } from "./getErrorMessage";
 import { getFormattedDateTime } from "./getFormattedDateTime";
 import { getMimeTypeGroupIcon } from "./getMimeTypeGroupIcon";
 import { inferAceModeFromMimeType } from "./inferAceModeFromMimeType";
@@ -18,6 +19,7 @@ export {
     formatFileSize,
     getColorFromString,
     getFontColorFromBackGroundColor,
+    getErrorMessage,
     getFormattedDateTime,
     getMimeTypeGroupIcon,
     inferAceModeFromMimeType,

@@ -10,6 +10,7 @@ export const DialogType = {
     DeleteTagGlobally: "deleteTagGlobally",
     ImageDescription: "imageDescriptionDialog",
     ReIndex: "reIndexDialog",
+    RemoveTagsDialog: "removeTagsDialog",
     Summary: "summary",
     Translation: "translation",
     EncryptionKeyInfo: "encryptionKeyInfo",

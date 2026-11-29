@@ -21,6 +21,7 @@ import {
     CreateArchiveButton,
     ImageDescriptionButton,
     ReIndexButton,
+    RemoveTagsButton,
     SummaryButton,
     TranslationButton,
     UpdateFlaggedButton,
@@ -166,6 +167,7 @@ export const RightSidebar = memo(() => {
                             disabled={numberOfResults === 0}
                         />
                         <AddTagsButton disabled={numberOfResults === 0} />
+                        <RemoveTagsButton disabled={numberOfResults === 0} />
                         <TranslationButton disabled={numberOfResults === 0} />
                         <SummaryButton disabled={numberOfResults === 0} />
                         <ImageDescriptionButton

@@ -59,6 +59,7 @@ export * from "./QueuesStats";
 export * from "./ReasoningActivityEntry";
 export * from "./ReinitAllResult";
 export * from "./ReinitResult";
+export * from "./RemoveTagsByQueryRequest";
 export * from "./RenderedFile";
 export * from "./SearchAfterCursor";
 export * from "./SearchByFilenameRequest";

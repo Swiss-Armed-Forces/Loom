@@ -103,6 +103,7 @@ class BulkToolService:
             PydanticTool(self.bulk_translate, timeout=t),
             PydanticTool(self.bulk_describe_images, timeout=t),
             PydanticTool(self.bulk_add_tags, timeout=t),
+            PydanticTool(self.bulk_remove_tags, timeout=t),
             PydanticTool(self.bulk_update_files, timeout=t),
         ]
 
@@ -358,6 +359,32 @@ class BulkToolService:
         )
         return BulkDispatchResult(
             action=BulkMetadataAction.ADD_TAGS,
+            query_string=query_string,
+            matched_files=approved.matched_files,
+        )
+
+    def bulk_remove_tags(
+        self, ctx: RunContext[AgentDeps], query_string: str, tags: Tags
+    ) -> BulkDispatchResult:
+        """Remove tags from every file a query matches.
+
+        Only the matched files are touched: a tag taken off here stays on every file
+        the query does not cover. Removing a tag a matched file does not carry does
+        nothing to it. Returns once the work is queued. There is no undo.
+
+        Args:
+            query_string: A valid Elasticsearch Lucene query string, as returned by
+                suggest_queries, selecting the files to untag.
+            tags: Tag names to remove from every matched file. At least one.
+        """
+        approved = self._approved_query(
+            ctx, BulkMetadataAction.REMOVE_TAGS, query_string
+        )
+        self._task_scheduling_service.dispatch_remove_tags_from_files(
+            query=approved.query, tags=tags
+        )
+        return BulkDispatchResult(
+            action=BulkMetadataAction.REMOVE_TAGS,
             query_string=query_string,
             matched_files=approved.matched_files,
         )

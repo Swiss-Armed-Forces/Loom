@@ -105,8 +105,8 @@ class ToolService:
             id=CapabilityId.ENRICHMENT,
             description=(
                 "Change files: generate summaries, translations and image "
-                "descriptions, add tags, and set the seen, flagged and hidden "
-                "state — for one file or for every file a query matches."
+                "descriptions, add and remove tags, and set the seen, flagged and "
+                "hidden state — for one file or for every file a query matches."
             ),
             instructions=(
                 APPROVAL_INSTRUCTIONS
@@ -119,10 +119,13 @@ class ToolService:
                 "query: bulk_summarize, bulk_translate and bulk_describe_images spend "
                 "one model call per matched file on the same inference server you are "
                 "running on, so a large sweep takes hours — report that the work is "
-                "queued, never that it is done. bulk_add_tags and bulk_update_files "
-                "write immediately and cannot be taken back, so use the narrowest "
-                "query that covers what the user asked for and check it with "
-                "execute_query when you are unsure what it matches."
+                "queued, never that it is done. bulk_add_tags, bulk_remove_tags and "
+                "bulk_update_files write immediately and cannot be taken back, so use "
+                "the narrowest query that covers what the user asked for and check it "
+                "with execute_query when you are unsure what it matches. "
+                "bulk_remove_tags takes a tag off the matched files only and leaves it "
+                "on every other file, so it is the tool for undoing a tagging that "
+                "went too wide."
             ),
             tools=[
                 PydanticTool(self.summarize_file, timeout=t),

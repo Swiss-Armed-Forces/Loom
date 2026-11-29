@@ -221,6 +221,7 @@ class BulkMetadataAction(StrEnum):
     """A query-scoped action that writes metadata on every matched file."""
 
     ADD_TAGS = "add_tags"
+    REMOVE_TAGS = "remove_tags"
     UPDATE_FILES = "update_files"
 
 

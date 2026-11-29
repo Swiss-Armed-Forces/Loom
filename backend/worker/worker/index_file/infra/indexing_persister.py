@@ -149,7 +149,11 @@ def _add_tag(obj: File, tag: Tag) -> None:
 
 
 def _remove_tag(obj: File, tag: Tag) -> None:
-    obj.tags.remove(tag)
+    # A query-scoped sweep reaches files that carry none of the named tags, and a
+    # replayed mutation re-runs against a document another worker may already have
+    # stripped, so removal is idempotent the same way adding is.
+    if tag in obj.tags:
+        obj.tags.remove(tag)
 
 
 def _set_summary(obj: File, summary: str) -> None:

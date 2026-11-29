@@ -154,6 +154,26 @@ const tagsBulkAddHandler = http.post(
     },
 );
 
+const tagsBulkRemoveHandler = http.post(
+    /\/api\/v1\/files\/tags\/remove$/,
+    async ({ request }) => {
+        const parsed = await parseBody(request);
+        if (!parsed.ok) return parsed.response;
+        const tags = stringArrayValue(parsed.value.tags);
+        const query = objectValue(parsed.value.query);
+        // An empty list scans the whole match set to remove nothing, so the API
+        // refuses it rather than answering 202.
+        if (!tags?.length || !query || typeof query.search_string !== "string")
+            return error("query.search_string and tags are required", 422);
+        const result = safeSearch(query.search_string);
+        if (!result.ok) return result.response;
+        result.documents.forEach((document) =>
+            tags.forEach((tag) => removeTag(document.id, tag)),
+        );
+        return empty(202);
+    },
+);
+
 const globalTagDeleteHandler = http.delete(
     /\/api\/v1\/files\/tags\/([^/]+)$/,
     ({ request }) => {
@@ -590,6 +610,7 @@ export const filesHandlers = [
     countHandler,
     tagsListHandler,
     tagsBulkAddHandler,
+    tagsBulkRemoveHandler,
     globalTagDeleteHandler,
     availableTermsHandler,
     availableHistogramHandler,

@@ -1,15 +1,13 @@
 import { Close, LabelOutlined } from "@mui/icons-material";
 import { Autocomplete, Button, TextField } from "@mui/material";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 
 import {
     GetFilePreviewResponse,
-    ResponseError,
     addTagsToFile,
     addTagsToFiles,
-    loadTags,
 } from "@app/api";
 import { useAppDispatch, useAppSelector } from "@app/hooks";
 import {
@@ -20,8 +18,9 @@ import {
     patchFilePreview,
     selectQuery,
     selectTags,
-    setTags,
 } from "@app/slices/searchSlice";
+import { useLoadTags } from "@features/common/hooks/useLoadTags";
+import { getErrorMessage } from "@features/common/utils/helpers";
 
 import { DialogBase } from "../DialogBase";
 
@@ -38,33 +37,12 @@ export const AddTagsDialog = ({
     const dispatch = useAppDispatch();
     const { t } = useTranslation();
 
+    useLoadTags();
+
     const searchQuery = useAppSelector(selectQuery);
     const existingTags = useAppSelector(selectTags);
     const [selectedTagsToAdd, setSelectedTagsToAdd] = useState<string[]>([]);
     const [isLoading, setIsLoading] = useState(false);
-
-    useEffect(() => {
-        loadTags()
-            .then((tags) => dispatch(setTags(tags)))
-            .catch((error) => toast.error(`Error loading tags: ${error}`));
-    }, [dispatch]);
-
-    const getErrorMessage = async (error: unknown): Promise<string> => {
-        if (error instanceof ResponseError) {
-            try {
-                const errorData = await error.response.json();
-                return errorData?.detail ?? JSON.stringify(errorData);
-            } catch {
-                return error.message || "Unknown error";
-            }
-        }
-
-        if (error instanceof Error) {
-            return error.message;
-        }
-
-        return String(error);
-    };
 
     const startPersisting = async () => {
         if (!searchQuery) return;

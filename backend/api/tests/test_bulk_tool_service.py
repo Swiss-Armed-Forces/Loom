@@ -173,6 +173,54 @@ def test_an_approved_action_dispatches_the_snapshot_it_counted(
     file_repository_mock.count_by_query.assert_not_called()
 
 
+def test_an_unapproved_removal_asks_with_the_count_and_dispatches_nothing(
+    bulk_tool_service: BulkToolService,
+    file_repository_mock: MagicMock,
+    task_scheduling_service_mock: MagicMock,
+    deps: AgentDeps,
+):
+    """Taking a tag off a query's matches has no undo, so it is held for the same
+    approval round trip as every other bulk write."""
+    file_repository_mock.count_by_query.return_value = 42
+
+    with pytest.raises(ApprovalRequired) as excinfo:
+        bulk_tool_service.bulk_remove_tags(
+            _make_ctx(deps), "content:rhine", ["rhine-2024"]
+        )
+
+    metadata = excinfo.value.metadata or {}
+    assert metadata["action"] == BulkMetadataAction.REMOVE_TAGS
+    assert metadata["matched_files"] == 42
+    task_scheduling_service_mock.dispatch_remove_tags_from_files.assert_not_called()
+
+
+def test_an_approved_removal_dispatches_the_snapshot_it_counted(
+    bulk_tool_service: BulkToolService,
+    task_scheduling_service_mock: MagicMock,
+    deps: AgentDeps,
+):
+    _hold(
+        BulkApproval(
+            approval_id=uuid4(),
+            action=BulkMetadataAction.REMOVE_TAGS,
+            query_string="content:rhine",
+            query_id=_PIT,
+            matched_files=7,
+        ),
+        deps,
+    )
+
+    result = bulk_tool_service.bulk_remove_tags(
+        _approved_ctx(deps), "content:rhine", ["rhine-2024"]
+    )
+
+    assert result.matched_files == 7
+    dispatch = task_scheduling_service_mock.dispatch_remove_tags_from_files
+    dispatch.assert_called_once_with(
+        query=_approved_query_parameters(), tags=["rhine-2024"]
+    )
+
+
 def test_bulk_translate_dispatches_the_approved_query(
     bulk_tool_service: BulkToolService,
     task_scheduling_service_mock: MagicMock,

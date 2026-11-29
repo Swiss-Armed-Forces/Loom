@@ -171,6 +171,28 @@ def dispatch_add_tags_to_file(
 
 
 @app.task(autoretry_for=SCAN_RETRY_FOR, retry_backoff=True)
+def dispatch_remove_tags_from_files(
+    query: QueryParameters,
+    tags: list[Tag],
+):
+    logger.info("dispatch remove tags tasks for tags %s and query: '%s'", tags, query)
+    file_repository = get_file_repository()
+    for file in file_repository.get_id_generator_by_query(
+        query=build_scan_query(file_repository, query)
+    ):
+        dispatch_remove_tags_from_file.s(file_id=file.id_, tags=tags).delay().forget()
+
+
+@app.task()
+def dispatch_remove_tags_from_file(
+    file_id: UUID,
+    tags: list[Tag],
+):
+    logger.info("dispatch remove tags tasks for tags %s and id: '%s'", tags, file_id)
+    get_file_scheduling_service().remove_tags(file_id=file_id, tags=tags)
+
+
+@app.task(autoretry_for=SCAN_RETRY_FOR, retry_backoff=True)
 def dispatch_remove_tag(
     tag: Tag,
 ):

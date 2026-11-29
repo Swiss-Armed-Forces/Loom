@@ -14,5 +14,11 @@ def persist_add_tags(persister: IndexingPersister, tags: list[Tag]):
 
 
 @persisting_task(app, IndexingPersister)
+def persist_remove_tags(persister: IndexingPersister, tags: list[Tag]):
+    for tag in tags:
+        persister.remove_tag(tag)
+
+
+@persisting_task(app, IndexingPersister)
 def persist_remove_tag(persister: IndexingPersister, tag: Tag):
     persister.remove_tag(tag)

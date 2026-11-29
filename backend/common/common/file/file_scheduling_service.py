@@ -282,3 +282,10 @@ class FileSchedulingService:
         if not file_to_remove_tag:
             raise FileNotFoundException("No file to remove tag found")
         self._task_scheduling_service.remove_tag_from_file_by_id(file_id, tag)
+
+    def remove_tags(self, file_id: UUID, tags: list[Tag]):
+        # Remove Tags from File
+        file_to_remove_tags = self._file_repository.get_by_id(file_id)
+        if not file_to_remove_tags:
+            raise FileNotFoundException("No file to remove tags found")
+        self._task_scheduling_service.remove_tags_from_file_by_id(file_id, tags)

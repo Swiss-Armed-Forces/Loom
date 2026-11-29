@@ -624,7 +624,19 @@
         "tagDialogSubmit": "Add",
         "tagDialogHint": "You can add existing tags or create a new one",
         "scheduledToast": "Tagging successfully scheduled, this might take a while",
-        "scheduledErrorToast": "Can not tag files. {{- err}}"
+        "scheduledErrorToast": "Can not tag files. {{- err}}",
+        "loadErrorToast": "Can not load tags. {{- err}}"
+    },
+    "removeTags": {
+        "buttonLabel": "Remove tags",
+        "dialogTitle": "Remove tags from matching files",
+        "dialogHint": "Pick the tags to take off the files your current search matches. They stay on every file the search does not match.",
+        "dialogInputPlaceholder": "Tags to remove",
+        "dialogSubmit": "Remove",
+        "dialogWarning_one": "The tags you pick come off {{count}} matching file. This cannot be undone.",
+        "dialogWarning_other": "The tags you pick come off {{count}} matching files. This cannot be undone.",
+        "scheduledToast": "Tag removal successfully scheduled, this might take a while",
+        "scheduledErrorToast": "Can not remove tags. {{- err}}"
     },
     "tagsList": {
         "scheduledRemoveTagToast": "Removal of tag successfully scheduled, this might take a while",
@@ -887,6 +899,7 @@
             "bulk_translate": "Translating matched files",
             "bulk_describe_images": "Describing matched images",
             "bulk_add_tags": "Tagging matched files",
+            "bulk_remove_tags": "Untagging matched files",
             "bulk_update_files": "Updating matched files",
             "list_folder_contents": "Browsing folder",
             "search_by_filename": "Searching by filename",
@@ -897,6 +910,7 @@
             "translate": "Translate",
             "describe_images": "Describe the images in",
             "add_tags": "Tag",
+            "remove_tags": "Remove tags from",
             "update_files": "Update"
         },
         "approvalTitle": "The assistant is waiting for your confirmation",

@@ -41,7 +41,7 @@ from common.settings import settings
 from common.task_object.root_task_information_repository import (
     RootTaskInformationRepository,
 )
-from common.utils.noop_decorator import noop_decorator
+from common.utils.noop_decorator import build_noop_task_decorator
 
 
 class DependencyException(Exception):
@@ -368,7 +368,11 @@ def mock_init():
     global _celery_app
     _celery_app = MagicMock(spec=Celery)
     # make the task decorator work: needed if we want to tests tasks
-    _celery_app.task = noop_decorator
+    _celery_app.task = build_noop_task_decorator(get_celery_app)
+    # A real registry, so a signature for a task nobody registered resolves through
+    # `send_task` -- where its name and arguments are readable -- instead of through a
+    # MagicMock that answers to every name alike.
+    _celery_app.tasks = {}
 
     global _queues_service
     _queues_service = MagicMock(spec=QueuesService)

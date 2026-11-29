@@ -77,6 +77,7 @@ models/QueuesStats.ts
 models/ReasoningActivityEntry.ts
 models/ReinitAllResult.ts
 models/ReinitResult.ts
+models/RemoveTagsByQueryRequest.ts
 models/RenderedFile.ts
 models/SearchAfterCursor.ts
 models/SearchByFilenameRequest.ts
