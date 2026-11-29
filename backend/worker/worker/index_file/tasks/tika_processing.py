@@ -218,7 +218,9 @@ class TikaExtractorFallback(TikaFallback):
             with filepath.open("rb") as fd:
                 lazybytes = get_lazybytes_service().from_file(fd)
             return TikaAttachment(
-                name=str(filepath.relative_to(directory)), data=lazybytes
+                name=str(filepath.relative_to(directory)),
+                size=filepath.stat().st_size,
+                data=lazybytes,
             )
 
         with ThreadPoolExecutor() as executor:

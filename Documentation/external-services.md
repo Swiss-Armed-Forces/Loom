@@ -159,9 +159,10 @@ works.
 | `rag_rerank` | worker | Per-chunk relevance scoring |
 | `translation_language_detection` | worker | Language detection |
 | `ocr_language_detection` | worker | The OCR language guessed from a path |
-| `index_prioritization` | **crawler** | Intake indexing-priority scoring |
+| `index_prioritization` | **crawler**, worker | Indexing-priority scoring, for intake objects and for the files extracted out of them |
 
-`index_prioritization` is the only client built in the crawler. Every entry names a model, and
+`index_prioritization` is the only decision model built outside the worker image — the crawler
+builds one too. Every entry names a model, and
 nulling one is refused while the chart renders — a use case is switched off under `pipeline`
 instead. See [AI configuration](ai.md#system-one-models) for why, and for what happens when one of
 them cannot reach its service.

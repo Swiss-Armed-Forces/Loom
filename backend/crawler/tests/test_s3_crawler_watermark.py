@@ -9,6 +9,7 @@ handled.
 from datetime import datetime, timedelta, timezone
 from unittest.mock import MagicMock
 
+from common.file.file_indexing_priority_service import FileIndexingPriorityService
 from minio import Minio
 from minio.datatypes import Object
 
@@ -29,7 +30,7 @@ def _crawler() -> S3Crawler:
         bucket_alias=None,
         file_storage_service=MagicMock(),
         task_scheduling_service=MagicMock(),
-        index_prioritization_agent=MagicMock(),
+        file_indexing_priority_service=MagicMock(spec=FileIndexingPriorityService),
     )
 
 

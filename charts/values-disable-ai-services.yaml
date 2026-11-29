@@ -30,9 +30,10 @@ ollama:
 # waits that budget out before being indexed with no language at all.
 #
 # The other decision models are left on. index_prioritization runs in the
-# crawler, which asks once per intake object, catches the failure and dispatches
-# at the default priority; rag_rerank runs in the chatbot rather than while
-# indexing.
+# crawler, which asks once per intake object, and in the worker, which asks once
+# per extracted attachment; both catch the failure and dispatch at the default
+# priority, which is what makes leaving the client pointed at a removed Ollama
+# safe; rag_rerank runs in the chatbot rather than while indexing.
 pipeline:
   skip_embedding_while_indexing: true
   skip_auto_tag_file_while_indexing: true
