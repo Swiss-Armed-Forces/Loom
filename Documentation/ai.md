@@ -115,7 +115,7 @@ the agent reads the descriptions and loads the bundles it needs rather than carr
 every prompt.
 
 `enrichment` is assembled across both tool services. `ToolService` owns the per-file tools and
-`BulkToolService` exposes its five `bulk_*` tools as a plain list, because one bundle needs both
+`BulkToolService` exposes its `bulk_*` tools as a plain list, because one bundle needs both
 halves and a `Capability` can only be built where both are in reach.
 
 Tools are split into two tiers:
@@ -817,6 +817,7 @@ rather than by convention.
 | `bulk_translate` | `enrichment` | Queues AI translation for every file a query matches |
 | `bulk_describe_images` | `enrichment` | Queues AI image description for every file a query matches |
 | `bulk_add_tags` | `enrichment` | Adds tags to every file a query matches |
+| `bulk_remove_tags` | `enrichment` | Removes tags from every file a query matches, leaving them on every file the query does not cover |
 | `bulk_update_files` | `enrichment` | Sets `seen`, `flagged` or `hidden` on every file a query matches |
 
 ### Frontend tools

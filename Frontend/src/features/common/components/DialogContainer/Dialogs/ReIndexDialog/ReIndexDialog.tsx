@@ -4,11 +4,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 
-import {
-    ResponseError,
-    scheduleFileIndexing,
-    scheduleSingleFileIndexing,
-} from "@app/api";
+import { scheduleFileIndexing, scheduleSingleFileIndexing } from "@app/api";
 import { useAppDispatch, useAppSelector } from "@app/hooks";
 import {
     DialogProps,
@@ -19,6 +15,7 @@ import {
     selectTotalFiles,
     setIndexingAdditionalRecursionDepth,
 } from "@app/slices/searchSlice";
+import { getErrorMessage } from "@features/common/utils/helpers";
 import { SearchQuery } from "@features/common/utils/model";
 
 import { DialogBase } from "../DialogBase";
@@ -46,23 +43,6 @@ export const ReIndexDialog = ({
         selectIndexingAdditionalRecursionDepth,
     );
     const [isLoading, setIsLoading] = useState(false);
-
-    const getErrorMessage = async (error: unknown): Promise<string> => {
-        if (error instanceof ResponseError) {
-            try {
-                const errorData = await error.response.json();
-                return errorData?.detail ?? JSON.stringify(errorData);
-            } catch {
-                return error.message || "Unknown error";
-            }
-        }
-
-        if (error instanceof Error) {
-            return error.message;
-        }
-
-        return String(error);
-    };
 
     const handleReindex = async () => {
         if (!searchQuery && !fileId) return;

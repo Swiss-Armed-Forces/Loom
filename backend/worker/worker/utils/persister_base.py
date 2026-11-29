@@ -304,9 +304,18 @@ class GlobalPersisterWorker(Generic[RepositoryObjectT]):
                 len_object_mutations = len(object_mutations)
                 while object_mutations:
                     object_mutation = object_mutations.popleft()
-                    applied_mutation = await self._apply_mutation(
-                        now, objects, object_mutation
-                    )
+                    # One failing mutation closure must not cost the flush, the error
+                    # recovery and the stale sweep of every other object in the cycle.
+                    try:
+                        applied_mutation = await self._apply_mutation(
+                            now, objects, object_mutation
+                        )
+                    except Exception:  # pylint: disable=broad-exception-caught
+                        self._logger.exception(
+                            "Error applying mutation for %s, skipping it",
+                            object_mutation.object_id,
+                        )
+                        continue
                     if not applied_mutation:
                         self._mutation_queue.put(object_mutation)
                         deferred_mutations += 1

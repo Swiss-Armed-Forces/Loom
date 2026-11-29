@@ -24,6 +24,11 @@ import {
     HTTPValidationErrorFromJSON,
     HTTPValidationErrorToJSON,
 } from "../models/HTTPValidationError";
+import {
+    type RemoveTagsByQueryRequest,
+    RemoveTagsByQueryRequestFromJSON,
+    RemoveTagsByQueryRequestToJSON,
+} from "../models/RemoveTagsByQueryRequest";
 
 export interface AddTagsV1FilesTagsPostRequest {
     addTagsByQueryRequest: AddTagsByQueryRequest;
@@ -31,6 +36,10 @@ export interface AddTagsV1FilesTagsPostRequest {
 
 export interface DeleteTagV1FilesTagsTagToDeleteDeleteRequest {
     tagToDelete: string;
+}
+
+export interface RemoveTagsV1FilesTagsRemovePostRequest {
+    removeTagsByQueryRequest: RemoveTagsByQueryRequest;
 }
 
 /**
@@ -203,6 +212,74 @@ export class TagsApi extends runtime.BaseAPI {
         initOverrides?: RequestInit | runtime.InitOverrideFunction,
     ): Promise<Array<string>> {
         const response = await this.getTagsV1FilesTagsGetRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for removeTagsV1FilesTagsRemovePost without sending the request
+     */
+    async removeTagsV1FilesTagsRemovePostRequestOpts(
+        requestParameters: RemoveTagsV1FilesTagsRemovePostRequest,
+    ): Promise<runtime.RequestOpts> {
+        if (requestParameters["removeTagsByQueryRequest"] == null) {
+            throw new runtime.RequiredError(
+                "removeTagsByQueryRequest",
+                'Required parameter "removeTagsByQueryRequest" was null or undefined when calling removeTagsV1FilesTagsRemovePost().',
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters["Content-Type"] = "application/json";
+
+        let urlPath = `/v1/files/tags/remove`;
+
+        return {
+            path: urlPath,
+            method: "POST",
+            headers: headerParameters,
+            query: queryParameters,
+            body: RemoveTagsByQueryRequestToJSON(
+                requestParameters["removeTagsByQueryRequest"],
+            ),
+        };
+    }
+
+    /**
+     * Remove the given tags from every file the query matches.  A tag a matched file does not carry is left alone rather than reported.
+     * Remove Tags
+     */
+    async removeTagsV1FilesTagsRemovePostRaw(
+        requestParameters: RemoveTagsV1FilesTagsRemovePostRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<any>> {
+        const requestOptions =
+            await this.removeTagsV1FilesTagsRemovePostRequestOpts(
+                requestParameters,
+            );
+        const response = await this.request(requestOptions, initOverrides);
+
+        if (this.isJsonMime(response.headers.get("content-type"))) {
+            return new runtime.JSONApiResponse<any>(response);
+        } else {
+            return new runtime.TextApiResponse(response) as any;
+        }
+    }
+
+    /**
+     * Remove the given tags from every file the query matches.  A tag a matched file does not carry is left alone rather than reported.
+     * Remove Tags
+     */
+    async removeTagsV1FilesTagsRemovePost(
+        requestParameters: RemoveTagsV1FilesTagsRemovePostRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<any> {
+        const response = await this.removeTagsV1FilesTagsRemovePostRaw(
+            requestParameters,
+            initOverrides,
+        );
         return await response.value();
     }
 }

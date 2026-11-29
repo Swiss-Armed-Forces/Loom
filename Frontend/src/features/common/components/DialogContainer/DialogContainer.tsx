@@ -24,6 +24,7 @@ import {
     TranslationDialog,
     UploadFileDialog,
     ReIndexDialog,
+    RemoveTagsDialog,
 } from "./Dialogs";
 
 // Validates at registration time that a dialog component accepts DialogProps
@@ -44,6 +45,7 @@ const dialogRegistry: Record<DialogType, React.ComponentType<any>> = {
     [DialogType.DeleteTagGlobally]: registerDialog(DeleteTagGloballyDialog),
     [DialogType.ImageDescription]: registerDialog(ImageDescriptionDialog),
     [DialogType.ReIndex]: registerDialog(ReIndexDialog),
+    [DialogType.RemoveTagsDialog]: registerDialog(RemoveTagsDialog),
     [DialogType.ImportArchive]: registerDialog(ImportArchiveDialog),
     [DialogType.Summary]: registerDialog(SummaryDialog),
     [DialogType.Translation]: registerDialog(TranslationDialog),

@@ -413,6 +413,14 @@ class TaskSchedulingService(TaskService):
             task_id=str(root_task_id),
         ).forget()
 
+    def dispatch_remove_tags_from_files(self, query: QueryParameters, tags: list[Tag]):
+        root_task_id = uuid4()
+        self._send_task(
+            "worker.index_file.dispatch_tasks.dispatch_remove_tags_from_files",
+            args=[query, tags],
+            root_id=str(root_task_id),
+        ).forget()
+
     def dispatch_remove_tag(self, tag):
         root_task_id = uuid4()
         self._send_task(
@@ -427,6 +435,21 @@ class TaskSchedulingService(TaskService):
             "worker.index_file.dispatch_tasks.dispatch_remove_tag_from_file",
             args=[file_id, tag],
             root_id=str(root_task_id),
+        ).forget()
+
+    def remove_tags_from_file_by_id(self, file_id: UUID, tags: list[Tag]):
+        root_task_id = uuid4()
+        self._root_task_information_repository.save(
+            RootTaskInformation(
+                root_task_id=root_task_id,
+                object_id=file_id,
+            )
+        )
+        self._send_task(
+            "worker.index_file.remove_tags_from_file_task.remove_tags_from_file_task",
+            args=[file_id, tags],
+            root_id=str(root_task_id),
+            task_id=str(root_task_id),
         ).forget()
 
     def remove_tag_from_file_by_id(self, file_id: UUID, tag: Tag):
