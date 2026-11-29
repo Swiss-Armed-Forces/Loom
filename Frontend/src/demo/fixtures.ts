@@ -557,6 +557,9 @@ export const createDemoDocuments = (): DemoDocument[] => {
             language: "en",
             authors: [],
             secrets: [],
+            // The one fixture the demo's YARA rules fire on, so that the yara_tags
+            // stat and the search tip that advertises it both have something to show.
+            yaraTags: ["Embedded_PE"],
             source: "api-upload",
             archiveIds: [],
             data: "The test installer binary is intentionally omitted from the public demo.\n",

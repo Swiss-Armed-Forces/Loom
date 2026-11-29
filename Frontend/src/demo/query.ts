@@ -326,6 +326,11 @@ const valuesByField = (document: DemoDocument): Record<string, string[]> => {
         content_truncated: [String(document.contentTruncated ?? false)],
         attachments_skipped: [String(document.attachmentsSkipped ?? false)],
         is_spam: [String(document.isSpam ?? false)],
+        // tasselo
+        yara_tags: document.yaraTags ?? [],
+        // Every demo document is scanned: the demo deployment configures rules, and
+        // "not scanned" is the state of a deployment that does not.
+        yara_scanned: ["true"],
         content: [document.content],
         summary: document.summary ? [document.summary] : [],
         image_description: document.imageDescription
@@ -411,6 +416,7 @@ const NON_TEXT_FIELDS = new Set([
     "content_truncated",
     "attachments_skipped",
     "is_spam",
+    "yara_scanned",
     "size",
     "uploaded",
     "uploaded_datetime",
@@ -431,6 +437,7 @@ const KEYWORD_FIELDS = new Set([
     "source",
     "tags",
     "archives",
+    "yara_tags",
     "detected_language",
     "magic_file_type",
     "tika_file_type",

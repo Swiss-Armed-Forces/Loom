@@ -23,6 +23,7 @@ export interface DemoDocument {
     language: string;
     authors: string[];
     secrets: string[];
+    yaraTags?: string[];
     source: string;
     featured?: boolean;
     isSpam?: boolean;

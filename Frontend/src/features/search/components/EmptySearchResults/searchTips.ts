@@ -44,6 +44,8 @@ export const SEARCH_TIPS: SearchTip[] = [
         translationKey: "modificationTime",
     },
     { query: "secrets:*", translationKey: "secrets" },
+    { query: "yara_tags:*", translationKey: "yaraTags" },
+    { query: "yara_scanned:true", translationKey: "yaraScanned" },
     { query: "source:crawlerX", translationKey: "source" },
     { query: "state:failed", translationKey: "stateFailed" },
     { query: "summary:*", translationKey: "summary" },

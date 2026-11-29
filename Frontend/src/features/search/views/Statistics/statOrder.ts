@@ -22,6 +22,8 @@ export const TERMS_STAT_ORDER = [
     "parent_path",
     "source",
     "tags",
+    "yara_tags",
+    "yara_scanned",
     "flagged",
     "seen",
     "is_spam",

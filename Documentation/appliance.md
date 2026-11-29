@@ -212,7 +212,7 @@ Without `--flash` it only produces the image, under `.appliance-build/`. The opt
 | `--no-gpu` | Build CPU-only for a platform that offloads to a GPU — `spark` or `evo-x2`. There is no `--gpu`: the GPU is a property of the box. On the Spark this drops the offload but keeps the NVIDIA driver, which also runs that box's console. See [GPU support](#gpu-support) for when you need this. |
 | `--values FILE` | Deploy the box with these Helm values on top of the chart's. Repeatable, merged in order, last wins. The lowest override layer: every values file an `up.sh` flag turns on still wins over it. See [Custom Helm values](#custom-helm-values). |
 | `--set PATH=VALUE` | The same, one value at a time: `--set pipeline.tika_ocr_languages='["deu","fra"]'`. Applied after `--values`. The value is JSON where it parses as JSON, a string where it does not. |
-| `--values-allow-new-keys` | Accept a path the tag's `charts/values.yaml` does not carry. For the chart's free-form maps (labels, annotations, `nodeSelector`); otherwise an unknown path is how a typo gets caught. |
+| `--values-allow-new-keys` | Accept a path the tag's `charts/values.yaml` does not carry. For the maps the chart leaves free-form, whose keys the operator chooses — labels, annotations, `nodeSelector`, `pipeline.yara_rules`; otherwise an unknown path is how a typo gets caught. |
 | `--skip-values-check` | Skip the `helm template` dry-run over the merged values. |
 | `--keymap NAME` | Console keymap for the box, the installer and stage 1, as `loadkeys` names it (`de_CH-latin1`, `fr`, `uk`). Defaults to the kernel's US QWERTY. Set this whenever the box has a non-US keyboard — see [Keyboard layout](#keyboard-layout). |
 | `--interface NAME` | Pin the appliance NIC by the name the box reports (`enp2s0`), instead of letting the platform match it. Renamed to `loom0` either way. Rarely needed — an unmatched box claims a wired port on its own; see [The appliance network interface](#the-appliance-network-interface). |
@@ -1101,8 +1101,9 @@ The image build checks the values before it starts, because a stick cannot be fi
 
 - **Every path must exist in that tag's `charts/values.yaml`.** The chart has no values schema, so
   Helm takes an unknown key without a word and the box quietly does nothing it was asked for. A typo
-  fails the build naming the path. For the chart's free-form maps — labels, annotations,
-  `nodeSelector` — pass `--values-allow-new-keys`.
+  fails the build naming the path. For the maps the chart leaves free-form, whose keys the operator
+  chooses — labels, annotations, `nodeSelector`, `pipeline.yara_rules` — pass
+  `--values-allow-new-keys`.
 - **The chart has to render with them.** A `helm template` dry-run runs offline, catching a value of
   the wrong shape. `--skip-values-check` turns it off.
 - **`kubernetes.api`, `hostnames` and `image.registry` are refused outright**, with no way round it.

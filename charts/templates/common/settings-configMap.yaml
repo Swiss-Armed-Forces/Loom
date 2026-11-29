@@ -76,6 +76,20 @@ data:
     {{- if ne .Values.pipeline.skip_language_detection_while_indexing nil }}
     skip_language_detection_while_indexing: {{ .Values.pipeline.skip_language_detection_while_indexing | quote }}
     {{- end }}
+    {{- if ne .Values.pipeline.skip_yara_scan_while_indexing nil }}
+    skip_yara_scan_while_indexing: {{ .Values.pipeline.skip_yara_scan_while_indexing | quote }}
+    {{- end }}
+    {{- if ne .Values.pipeline.yara_scan_timeout_seconds nil }}
+    yara_scan_timeout_seconds: {{ .Values.pipeline.yara_scan_timeout_seconds | quote }}
+    {{- end }}
+    {{- if ne .Values.pipeline.yara_scan_max_file_size_bytes nil }}
+    yara_scan_max_file_size_bytes: {{ .Values.pipeline.yara_scan_max_file_size_bytes | quote }}
+    {{- end }}
+    {{- if ne .Values.pipeline.yara_rules_directory nil }}
+    yara_rules_directory: {{ .Values.pipeline.yara_rules_directory | quote }}
+    {{- else }}
+    yara_rules_directory: {{ include "app.yaraRulesDir" . | quote }}
+    {{- end }}
     {{- if ne .Values.pipeline.persist_success_tasks nil }}
     persist_success_tasks: {{ .Values.pipeline.persist_success_tasks | quote }}
     {{- end }}

@@ -364,6 +364,24 @@ pipeline:
   skip_auto_tag_file_while_indexing: null
   skip_ocr_language_detection_while_indexing: null
   skip_language_detection_while_indexing: null
+  skip_yara_scan_while_indexing: null
+  yara_scan_timeout_seconds: null
+  yara_scan_max_file_size_bytes: null
+  # Operator-supplied YARA rules, one entry per rule file: the key is the file name
+  # (a plain name ending in `.yar` or `.yara`; the chart rejects any other key) and
+  # the value is the rule source. With none configured the scan does not run and
+  # every file reports "not scanned". See Documentation/installation.md.
+  #
+  #   yara_rules:
+  #     indicators.yar: |
+  #       rule Embedded_PE { strings: $mz = "MZ" condition: $mz }
+  #
+  yara_rules: {}
+  # Where the worker reads its rule files. Unset, the chart owns the directory and
+  # mounts `yara_rules` into it. Set, the chart mounts nothing and the worker reads
+  # whatever is at that path in its image - which is how a rule set too large for a
+  # ConfigMap is deployed. See Documentation/installation.md.
+  yara_rules_directory: null
   persist_success_tasks: null
   persist_retry_tasks: null
   min_language_detection_system_one_confidence: null

@@ -13,6 +13,18 @@ Create the fullname of the chart.
 {{- end -}}
 
 {{/*
+Where a worker reads the operator-supplied YARA rules when the chart owns the
+directory, which is the case unless `pipeline.yara_rules_directory` names one. The
+rules ConfigMap is mounted here and the settings ConfigMap names the same path as
+`yara_rules_directory`, so in a chart-rendered deployment the mount and the setting
+that reads it cannot drift apart. Out of cluster the path comes from
+`backend/worker/worker/settings.py`, which carries the same literal as its default.
+*/}}
+{{- define "app.yaraRulesDir" -}}
+  {{- print "/etc/loom/yara-rules" -}}
+{{- end -}}
+
+{{/*
 Create chart name and version as used by the chart label.
 */}}
 {{- define "app.chart" -}}

@@ -556,6 +556,7 @@ The complete source code for Traefik is publicly available at https://github.com
 | webcolors                                | 25.10.0         | BSD License                                                                      |
 | websockets                               | 13.1            | BSD License                                                                      |
 | wrapt                                    | 1.17.3          | BSD License                                                                      |
+| yara-x                                   | 1.25.0          | BSD License                                                                      |
 | pycryptodome                             | 3.23.0          | BSD License; Public Domain                                                       |
 | Pygments                                 | 2.21.0          | BSD-2-Clause                                                                     |
 | boolean.py                               | 5.0             | BSD-2-Clause                                                                     |
@@ -3039,6 +3040,7 @@ The complete source code for Traefik is publicly available at https://github.com
 | xtrans-dev | 1.4.0-1 | HPND, HPND-sell-variant, MIT | dpkg-db-cataloger |
 | xxhash | 4.0.1 | BSD-2-Clause | python-installed-package-cataloger |
 | xz-utils | 5.4.1-1+deb12u2 | GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, LGPL-2.0-only, LGPL-2.1-only, LGPL-2.1-or-later | dpkg-db-cataloger |
+| yara-x | 1.25.0 |  | python-installed-package-cataloger |
 | zlib1g | 1:1.2.13.dfsg-1 | Zlib | dpkg-db-cataloger |
 | zlib1g-dev | 1:1.2.13.dfsg-1 | Zlib | dpkg-db-cataloger |
 | zstandard | 0.25.0 | BSD-3-Clause | python-installed-package-cataloger |

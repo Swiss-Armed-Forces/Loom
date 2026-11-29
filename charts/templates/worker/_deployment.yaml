@@ -29,10 +29,19 @@ spec:
       labels:
         app: {{ include "app.name" . }}-{{ $component }}
         {{- include "app.labels.custom" (dict "context" . "component" $component) | nindent 8 }}
-      {{- with include "app.annotations.custom" (dict "context" . "component" $component) }}
       annotations:
+        {{/*
+        The rules are compiled once per worker process, so re-projecting the
+        ConfigMap into a running pod changes nothing. Rolling the Deployment on
+        the rule set is what makes an edited `pipeline.yara_rules` take effect.
+        This template renders the reaper as well as the worker, and the reaper
+        replays dead-lettered tasks - the scan task among them - so it has to
+        carry the same rules and be rolled on the same edit.
+        */}}
+        checksum/yara-rules: {{ toYaml (.Values.pipeline.yara_rules | default dict) | sha256sum }}
+        {{- with include "app.annotations.custom" (dict "context" . "component" $component) }}
         {{- . | nindent 8 }}
-      {{- end }}
+        {{- end }}
     spec:
       {{- with $values.priorityClass }}
       priorityClassName: {{ include "app.fullname" $ }}-{{ . }}
@@ -119,10 +128,20 @@ spec:
             - name: imagemagick-policy
               mountPath: /etc/ImageMagick-6/policy.xml
               subPath: policy.xml
+            {{- if eq .Values.pipeline.yara_rules_directory nil }}
+            - name: yara-rules
+              mountPath: {{ include "app.yaraRulesDir" . }}
+              readOnly: true
+            {{- end }}
             {{- with include "app.trustedCerts.volumeMount" . }}{{ . | nindent 12 }}{{- end }}
       volumes:
         - name: imagemagick-policy
           configMap:
             name: {{ include "app.fullname" . }}-imagemagick-policy
+        {{- if eq .Values.pipeline.yara_rules_directory nil }}
+        - name: yara-rules
+          configMap:
+            name: {{ include "app.fullname" . }}-yara-rules
+        {{- end }}
         {{- with include "app.trustedCerts.volumes" . }}{{ . | nindent 8 }}{{- end }}
 {{- end -}}

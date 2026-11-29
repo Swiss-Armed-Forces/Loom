@@ -35,4 +35,4 @@ registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/rspamd lic-ae9ef59
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/seaweedfs lic-84f1b2ae9f66083226c9649a43ccc37171288fdb34626ab205c6a17e5609112b
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/tika lic-31c08c045eff4111b86c0b2aef4f8769a8ff257206d30eed6f138c8cbbf2d7b5
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/traefik lic-29242ee07bc7b96c339b3209ba4e5def40d53805c3417897bfadc5dd8033a17d
-registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/worker lic-8ef02f03210b947bb7992ac3cbef04c83aed8e37a492381d4bf54a9a802784f1
+registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/worker lic-33a8f5abc2963e3717f9a5dc108d31a6172c55f4dd67312450e5faf4f88b55d7

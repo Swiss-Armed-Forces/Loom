@@ -220,3 +220,35 @@ redis: &redis
     enabled: true
 
 redis-cache: *redis
+
+pipeline:
+  # A fixture rule set, so the YARA stat is exercised by the integration tests and
+  # visible while developing. Loom_Fixture_Marker keys on a string that occurs in
+  # integrationtest/assets/yara_test_files and in the rule below it, so indexing the
+  # Loom checkout itself tags this file; Loom_Fixture_MZ_Header matches any PE file,
+  # which is what makes it a useful smoke test against a developer's own corpus.
+  #
+  # Each key becomes a file of that name in the rule directory the worker mounts, so
+  # this is where the deployed rule source lives. integrationtest/tests/yara_scan_test.py
+  # queries the identifiers below by name and fails when they are renamed here.
+  #
+  # Helm deep-merges maps, so these rules are merged alongside rather than replaced
+  # by a `pipeline.yara_rules` of your own in values-overwrites.yaml. Drop them with
+  # `loom_fixture_marker.yar: null`.
+  yara_rules:
+    loom_fixture_marker.yar: |
+      rule Loom_Fixture_Marker
+      {
+          strings:
+              $marker = "LOOM_YARA_FIXTURE"
+          condition:
+              $marker
+      }
+    loom_fixture_mz_header.yar: |
+      rule Loom_Fixture_MZ_Header
+      {
+          strings:
+              $mz = { 4D 5A }
+          condition:
+              $mz at 0
+      }

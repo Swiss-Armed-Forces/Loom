@@ -533,6 +533,123 @@ does not retranslate what is already indexed.
 
 `worker.concurrency` pins the worker to a fixed concurrency. (See also [#211](https://gitlab.com/swiss-armed-forces/cyber-command/cea/loom/-/issues/211).)
 
+### YARA rules
+
+Loom scans each indexed file's **original uploaded bytes** with whatever YARA rules the operator
+supplies, and writes the name of every rule that matched to the file's `yara_tags` field, with
+`yara_scanned` recording that the file was scanned at all. Both are stats in the Statistics view
+and queryable in the search bar (`yara_tags: "Embedded_PE" AND extension: ".docx"`).
+
+The scan deliberately reads the original bytes rather than Tika's extracted text, which is what the
+other classifiers see. Byte patterns, magic headers and PE-section rules only exist in the original
+bytes, and for a binary the fallback extractor has already thrown away everything but printable
+runs.
+
+**Rules are supplied through `pipeline.yara_rules`**, a map of file name to rule source. The chart
+refuses any key that is not a plain file name ending in `.yar` or `.yara`:
+
+```yaml
+# charts/values-overwrites.yaml
+pipeline:
+  yara_rules:
+    indicators.yar: |
+      rule Embedded_PE
+      {
+          strings:
+              $mz = { 4D 5A }
+          condition:
+              $mz
+      }
+```
+
+The chart renders those entries into a ConfigMap mounted read-only at `/etc/loom/yara-rules` in
+each worker, which is also what `yara_rules_directory` in the settings ConfigMap names. **A
+ConfigMap caps at roughly 1 MiB across all of its keys**, so a large published rule set does not
+fit; cut it down to the rules the corpus actually needs, or bake it into the worker image
+alongside `backend/worker/docker/email.magic` and point `pipeline.yara_rules_directory` at where
+it put them. The chart stops the render rather than letting the API server refuse the apply.
+
+**`pipeline.yara_rules_directory` is what hands the directory over.** Unset, the chart owns
+`/etc/loom/yara-rules`, mounts the rules ConfigMap there and names it as `yara_rules_directory`.
+Set, the chart mounts nothing at all and the worker reads the path given — which is the only way a
+rule set baked into the image is read, because a ConfigMap volume replaces the directory it is
+mounted at and would otherwise shadow it. The two are mutually exclusive: rules supplied through
+`pipeline.yara_rules` alongside a directory of your own would be rendered and never read, and the
+chart refuses that combination.
+
+Each key has to be a plain file name ending in `.yar` or `.yara`, and its value has to be the rule
+source as a string. The chart refuses to render anything else, because the worker would mount the
+file and skip it, leaving a deployment that looks exactly like one with no rules configured. A rule
+set baked into the image is read by the same rule, except that there the suffix may be in any case.
+It has to be UTF-8 — a byte-order mark is accepted and dropped, while a rule file in another
+encoding is named in the worker log and left out rather than decoded into patterns over replacement
+characters that would never fire.
+
+**Editing the rules rolls the worker and reaper Deployments.** The rule set is compiled once per
+worker process, so a re-projected ConfigMap alone would never reach a running worker; the pod
+template carries a `checksum/yara-rules` annotation over `pipeline.yara_rules` so that `helm
+upgrade` restarts the pods whenever the rules change.
+
+On a Loom appliance the same map is set with `build-appliance-image --values FILE`. It needs
+`--values-allow-new-keys` as well, because `pipeline.yara_rules` is an empty map in
+`charts/values.yaml` and every rule file name is therefore a key the tag's values do not carry.
+
+**With no rules configured the feature is inert**: nothing is compiled, no file is scanned, and
+every file reports _not scanned_. That is a different state from _scanned, and nothing matched_,
+and only the second means the corpus has been checked against the rules.
+
+**`yara_scanned` is what tells the two apart**, because `yara_tags` cannot: Elasticsearch stores
+an empty array as no value at all, so a file that was scanned and matched nothing carries the same
+absent `yara_tags` as a file nothing ever looked at. `yara_scanned` is set alongside the tags and
+is a stat and a query term of its own, so `yara_scanned: true AND NOT yara_tags:*` asks for the
+files that were checked and came back clean.
+
+The `pipeline` values in `charts/values.yaml` that govern the scan:
+
+- `pipeline.skip_yara_scan_while_indexing` — switch scanning off without removing the rules.
+  Defaults to off, so rules take effect as soon as they are set.
+- `pipeline.yara_scan_timeout_seconds` — how long one file's scan may run, 60 seconds by default.
+  A scan that runs past it is abandoned and the file is reported as not scanned, so a pathological
+  rule cannot occupy a worker indefinitely. It bounds the scan alone, not the fetch and temp-file
+  write that precede it.
+- `pipeline.yara_scan_max_file_size_bytes` — the size above which a file is reported as not
+  scanned, 1 GiB by default. This is what bounds the fetch: the decision is taken while the
+  indexing chain is being built, so an outsized file is never transferred to a worker for a scan
+  at all, and the worker asserts it again before it fetches so that a replayed task cannot go
+  around a lowered bound.
+- `pipeline.yara_rules_directory` — where the worker reads its rule files, for a rule set baked
+  into the image rather than supplied through `pipeline.yara_rules`.
+
+All of those reach the pods through the settings ConfigMap, which is consumed with `envFrom`: a
+changed value does **not** restart anything, so it takes effect on the next roll of the worker and
+reaper Deployments. Only `pipeline.yara_rules` rolls them by itself, through the
+`checksum/yara-rules` annotation. This is how every `pipeline` setting behaves, not only these.
+
+A further bound is not a value but a constant, `MAX_MATCHES_PER_PATTERN` in
+`backend/worker/worker/index_file/tasks/yara_scan.py`: a pattern stops recording matches after
+1,000 of them. Only rule names are ever read, while the scanner holds an offset and a length per
+match, so a repetitive file near the size cap against a short pattern would otherwise spend the
+worker's memory to produce a list of strings. It is not free for rules that count — a condition
+such as `#a > N` is decided on what was recorded, so one with an `N` at or above the cap never
+fires.
+
+Rules are compiled with [yara-x](https://virustotal.github.io/yara-x/), VirusTotal's Rust
+implementation, whose dialect drops some constructs the original YARA accepts. A rule file that
+does not compile is named in the worker log and left out; the rest of the set still loads, and
+anything the compiler warns about — a pathologically slow pattern above all — is named in the log
+too.
+
+**`include` statements are refused.** An include resolves against the worker's working directory,
+so honouring one would make what matches a property of the worker's filesystem rather than of the
+rules. The compiler therefore runs with includes disabled, and each `include` is named in the
+worker log the way any other source error is. It costs nothing in practice, because every rule file
+in the directory is compiled on its own whether or not another one includes it — a multi-file rule
+set whose `index.yar` is nothing but includes still loads in full. The file holding the include
+keeps contributing its own rules.
+
+Scanning covers archive members and email attachments with no special handling, because each is
+indexed as a `File` of its own and is therefore scanned on its own bytes.
+
 ### Crawling external S3 sources
 
 Moved to [External services](external-services.md#s3-buckets-outside-the-cluster), alongside the

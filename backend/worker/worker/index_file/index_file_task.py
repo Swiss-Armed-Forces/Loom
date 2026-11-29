@@ -12,6 +12,7 @@ from worker.index_file.tasks import (
     persist_processing_done,
     render,
     tika_processing,
+    yara_scan,
 )
 
 logger = logging.getLogger(__name__)
@@ -38,6 +39,9 @@ def index_file_task(
             tika_processing.signature(
                 file_content, file, max_recursion_depth, priority
             ),
+            # In the group rather than downstream of tika: the scan reads the
+            # original bytes, not extracted text.
+            yara_scan.signature(file_content, file),
         ),
         persist_processing_done.signature(file.id_),
     ).apply_async(priority=priority).forget()

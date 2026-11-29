@@ -329,6 +329,8 @@ ES_REPOSITORY_TEST_INSTANCES: dict[type[BaseEsRepository], list[_TestInstances]]
                         secret=TestValueDefaults.test_str,
                     ),
                 ],
+                yara_tags=TestValueDefaults.test_str_list,
+                yara_scanned=True,
                 embeddings=[
                     Embedding(
                         vector=TestValueDefaults.test_vector,
@@ -521,6 +523,8 @@ ES_REPOSITORY_TEST_INSTANCES: dict[type[BaseEsRepository], list[_TestInstances]]
                         secret=TestValueDefaults.test_str,
                     ),
                 ],
+                yara_tags=TestValueDefaults.test_str_list,
+                yara_scanned=True,
                 embeddings=[
                     _EsEmbedding(
                         vector=TestValueDefaults.test_vector,
@@ -2368,3 +2372,16 @@ def test_an_embedding_without_a_vector_does_not_validate():
     """
     with pytest.raises(ValidationError):
         Embedding(text="a chunk")  # type: ignore[call-arg]
+
+
+def test_a_scanned_and_clean_file_is_distinguishable_from_an_unscanned_one():
+    """`yara_scanned` is the half of the verdict that survives the round trip.
+
+    Elasticsearch stores an empty array as no value, so `yara_tags: []` - scanned, and
+    nothing matched - is written byte-identically to a file nothing ever scanned.
+    """
+    scanned = _EsFile(id="a", yara_tags=[], yara_scanned=True).to_dict()
+    never_scanned = _EsFile(id="b").to_dict()
+
+    assert scanned["yara_scanned"] is True
+    assert "yara_scanned" not in never_scanned

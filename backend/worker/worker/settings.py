@@ -1,12 +1,13 @@
 import json
 import logging
 from enum import StrEnum
+from pathlib import Path
 from typing import Annotated, Any, Literal
 
 from common.settings import DOMAIN
 from common.settings import Settings as CommonSettings
 from gotenberg_client.options import Measurement, MeasurementUnitType, PageSize
-from pydantic import AnyHttpUrl, field_validator
+from pydantic import AnyHttpUrl, Field, field_validator
 from pydantic_ai import UseEnumMemberDocstrings
 from pydantic_settings import NoDecode
 
@@ -238,6 +239,7 @@ class Settings(CommonSettings):
     skip_image_description_while_indexing: bool = True
     skip_embedding_while_indexing: bool = False
     skip_auto_tag_file_while_indexing: bool = False
+    skip_yara_scan_while_indexing: bool = False
     # Heads the tika chain, retries on a transient failure and degrades only once the
     # budget is spent, so a deployment with no inference service behind it pays
     # TIKA_MAX_RETRIES backed-off calls per image and PDF for a hint it cannot get.
@@ -282,6 +284,20 @@ class Settings(CommonSettings):
     tika_timeout_seconds: int = 5 * 60
     imagemagick_timeout_seconds: int = 10 * 60
     gotenberg_timeout_seconds: int = 1 * 60
+
+    # Where the worker looks for operator-supplied YARA rules. The chart mounts the
+    # rules ConfigMap here; a directory that does not exist, or holds no `.yar` or
+    # `.yara` file, leaves every file reported as not scanned.
+    yara_rules_directory: Path = Path("/etc/loom/yara-rules")
+    # Bounds one scan, so a pathological rule against a large file cannot occupy a
+    # worker indefinitely. A scan that runs out of time reports "not scanned".
+    # Neither bound of the range is a usable setting: yara-x abandons every scan at
+    # once at 0, and refuses to take a negative timeout at all.
+    yara_scan_timeout_seconds: Annotated[int, Field(gt=0)] = 60
+    # Bounds what is fetched and copied to the worker's disk for a scan, which the
+    # timeout does not - that covers the scan alone. A file above this reports "not
+    # scanned" and is never transferred.
+    yara_scan_max_file_size_bytes: Annotated[int, Field(gt=0)] = 1024**3
 
     thumbnail_width: int = 300
     thumbnail_height: int = 200

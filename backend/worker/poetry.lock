@@ -4861,6 +4861,28 @@ files = [
 ]
 
 [[package]]
+name = "yara-x"
+version = "1.25.0"
+description = "Python bindings for YARA-X"
+optional = false
+python-versions = ">=3.9"
+groups = ["main"]
+files = [
+    {file = "yara_x-1.25.0-cp39-abi3-macosx_14_0_arm64.whl", hash = "sha256:84f1b547f1a97703ac766af3679ced51fca13cd7dfaf376f171de9f589cfb7be"},
+    {file = "yara_x-1.25.0-cp39-abi3-macosx_14_0_x86_64.whl", hash = "sha256:ea767c96818eb9357f046b48c3b7fb276ca8bbb7c033cbd3f0f15cdd27b433df"},
+    {file = "yara_x-1.25.0-cp39-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:52eb13f9368a22e0611afe2b6ed99a5366f7cba30be062c63db704f55273ba92"},
+    {file = "yara_x-1.25.0-cp39-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:89f2f7c4f2bf58808226d268a84272a24e29e53e87390512826b40a1fd5398a6"},
+    {file = "yara_x-1.25.0-cp39-abi3-win_amd64.whl", hash = "sha256:22c581e935b1114ad0c55f6dc2f5e4e57ea3afa549f54c47151509fee17dfb1c"},
+    {file = "yara_x-1.25.0-cp39-abi3-win_arm64.whl", hash = "sha256:6a111a202e669ec274ebcf59b13ed6e005cefb2c695dd40e304a78a8dd87d606"},
+    {file = "yara_x-1.25.0-pp311-pypy311_pp80-macosx_14_0_arm64.whl", hash = "sha256:ec41aa9861800d73aa02b45d97909ad40c73cdc35f280ed47e0b59c33fc16a56"},
+    {file = "yara_x-1.25.0-pp311-pypy311_pp80-macosx_14_0_x86_64.whl", hash = "sha256:fd3c7e8582910313f2a652422805cc76e0bb6af1d7aa22d4c27ed175c63fce17"},
+    {file = "yara_x-1.25.0-pp311-pypy311_pp80-manylinux_2_28_aarch64.whl", hash = "sha256:c4368dc19e9efcf91050c5e9c56f20309bcc2c34cbaff531f7381d0e680018eb"},
+    {file = "yara_x-1.25.0-pp311-pypy311_pp80-manylinux_2_28_x86_64.whl", hash = "sha256:6115a02649c251f445802a0ea3ea6056fc63cad62fc9e829e3a0bdaf01c950a5"},
+    {file = "yara_x-1.25.0-pp311-pypy311_pp80-win_amd64.whl", hash = "sha256:c59dacd706439b3b252c71210bc892f0c534bce285ae5b4a25df32c1ce3cee35"},
+    {file = "yara_x-1.25.0.tar.gz", hash = "sha256:bfcabc91ed2a49edfb96299fd4474426d062067a0886f0d53e59c4a256886b77"},
+]
+
+[[package]]
 name = "zstandard"
 version = "0.25.0"
 description = "Zstandard bindings for Python"
@@ -4975,4 +4997,4 @@ cffi = ["cffi (>=1.17,<2.0) ; platform_python_implementation != \"PyPy\" and pyt
 [metadata]
 lock-version = "2.1"
 python-versions = "~3.14"
-content-hash = "28c0d205b9c9576d455443a2b2b586299f2a0dbe18710e9310df414caee58164"
+content-hash = "468a2cbe3e424b047ed045483d5bc331d77b500f429a92728a58a5bdcc87bff1"
