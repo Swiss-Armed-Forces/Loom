@@ -188,8 +188,8 @@
 
         False makes the appliance pass `--no-resources`, not merely
         `--skip-check_host_resources`. The host check is the first obstacle but
-        not the real one: even with the AI services disabled the chart asks for
-        about 19.4 GiB of memory *requests*, so a box with ~12 GiB allocatable
+        not the real one: even with the AI services disabled the chart's memory
+        *requests* add up to well over what such a box has allocatable, so it
         would get past up.sh and then leave most of its pods Pending forever.
         `--no-resources` strips requests and limits, and skips the host check on
         the way past, so one flag covers both.

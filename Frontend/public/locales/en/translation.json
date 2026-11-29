@@ -95,7 +95,7 @@
             },
             "detailRendered": {
                 "title": "Rendered view and controls",
-                "description": "Choose a rendering mode (Office PDF, Browser PDF, Image, or Email) to control how the document is displayed; if one mode looks wrong, try another. For PDF modes, toggle a page outline or thumbnail strip to navigate long documents. You can also zoom, rotate, or go full-screen."
+                "description": "Choose a rendering mode (Office PDF, Browser PDF, or Image) to control how the document is displayed; if one mode looks wrong, try another. For PDF modes, toggle a page outline or thumbnail strip to navigate long documents. You can also zoom, rotate, or go full-screen."
             },
             "detailTranslations": {
                 "title": "Machine translation",
