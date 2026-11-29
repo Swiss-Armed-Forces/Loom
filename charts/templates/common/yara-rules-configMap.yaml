@@ -1,0 +1,29 @@
+{{/*
+The operator's YARA rules, one data key per rule file. Rendered even when empty:
+wherever the chart owns the rules directory the worker Deployment mounts this, and
+an empty mount is exactly the "no rules configured" state the pipeline reports as
+"not scanned". Under `pipeline.yara_rules_directory` nothing mounts it and the map
+renders empty, which the assertions guarantee.
+
+A ConfigMap caps at roughly 1 MiB across all its keys, which a large rule set
+exceeds - see the YARA rules section in Documentation/installation.md.
+
+`data` is serialised with `toYaml` rather than written as literal block scalars: a
+block scalar takes its indentation from its first non-empty line, so a rule source
+pasted with a leading space would terminate the block early and fail the render with
+an error naming this template rather than the operator's values. `toYaml` of an empty
+map also renders `{}` rather than a null `data` - ArgoCD turns a null into an empty
+string and the application never leaves OutOfSync, which is the same reason
+settings-configMap.yaml guards every key with `ne ... nil`.
+*/}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "app.fullname" . }}-yara-rules
+  labels:
+    {{- include "app.labels.custom" (dict "context" . "component" "common") | nindent 4 }}
+  {{- with include "app.annotations.custom" (dict "context" . "component" "common") }}
+  annotations:
+    {{- . | nindent 4 }}
+  {{- end }}
+data: {{- toYaml (.Values.pipeline.yara_rules | default dict) | nindent 2 }}

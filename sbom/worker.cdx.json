@@ -84516,7 +84516,7 @@
       "version": "4.0.17-0+deb12u3"
     },
     {
-      "bom-ref": "pkg:pypi/worker@0.1.0?package-id=c37b6aa9bebb1682",
+      "bom-ref": "pkg:pypi/worker@0.1.0?package-id=fd836febb8326ea2",
       "cpe": "cpe:2.3:a:python-worker:python-worker:0.1.0:*:*:*:*:*:*:*",
       "externalReferences": [
         {
@@ -85639,6 +85639,164 @@
       "purl": "pkg:deb/debian/xz-utils@5.4.1-1%2Bdeb12u2?arch=amd64&distro=debian-12.15",
       "type": "library",
       "version": "5.4.1-1+deb12u2"
+    },
+    {
+      "bom-ref": "pkg:pypi/yara-x@1.25.0?package-id=4331ae861a30ab07",
+      "cpe": "cpe:2.3:a:python-yara-x:python-yara-x:1.25.0:*:*:*:*:*:*:*",
+      "name": "yara-x",
+      "properties": [
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python-yara-x:python_yara_x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python-yara-x:yara-x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python-yara-x:yara_x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python-yara:python-yara-x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python-yara:python_yara_x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python-yara:yara-x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python-yara:yara_x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python:python-yara-x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python:python_yara_x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python:yara-x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python:yara_x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python_yara:python-yara-x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python_yara:python_yara_x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python_yara:yara-x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python_yara:yara_x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python_yara_x:python-yara-x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python_yara_x:python_yara_x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python_yara_x:yara-x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python_yara_x:yara_x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:yara-x:python-yara-x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:yara-x:python_yara_x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:yara-x:yara-x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:yara-x:yara_x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:yara:python-yara-x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:yara:python_yara_x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:yara:yara-x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:yara:yara_x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:yara_x:python-yara-x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:yara_x:python_yara_x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:yara_x:yara-x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:yara_x:yara_x:1.25.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/code/.venv/lib/python3.14/site-packages/yara_x-1.25.0.dist-info/METADATA"
+        },
+        {
+          "name": "syft:location:1:path",
+          "value": "/code/.venv/lib/python3.14/site-packages/yara_x-1.25.0.dist-info/RECORD"
+        },
+        {
+          "name": "syft:package:foundBy",
+          "value": "python-installed-package-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "python"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "python-package"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ],
+      "purl": "pkg:pypi/yara-x@1.25.0",
+      "type": "library",
+      "version": "1.25.0"
     },
     {
       "bom-ref": "pkg:deb/debian/zlib1g@1%3A1.2.13.dfsg-1?arch=amd64&distro=debian-12.15&package-id=077923f667034501&upstream=zlib",
@@ -92188,15 +92346,19 @@
         "pkg:pypi/scikit-learn@1.9.1?package-id=d712be1ba2c6c88d",
         "pkg:pypi/scipy@1.18.1?package-id=17eb6b50e86ffd14",
         "pkg:pypi/wand@0.7.2?package-id=994b4c358646fbee",
+        "pkg:pypi/yara-x@1.25.0?package-id=4331ae861a30ab07",
         "pkg:pypi/zstandard@0.25.0?package-id=aff5b786ae4b3532"
       ],
-      "ref": "pkg:pypi/worker@0.1.0?package-id=c37b6aa9bebb1682"
+      "ref": "pkg:pypi/worker@0.1.0?package-id=fd836febb8326ea2"
     },
     {
       "ref": "pkg:pypi/wrapt@2.4.1?package-id=ffd6a23de4673060"
     },
     {
       "ref": "pkg:pypi/xxhash@4.0.1?package-id=4d3e4548f6c5691f"
+    },
+    {
+      "ref": "pkg:pypi/yara-x@1.25.0?package-id=4331ae861a30ab07"
     },
     {
       "dependsOn": [
@@ -92217,7 +92379,7 @@
     "properties": [
       {
         "name": "loom:lock-key",
-        "value": "lic-8ef02f03210b947bb7992ac3cbef04c83aed8e37a492381d4bf54a9a802784f1"
+        "value": "lic-33a8f5abc2963e3717f9a5dc108d31a6172c55f4dd67312450e5faf4f88b55d7"
       }
     ],
     "tools": {
@@ -92231,7 +92393,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:6065faad-0b1f-5f67-9764-aab604d33a15",
+  "serialNumber": "urn:uuid:ddf0c82a-68bb-5abc-b873-ba9930de8ddd",
   "version": 1,
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",

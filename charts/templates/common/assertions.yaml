@@ -8,6 +8,60 @@ in any one of those callers covers that caller alone, and has to predict Helm's
 own values merge to do it.
 */}}
 
+{{- $yaraBytes := 0 }}
+{{- range $name, $rules := (.Values.pipeline.yara_rules | default dict) }}
+{{/*
+The character before the suffix may not be a dot, so that a name beginning with `..`
+is refused here. Such a key is legal in a ConfigMap, but kubelet's atomic writer
+reserves the `..` prefix for its own `..data` entry, so the volume projection is what
+would decide instead - as a mount error on the worker Deployment rather than as the
+message this block exists to produce.
+*/}}
+{{- if not (regexMatch "^[-._a-zA-Z0-9]*[-_a-zA-Z0-9]\\.(yar|yara)$" $name) }}
+{{- fail (printf "%s\n\n%s\n%s\n%s"
+    (printf "pipeline.yara_rules key %q is not a usable rule file name." $name)
+    "It has to be a plain file name ending in .yar or .yara: the worker reads nothing"
+    "else out of the rules directory, and a deployment whose rules are all skipped is"
+    "indistinguishable from one that configures no rules at all.") }}
+{{- end }}
+{{- if not (kindIs "string" $rules) }}
+{{- fail (printf "%s\n\n%s\n%s"
+    (printf "pipeline.yara_rules key %q does not hold a string." $name)
+    "Its value is the rule source, as text. A number, a map or a key left with no body"
+    "renders as a type the ConfigMap cannot carry, and helm fails on the template.") }}
+{{- end }}
+{{- $yaraBytes = add $yaraBytes (len $name) (len $rules) }}
+{{- end }}
+{{- if gt $yaraBytes 1048576 }}
+{{- fail (printf "%s\n\n%s\n%s\n%s"
+    (printf "pipeline.yara_rules holds %d bytes across its keys." $yaraBytes)
+    "A ConfigMap caps at roughly 1 MiB across all of its keys, so this one is refused"
+    "by the API server at apply time. Cut the set down to the rules the corpus needs,"
+    "or bake it into the worker image and point pipeline.yara_rules_directory at it.") }}
+{{- end }}
+
+{{- if and (ne .Values.pipeline.yara_rules_directory nil) .Values.pipeline.yara_rules }}
+{{- fail (printf "%s\n\n%s\n%s"
+    "pipeline.yara_rules_directory is set while pipeline.yara_rules holds rules."
+    "The rules ConfigMap is mounted only where the chart owns the directory, so these"
+    "rules would be rendered and never read. Keep one of the two.") }}
+{{- end }}
+
+{{/*
+`yara_scan_timeout_seconds` and `yara_scan_max_file_size_bytes` are the pipeline's
+only settings with a validator behind them. `Settings()` is constructed at import, so
+a value the worker refuses crash-loops every pod that reads the settings ConfigMap --
+worker, reaper, persister and beat -- rather than merely switching the scan off.
+*/}}
+{{- range $name := list "yara_scan_timeout_seconds" "yara_scan_max_file_size_bytes" }}
+{{- $value := index $.Values.pipeline $name }}
+{{- if and (ne $value nil) (le (int $value) 0) }}
+{{- fail (printf "%s\n\n%s"
+    (printf "pipeline.%s is %v, which has to be greater than 0." $name $value)
+    "The worker refuses to start on it, as does every other pod reading the settings.") }}
+{{- end }}
+{{- end }}
+
 {{- if and .Values.certificate.requireClientCert (not .Values.globalHttpRedirect.enabled) }}
 {{- fail (printf "%s\n\n%s\n%s\n%s\n%s\n%s"
     "certificate.requireClientCert is set while globalHttpRedirect.enabled is false."

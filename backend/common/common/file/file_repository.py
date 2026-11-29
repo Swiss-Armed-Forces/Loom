@@ -85,6 +85,14 @@ PATH_ROOT = "//"
 # so the tuple is longer than the sort clause but never shorter.
 _FLAT_FILES_PATH_SORT_POSITION = 1
 KNN_CANDIDATES_FACTOR = 5  # how many more candidates to select for KNN per shared
+# Longest `yara_tags` term Elasticsearch indexes. `YaraTag` is deliberately unbounded:
+# Lucene refuses a keyword term over 32,766 bytes outright, and `ignore_malformed` does
+# not cover that, so one absurd rule identifier would fail the whole File write for
+# every file it matched. Over the bound the term is left out of the index and the value
+# still goes to `_source`, which is where the file view reads it. This is far above any
+# rule name written to be read - the original YARA caps an identifier at 128 characters
+# - so what it drops is a generated name, not a facet anyone filters on.
+YARA_TAG_IGNORE_ABOVE = 256
 
 
 class FileRepositoryException(Exception):
@@ -193,6 +201,12 @@ Tag = Annotated[str, StringConstraints(min_length=TAG_LEN_MIN, max_length=TAG_LE
 # empty list while validating its arguments, so neither the single-file nor the bulk
 # tagging tool carries a guard of its own.
 Tags = Annotated[list[Tag], Field(min_length=1)]
+
+# Unbounded, unlike `Tag`: a YARA rule name is written by whoever wrote the rule and
+# yara-x puts no limit on an identifier's length, so a bound here would reject the scan
+# result of a file the rule legitimately matched rather than shorten a tag. `Tag` is
+# bounded because it bounds what a person types into the user-facing `tags` field.
+YaraTag = str
 
 
 class TikaMeta(BaseModel):
@@ -518,6 +532,32 @@ class File(RepositoryTaskObject):
     embeddings: list[Embedding] = []
     trufflehog_secrets: list[Secret] | None = None
     ripsecrets_secrets: list[Secret] | None = None
+    yara_tags: Annotated[
+        list[YaraTag] | None,
+        TermsStat(label="YARA Rules"),
+        PreviewableField(label="YARA Rules"),
+    ] = Field(
+        default=None,
+        description=(
+            "Names of the YARA rules the file's original bytes matched. Empty where"
+            " the file was scanned and nothing matched; `yara_scanned` is what says"
+            " whether it was scanned at all"
+        ),
+    )
+    # The scanned-or-not bit, which `yara_tags` cannot carry on its own: Elasticsearch
+    # stores an empty array as no value, so "scanned, and nothing matched" would be
+    # written and read back byte-identically to a file nothing ever looked at. A
+    # boolean survives, and makes the two states separable in a query rather than only
+    # in a raw document.
+    yara_scanned: Annotated[bool | None, BooleanTermsStat(label="YARA Scanned")] = (
+        Field(
+            default=None,
+            description=(
+                "Whether the file's original bytes were scanned with the configured"
+                " YARA rules. None where no scan reached a verdict"
+            ),
+        )
+    )
     flagged: Annotated[bool, BooleanTermsStat()] = Field(
         default=False, description="Whether the file has been flagged by a user"
     )
@@ -615,6 +655,8 @@ class _EsFile(_EsTaskDocument):
     embeddings = Nested(_EsEmbedding)
     trufflehog_secrets = Object(_EsSecret, multi=True)
     ripsecrets_secrets = Object(_EsSecret, multi=True)
+    yara_tags = Keyword(multi=True, ignore_above=YARA_TAG_IGNORE_ABOVE)
+    yara_scanned = Boolean()
     flagged = Boolean()
     seen = Boolean()
 

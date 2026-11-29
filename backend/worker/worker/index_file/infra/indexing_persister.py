@@ -10,6 +10,7 @@ from common.file.file_repository import (
     Tag,
     TikaMeta,
     TranslatedLanguage,
+    YaraTag,
 )
 from common.models.base_repository import BaseRepository
 from common.services.lazybytes_service import FileStorageLazyBytes
@@ -172,6 +173,14 @@ def _set_trufflehog_secret(obj: File, secrets: list[Secret]) -> None:
     obj.trufflehog_secrets = secrets
 
 
+def _set_yara_tags(obj: File, yara_tags: list[YaraTag]) -> None:
+    obj.yara_tags = yara_tags
+    # Written together: an empty `yara_tags` is stored as no value at all, so this is
+    # the half that says the file was checked and came back clean rather than never
+    # looked at.
+    obj.yara_scanned = True
+
+
 # pylint: disable=too-many-public-methods
 class IndexingPersister(PersisterBase[File]):
     """Persists the results of the indexing tasks."""
@@ -211,3 +220,4 @@ class IndexingPersister(PersisterBase[File]):
     set_embeddings = mutation(_set_embeddings)
     set_ripsecrets_secret = mutation(_set_ripsecrets_secret)
     set_trufflehog_secret = mutation(_set_trufflehog_secret)
+    set_yara_tags = mutation(_set_yara_tags)
