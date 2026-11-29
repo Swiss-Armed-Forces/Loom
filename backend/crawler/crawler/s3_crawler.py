@@ -7,19 +7,17 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from time import sleep
 
-from common.llm.exceptions import LLMPermanentError, classify_llm_error
-from common.llm.return_types import IndexingUrgency
+from common.file.file_indexing_priority_service import FileIndexingPriorityService
+from common.llm.exceptions import LLMError
 from common.services.lazybytes_service import FileStorageTag, LazyBytesService
 from common.services.task_scheduling_service import (
     ArchiveImportRequest,
     IndexingPriority,
     TaskSchedulingService,
 )
-from common.utils.file_size import file_size_to_string
 from common.utils.retry import retry
 from minio import Minio
 from minio.datatypes import Object
-from pydantic_ai import Agent
 
 from crawler.archive_prescreen import IntakeObjectKind, classify_intake_object
 from crawler.settings import settings
@@ -218,19 +216,8 @@ class PollOutcome:
         return bool(self.dispatched or self.failed or self.deferred)
 
 
-# The rubric the decision model scores against, as the broker's own priorities. The
-# two are separate types because they answer to different things: the levels have to be
-# contiguous from zero and described for a decision model to read them as a rubric,
-# while `TaskPriority`'s values are the RabbitMQ bands.
-_URGENCY_TO_PRIORITY: dict[IndexingUrgency, IndexingPriority] = {
-    IndexingUrgency.LOW: IndexingPriority.LOW,
-    IndexingUrgency.MEDIUM: IndexingPriority.MEDIUM,
-    IndexingUrgency.HIGH: IndexingPriority.HIGH,
-}
-
-
 class S3Crawler:
-    # Each poll keeps its own ledger, executor, watermark state and decision agent.
+    # Each poll keeps its own ledger, executor, watermark state and priority service.
     # pylint: disable=too-many-instance-attributes
     def __init__(  # pylint: disable=too-many-arguments,too-many-positional-arguments
         self,
@@ -239,7 +226,7 @@ class S3Crawler:
         bucket_alias: str | None,
         file_storage_service: LazyBytesService[FileStorageTag],
         task_scheduling_service: TaskSchedulingService,
-        index_prioritization_agent: Agent[None, IndexingUrgency],
+        file_indexing_priority_service: FileIndexingPriorityService,
     ):
         self.client = s3_client
         self.bucket_name = bucket_name
@@ -248,53 +235,36 @@ class S3Crawler:
         self.task_scheduling_service = task_scheduling_service
         self.processed = ProcessedLedger()
         self._executor = ThreadPoolExecutor(max_workers=S3_MAX_CONCURRENT_DOWNLOADS)
-        self.index_prioritization_agent = index_prioritization_agent
-        self._index_prioritization_unavailable = False
+        self.file_indexing_priority_service = file_indexing_priority_service
 
     def _full_name(self, object_name: str) -> str:
         return str(Path(f"//{self.display_name}/{object_name}"))
 
-    def _deduce_priority(self, full_name: str, size: int) -> IndexingPriority:
-        """Ask the decision model how soon this object should be indexed.
+    def _deduce_priority(self, obj: IntakeObject) -> IndexingPriority:
+        """Rank one object, or take the default priority when it cannot be ranked.
 
-        Every object the crawler takes is ranked, and the answer rides on the
-        `ArchiveImportRequest` as well as on `dispatch_index_file`, so a blob that turns
-        out not to be an importable archive keeps it. A priority hint is advisory, so
-        nothing here may fail a download: an unanswerable question falls back to
-        `MEDIUM`, which is `dispatch_index_file`'s own default. Note `TaskPriority` puts
-        LOW and MEDIUM in one RabbitMQ quorum band, so of the three answers only HIGH
-        changes anything at the broker.
+        A priority hint is advisory, so an unanswerable question may not stop an object
+        from being taken: the fallback is `MEDIUM`, which is `dispatch_index_file`'s own
+        default. Failing the download instead would leave the object unrecorded, so the
+        next poll would offer it again and re-store its whole body, forever.
 
-        A permanent failure -- a model name the service answers 404 for, a model that is
-        not a decision model -- reproduces on every object, and a mirrored stick is
-        hundreds of thousands of them. It is reported once and then stops being asked,
-        rather than buying the same warning and the same round trip per object.
+        Not asked again here. The object is downloaded and dispatched either way, and
+        the question is asked once per object of a mirrored stick -- hundreds of
+        thousands of them, each of which would pay the retry schedule in full while the
+        endpoint is down, with the poll loop stopped behind it.
         """
-        if self._index_prioritization_unavailable:
-            return IndexingPriority.MEDIUM
-
+        full_name = self._full_name(obj.object_name)
         try:
-            result = self.index_prioritization_agent.run_sync(
-                f"Path/filename: {full_name}. Size: {file_size_to_string(size)}"
+            return self.file_indexing_priority_service.deduce_priority(
+                full_name, obj.size
             )
-        except Exception as ex:  # pylint: disable=broad-exception-caught
-            classified = classify_llm_error(ex, "Priority inference failed")
-            if isinstance(classified, LLMPermanentError):
-                self._index_prioritization_unavailable = True
-                logger.warning(
-                    "Priority inference is unusable; every object of this poll loop "
-                    "is indexed at the default priority from here on",
-                    exc_info=classified,
-                )
-            else:
-                logger.warning(
-                    "Priority inference failed for %s; using the default",
-                    full_name,
-                    exc_info=classified,
-                )
+        except LLMError:
+            logger.warning(
+                "Priority inference failed for %s; using the default priority",
+                full_name,
+                exc_info=True,
+            )
             return IndexingPriority.MEDIUM
-
-        return _URGENCY_TO_PRIORITY[result.output]
 
     def _download_object(
         self, object_name: str, size: int, priority: IndexingPriority
@@ -409,6 +379,10 @@ class S3Crawler:
                 fresh.deferred,
             )
 
+        # Every object the crawler takes is ranked, and the answer rides on the
+        # `ArchiveImportRequest` as well as on `dispatch_index_file`, so a blob that
+        # turns out not to be an importable archive keeps it.
+        #
         # The decision model is asked here rather than on a download thread. One
         # `Agent` is built per process and `run_sync` creates an event loop per thread
         # it is called from, so driving it from the four download threads would have
@@ -418,7 +392,7 @@ class S3Crawler:
         future_to_object = {}
         for obj in fresh.batch:
             logger.info("New object detected via polling: %s", obj.object_name)
-            priority = self._deduce_priority(self._full_name(obj.object_name), obj.size)
+            priority = self._deduce_priority(obj)
             future_to_object[
                 self._executor.submit(
                     self._download_object, obj.object_name, obj.size, priority

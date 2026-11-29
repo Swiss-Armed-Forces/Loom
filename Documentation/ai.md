@@ -322,7 +322,7 @@ syntax right — costs latency but nothing else.
 ### System one models
 
 Some decisions do not need a chat model at all: how relevant a chunk is to a question, which
-language a text is in, and how soon an intake object should be indexed. Each is a choice among a
+language a text is in, and how soon a file should be indexed. Each is a choice among a
 fixed set of answers, so each runs a **system-one** model through
 `common/llm/agent.py`'s `build_system_one_agent` instead of `build_agent`.
 
@@ -335,7 +335,7 @@ rather than sharing a block because they happen to share a kind of model:
 | `rag_rerank` | How relevant is this chunk to the question? | worker | `RerankResult`, carrying `Relevance`, a 0–5 `IntEnum` |
 | `translation_language_detection` | Which language is this text in? | worker | `DetectedLanguageChoice`, carrying `LanguagesToDetect` |
 | `ocr_language_detection` | Which language is this file likely in? | worker | `TikaCommonOcrLanguage` |
-| `index_prioritization` | How soon should this be indexed? | crawler | `IndexingUrgency`, mapped to the broker's `IndexingPriority` |
+| `index_prioritization` | How soon should this be indexed? | crawler, worker | `IndexingUrgency`, mapped to the broker's `IndexingPriority` |
 
 A system-one model returns a probability distribution over the members of that type and generates
 no text. Two consequences run through the whole configuration:
@@ -392,7 +392,31 @@ Translation reads neither answer and is switched off on its own, with
 language to produce either: `pipeline.translate_target` (`en` by default) is what every translation
 is rendered into, deployment-wide, and it is the only setting that decides what a translation is.
 `rag_rerank` and `index_prioritization` have no such switch: nothing but `rag_rerank` can rank a
-chunk against a question, and nothing but `index_prioritization` ranks an intake object.
+chunk against a question, and nothing but `index_prioritization` ranks a file for indexing.
+
+`index_prioritization` is the one client two services ask. The crawler asks it of every intake
+object; the worker asks it of each file extracted out of another one, so that a small `.eml` inside
+a large zip is not ranked by the zip. Both go through
+`common/file/file_indexing_priority_service.py`, which owns the agent and the rubric — one question
+asked in two places rather than two questions that happen to look alike. The container is named to
+the model separately from the file's own path, and only an extracted file is shown the rubric that
+reads one: an intake object has no lineage to judge. What to do when the model cannot answer is not
+in there: the service raises, and each caller decides whether to ask again and what to rank the
+file at meanwhile.
+
+In the worker that caller is a task of its own. `deduce_attachment_priority` runs ahead of
+`schedule_attachment` and hands it the answer, so the step that can fail transiently reads nothing
+and writes nothing and a retry has no copy of an attachment to undo first. The size it is asked
+about rides on the `TikaAttachment` for the same reason: both producers have it for free, and
+reading it off the attachment's body would mean fetching that body before the question.
+
+**The container's own priority is not part of the answer.** Every extracted file is ranked from
+scratch, however its container was ranked and whoever asked for it: a zip somebody re-indexed at
+`HIGH` is not a reason to index every image inside it ahead of everything else, and a zip the model
+ranked `LOW` is not a reason to leave the correspondence inside it there. What the container
+contributes is context for the question, not a floor under it. An attachment that cannot be ranked
+is dispatched at `dispatch_index_file`'s own `MEDIUM`, the same default an unrankable intake object
+takes.
 
 Being asked is not the same as being answered, and each has different stakes when the service is not
 there. None of them fails the thing it is part of:
@@ -402,11 +426,14 @@ there. None of them fails the thing it is part of:
   that *was* ranked, so the turn survives a rerank outage — but it survives it by silently dropping
   chunks, and with the service down for every chunk of the reranking budget the pipeline reports an
   empty retrieval rather than an answer. The warning in the worker log is what names the cause.
-- `index_prioritization` catches the failure, warns and leaves the object at `dispatch_index_file`'s
-  own `MEDIUM` — a priority hint is advisory, and failing a download would mean re-fetching the
-  object's whole body on the next poll, forever. A *permanent* failure is reported once and then
-  stops being asked, because it reproduces on every object and a mirrored stick is hundreds of
-  thousands of them.
+- `index_prioritization` raises, and the two callers warn and dispatch the file anyway, at
+  `dispatch_index_file`'s own `MEDIUM`. A priority hint is advisory, and failing a download would
+  mean re-fetching the object's whole body on the next poll, forever. Only the worker's half asks
+  again: it is a Celery task of its own, `deduce_attachment_priority`, so a transient failure is
+  retried `DEDUCE_ATTACHMENT_PRIORITY_MAX_RETRIES` times with backoff before it degrades. The
+  crawler's half asks once per object and takes the fallback immediately — a mirrored stick is
+  hundreds of thousands of objects, each of which would otherwise pay a retry schedule in full with
+  the poll loop stopped behind it.
 - `ocr_language_detection` heads the tika chain, so it retries on a transient failure and then
   indexes the file with `pipeline.tika_ocr_languages` alone rather than costing it its extraction.
   An `"other"` answer takes the same path: it says the name carries no language signal.

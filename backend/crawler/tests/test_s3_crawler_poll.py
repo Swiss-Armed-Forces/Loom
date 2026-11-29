@@ -16,6 +16,7 @@ from unittest.mock import MagicMock
 
 from common.archive.archive_detection import MANIFEST_FILENAME
 from common.archive.archive_repository import Archive
+from common.file.file_indexing_priority_service import FileIndexingPriorityService
 from common.llm.return_types import IndexingUrgency
 from common.services.lazybytes_service import InMemoryFileStorageLazyBytesService
 from common.services.query_builder import QueryParameters
@@ -109,20 +110,22 @@ class _Subject:
     tasks: MagicMock
 
 
-def _subject(bucket: _FakeBucket) -> _Subject:
+def _subject(bucket: _FakeBucket, agent: MagicMock | None = None) -> _Subject:
     tasks = MagicMock()
-    # Answering rather than a bare MagicMock: what the model says has to travel all the
-    # way to the dispatch, and a MagicMock priority satisfies every assertion below
-    # while being nothing the broker can read.
-    agent = MagicMock()
-    agent.run_sync.return_value = MagicMock(output=IndexingUrgency.HIGH)
+    # A real service over an answering agent, rather than a service double: the
+    # assertion below is that what the model says travels all the way to the dispatch,
+    # and a double returning a MagicMock would satisfy it with a priority that is
+    # nothing the broker can read.
+    if agent is None:
+        agent = MagicMock()
+        agent.run_sync.return_value = MagicMock(output=IndexingUrgency.HIGH)
     crawler = S3Crawler(
         s3_client=bucket,  # type: ignore[arg-type]
         bucket_name=BUCKET,
         bucket_alias="stick",
         file_storage_service=InMemoryFileStorageLazyBytesService(threshold_bytes=64),
         task_scheduling_service=tasks,
-        index_prioritization_agent=agent,
+        file_indexing_priority_service=FileIndexingPriorityService(agent),
     )
 
     return _Subject(crawler=crawler, bucket=bucket, tasks=tasks)
@@ -196,6 +199,21 @@ def test_the_watermark_cannot_pass_an_object_the_poll_deferred():
     watermark = subject.crawler.processed.watermark
     oldest = min(subject.bucket.stamps.values())
     assert watermark is not None and watermark < oldest
+
+
+def test_an_unrankable_object_is_still_taken_at_the_default_priority():
+    """The service raises and the loop owns the fallback: a hint is advisory, and a poll
+    that failed the object would offer it again next poll and re-store its whole body,
+    forever."""
+    agent = MagicMock()
+    agent.run_sync.side_effect = RuntimeError("ollama is not there")
+    subject = _subject(_bucket({"report.pdf": b"%PDF-1.7 payload"}), agent=agent)
+
+    outcome = subject.crawler.poll_once()
+
+    assert outcome.dispatched == 1
+    dispatched = subject.tasks.dispatch_index_file.call_args.kwargs
+    assert dispatched["priority"] is IndexingPriority.MEDIUM
 
 
 def test_an_object_that_could_not_be_handled_is_not_recorded_and_comes_back():

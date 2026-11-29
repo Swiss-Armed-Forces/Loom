@@ -10,6 +10,10 @@ from common.dependencies import (
     get_celery_inspect_service,
     get_lazybytes_service,
 )
+from common.file.file_indexing_priority_service import (
+    FileIndexingPriorityService,
+    build_file_indexing_priority_service,
+)
 from common.llm.agent import build_agent, build_system_one_agent
 from common.llm.embedder import build_embedder
 from common.llm.return_types import (
@@ -35,6 +39,7 @@ _tika_service: TikaService | None = None
 _rspamd_service: RspamdService | None = None
 _gotenberg_client: GotenbergClient | None = None
 _seaweedfs_shell_service: SeaweedFSShellService | None = None
+_file_indexing_priority_service: FileIndexingPriorityService | None = None
 
 # Task info persisters - cached per repository type to avoid creating new classes per call
 _task_info_persisters: dict[type[BaseRepository], type[TaskInfoPersister]] = {}
@@ -124,6 +129,10 @@ def init():
         timeout=settings.seaweedfs_shell_timeout,
     )
 
+    # See `build_file_indexing_priority_service` for why this is built per image.
+    global _file_indexing_priority_service
+    _file_indexing_priority_service = build_file_indexing_priority_service()
+
     # Agents
     global _llm_hyde_agent
     _llm_hyde_agent = build_agent(NoneType, str, settings.llm.rag_hyde)
@@ -186,6 +195,9 @@ def mock_init():
 
     global _seaweedfs_shell_service
     _seaweedfs_shell_service = MagicMock(spec=SeaweedFSShellService)
+
+    global _file_indexing_priority_service
+    _file_indexing_priority_service = MagicMock(spec=FileIndexingPriorityService)
 
     # Initialize repository instances with mocks for fresh test state
     for repo_type in REPOSITORY_INSTANCES:
@@ -259,6 +271,12 @@ def get_seaweedfs_shell_service() -> SeaweedFSShellService:
     if _seaweedfs_shell_service is None:
         raise DependencyException("SeaweedFS Shell Service missing")
     return _seaweedfs_shell_service
+
+
+def get_file_indexing_priority_service() -> FileIndexingPriorityService:
+    if _file_indexing_priority_service is None:
+        raise DependencyException("File indexing priority service missing")
+    return _file_indexing_priority_service
 
 
 def get_task_info_persister(

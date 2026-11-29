@@ -286,9 +286,14 @@ Under `up -d` and `up --integrationtest` there is a sixth: skaffold's dev profil
   alone — which is what it would have been OCR'd with anyway — and without
   `pipeline.skip_language_detection_while_indexing` every document would wait out its own budget
   before being indexed with no `detected_language`.
-  The remaining decision models are not reached while indexing: `rag_rerank` runs in the chatbot,
-  and `index_prioritization` runs in the **crawler**, which asks once per intake object, catches
-  the failure and dispatches at the default priority.
+  The remaining decision models either are not reached while indexing or cannot fail what they
+  are part of: `rag_rerank` runs in the chatbot, and `index_prioritization` runs in the
+  **crawler**, which asks once per intake object, and in the **worker**, which asks once per
+  extracted attachment. Neither can fail the file it is part of: both end up dispatching at the
+  default priority, the crawler straight away and the worker after
+  `DEDUCE_ATTACHMENT_PRIORITY_MAX_RETRIES` backed-off attempts, which is the one budget this
+  profile has no switch for. The worker's half is reached by any container Tika finds attachments
+  in, so a deployment that indexes archives or e-mail pays that budget per attachment.
   **It is not how you point Loom at an external endpoint**: with embedding skipped, RAG
   retrieves from an empty set and nothing says so. That case wants `ollama.enabled: false` on its
   own — see

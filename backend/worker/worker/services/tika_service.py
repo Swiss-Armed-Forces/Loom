@@ -44,6 +44,10 @@ class TikaAttachment(BaseModel):
     model_config = ConfigDict(frozen=True)
 
     name: str
+    # Carried rather than derived: `deduce_attachment_priority` is given the size
+    # before the attachment's body is copied anywhere, and `TempLazyBytes` does not
+    # know one. Every producer has it for free at the point it builds the attachment.
+    size: int
     data: TempLazyBytes
 
 
@@ -235,6 +239,7 @@ class TikaService:
                         result.attachments.append(
                             TikaAttachment(
                                 name=name,
+                                size=zipfile.getinfo(name).file_size,
                                 data=self.lazybytes_service.from_file(zipfd),
                             )
                         )
