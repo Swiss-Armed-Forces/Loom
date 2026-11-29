@@ -2,6 +2,7 @@ import logging
 
 from celery import chain
 from common.dependencies import get_celery_app, get_celery_inspect_service
+from common.services.task_scheduling_service import IndexingPriority
 
 from worker.periodic.infra.periodic_task import PeriodicTask
 from worker.periodic.tasks import fail_exhausted_files, reindex_lost_files
@@ -17,7 +18,9 @@ def reindex_lost_files_on_idle_complete(*_, **__):
 
 
 @app.task(base=PeriodicTask)
-def reindex_lost_files_on_idle_task():
+def reindex_lost_files_on_idle_task(
+    priority: IndexingPriority = IndexingPriority.MEDIUM,
+):
     if not get_celery_inspect_service().wait_for_processing_idle():
         logger.info("Celery not idle: timed out waiting for idle")
         return
@@ -28,6 +31,6 @@ def reindex_lost_files_on_idle_task():
     # without budget, and spends the budget of what is still inside it.
     chain(
         fail_exhausted_files.signature(),
-        reindex_lost_files.signature(),
+        reindex_lost_files.signature(priority),
         reindex_lost_files_on_idle_complete.s(),
     ).delay().forget()

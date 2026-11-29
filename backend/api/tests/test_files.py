@@ -82,6 +82,9 @@ def test_upload_file(client: TestClient):
         source_id=SOURCE_ID,
         parent_id=None,
         uploaded_datetime=ANY,
+        # Somebody is waiting for this one, so it outranks whatever the crawler is
+        # sweeping through at the same time.
+        priority=IndexingPriority.HIGH,
     )
 
 

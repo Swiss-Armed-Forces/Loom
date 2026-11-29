@@ -27,7 +27,10 @@ from common.dependencies import (
 from common.services.encryption_service import AESMasterKey
 from common.services.lazybytes_service import InMemoryFileStorageLazyBytesService
 from common.services.query_builder import QueryParameters
-from common.services.task_scheduling_service import ArchiveImportRequest
+from common.services.task_scheduling_service import (
+    ArchiveImportRequest,
+    IndexingPriority,
+)
 
 from worker.create_archive.index_archive import (
     ArchiveDecision,
@@ -161,7 +164,9 @@ def _encrypted(services: ArchiveServices, payload: bytes) -> bytes:
     return b"".join(services.encryption.get_encrypted_stream(iter([payload])))
 
 
-def _request(payload: bytes) -> ArchiveImportRequest:
+def _request(
+    payload: bytes, priority: IndexingPriority = IndexingPriority.MEDIUM
+) -> ArchiveImportRequest:
     return ArchiveImportRequest(
         file_content=get_file_storage_service().from_bytes(payload),
         full_name=FULL_NAME,
@@ -169,6 +174,7 @@ def _request(payload: bytes) -> ArchiveImportRequest:
         # Aware, like every writer of this field: it is indexed as an Elasticsearch
         # Date and ordered on, and the fallback path below is what carries it through.
         uploaded_datetime=UPLOADED_AT,
+        priority=priority,
     )
 
 
@@ -185,7 +191,7 @@ def _run_task(request: ArchiveImportRequest, *, last_attempt: bool = True) -> No
 
 @pytest.mark.usefixtures("task_services")
 def test_a_plain_file_is_indexed_rather_than_dropped(dispatched_files):
-    _run_task(_request(b"%PDF-1.7\nnot an archive at all"))
+    _run_task(_request(b"%PDF-1.7\nnot an archive at all", IndexingPriority.HIGH))
 
     dispatched_files.assert_called_once()
     assert dispatched_files.call_args.kwargs["full_name"] == FULL_NAME
@@ -195,6 +201,9 @@ def test_a_plain_file_is_indexed_rather_than_dropped(dispatched_files):
     # `_index_as_ordinary_file` could drop either and nothing else would notice.
     assert dispatched_files.call_args.kwargs["uploaded_datetime"] == UPLOADED_AT
     assert dispatched_files.call_args.kwargs["parent_id"] is None
+    # A zip Loom does not recognise is the likely case for somebody who pressed import
+    # and is waiting, so the fallback must not drop the blob to the intake band.
+    assert dispatched_files.call_args.kwargs["priority"] == IndexingPriority.HIGH
 
 
 @pytest.mark.usefixtures("task_services")

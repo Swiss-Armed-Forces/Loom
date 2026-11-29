@@ -3,7 +3,10 @@ from typing import Annotated
 
 from common.celery_app import get_beat_schedule
 from common.dependencies import get_task_scheduling_service
-from common.services.task_scheduling_service import TaskSchedulingService
+from common.services.task_scheduling_service import (
+    INTERACTIVE_ACTION,
+    TaskSchedulingService,
+)
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import AfterValidator, WithJsonSchema
 
@@ -34,13 +37,18 @@ def trigger_scheduled_task(
 ) -> None:
     """Manually trigger a scheduled task by name.
 
+    A schedule reached through this route is one somebody pressed and is waiting on,
+    which is a different thing from the same schedule firing overnight.
+
     Args:
         schedule_name: The name of the scheduled task from beat_schedule.
     """
     logger.info("Triggering scheduled task: %s", schedule_name)
 
     try:
-        task_scheduling_service.trigger_scheduled_task(schedule_name)
+        task_scheduling_service.trigger_scheduled_task(
+            schedule_name, priority=INTERACTIVE_ACTION
+        )
     except KeyError as ex:
         raise HTTPException(
             status_code=404, detail=f"Schedule '{schedule_name}' not found"

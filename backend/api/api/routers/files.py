@@ -42,8 +42,8 @@ from common.services.query_builder import (
     QueryParameters,
 )
 from common.services.task_scheduling_service import (
+    INTERACTIVE_ACTION,
     MAX_ADDITIONAL_RECURSION_DEPTH,
-    IndexingPriority,
     TaskSchedulingService,
     UpdateFileRequest,
 )
@@ -104,6 +104,7 @@ def upload_file(
         source_id=SOURCE_ID,
         parent_id=None,
         uploaded_datetime=uploaded_at,
+        priority=INTERACTIVE_ACTION,
     )
 
 
@@ -704,11 +705,10 @@ def index_file(
     ] = settings.indexing_max_recursion_depth,
     task_scheduling_service: TaskSchedulingService = default_task_scheduling_service,
 ):
-    # A single file is what someone is looking at, so it outranks a bulk sweep.
     task_scheduling_service.dispatch_reindex_file(
         file_id=file_id,
         additional_recursion_depth=additional_recursion_depth,
-        priority=IndexingPriority.HIGH,
+        priority=INTERACTIVE_ACTION,
     )
 
 

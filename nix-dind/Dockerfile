@@ -161,6 +161,13 @@ RUN set -exu \
 # GitLab truncates at 4MB.
 ARG NIX_DAEMON_ARGS=""
 ENV NIX_DAEMON_ARGS=${NIX_DAEMON_ARGS}
+# nix-daemon creates this socket a moment after it is forked, and `auto` store
+# resolution looks for it once. A client that looks too early opens the store
+# directly instead, which as the job user fails on /nix/var/nix/db/big-lock, so
+# every RUN below waits for the socket before it touches the store.
+ARG NIX_DAEMON_SOCKET="/nix/var/nix/daemon-socket/socket"
+ENV NIX_DAEMON_SOCKET=${NIX_DAEMON_SOCKET}
+ARG NIX_DAEMON_WAIT_SECONDS=60
 # Note: optimizing nix store takes a long time...
 ARG NIX_STORE_OPTIMIZE=true
 ENV NIX_STORE_OPTIMIZE=${NIX_STORE_OPTIMIZE}
@@ -172,6 +179,8 @@ ARG NIX_CHANNEL="nixos-26.05"
 # hadolint ignore=DL3004
 RUN set -exu \
     && fork() { (setsid "$@" &); } && fork nix-daemon ${NIX_DAEMON_ARGS} \
+    && for _ in $(seq 1 "${NIX_DAEMON_WAIT_SECONDS}"); do if [ -S "${NIX_DAEMON_SOCKET}" ]; then break; fi; sleep 1; done \
+    && test -S "${NIX_DAEMON_SOCKET}" \
     && sudo -i -u "${NIX_USER_NAME}" \
     nix-channel --add "https://github.com/NixOS/nixpkgs/archive/${NIX_CHANNEL}.tar.gz" "nixpkgs"\
     && sudo -i -u "${NIX_USER_NAME}" \
@@ -244,6 +253,8 @@ COPY --chown=${NIX_USER_NAME} \
 # hadolint ignore=DL3004
 RUN set -exu \
     && fork() { (setsid "$@" &); } && fork nix-daemon ${NIX_DAEMON_ARGS} \
+    && for _ in $(seq 1 "${NIX_DAEMON_WAIT_SECONDS}"); do if [ -S "${NIX_DAEMON_SOCKET}" ]; then break; fi; sleep 1; done \
+    && test -S "${NIX_DAEMON_SOCKET}" \
     && sudo -i -u "${NIX_USER_NAME}" \
     devenv shell \
     --option languages.python.poetry.install.enable:bool false \

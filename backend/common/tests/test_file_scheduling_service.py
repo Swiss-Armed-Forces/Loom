@@ -14,6 +14,7 @@ from common.services.lazybytes_service import (
     InMemoryFileStorageLazyBytesService,
     InMemoryTempLazyBytesService,
 )
+from common.services.task_scheduling_service import IndexingPriority
 
 LAZYBYTES_THRESHOLD_BYTES = 64
 UPLOADED_AT = datetime(2026, 3, 1, 8, 30, tzinfo=timezone.utc)
@@ -213,6 +214,7 @@ def test_index_file_deepens_a_deduplicated_file(
         source_id="SOURCE",
         parent_id=None,
         max_recursion_depth=max_recursion_depth,
+        priority=IndexingPriority.HIGH,
     )
 
     if not expected_reindex:
@@ -225,6 +227,12 @@ def test_index_file_deepens_a_deduplicated_file(
     assert (
         task_scheduling_service.index_file.call_args.kwargs["max_recursion_depth"]
         == max_recursion_depth
+    )
+    # A browser upload is still somebody waiting when Loom turns out to hold the bytes
+    # already, so the deeper second pass is not dropped into the background band.
+    assert (
+        task_scheduling_service.index_file.call_args.kwargs["priority"]
+        == IndexingPriority.HIGH
     )
 
 

@@ -20,6 +20,7 @@ from common.services.encryption_service import FIXED_AES_KEY
 from common.services.lazybytes_service import FileStorageLazyBytesService
 from common.services.query_builder import QueryParameters
 from common.services.task_scheduling_service import (
+    INTERACTIVE_ACTION,
     ArchiveImportRequest,
     TaskSchedulingService,
     UpdateArchiveRequest,
@@ -178,6 +179,10 @@ def import_archive(
             # `File` default -- writes aware UTC, as does the reader that turns
             # `uploaded:TODAY` into a range (`query_builder.TimeTransformer`).
             uploaded_datetime=datetime.now(timezone.utc),
+            # Sets the band of the import's own messages, and is what the plain-file
+            # fallback indexes the blob in -- the likely outcome for somebody who
+            # uploaded a zip Loom does not recognise as an archive.
+            priority=INTERACTIVE_ACTION,
         )
     )
 

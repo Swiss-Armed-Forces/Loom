@@ -7,7 +7,7 @@ from pydantic import BaseModel
 
 from common.ai_context.ai_context_repository import AiQuestion
 from common.archive.archive_repository import Archive
-from common.celery_app import get_beat_schedule
+from common.celery_app import PRIORITY_AWARE_SCHEDULES, get_beat_schedule
 from common.file.file_repository import File, Tag
 from common.services.lazybytes_service import FileStorageLazyBytes, TempLazyBytes
 from common.services.query_builder import QueryParameters
@@ -16,6 +16,14 @@ from common.settings import settings
 from common.task_object.root_task_information_repository import RootTaskInformation
 
 IndexingPriority = TaskPriority
+
+# The two bands the API dispatches indexing in, named for the decision rather than for
+# the transport; which caller is entitled to which band is written down in
+# `Documentation/performance.md`. Aliases, not enum members: an equal-valued member is
+# an alias, so an IntEnum reports the canonical member's name and the intent name would
+# not reach logs.
+INTERACTIVE_ACTION = IndexingPriority.HIGH
+BULK_ACTION = IndexingPriority.MEDIUM
 
 # Ceiling the API enforces on a caller-supplied recursion depth. Every level multiplies
 # the number of extracted entries, and each entry costs a permanent object-storage
@@ -66,9 +74,10 @@ class ArchiveImportRequest(BaseModel):
     # a single-disk box with no operator in front of it, declining to plain-file
     # indexing is the recoverable answer.
     unattended: bool = False
-    # Carried for the plain-file fallback above: `index_archive_task` reaches it for
-    # every blob that is not an importable archive after all, and that is the same
-    # indexing run the crawler ranked the object for.
+    # The band of the import's own two messages, and of the indexing the plain-file
+    # fallback above dispatches -- `index_archive_task` reaches that for every blob that
+    # is not an importable archive after all. The files restored out of a real archive
+    # are a sweep and carry no band.
     priority: IndexingPriority = IndexingPriority.MEDIUM
 
 
@@ -221,6 +230,7 @@ class TaskSchedulingService(TaskService):
             "worker.create_archive.dispatch_tasks.dispatch_index_archive",
             args=[request],
             root_id=str(root_task_id),
+            priority=request.priority,
         ).forget()
 
     def index_archive(self, request: ArchiveImportRequest) -> None:
@@ -230,6 +240,7 @@ class TaskSchedulingService(TaskService):
             "worker.create_archive.index_archive.index_archive_task",
             args=[request],
             root_id=str(root_task_id),
+            priority=request.priority,
         ).forget()
 
     def dispatch_translate_files(self, query: QueryParameters):
@@ -494,11 +505,21 @@ class TaskSchedulingService(TaskService):
             entity_id=context_id,
         ).forget()
 
-    def trigger_scheduled_task(self, schedule_name: str):
+    def trigger_scheduled_task(
+        self,
+        schedule_name: str,
+        priority: IndexingPriority,
+    ):
         """Trigger a scheduled (beat) task by name.
+
+        The priority rides on the message *and*, for a schedule in
+        `PRIORITY_AWARE_SCHEDULES`, is handed to the task as a keyword. Both are needed,
+        because the band on the beat message does not reach the indexing signatures the
+        task builds -- see `worker.periodic.tasks.reindex_lost_files` for why.
 
         Args:
             schedule_name: The name from beat_schedule (e.g., "flush-on-idle")
+            priority: Band this run is dispatched in.
 
         Raises:
             KeyError: If schedule_name not found in beat_schedule
@@ -511,7 +532,9 @@ class TaskSchedulingService(TaskService):
         schedule_config = beat_schedule[schedule_name]
         task_name = schedule_config["task"]
         task_args = schedule_config.get("args", ())
-        task_kwargs = schedule_config.get("kwargs", {})
+        task_kwargs = dict(schedule_config.get("kwargs", {}))
+        if schedule_name in PRIORITY_AWARE_SCHEDULES:
+            task_kwargs["priority"] = priority
 
         root_task_id = uuid4()
         self._root_task_information_repository.save(
@@ -526,4 +549,5 @@ class TaskSchedulingService(TaskService):
             kwargs=task_kwargs,
             root_id=str(root_task_id),
             routing_key=task_name,
+            priority=priority,
         ).forget()

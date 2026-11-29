@@ -437,13 +437,15 @@ there. None of them fails the thing it is part of:
   chunks, and with the service down for every chunk of the reranking budget the pipeline reports an
   empty retrieval rather than an answer. The warning in the worker log is what names the cause.
 - `index_prioritization` raises, and the two callers warn and dispatch the file anyway, at
-  `dispatch_index_file`'s own `MEDIUM`. A priority hint is advisory, and failing a download would
-  mean re-fetching the object's whole body on the next poll, forever. Only the worker's half asks
-  again: it is a Celery task of its own, `deduce_attachment_priority`, so a transient failure is
-  retried `DEDUCE_ATTACHMENT_PRIORITY_MAX_RETRIES` times with backoff before it degrades. The
-  crawler's half asks once per object and takes the fallback immediately — a mirrored stick is
-  hundreds of thousands of objects, each of which would otherwise pay a retry schedule in full with
-  the poll loop stopped behind it.
+  `dispatch_index_file`'s own `MEDIUM`, the band work nobody is waiting on is indexed in — see
+  [Which indexing work goes first](performance.md#which-indexing-work-goes-first) for who is
+  entitled to which band. A priority hint is advisory, and failing a download would mean re-fetching
+  the object's whole body on the next poll, forever. Only the worker's half asks again: it is a
+  Celery task of its own, `deduce_attachment_priority`, so a transient failure is retried
+  `DEDUCE_ATTACHMENT_PRIORITY_MAX_RETRIES` times with backoff before it degrades. The crawler's half
+  asks once per object and takes the fallback immediately — a mirrored stick is hundreds of
+  thousands of objects, each of which would otherwise pay a retry schedule in full with the poll
+  loop stopped behind it.
 - `ocr_language_detection` heads the tika chain, so it retries on a transient failure and then
   indexes the file with `pipeline.tika_ocr_languages` alone rather than costing it its extraction.
   An `"other"` answer takes the same path: it says the name carries no language signal.
