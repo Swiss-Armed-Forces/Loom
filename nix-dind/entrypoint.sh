@@ -20,7 +20,7 @@ CODE_OVERLAY_DIR="${CODE_OVERLAY_DIR:-/code-overlay}"
 DOCKER_SOCKET="/var/run/docker.sock"
 FORK_PID_PREFIX="/var/run/fork."
 FORK_LOG_PREFIX="/var/run/fork-log."
-NIX_DAEMON_SOCKET="/nix/var/nix/daemon-socket/socket"
+NIX_DAEMON_SOCKET="${NIX_DAEMON_SOCKET:-/nix/var/nix/daemon-socket/socket}"
 
 WAIT_MAX_RETRIES=60
 

@@ -68,3 +68,12 @@ additionalArguments:
   - "--entrypoints.redis-cache.address=:6380"
   - "--entrypoints.prometheus.address=:9090"
   - "--api.insecure=true"
+  # Traefik has to be the side that drops an idle backend connection. uvicorn
+  # closes a keep-alive connection after 5s of silence (its default) and nginx
+  # after 65s, both well under the 90s this defaults to, so a request arriving
+  # on a pooled connection at that moment is written into a connection the
+  # backend is already closing. The backend never sees it, there is nothing in
+  # its log, and a POST is not retried - the caller gets a bare 502. Keeping
+  # this below every backend's own keep-alive leaves the close to the side that
+  # knows it is closing.
+  - "--serversTransport.forwardingTimeouts.idleConnTimeout=3s"

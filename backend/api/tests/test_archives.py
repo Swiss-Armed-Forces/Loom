@@ -9,10 +9,14 @@ from common.dependencies import (
     get_archive_repository,
     get_archive_scheduling_service,
     get_file_storage_service,
+    get_task_scheduling_service,
 )
-from common.services.lazybytes_service import LazyBytes
+from common.services.lazybytes_service import FileStorageLazyBytes, LazyBytes
 from common.services.query_builder import QueryParameters
-from common.services.task_scheduling_service import UpdateArchiveRequest
+from common.services.task_scheduling_service import (
+    IndexingPriority,
+    UpdateArchiveRequest,
+)
 from fastapi.testclient import TestClient
 
 from api.models.archives_model import ArchivesModel
@@ -100,6 +104,25 @@ def test_download_archive(client: TestClient):
     response = client.get(f"/v1/archive/{archive.id_}?encrypted=false")
     assert response.status_code == 200
     assert response.content == b"".join(content)
+
+
+def test_import_archive_is_dispatched_as_interactive_work(client: TestClient):
+    """The band travels on the request, which is what the plain-file fallback reads:
+
+    a blob that is not an importable archive is the likely case for a human who uploaded
+    a zip, and it must not drop to the crawler's background band.
+    """
+    get_file_storage_service().from_file.return_value = FileStorageLazyBytes(
+        service_id=str(uuid4())
+    )
+
+    response = client.post(
+        "/v1/archive/import", files={"file": ("export.zip", b"not an archive")}
+    )
+
+    assert response.status_code == 202
+    request = get_task_scheduling_service().dispatch_index_archive.call_args.args[0]
+    assert request.priority == IndexingPriority.HIGH
 
 
 def test_hide_archive(client: TestClient):

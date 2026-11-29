@@ -60,7 +60,7 @@ export class BeatApi extends runtime.BaseAPI {
     }
 
     /**
-     * Manually trigger a scheduled task by name.  Args:     schedule_name: The name of the scheduled task from beat_schedule.
+     * Manually trigger a scheduled task by name.  A schedule reached through this route is one somebody pressed and is waiting on, which is a different thing from the same schedule firing overnight.  Args:     schedule_name: The name of the scheduled task from beat_schedule.
      * Trigger Scheduled Task
      */
     async triggerScheduledTaskV1BeatScheduleNamePostRaw(
@@ -77,7 +77,7 @@ export class BeatApi extends runtime.BaseAPI {
     }
 
     /**
-     * Manually trigger a scheduled task by name.  Args:     schedule_name: The name of the scheduled task from beat_schedule.
+     * Manually trigger a scheduled task by name.  A schedule reached through this route is one somebody pressed and is waiting on, which is a different thing from the same schedule firing overnight.  Args:     schedule_name: The name of the scheduled task from beat_schedule.
      * Trigger Scheduled Task
      */
     async triggerScheduledTaskV1BeatScheduleNamePost(

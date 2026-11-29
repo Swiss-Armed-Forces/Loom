@@ -14,6 +14,14 @@ class _NeverSchedule(schedule):
 
 SCHEDULE_NEVER = _NeverSchedule()
 
+# Schedules whose task under `worker/periodic/` takes a `priority` keyword and threads
+# it into the indexing work it dispatches, so that a run an operator asked for can be
+# raised out of the background band. A name belongs here only once that task accepts the
+# keyword; every other schedule is handed none, and a cache sweep or a storage flush
+# gains nothing from a band anyway. `worker/tests/test_reindex_lost_files.py` is what
+# holds the two sides together, since the signature this names lives over there.
+PRIORITY_AWARE_SCHEDULES = frozenset({"reindex-lost-files-on-idle"})
+
 
 def get_beat_schedule() -> dict:
     """Return the Celery Beat schedule configuration."""

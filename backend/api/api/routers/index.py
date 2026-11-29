@@ -3,8 +3,8 @@ import logging
 from common.dependencies import get_file_repository, get_task_scheduling_service
 from common.services.query_builder import QueryParameters
 from common.services.task_scheduling_service import (
+    BULK_ACTION,
     MAX_ADDITIONAL_RECURSION_DEPTH,
-    IndexingPriority,
     TaskSchedulingService,
 )
 from common.settings import settings
@@ -39,10 +39,8 @@ def index_files_on_demand(
     index_request: IndexAllRequest,
     task_scheduling_service: TaskSchedulingService = default_task_scheduling_service,
 ):
-    # A sweep over a whole result set must not outrank the single-file re-index
-    # someone is waiting on, so it stays in the normal band.
     task_scheduling_service.dispatch_reindex_files(
         query=index_request.query,
         additional_recursion_depth=index_request.additional_recursion_depth,
-        priority=IndexingPriority.MEDIUM,
+        priority=BULK_ACTION,
     )

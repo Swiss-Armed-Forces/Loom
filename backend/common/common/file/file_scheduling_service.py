@@ -124,7 +124,9 @@ class FileSchedulingService:
             logger.info("Deduplication of file: '%s'", full_name)
             self._file_storage_service.delete(file_content)
             self._lazybytes_service.delete(lazybytes_handle)
-            self._deepen_deduplicated_file(deduplicated_file, max_recursion_depth)
+            self._deepen_deduplicated_file(
+                deduplicated_file, max_recursion_depth, priority
+            )
             return deduplicated_file
 
         self._file_repository.save(file)
@@ -139,7 +141,10 @@ class FileSchedulingService:
         return file
 
     def _deepen_deduplicated_file(
-        self, deduplicated_file: File, max_recursion_depth: int
+        self,
+        deduplicated_file: File,
+        max_recursion_depth: int,
+        priority: IndexingPriority,
     ) -> None:
         """Re-index a deduplicated file whose own subtree stops short of this request.
 
@@ -152,6 +157,9 @@ class FileSchedulingService:
         Args:
             deduplicated_file: The file this upload turned out to duplicate.
             max_recursion_depth: Absolute depth this request extracts to.
+            priority: Band the request that found the duplicate was dispatched in. A
+                browser upload is still somebody waiting, whether or not Loom already
+                holds the bytes.
         """
         remaining_depth = max_recursion_depth - deduplicated_file.recursion_depth
         if not deduplicated_file.attachments_skipped or remaining_depth <= 0:
@@ -165,6 +173,7 @@ class FileSchedulingService:
         self.reindex_file(
             file_id=deduplicated_file.id_,
             additional_recursion_depth=remaining_depth,
+            priority=priority,
         )
 
     def reindex_file(
