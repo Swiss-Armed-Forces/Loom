@@ -1,4 +1,5 @@
-from unittest.mock import patch
+from typing import cast
+from unittest.mock import MagicMock, patch
 
 import pytest
 from common import dependencies
@@ -6,10 +7,25 @@ from common.services.lazybytes_service import (
     InMemoryFileStorageLazyBytesService,
     InMemoryTempLazyBytesService,
 )
+from elastic_transport import ApiResponseMeta
+from elasticsearch import BadRequestError
 
 from worker.dependencies import mock_init
 
 LAZYBYTES_THRESHOLD_BYTES = 64
+
+
+def bad_request_error() -> BadRequestError:
+    """The error ES raises for an illegal_argument_exception, whatever caused it.
+
+    The meta is a double because ``BadRequestError`` reads the status off it and
+    ``ApiResponseMeta`` takes a whole transport response to build.
+    """
+    return BadRequestError(
+        "illegal_argument_exception",
+        cast(ApiResponseMeta, MagicMock(status=400)),
+        None,
+    )
 
 
 def noop_cache_decorator(*_, **__):

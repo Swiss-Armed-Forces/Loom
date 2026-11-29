@@ -10,6 +10,7 @@ Which capabilities a conversation has is decided by its mode:
 | Capability | `chat` | `work` | `research` | Carries |
 | ---------- | :----: | :----: | :--------: | ------- |
 | `search_and_browse` | | ✓ | ✓ | Compose a query, run it, search by filename, browse folders, read one file's fields |
+| `corpus_analytics` | | ✓ | ✓ | Count a result set exactly, and aggregate it by field or over time |
 | `enrichment` | | ✓ | | Everything that changes a file, for one file or for every file a query matches |
 | `ui_interaction` | | ✓ | | Read and drive the search UI |
 | `research` | | | ✓ | `rag_search`, which answers a question across the corpus in one call |
@@ -18,6 +19,15 @@ Which capabilities a conversation has is decided by its mode:
 with no user in the loop, and `research` is research-mode only because `rag_search` returns a
 conclusion rather than a result set — the one read with nothing to show on screen. Everything else
 is shared, so research is `work` with the acting removed.
+
+`corpus_analytics` is the only bundle that answers about a result set without reading one: its tools
+describe every matched file rather than the page the agent has read, and they return no file and
+therefore no citation. The statistics tools run the aggregations the facet panel already runs, so a
+number the agent reports is the number on the user's screen; `count_files` is a `_count` instead, an
+exact `track_total_hits` search the facet panel does not run. The ids the statistics tools accept
+are derived from the `File` model at import time, so neither list can be written into a docstring —
+both are generated into the tool `description` at `ToolService` construction, which a deferred
+capability keeps out of every prompt until the agent loads it.
 
 Three tools in `search_and_browse` behave differently by mode: in `work`, `execute_query` also
 applies its query to the user's results list, and `get_file` and `get_file_field` both highlight the
@@ -553,6 +563,20 @@ model can lower them. The browse ceiling is what one tree-path aggregation can c
 every bucket brings a top hit and two filter sub-aggregations — so a larger value is
 rejected at startup rather than silently clamped by one of the two tools.
 
+The corpus analytics tools return no pages at all, and that is the point of them: one
+aggregation reads every matched file, where paging reads one
+`tool__execute_query__page_size` worth of them per model turn. Their one deployment
+setting is `tool__statistics__terms_size` (default 10, and at most
+`MAX_TERMS_STAT_SIZE` in `common/settings.py`), which is both the default bucket
+count of `get_terms_statistics` and the ceiling on what the agent may
+ask for — the repository itself takes any size, and a high-cardinality field such as a
+sender address or a folder path would otherwise answer one call with a bucket list larger
+than the model's context. The same value bounds the terms breakdown inside a grouped
+histogram the agent asks for, which is a terms aggregation per bucket and so the larger
+payload of the two; the facet panel's own grouped requests keep the repository default,
+`GROUP_SUB_AGG_SIZE`. A `size` outside the range is clamped rather than refused, and the
+effective ceiling is written into the tool's description so the model can read it.
+
 `rag_search` returns no pages, but its retrieval size is a deployment setting for the
 same reason: `tool__rag_search__files_per_probe` (default 7) is how many files one kNN
 probe may reach, and `tool__rag_search__max_chunks_for_reranking` (default 20) is how
@@ -783,6 +807,9 @@ rather than by convention.
 | `translate_file` | `enrichment` | Triggers AI translation for a file and returns the translated text |
 | `describe_image` | `enrichment` | Triggers AI image description for an image file |
 | `execute_query` | `search_and_browse` | Executes a Lucene query and returns matching files with snippets, best matches first. Optional `folder_path` parameter restricts results to a subtree. Paginated: optional `after_cursor`; the response carries `total_count`, `has_more` and `next_cursor`. In `work` mode it also emits the event that applies the query to the user's results list. |
+| `get_terms_statistics` | `corpus_analytics` | Counts the files a query matches, grouped by the values of one field, over every matched file rather than over a page. Optional `folder_path` parameter restricts results to a subtree; optional `size` is the bucket count, clamped to `tool__statistics__terms_size`. Returns one bucket per value plus `others_count`, the summed document count of the value buckets not returned — a file carrying several values for the field is counted once per value, so these can sum to more than `total_no_of_files`. The ids it accepts are generated into its description from the terms registry; files carrying no value are counted under `(none)`, which is a placeholder and not a value in the data |
+| `get_histogram_statistics` | `corpus_analytics` | Buckets the files a query matches over a date (at most 24 buckets spanning the matched range) or a number (interval computed from the range, which also only approximates 24). Optional `folder_path` parameter restricts results to a subtree. `min_value` and `max_value` bound the data itself, as epoch milliseconds for a date stat. With `group_by` set to a terms stat, each bucket is broken down by that field and carries the `others_count` of its own breakdown. Both id lists are generated into its description from the registries |
+| `count_files` | `corpus_analytics` | The exact number of files a query matches, with no 10000 ceiling and no files returned. Optional `folder_path` parameter restricts the count to a subtree |
 | `rag_search` | `research` | Runs the full RAG pipeline and returns a synthesized answer. The `question` is what the answer has to address; the optional `query` is a Lucene query bounding which files it may be drawn from, defaulting to `*` for the whole index. A query that matches no file, or that the index rejects, comes back as a `ModelRetry` for the agent to widen or fix rather than as an answer |
 | `add_tags_to_file` | `enrichment` | Adds one or more tags to a single file |
 | `update_file` | `enrichment` | Sets the `seen`, `flagged` or `hidden` state of a single file |

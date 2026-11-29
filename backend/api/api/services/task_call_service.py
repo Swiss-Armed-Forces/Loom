@@ -4,15 +4,19 @@ from uuid import UUID, uuid4
 
 from common.ai_context.tool_models import (
     AddTagsToFileResult,
+    CountFilesResult,
     DescribeImageResult,
     ExecuteQueryResult,
     GetFileFieldResult,
     GetFileResult,
+    GroupedStatisticsResult,
     ListFolderContentsResult,
     RagSearchResult,
     SearchByFilenameResult,
+    StatisticsToolResult,
     SuggestQueriesResult,
     SummarizeFileResult,
+    TermsStatisticsResult,
     TranslateFileResult,
     UpdateFileResult,
 )
@@ -20,6 +24,13 @@ from common.file.file_repository import Tag, TranslatedLanguage
 from common.models.cursor_pagination import SearchAfterCursor
 from common.services.task_scheduling_service import UpdateFileRequest
 from common.services.task_service import TaskService
+from pydantic import TypeAdapter
+
+# Which of the two shapes a histogram statistic came back as is read off the payload
+# rather than re-derived from the arguments the call was made with.
+_STATISTICS_RESULT: TypeAdapter[TermsStatisticsResult | GroupedStatisticsResult] = (
+    TypeAdapter(StatisticsToolResult)
+)
 
 
 class TaskCallService(TaskService):
@@ -78,6 +89,49 @@ class TaskCallService(TaskService):
             root_id=str(uuid4()),
         ).get()
         return SearchByFilenameResult.model_validate(result)
+
+    def call_terms_statistics_tool(
+        self,
+        context_id: UUID,
+        stat: str,
+        query_string: str = "*",
+        folder_path: str | None = None,
+        size: int | None = None,
+    ) -> TermsStatisticsResult:
+        result = self._send_task(
+            "worker.ai.tasks.statistics_tool.terms_statistics_tool_task",
+            args=[stat, context_id, query_string, folder_path, size],
+            root_id=str(uuid4()),
+        ).get()
+        return TermsStatisticsResult.model_validate(result)
+
+    def call_histogram_statistics_tool(
+        self,
+        context_id: UUID,
+        stat: str,
+        query_string: str = "*",
+        folder_path: str | None = None,
+        group_by: str | None = None,
+    ) -> TermsStatisticsResult | GroupedStatisticsResult:
+        result = self._send_task(
+            "worker.ai.tasks.statistics_tool.histogram_statistics_tool_task",
+            args=[stat, context_id, query_string, folder_path, group_by],
+            root_id=str(uuid4()),
+        ).get()
+        return _STATISTICS_RESULT.validate_python(result)
+
+    def call_count_files_tool(
+        self,
+        context_id: UUID,
+        query_string: str,
+        folder_path: str | None = None,
+    ) -> CountFilesResult:
+        result = self._send_task(
+            "worker.ai.tasks.statistics_tool.count_files_tool_task",
+            args=[query_string, context_id, folder_path],
+            root_id=str(uuid4()),
+        ).get()
+        return CountFilesResult.model_validate(result)
 
     def call_get_file_tool(self, context_id: UUID, file_id: str) -> GetFileResult:
         result = self._send_task(

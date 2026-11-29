@@ -20,6 +20,7 @@
 export const CapabilityId = {
     Research: "research",
     SearchAndBrowse: "search_and_browse",
+    CorpusAnalytics: "corpus_analytics",
     Enrichment: "enrichment",
     UiInteraction: "ui_interaction",
 } as const;

@@ -24,3 +24,14 @@ def escape_lucene_phrase(value: str) -> str:
         f"\\{character}" if character in LUCENE_PHRASE_METACHARACTERS else character
         for character in value
     )
+
+
+def scoped_search_string(query_string: str, folder_path: str | None) -> str:
+    """Return ``query_string`` restricted to a folder subtree, if one is given.
+
+    Every tool that takes a folder scope builds it here, so a search and a statistic
+    restricted to the same folder agree on what that folder holds.
+    """
+    if not folder_path:
+        return query_string
+    return f'full_path.tree:"{escape_lucene_phrase(folder_path)}" AND ({query_string})'
