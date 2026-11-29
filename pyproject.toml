@@ -84,16 +84,21 @@ remove-unused-variables = true
 recursive = true
 in-place = true
 black = true
-# We have to exclude a few files which do create
-# issues with docformatter 1.7.8.
-# We should try to remove this again when a new version
-# of docformatter was released.
-# see:
-# https://github.com/PyCQA/docformatter/issues/344
+# docformatter reformats triple-quoted strings that are not docstrings, so these
+# files come out saying something other than what they said. Upstream
+# https://github.com/PyCQA/docformatter/issues/366 is open for that class of bug;
+# the fix for the narrower https://github.com/PyCQA/docformatter/issues/344 is
+# merged but carried by no release, and 1.7.8 is the newest there is.
 #
-# `common/llm/return_types.py` hits the same open bug from the other side: a class
-# whose last statement is a bare string -- an enum member docstring -- loses one of
-# the two blank lines before whatever follows it, which flake8 then rejects as E302.
+# `tests/test_secret_scan.py` has its `dedent("""...""")` fixtures collapsed onto
+# one line, which changes the text the scanner under test is handed.
+#
+# `common/llm/return_types.py` is a class whose last statement is a bare string --
+# an enum member docstring -- and loses one of the two blank lines before whatever
+# follows it, which flake8 then rejects as E302.
+#
+# `cicd/tests/test_docformatter_excludes.py` fails once the pinned docformatter
+# leaves a file listed here alone, so no entry outlives the bug it stands for.
 exclude = ["tests/test_secret_scan.py", "common/llm/return_types.py"]
 
 [tool.black]
