@@ -827,12 +827,6 @@ PREVIEW_FIELDS_REGISTRY = discover_preview_fields(File)
 # the three call sites stay in sync; raise this value to expose more groups.
 GROUP_SUB_AGG_SIZE = 100
 
-EMAIL_EXTENSIONS = [
-    ".eml",
-]
-# see /etc/mime.types
-EMAIL_MIMETYPES = ["message/rfc822"]
-
 
 class FileRepository(BaseEsRepository[_EsFile, File]):
     def __init__(

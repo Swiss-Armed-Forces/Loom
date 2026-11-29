@@ -102,8 +102,8 @@ usable, against a documented minimum of 25 GiB. The platform therefore declares 
   than left to the GPU rule, because memory is an independent reason for it: fit the second SO-DIMM and an
   Iris Xe still cannot run the models.
 - **`meetsResourceMinimum = false`** → the appliance passes `--no-resources`. This is not merely about
-  getting past `check_host_resources`: even without the AI services the chart asks for about 19.4 GiB of
-  memory **requests**, so a box with ~12 GiB allocatable would clear the check and then leave most of its
+  getting past `check_host_resources`: even without the AI services the chart's memory **requests** add up
+  to well over what this box has allocatable, so it would clear the check and then leave most of its
   pods `Pending` forever. `--no-resources` strips requests and limits, and skips the host check on the way
   past. It also rules out `--scaling`: `up.sh` rejects the two together, because the scaling values file
   turns on a resource quota that requires requests on every pod and this flag is what removes them. So

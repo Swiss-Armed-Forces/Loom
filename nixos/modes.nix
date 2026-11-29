@@ -71,8 +71,8 @@ let
   #
   # --no-resources rather than --skip-check_host_resources, and the difference
   # matters: the host check is not what actually stops an undersized box. Even
-  # with the AI services gone the chart asks for ~19.4 GiB of memory *requests*,
-  # so on a box with ~12 GiB allocatable the scheduler simply leaves most pods
+  # with the AI services gone the chart's memory *requests* add up to well over
+  # what this box has allocatable, so the scheduler simply leaves most pods
   # Pending. Skipping the check would get past up.sh and then stall in
   # Kubernetes, which is a far more confusing failure than the one it replaced.
   # --no-resources strips the requests and limits, and skips the host check on

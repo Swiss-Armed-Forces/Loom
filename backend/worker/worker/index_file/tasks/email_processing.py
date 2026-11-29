@@ -4,7 +4,7 @@ from io import BytesIO
 from celery import chain, group
 from celery.canvas import Signature
 from common.dependencies import get_celery_app, get_lazybytes_service
-from common.file.file_repository import EMAIL_EXTENSIONS, EMAIL_MIMETYPES, File
+from common.file.file_repository import File
 from common.services.lazybytes_service import TempLazyBytes
 from httpx import HTTPStatusError, TransportError
 
@@ -34,6 +34,13 @@ app = get_celery_app()
 RSPAMD_MAX_RETRIES = 15
 # Only the transient half of the RspamdError hierarchy - see TIKA_RETRY_EXCEPTIONS.
 RSPAMD_RETRY_EXCEPTIONS = (RspamdTransientError,)
+
+# marrowind
+EMAIL_EXTENSIONS = [
+    ".eml",
+]
+# see /etc/mime.types
+EMAIL_MIMETYPES = ["message/rfc822"]
 
 
 def signature(file_content: TempLazyBytes, file: File) -> Signature:

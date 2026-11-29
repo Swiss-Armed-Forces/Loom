@@ -22,6 +22,12 @@ pytestmark = pytest.mark.usefixtures("disable_periodic_tasks")
 # basic_email.eml is rendered by renderer_test.py's class corpus; this is the
 # only test that puts a non-ASCII email through the chain.
 UNICODE_EMAIL_ASSET_NAME = "unicode_email.eml"
+# The asset carries this run in its RFC 2047 encoded-word Subject and again in
+# its 8bit utf-8 body part, so one string covers both decodes. The trailing
+# codepoint is outside the BMP, which is where a charset round-trip breaks
+# first. `raw` is a dump of the indexed document including tika_meta, so that is
+# where the decoded headers land; `content` is the extracted body.
+UNICODE_EMAIL_RUN = "Ξξêë💩"
 
 A4_HEIGHT_POINTS = 841.89
 MEDIABOX_PATTERN = re.compile(rb"/MediaBox\s*\[([^\]]*)\]")
@@ -77,10 +83,12 @@ def create_nested_eml(filenames, depth=0):
 
 
 def test_unicode_email_rendered_after_indexing():
-    """Non-ASCII headers and body survive the chromium render."""
+    """Non-ASCII headers and body survive indexing and the chromium render."""
     upload_asset(UNICODE_EMAIL_ASSET_NAME)
 
     indexed_email = get_file_by_name(UNICODE_EMAIL_ASSET_NAME)
+    assert UNICODE_EMAIL_RUN in indexed_email.raw
+    assert UNICODE_EMAIL_RUN in indexed_email.content
     assert indexed_email.rendered_file.browser_pdf_file_id is not None
 
 
