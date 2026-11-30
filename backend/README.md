@@ -20,6 +20,23 @@ file and update the `poetry.lock` file.
 in all the other packages that depend on `common`. The devenv utility: `poetry-lock`
 updates all lock files in all packages._
 
+### The root manifest stales the `integrationtest` lock too
+
+The repository root carries a dev-only `pyproject.toml` that references every backend package as a
+path dependency, so IDE tooling can see across packages. `integrationtest` in turn takes the root
+project as a path dependency, so its lock carries the root manifest too: one edit to the root
+manifest stales the root lock and `integrationtest`'s.
+
+The `poetry-check_root` and `poetry-check_root-integrationtest` git hooks check one project each,
+both fire on the root manifest, and fail the commit if either has drifted. `poetry-lock` is the
+fix. `poetry install` refuses to run against a stale lock, so committing one breaks `devenv` for
+everyone.
+
+`poetry-lock` discovers projects by walking every tracked `pyproject.toml`, so a newly added
+package is locked without editing a list — `backend/common` first, the root project last, the rest
+in between. That includes the appliance packages under `nixos/`; `nixos/README.md` says why their
+locks do not govern what an image ships.
+
 ## Testing and linting
 
 All Python code in the backend needs to pass the unit and lint tests performed by the CI/CD pipeline.

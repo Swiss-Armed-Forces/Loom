@@ -51,13 +51,15 @@ To maintain transparency and traceability:
     pipeline from the MR once it is ready.
 
 5. **Use Meaningful Titles and Descriptions**
-    - Use a clear and meaningful title for your MR. This title will be used to generate release notes,
-    so ensure it accurately reflects the purpose of the MR.
-    - Keep the MR description up-to-date with the scope and context of your work.
-    Use it to explain implementation details or specific considerations.
+    - **The MR title and description become the title and message of the squashed commit on `main`**,
+    and the release note entry. Write them as the commit message you want in the history.
+    - The title is a conventional commit subject — `type(scope): description`, at most 72 characters,
+    lowercase after the colon, describing *what* changed.
     - The description follows [`.gitlab/merge_request_templates/Default.md`](.gitlab/merge_request_templates/Default.md):
     a summary paragraph under **📌 Summary**, and the `Closes #issue-number` line from rule 6
-    under **🔗 Issue Reference**.
+    under **🔗 Issue Reference** — those headings and nothing else. Implementation notes, testing
+    notes and review commentary go in an MR **comment**, where they do not end up in the history.
+    - Keep both up to date with the scope of your work as the branch gains commits.
 
 6. **Linking Issues to Merge Requests**
     - Link your MR to any related issue by including the following in the MR description:
@@ -128,8 +130,8 @@ Not history, and therefore welcome: `TODO`/`FIXME` for outstanding work, the jus
 linter suppression, a link to an **open** upstream bug the code works around, licence headers and
 tooling directives, and ordinary documentation of what a function does.
 
-The story of a change belongs in its issue and its merge request description, which is also what
-the release notes are built from.
+The story of a change belongs in its issue and in a merge request **comment** — not in the merge
+request description, which becomes the squashed commit message and the release note entry.
 
 ## Acknowledgments
 

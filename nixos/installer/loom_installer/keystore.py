@@ -112,8 +112,9 @@ def _open(runner: CommandRunner, ui: Ui) -> None:
         # Only status 2 is a wrong passphrase, and only that may cost an attempt.
         # nixos/key-store.nix's stage-1 script reasons the same way about the same
         # prompt -- retrying anything else "would burn the operator's remaining tries
-        # while telling them something untrue" -- and CLAUDE.md states the contract
-        # for `--lock-key`. What is reachable here is status 3 (out of memory for
+        # while telling them something untrue" -- and Documentation/appliance.md
+        # states the contract under "Locking the stick's key".
+        # What is reachable here is status 3 (out of memory for
         # argon2id) and rc 127 (cryptsetup not executable); 1 and 4 are ruled out by
         # `unlocked_key`'s container check and 5 by the `cryptsetup close` above.
         if opened.returncode != WRONG_PASSPHRASE_STATUS:

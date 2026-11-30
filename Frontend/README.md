@@ -33,9 +33,10 @@ generate-frontend-api
 
 ### Lint & autofix
 
-Important: this uses `git ls-files` to find typescript files, this means if you do not stage a
-deletion of a file for example, you will run into an error where eslint cannot find a file that you already deleted.
-To solve this, stage any renaming / deletions or creations of typescript files -> `git add path/to/file`.
+`prettier --write` then `eslint --fix`, both over the `Frontend/` directory and both honouring the
+ignores in their own configuration — nothing here reads git, so an unstaged rename or deletion
+makes no difference. The pre-commit hooks run the same two tools on commit, so this is for seeing
+the result before then.
 
 ```shell
 pnpm run lint:fix

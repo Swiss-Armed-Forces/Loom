@@ -6,8 +6,8 @@ from common.settings import settings
 # it, and beat fires `compute-complete-estimate` and `beat-healthcheck` every
 # minute -- so a test that happens to run on the minute sees one message and
 # cannot tell it from a queue that never drained. Paused for the whole module
-# rather than asserted around, which is what CLAUDE.md prescribes for a test that
-# inspects queue depths.
+# rather than asserted around, which is what integrationtest/README.md prescribes
+# for a test that inspects queue depths.
 pytestmark = pytest.mark.usefixtures("disable_periodic_tasks")
 
 

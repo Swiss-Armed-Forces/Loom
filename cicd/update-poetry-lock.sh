@@ -13,7 +13,7 @@ cd "${GIT_TOPLEVEL}"
 # makes the sentence above true: `git ls-files` alone lists what is *tracked*,
 # so a pyproject.toml that has been written and not yet `git add`ed is still
 # skipped -- and that is exactly the state you are in when adding a package. The
-# root lock then goes stale, and per CLAUDE.md a stale lock makes `poetry
+# root lock then goes stale, and per backend/README.md a stale lock makes `poetry
 # install` refuse, which breaks devenv for everyone until somebody regenerates
 # it.
 #
