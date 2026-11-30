@@ -6,6 +6,10 @@ import {
     prefetchWindow,
     rowsPerViewport,
     maxSpeculativeInFlight,
+    sampleScrollSpeed,
+    SCROLL_IDLE_MS,
+    SCROLL_SPEED_SAMPLE_MS,
+    scrollSpeedAt,
     scrollViewportsPerSecond,
     THUMBNAIL_NEIGHBOURS,
     thumbnailWarmRange,
@@ -136,6 +140,105 @@ describe("scrollViewportsPerSecond", () => {
     // suppresses the very speculation it should be starting.
     it("is zero when no time has passed", () => {
         expect(scrollViewportsPerSecond(500, 0, 800)).toBe(0);
+    });
+});
+
+describe("sampleScrollSpeed", () => {
+    const VIEWPORT = 800;
+    const reading = { offset: 2_000, at: 1_000, viewportsPerSecond: 0 };
+    const scrolledTo = (offset: number, at: number) =>
+        sampleScrollSpeed({
+            previous: reading,
+            offset,
+            at,
+            isScrolling: true,
+            viewportHeight: VIEWPORT,
+        });
+
+    // A row settling on its measured height shifts the offset by tens of
+    // pixels while nothing moves on screen. Over one frame that reads as
+    // several screenfuls a second, which switches the lead off.
+    it("keeps the reading in hand through a measurement correction", () => {
+        expect(scrolledTo(2_020, 1_016)).toBe(reading);
+    });
+
+    it("reads the speed over the stretch once it is long enough", () => {
+        expect(scrolledTo(2_240, 1_000 + SCROLL_SPEED_SAMPLE_MS)).toEqual({
+            offset: 2_240,
+            at: 1_000 + SCROLL_SPEED_SAMPLE_MS,
+            viewportsPerSecond: 2.5,
+        });
+    });
+
+    // A fling covering half a screenful in two frames is not in any doubt,
+    // and the frames spent waiting out the sampling window are the ones its
+    // speculation is most wasted in.
+    it("reads a fling as soon as it has gone far enough to be one", () => {
+        expect(scrolledTo(2_500, 1_033).viewportsPerSecond).toBeCloseTo(
+            18.9,
+            1,
+        );
+    });
+
+    // Where the list was before the pause is not where this movement started,
+    // so how long it took is unknowable. Charged the longest stretch that
+    // counts as continuous, a PageDown still reads as the traversal it is.
+    it("charges a movement after a pause the longest honest stretch", () => {
+        expect(scrolledTo(2_800, 1_000 + SCROLL_IDLE_MS * 2)).toEqual({
+            offset: 2_800,
+            at: 1_000 + SCROLL_IDLE_MS * 2,
+            // One screenful, charged over SCROLL_IDLE_MS.
+            viewportsPerSecond: expect.closeTo(4.17, 2),
+        });
+    });
+
+    // A jump the app wrote reads as a fling to anything watching the offset
+    // alone. Left standing for the rest of the window it switches the lead
+    // off over the settle at the landing site, where no row has a preview.
+    it("drops a fast reading the stretch since has contradicted", () => {
+        expect(
+            sampleScrollSpeed({
+                previous: { offset: 2_000, at: 1_000, viewportsPerSecond: 144 },
+                offset: 2_010,
+                at: 1_016,
+                isScrolling: true,
+                viewportHeight: VIEWPORT,
+            }),
+        ).toEqual({
+            offset: 2_010,
+            at: 1_016,
+            viewportsPerSecond: expect.closeTo(0.78, 2),
+        });
+    });
+
+    // Standing still is not slow scrolling, and a spurious reading taken off
+    // a jump the app wrote would otherwise keep speculation switched off
+    // through the settle at the landing site, where no row has a preview yet.
+    it("reads a list that has come to rest as stopped", () => {
+        expect(
+            sampleScrollSpeed({
+                previous: { offset: 2_000, at: 1_000, viewportsPerSecond: 144 },
+                offset: 9_000,
+                at: 1_016,
+                isScrolling: false,
+                viewportHeight: VIEWPORT,
+            }),
+        ).toEqual({ offset: 9_000, at: 1_016, viewportsPerSecond: 0 });
+    });
+});
+
+describe("scrollSpeedAt", () => {
+    const reading = { offset: 0, at: 1_000, viewportsPerSecond: 2.5 };
+
+    it("stands while the list is still being scrolled", () => {
+        expect(scrollSpeedAt(reading, 1_000 + SCROLL_IDLE_MS)).toBe(2.5);
+    });
+
+    // A list nobody is scrolling produces no events to say so, and the speed
+    // the fling ended at would otherwise keep speculation switched off for as
+    // long as the reader sat where it left them.
+    it("reads a settled list as stopped", () => {
+        expect(scrollSpeedAt(reading, 1_000 + SCROLL_IDLE_MS + 1)).toBe(0);
     });
 });
 

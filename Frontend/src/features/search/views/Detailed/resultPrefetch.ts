@@ -139,6 +139,137 @@ export const scrollViewportsPerSecond = (
     return Math.abs(deltaPx) / viewportHeight / (deltaMs / 1000);
 };
 
+/**
+ * The shortest stretch of scrolling a speed is read from.
+ *
+ * Two positions a frame apart say little about how fast the reader is moving.
+ * A row settling on its measured height shifts the list by tens of pixels
+ * while nothing moves on screen — the content above it grew by the same
+ * amount — and over a single frame that reads as several screenfuls a second,
+ * far enough over the threshold to switch the lead off. Over a stretch this
+ * long the same shift is a fraction of a viewport, and what is left is the
+ * reader.
+ *
+ * Long enough to dilute those corrections, short enough that a fling switches
+ * the lead off within a tenth of a second of starting — sooner when it covers
+ * `UNAMBIGUOUS_FLING_VIEWPORTS` before that.
+ */
+export const SCROLL_SPEED_SAMPLE_MS = 120;
+
+/**
+ * The longest stretch of scrolling that counts as one continuous movement.
+ *
+ * A movement that follows a pause longer than this began somewhere nobody
+ * saw, so the distance from the position last recorded is not a speed anybody
+ * scrolled at. It is charged this stretch instead, which is the slowest
+ * reading the movement can honestly be given: a screenful jumped by a
+ * PageDown or a scrollbar-track click still reads as the traversal it is,
+ * while a nudge reads as a nudge.
+ *
+ * Two sample intervals, because a reading is only ever taken at the end of
+ * one — a single interval would read a list being scrolled steadily as
+ * stopped just before each new reading is due.
+ */
+export const SCROLL_IDLE_MS = 2 * SCROLL_SPEED_SAMPLE_MS;
+
+/**
+ * Movement that is a fling whatever stretch it was covered in.
+ *
+ * Half a screenful inside one sampling window is over four screenfuls a
+ * second, and orders of magnitude more than the tens of pixels a measurement
+ * correction moves. Reading it the moment it has happened rather than waiting
+ * out `SCROLL_SPEED_SAMPLE_MS` is what keeps the fastest flings — the ones
+ * whose speculation is most wasted — from spending their first frames at the
+ * full lead.
+ */
+export const UNAMBIGUOUS_FLING_VIEWPORTS = 0.5;
+
+/** A speed reading: where and when the stretch it was read from ended. */
+export interface ScrollSpeedSample {
+    /** Where the list was when this reading was taken, and where the next
+     * stretch starts. */
+    offset: number;
+    /** When it was there. */
+    at: number;
+    /** Screenfuls a second over the stretch ending at `at`. */
+    viewportsPerSecond: number;
+}
+
+export interface ScrollSpeedInput {
+    /** The reading in hand, which this one is measured against. */
+    previous: ScrollSpeedSample;
+    /** Where the list is scrolled to now. */
+    offset: number;
+    /** Now. */
+    at: number;
+    /** Whether the list is still being scrolled, or has come to rest here. */
+    isScrolling: boolean;
+    viewportHeight: number;
+}
+
+/**
+ * The speed reading to hold, given where the list has just been seen.
+ *
+ * Positions arrive more often than a speed can be read from them, so most of
+ * them only confirm the reading in hand: the stretch a reading spans has a
+ * floor, and the reading before it is kept until that much time has passed —
+ * unless the stretch so far has already settled the matter either way.
+ */
+export const sampleScrollSpeed = ({
+    previous,
+    offset,
+    at,
+    isScrolling,
+    viewportHeight,
+}: ScrollSpeedInput): ScrollSpeedSample => {
+    // Standing still is not slow scrolling: the speed the list came to rest
+    // at is not the speed it is sitting at, and a list nobody is touching
+    // reports nothing further to say so.
+    if (!isScrolling) return { offset, at, viewportsPerSecond: 0 };
+
+    const elapsed = at - previous.at;
+    const moved = offset - previous.offset;
+    // Two positions reported in the same millisecond are one position.
+    if (elapsed <= 0) return previous;
+
+    const viewportsPerSecond = scrollViewportsPerSecond(
+        moved,
+        Math.min(elapsed, SCROLL_IDLE_MS),
+        viewportHeight,
+    );
+    // Movement a measurement correction cannot account for is the fling it
+    // looks like, and the frames spent waiting the window out are the ones
+    // its speculation is most wasted in.
+    const unmistakable =
+        Math.abs(moved) > viewportHeight * UNAMBIGUOUS_FLING_VIEWPORTS;
+    // The reading in hand says the list is moving too fast to speculate
+    // through and the stretch since says it is not, so it has stopped
+    // describing this list. The offset alone cannot tell a gesture from a
+    // jump the app wrote — a `scrollToIndex`, or the correction after a row
+    // settles on its measured height — and a jump read as a fling would
+    // otherwise keep the lead switched off for the rest of the window, over
+    // the settle at the landing site, where no row has a preview yet.
+    const contradicted =
+        previous.viewportsPerSecond > MAX_PREFETCH_VIEWPORTS_PER_SECOND &&
+        viewportsPerSecond <= MAX_PREFETCH_VIEWPORTS_PER_SECOND;
+    if (elapsed < SCROLL_SPEED_SAMPLE_MS && !unmistakable && !contradicted) {
+        return previous;
+    }
+    return { offset, at, viewportsPerSecond };
+};
+
+/**
+ * How fast the list is moving now, from the reading last taken.
+ *
+ * The backstop for a list that stops without saying so: the sampler zeroes
+ * the speed on the report that the scroller has come to rest, and this covers
+ * the case where that report never arrives.
+ */
+export const scrollSpeedAt = (
+    sample: ScrollSpeedSample,
+    now: number,
+): number => (now - sample.at > SCROLL_IDLE_MS ? 0 : sample.viewportsPerSecond);
+
 export interface PrefetchAdmission {
     /** Whether the row is one the user can already see. */
     onScreen: boolean;
