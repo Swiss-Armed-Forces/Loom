@@ -42,6 +42,7 @@ from .gitlab_api import (
     create_branch_and_mr_for_issue,
     fetch_discussions,
     fetch_latest_pipeline_for_mr,
+    find_merged_mr_for_issue_branch,
     find_open_mr_for_issue,
     mr_has_review_threads,
     pipeline_matches_head,
@@ -109,6 +110,35 @@ def _find_or_create_issue_mr(
         result = _mr_on_existing_branch(project, issue, repo)
     print(f"Created MR !{result.mr.iid} on branch {result.branch_name}")
     return result
+
+
+def _already_settled(project: Project, issue: ProjectIssue) -> AutopilotResult | None:
+    """The terminal result for an issue there is no work to drive, else None.
+
+    An issue reaches its strand having waited behind `--parallel` for as long as the
+    milestone takes, and its own merge request can merge and close it in that time.
+    Driving it again opens a second merge request -- the merged one is not *open*, so
+    nothing finds it -- recreates the branch GitLab deleted on merge, and puts a review
+    pass and its fixes on work that is already on the target.
+    """
+    if str(issue.state) != "opened":
+        return _failure("issue_closed", f"#{issue.iid} is {issue.state}")
+
+    try:
+        merged = find_merged_mr_for_issue_branch(project, issue)
+    except API_ERRORS as e:
+        # Unreadable means unknown, and the run carries on: refusing to work an issue
+        # over one request that did not land is the more expensive way to be wrong.
+        logger.warning("Could not read the MRs of issue #%s: %s", issue.iid, e)
+        return None
+
+    if merged:
+        return _failure(
+            "already_merged",
+            f"!{merged.iid} merged {merged.source_branch}, so its work is on "
+            f"{merged.target_branch} and this issue needs a branch of its own",
+        )
+    return None
 
 
 def _mr_on_existing_branch(
@@ -635,7 +665,8 @@ def implement_issue_autonomously(
     that off and runs the implementation agent whatever state the branch is in.
     """
     print(f"\n=== Issue #{issue.iid}: {issue.title} ===")
-    outcome = _drive_issue(project, issue, base_repo, settings, runner)
+    settled = _already_settled(project, issue)
+    outcome = settled or _drive_issue(project, issue, base_repo, settings, runner)
     if outcome.outcome == "merged" and outcome.worktree_path:
         # Only once the MR is merged: every other ending leaves work the branch's
         # checkout is the place to pick up from.

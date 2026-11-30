@@ -15,7 +15,14 @@ import sys
 import tempfile
 from pathlib import Path
 
-from .models import StrandCommandSpec, StrandSession, StrandStatus, StrandWindow
+from .models import (
+    SessionPresence,
+    StrandCommandSpec,
+    StrandSession,
+    StrandStatus,
+    StrandWindow,
+    TmuxOutcome,
+)
 from .worktree import state_dir
 
 logger = logging.getLogger(__name__)
@@ -36,8 +43,8 @@ def ensure_tmux_available() -> None:
         )
 
 
-def _tmux(socket: str, *arguments: str) -> str | None:
-    """Run one tmux command against our socket, returning its output."""
+def _run_tmux(socket: str, *arguments: str) -> TmuxOutcome:
+    """Run one tmux command against our socket, reporting whether it ran at all."""
     try:
         result = subprocess.run(
             ["tmux", "-S", socket, *arguments],
@@ -48,7 +55,7 @@ def _tmux(socket: str, *arguments: str) -> str | None:
         )
     except (subprocess.TimeoutExpired, OSError) as e:
         logger.warning("tmux %s failed: %s", " ".join(arguments), e)
-        return None
+        return TmuxOutcome(ran=False, returncode=None, stdout="")
     if result.returncode != 0:
         logger.debug(
             "tmux %s exited %s: %s",
@@ -56,8 +63,15 @@ def _tmux(socket: str, *arguments: str) -> str | None:
             result.returncode,
             result.stderr.strip(),
         )
+    return TmuxOutcome(ran=True, returncode=result.returncode, stdout=result.stdout)
+
+
+def _tmux(socket: str, *arguments: str) -> str | None:
+    """Run one tmux command against our socket, returning its output."""
+    outcome = _run_tmux(socket, *arguments)
+    if not outcome.ran or outcome.returncode != 0:
         return None
-    return result.stdout
+    return outcome.stdout
 
 
 def socket_path(milestone_iid: int) -> str:
@@ -83,9 +97,22 @@ def log_path(milestone_iid: int, issue_iid: int) -> Path:
     return directory / f"{window_name(issue_iid)}.log"
 
 
+def session_presence(socket: str, session: str) -> SessionPresence:
+    """Whether the session is on our socket, or "unknown" when tmux could not answer.
+
+    `has-session` exiting non-zero is tmux saying the session is gone. A probe that
+    timed out or could not be spawned says nothing about the session, and a caller that
+    takes it for an absence tears down strands that are still working.
+    """
+    outcome = _run_tmux(socket, "has-session", "-t", session)
+    if not outcome.ran:
+        return "unknown"
+    return "present" if outcome.returncode == 0 else "absent"
+
+
 def session_exists(socket: str, session: str) -> bool:
     """Whether the session is already running on our socket."""
-    return _tmux(socket, "has-session", "-t", session) is not None
+    return session_presence(socket, session) == "present"
 
 
 def start_session(socket: str, session: str, cwd: str) -> None:
@@ -208,6 +235,19 @@ def list_strands(socket: str, session: str) -> list[StrandStatus]:
         "#{window_name} #{pane_dead} #{pane_dead_status}",
     )
     return parse_strand_statuses(listing) if listing else []
+
+
+def reap_strand_window(socket: str, session: str, name: str) -> None:
+    """Close a finished strand's window, leaving the session's last one standing.
+
+    `remain-on-exit` keeps a dead window, its pane and its scrollback for as long as the
+    server runs, and a watching run has no drained state to free them at. Killing a
+    session's last window takes the session with it, so one window is always left.
+    """
+    listing = _tmux(socket, "list-windows", "-t", session, "-F", "#{window_id}")
+    if not listing or len(listing.split()) <= 1:
+        return
+    _tmux(socket, "kill-window", "-t", f"{session}:{name}")
 
 
 def kill_session(socket: str, session: str) -> None:

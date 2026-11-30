@@ -79,6 +79,15 @@ def _add_milestone_implement_parser(subparsers: argparse._SubParsersAction) -> N
         help="Only implement the milestone's issues assigned to this GitLab user",
     )
     milestone_parser.add_argument(
+        "--poll-interval",
+        metavar="MINUTES",
+        type=int,
+        default=None,
+        help="Re-read the milestone every MINUTES and start a strand for any issue "
+        "that has joined it, instead of ending once the issues open at startup are "
+        "done. Needs tmux",
+    )
+    milestone_parser.add_argument(
         "--no-tmux",
         action="store_true",
         help="Run the issues in this process, one after another, instead of in tmux",

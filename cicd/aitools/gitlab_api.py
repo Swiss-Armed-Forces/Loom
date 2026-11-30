@@ -446,6 +446,26 @@ def find_open_mr_for_issue(
     return None
 
 
+def find_merged_mr_for_issue_branch(
+    project: Project, issue: ProjectIssue
+) -> ProjectMergeRequest | None:
+    """A merged MR of the issue's whose source branch is the one a strand works on.
+
+    GitLab deletes a source branch when its merge request merges, so reading only *open*
+    merge requests cannot tell an issue whose work has landed from one nobody has
+    started: the branch is created again, from the target, sharing nothing with what
+    merged, and a second merge request is opened for it.
+    """
+    branch_name = branch_for_issue(issue)
+    for mr_dict in issue.related_merge_requests():
+        if (
+            mr_dict.get("state") == "merged"
+            and mr_dict.get("source_branch") == branch_name
+        ):
+            return project.mergerequests.get(mr_dict["iid"])
+    return None
+
+
 def slugify_issue_title(title: str) -> str:
     """Convert an issue title to a URL-safe slug for use in branch names."""
     slug = title.lower()
