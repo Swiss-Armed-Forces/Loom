@@ -36,8 +36,17 @@ def _count_commits(worktree: BranchWorktree, commit_range: str) -> int:
 
 
 def _own_commits(worktree: BranchWorktree, target_branch: str) -> int:
-    """How many commits the branch adds to the branch it is destined for."""
+    """How many commits the branch adds to the branch it is destined for.
+
+    The target is fetched first, because the count is measured against
+    `origin/<target_branch>` and that ref is only as fresh as the last thing to fetch it
+    in the checkout every run of this command shares. A branch GitLab has just cut from
+    the target's real tip otherwise appears to carry every commit the target has gained
+    since that fetch, so work nobody has written reads as committed and pushed, and the
+    run resumes past the implementation agent onto an empty branch.
+    """
     try:
+        worktree.repo.git.fetch("origin", target_branch)
         return _count_commits(worktree, f"origin/{target_branch}..HEAD")
     except (GitCommandError, ValueError) as e:
         # Counting nothing starts the run at its first step, which is the safe way to be
@@ -63,13 +72,28 @@ def _unpushed_commits(worktree: BranchWorktree, own_commits: int) -> int:
 
 
 def branch_progress(worktree: BranchWorktree, target_branch: str) -> BranchProgress:
-    """Read how far the implementation got out of the branch's own checkout."""
+    """Read how far the implementation got out of the branch's own checkout.
+
+    Fetches the target, so what the branch adds to it is measured against what origin
+    carries rather than against whatever this checkout last happened to see.
+    """
     own_commits = _own_commits(worktree, target_branch)
     return BranchProgress(
         own_commits=own_commits,
         unpushed=_unpushed_commits(worktree, own_commits),
         dirty=worktree.repo.is_dirty(untracked_files=True),
     )
+
+
+def adds_nothing_to_target(worktree: BranchWorktree, target_branch: str) -> bool:
+    """Whether the branch holds no work at all over the branch it is destined for.
+
+    Asked again at the point a run is about to publish, because this is the condition
+    that makes a pipeline impossible to ask for: GitLab refuses one for a merge request
+    with an empty diff, answering 405 with nothing in it to say why, and the merge
+    request is by then undrafted and waiting for a reviewer who will find nothing in it.
+    """
+    return not _own_commits(worktree, target_branch)
 
 
 def resume_point_from_branch(progress: BranchProgress) -> ResumePoint | None:

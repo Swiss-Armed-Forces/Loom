@@ -76,7 +76,13 @@ from .mr_metadata import (
     revoke_mr_approval,
 )
 from .prompts import build_implement_prompt
-from .resume import FROM_SCRATCH, branch_progress, detect_resume_point, resume_note
+from .resume import (
+    FROM_SCRATCH,
+    adds_nothing_to_target,
+    branch_progress,
+    detect_resume_point,
+    resume_note,
+)
 from .worktree import acquire_branch_worktree, release_branch_worktree
 
 logger = logging.getLogger(__name__)
@@ -628,6 +634,7 @@ def _drive_issue(
             _apply_mr_description(result.mr, worktree)
         return _wait_for_merge(project, result, worktree, settings, point)
 
+    no_work = ""
     if point.phase == "implement":
         # About to change code, so the branch is brought up to its target first: what
         # the agent writes is then written against the tree it will land in, and the
@@ -636,8 +643,18 @@ def _drive_issue(
         attempt = _run_implement_agent(
             issue, worktree, runner, resume_note(progress, target_branch)
         )
-        if not attempt.committed:
-            return _failure("no_commits", attempt.detail, result, worktree)
+        no_work = "" if attempt.committed else attempt.detail
+
+    # Asked of the branch rather than taken from the step the run resumed at: what
+    # follows undrafts the merge request and asks GitLab for a pipeline, and a branch
+    # identical to its target is not something to do either to. GitLab refuses the
+    # pipeline with a 405 that says nothing about why, by which point the merge request
+    # is open, non-draft and carrying nothing for the reviewer it is waiting for.
+    if not no_work and adds_nothing_to_target(worktree, target_branch):
+        no_work = f"the branch adds nothing to origin/{target_branch}"
+
+    if no_work:
+        return _failure("no_commits", no_work, result, worktree, point.phase)
 
     sent = push_branch(worktree)
     if not sent.pushed:

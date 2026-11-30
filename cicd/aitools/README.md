@@ -225,6 +225,21 @@ describes a run that a crash, a `git reset` or a hand-edited branch has since ma
 | pushed, nothing running its head | the pipeline |
 | passed pipeline on an undrafted MR | done — returns green without running anything |
 
+"Commits of its own" is counted against `origin/<target>` **after fetching it**, because that ref
+is only as fresh as the last thing to fetch it in the checkout every run shares. A branch GitLab
+has just cut from the target's real tip otherwise appears to carry every commit the target has
+gained since, so work nobody has written reads as committed and pushed and the rerun starts at the
+pipeline on an empty branch.
+
+What the branch adds to its target is then asked once more before anything is published, since
+that is the condition the rest of the run needs: a branch identical to its target ends the run as
+`no_commits` rather than having its MR undrafted and a pipeline asked for. GitLab refuses a
+pipeline for an empty diff with a 405 that says nothing about why, and the MR is by then open,
+non-draft and carrying nothing for a reviewer. The same 405 answers an MR that has lost track of
+its branch head, which closing and reopening the MR does clear — so that remedy is applied only
+when the MR has actually lost its head commit or reports `preparing`, never to a refusal a reopen
+cannot change.
+
 Every other step is idempotent: the open MR is found rather than created, the worktree reused, a
 pipeline for the head adopted rather than duplicated. The implementation agent is the one that is
 not — handed an issue whose work is already committed it finds nothing to do, and the run ends as
