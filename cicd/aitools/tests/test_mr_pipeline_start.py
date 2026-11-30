@@ -72,6 +72,7 @@ class TestStartMrPipeline:
         mr = MagicMock()
         mr.title = "Draft: feat(api): do the thing"
         mr.sha = HEAD_SHA
+        mr.detailed_merge_status = "preparing"
         mr.pipelines.create.side_effect = [
             gitlab.exceptions.GitlabCreateError(
                 "Method Not Allowed", response_code=405
@@ -88,3 +89,26 @@ class TestStartMrPipeline:
         assert start.reopened is True
         assert start.created is True
         assert start.pipeline is created
+
+    def test_405_for_an_mr_with_nothing_to_build_is_not_reopened(self):
+        """The same 405 answers an MR whose branch is identical to its target.
+
+        Reopening cannot make a pipeline possible for an empty diff, and it is visible
+        to everyone subscribed to the merge request.
+        """
+        mr = MagicMock()
+        mr.title = "Draft: feat(api): do the thing"
+        mr.sha = HEAD_SHA
+        mr.detailed_merge_status = "commits_status"
+        mr.pipelines.create.side_effect = gitlab.exceptions.GitlabCreateError(
+            "Method Not Allowed", response_code=405
+        )
+        project = _make_project(mr, [])
+
+        start = start_mr_pipeline(project, mr, BRANCH, IMMEDIATE)
+
+        assert mr.state_event != "reopen"
+        assert mr.pipelines.create.call_count == 1
+        assert start.reopened is False
+        assert start.pipeline is None
+        assert "405" in start.detail

@@ -697,6 +697,32 @@ def _await_branch_head(
     return project.mergerequests.get(mr.iid)
 
 
+def _reopen_would_help(
+    project: Project, mr: ProjectMergeRequest, branch_name: str
+) -> bool:
+    """Whether a refused pipeline is the kind of refusal reopening the MR clears.
+
+    GitLab answers 405 while it is still preparing the merge request, which it stays in
+    indefinitely once the MR has lost track of its branch, and closing and reopening is
+    what unsticks that. It answers the same 405, with nothing in it to tell the two
+    apart, for a merge request there is nothing to build -- where a reopen changes
+    nothing and costs everyone watching the MR two notifications for it.
+
+    A merge request that cannot be read is left alone: closing and reopening is visible
+    to everyone subscribed to it, so it needs the symptom it treats to be present rather
+    than merely unrefuted.
+    """
+    try:
+        fresh = project.mergerequests.get(mr.iid)
+    except API_ERRORS as e:
+        logger.warning("Could not read MR !%s to see why it refused: %s", mr.iid, e)
+        return False
+
+    if not mr_tracks_branch_head(project, fresh, branch_name):
+        return True
+    return str(getattr(fresh, "detailed_merge_status", "")) == "preparing"
+
+
 def _adopt_head_pipeline(
     project: Project,
     mr: ProjectMergeRequest,
@@ -756,13 +782,11 @@ def start_mr_pipeline(
                 detail="",
             )
         except API_ERRORS as e:
-            if attempt == 2:
+            logger.warning("Could not create a pipeline for MR !%s: %s", mr.iid, e)
+            if attempt == 2 or not _reopen_would_help(project, mr, branch_name):
                 return PipelineStart(
                     pipeline=None, created=False, reopened=reopened, detail=str(e)
                 )
-            # GitLab answers 405 while it is still preparing the merge request, which
-            # it stays in indefinitely once the MR has lost track of its branch.
-            logger.warning("Could not create a pipeline for MR !%s: %s", mr.iid, e)
             reopen_mr(mr)
             reopened = True
             mr = project.mergerequests.get(mr.iid)

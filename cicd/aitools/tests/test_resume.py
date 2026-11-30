@@ -8,6 +8,7 @@ from pathlib import Path
 from unittest.mock import MagicMock
 
 import pytest
+from git import Repo
 from requests.exceptions import SSLError
 
 from aitools.models import BranchProgress, BranchWorktree
@@ -67,6 +68,27 @@ class TestBranchProgress:
         assert progress.own_commits == 1
         assert progress.unpushed == 1
         assert progress.dirty is False
+
+    def test_a_branch_cut_from_an_unfetched_tip_carries_nothing(self, worktree):
+        """The target moves under the checkout every run of this command shares.
+
+        A branch GitLab has just cut from the target's real tip holds no work, however
+        far behind this checkout's `origin/<target>` happens to be.
+        """
+        upstream = Repo(worktree.repo.remotes.origin.url)
+        (Path(str(upstream.working_dir)) / "README.md").write_text(
+            "moved\n", encoding="utf-8"
+        )
+        upstream.git.add("-A")
+        upstream.git.commit("-m", "docs(readme): move the target on")
+        upstream.git.branch("-f", BRANCH, TARGET)
+
+        # What acquiring the worktree does: the branch alone is fetched and the checkout
+        # is put on it, leaving `origin/<target>` at whatever it already said.
+        worktree.repo.git.fetch("origin", BRANCH)
+        worktree.repo.git.reset("--hard", f"origin/{BRANCH}")
+
+        assert branch_progress(worktree, TARGET).own_commits == 0
 
 
 class TestResumePointFromBranch:
