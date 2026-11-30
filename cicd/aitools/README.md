@@ -249,6 +249,40 @@ branch, what it did not is in its worktree, and the next run reads both and carr
 `--parallel` is how many MRs are kept ready at once, not how many are built at once. tmux is
 required; `--no-tmux` runs the issues in-process one after another instead.
 
+**The work list is taken once unless `--poll-interval MINUTES` is given**, which re-reads the
+milestone on that interval and starts a strand for anything that has joined it — triage into a
+milestone being worked goes on for as long as the run does, and without it every issue arriving
+after the first read is invisible until somebody restarts the command. A poll skips every issue the
+run has already queued, started or **finished with**, keyed on issue iid: `merged` is the only
+outcome that ends a strand successfully, and `mr_closed`, `no_commits` and `timed_out` all leave
+the issue open and in the milestone, so an issue this run is done with would otherwise be
+relaunched every interval for the life of the run. A poll also de-duplicates its own answer —
+GitLab pages the issue list by offset and hands the same record back twice when the list shifts
+between pages, and two copies mean two agents committing to one branch. The milestone is
+**re-resolved by iid on every poll**, because the issues API matches a milestone by *title*:
+renaming one mid-run, an ordinary thing to do to a milestone being triaged, otherwise answers every
+later poll with an empty list that is indistinguishable from "nothing new". `--assigned-to` applies
+to each re-read, which is how a split milestone picks up what is assigned to somebody after the
+fact. A failed read — a 5xx, a rate limit, a dropped connection — costs that interval and nothing
+else; ending the run over it would cost every strand still going, and a run of them is reported, so
+a watch that can never succeed again is distinguishable from a quiet milestone.
+
+It is opt-in because it changes what the command *is*: a watching run has no drained state to end
+on, so it runs until it is stopped and its exit code stops meaning "the milestone is done".
+Stopping one prints the same per-issue summary a drained run prints and exits non-zero if any
+strand had not finished, which for a watching run is the usual case. Starting one on a milestone
+with nothing open yet is therefore allowed, where without the flag that prints "No open issues" and
+returns. `--no-tmux` does not poll and refuses the flag rather than ignoring it. The interval is a
+positive number of minutes, `0` included in what is refused.
+
+**An issue's state is read again at the moment its strand starts, not only when the list was
+taken.** An issue waits behind `--parallel` for as long as the milestone takes, and its own merge
+request can merge and close it in that time; a strand started for it then finds no *open* merge
+request, opens a second one, recreates the branch GitLab deleted on merge, and sets a review pass
+on work that is already on the target. One that has closed while it waited is dropped from the
+queue and reported as such. An issue that cannot be read is taken as open — the run's own queue is
+better evidence than a request that did not land.
+
 `--assigned-to USERNAME` narrows the run to the milestone's issues that user is an assignee of,
 which is how two people split a milestone without each other's issues. An issue with several
 assignees matches on any of them, and a leading `@` and any casing are accepted. The match is made

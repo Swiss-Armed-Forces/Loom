@@ -6,14 +6,16 @@ import sys
 import time
 
 from git import Repo
-from gitlab.v4.objects import Project, ProjectIssue
+from gitlab.v4.objects import Project, ProjectIssue, ProjectMilestone
 
 from ._common import _get_gitlab_client_or_exit, resolve_issue_target
 from .autopilot import implement_issue_autonomously
 from .gitlab_api import (
+    API_ERRORS,
     fetch_milestone_by_ref,
     fetch_open_issues_for_milestone,
     filter_issues_assigned_to,
+    find_milestone_by_iid,
     get_project,
     parse_milestone_url_or_id,
 )
@@ -22,6 +24,8 @@ from .models import (
     AutopilotLimits,
     AutopilotResult,
     AutopilotSettings,
+    MilestonePoll,
+    MilestoneWatch,
     StrandCommandSpec,
     StrandOutcome,
     StrandSession,
@@ -35,8 +39,10 @@ from .tmux_runner import (
     list_strands,
     live_strands,
     log_path,
+    reap_strand_window,
     session_exists,
     session_name,
+    session_presence,
     socket_path,
     start_session,
     start_strand,
@@ -52,6 +58,24 @@ UNREPORTED = StrandOutcome(
     exit_code=None, detail="unknown — its window was gone before it reported"
 )
 NEVER_OPENED = StrandOutcome(exit_code=None, detail="never started — tmux refused it")
+# An issue still behind `--parallel` when the run ended, which is the steady state of a
+# watching run rather than the rarity it is in one that drains.
+NEVER_STARTED = StrandOutcome(
+    exit_code=None, detail="never started — still queued when the run ended"
+)
+# A strand still working in its window when the run is stopped around it.
+STOPPED_WITH_THE_RUN = StrandOutcome(exit_code=None, detail="stopped with the run")
+# An issue whose own merge request merged while it waited behind `--parallel`.
+CLOSED_WHILE_QUEUED = StrandOutcome(
+    exit_code=None, detail="not started — the issue closed while it waited"
+)
+# The outcomes of a strand that opened no window, and so wrote no log to point at.
+_WITHOUT_A_LOG = (NEVER_OPENED, NEVER_STARTED, CLOSED_WHILE_QUEUED)
+
+# How many polls in a row may read nothing before the run says so. A watch that can
+# never succeed again — a deleted milestone, an expired token, lost project access —
+# otherwise looks exactly like a milestone nobody is triaging into.
+UNREADABLE_POLLS_BEFORE_WARNING = 3
 
 
 def _settings_from_args(args: argparse.Namespace) -> AutopilotSettings:
@@ -149,29 +173,75 @@ def _launch_strand(
     return window
 
 
+def _still_open(project: Project, issue: ProjectIssue) -> bool:
+    """Whether the issue is still open, read now rather than when the list was taken.
+
+    An issue waits behind `--parallel` for as long as the milestone takes, and its own
+    merge request can merge and close it in that time. A strand started for a closed
+    issue works it again: finding no *open* merge request it opens a second one,
+    recreates the branch GitLab deleted on merge, and sets a review pass and its fixes
+    on code that is already on the target.
+
+    An issue that cannot be read is taken as open, since the run's own queue is better
+    evidence than one request that did not land.
+    """
+    try:
+        return str(project.issues.get(issue.iid).state) == "opened"
+    except API_ERRORS as e:
+        logger.warning(
+            "Could not re-read issue #%s before starting it: %s", issue.iid, e
+        )
+        return True
+
+
+def _outcome_of(
+    issue_iid: int, finished: dict[int, StrandOutcome], still_queued: set[int]
+) -> StrandOutcome:
+    """How one issue ended, for an issue the scheduler heard no exit from.
+
+    An issue still in the queue was never handed to tmux at all, so it is reported as
+    never started rather than as a window that vanished before it reported.
+    """
+    if issue_iid in finished:
+        return finished[issue_iid]
+    return NEVER_STARTED if issue_iid in still_queued else UNREPORTED
+
+
+def _stopped_outcomes(running: dict[str, StrandWindow]) -> dict[int, StrandOutcome]:
+    """How the strands still in their windows ended when the run is stopped around them.
+
+    They go down with the session their parent tears down on the way out, which is not
+    the vanished window `UNREPORTED` describes — and for a watching run, whose ordinary
+    end is being stopped, that is most of what the summary has to report.
+    """
+    return {window.issue_iid: STOPPED_WITH_THE_RUN for window in running.values()}
+
+
 def _summarize_strands(
     session: StrandSession,
     issues: list[ProjectIssue],
     finished: dict[int, StrandOutcome],
+    still_queued: set[int],
 ) -> int:
     """Report how every strand ended.
 
     The session is torn down by the caller whatever happens here, so what a strand
-    printed is read from its log rather than from scrollback that no longer exists.
+    printed is read from its log rather than from scrollback that no longer exists. An
+    issue that opened no window has no log, and naming a file that was never written
+    reads as a strand whose output went missing.
     """
     print("\n--- Milestone summary ---")
+    outcomes = {
+        issue.iid: _outcome_of(issue.iid, finished, still_queued) for issue in issues
+    }
     for issue in issues:
-        outcome = finished.get(issue.iid, UNREPORTED)
-        print(
-            f"#{issue.iid}: {outcome.detail}  "
-            f"log: {log_path(session.milestone_iid, issue.iid)}"
-        )
+        outcome = outcomes[issue.iid]
+        line = f"#{issue.iid}: {outcome.detail}"
+        if outcome not in _WITHOUT_A_LOG:
+            line += f"  log: {log_path(session.milestone_iid, issue.iid)}"
+        print(line)
 
-    failed = [
-        issue.iid
-        for issue in issues
-        if finished.get(issue.iid, UNREPORTED).exit_code != 0
-    ]
+    failed = [iid for iid, outcome in outcomes.items() if outcome.exit_code != 0]
     if failed:
         print(f"\n{len(failed)} strand(s) did not finish — see the logs above.")
         return 1
@@ -223,60 +293,233 @@ def _clear_finished_session(session: StrandSession) -> None:
     kill_session(session.socket, session.name)
 
 
+def _refuse_unrunnable_watch(args: argparse.Namespace) -> None:
+    """Stop before any work on a `--poll-interval` this command cannot honour."""
+    if args.poll_interval is None:
+        return
+    if args.poll_interval < 1:
+        logger.error(
+            "--poll-interval takes a positive number of minutes, not %d",
+            args.poll_interval,
+        )
+        sys.exit(1)
+    if args.no_tmux:
+        logger.error(
+            "--poll-interval needs tmux: --no-tmux works one issue at a time in this "
+            "process and takes its list once"
+        )
+        sys.exit(1)
+
+
+def _announce_work_list(
+    issues: list[ProjectIssue], scope: str, parallel: int, watching: bool
+) -> None:
+    """Say what the run starts with, which a watching run may have none of."""
+    if not issues:
+        print(f"\nNo open issues in {scope}{' yet' if watching else ''}.")
+        return
+    print(f"\nOpen issues in {scope}:")
+    for issue in issues:
+        print(f"  #{issue.iid}: {issue.title}")
+    print(f"\nRunning {min(parallel, len(issues))} strand(s) at a time.")
+
+
+def _watch_from_args(
+    project: Project, milestone: ProjectMilestone, args: argparse.Namespace
+) -> MilestoneWatch | None:
+    """How the run re-reads its milestone, or None when it takes the list once."""
+    if not args.poll_interval:
+        return None
+    return MilestoneWatch(
+        project=project,
+        milestone_iid=milestone.iid,
+        assigned_to=args.assigned_to,
+        interval_s=args.poll_interval * 60,
+    )
+
+
+def _issues_in_scope(
+    project: Project, milestone: ProjectMilestone, assigned_to: str | None
+) -> list[ProjectIssue]:
+    """The milestone's open issues this run is scoped to.
+
+    What counts as an issue to take on is settled here for the startup read and for
+    every re-read alike, so a narrowing of the scope cannot reach one and not the other.
+    """
+    issues = fetch_open_issues_for_milestone(project, milestone)
+    if assigned_to:
+        issues = filter_issues_assigned_to(issues, assigned_to)
+    return issues
+
+
+def _poll_milestone(watch: MilestoneWatch, accounted: set[int]) -> MilestonePoll:
+    """Re-read the milestone for the open issues this run has not taken on.
+
+    Anything the run has already queued, started or finished with is left out, keyed on
+    issue iid. Only `merged` ends a strand successfully: `mr_closed`, `no_commits` and
+    `timed_out` all leave the issue open and in the milestone, so an issue this run is
+    done with would otherwise be relaunched on every poll for as long as the run lasts.
+    The answer is de-duplicated against itself as well: the issues API pages by offset
+    and can hand back the same record twice when the list shifts between pages, and two
+    copies of one issue mean two agents on one branch.
+
+    A read that fails answers with nothing and says so. A 5xx, a rate limit or a dropped
+    connection costs the issues that read did not see until the next tick, where ending
+    the run over it would cost every strand still going.
+    """
+    try:
+        milestone = find_milestone_by_iid(watch.project, watch.milestone_iid)
+        if milestone is None:
+            logger.warning(
+                "Milestone %d is no longer in the project", watch.milestone_iid
+            )
+            return MilestonePoll(read=False, issues=[])
+        issues = _issues_in_scope(watch.project, milestone, watch.assigned_to)
+    except API_ERRORS as e:
+        logger.warning("Could not re-read the milestone's issues: %s", e)
+        return MilestonePoll(read=False, issues=[])
+
+    seen = set(accounted)
+    fresh: list[ProjectIssue] = []
+    for issue in issues:
+        if issue.iid in seen:
+            continue
+        seen.add(issue.iid)
+        fresh.append(issue)
+    return MilestonePoll(read=True, issues=fresh)
+
+
+def _reap_finished_strands(
+    session: StrandSession,
+    running: dict[str, StrandWindow],
+    finished: dict[int, StrandOutcome],
+) -> None:
+    """Record how every strand that has ended ended, and free its window."""
+    for status in list_strands(session.socket, session.name):
+        if not (status.dead and status.window_name in running):
+            continue
+        del running[status.window_name]
+        finished[status.issue_iid] = StrandOutcome(
+            exit_code=status.exit_code,
+            detail=(
+                "finished"
+                if status.exit_code == 0
+                else f"failed (exit {status.exit_code})"
+            ),
+        )
+        print(f"Issue #{status.issue_iid} finished (exit {status.exit_code})")
+        # The outcome is recorded and the summary reads the log rather than the
+        # scrollback, so the window has nothing left to hold.
+        reap_strand_window(session.socket, session.name, status.window_name)
+
+
 def _schedule_strands(
-    issues: list[ProjectIssue], session: StrandSession, args: argparse.Namespace
+    project: Project,
+    issues: list[ProjectIssue],
+    session: StrandSession,
+    args: argparse.Namespace,
+    watch: MilestoneWatch | None,
 ) -> int:
-    """Run the issues in tmux windows, at most `--parallel` of them at a time."""
+    """Run the issues in tmux windows, at most `--parallel` of them at a time.
+
+    With a `watch`, the milestone is re-read on its interval and whatever it has gained
+    joins the queue, so the loop has no drained state to end on and runs until it is
+    stopped or its session goes away. Being stopped is the ordinary end of such a run,
+    so the interrupt is caught here and the summary printed on the way out.
+    """
     print(
         f"\nStrands run in tmux. Attach with: "
         f"tmux -S {session.socket} attach -t {session.name}"
     )
+    if watch:
+        print(
+            f"Re-reading the milestone every {watch.interval_s // 60} minute(s). "
+            f"The run stays up until it is stopped."
+        )
 
+    # Every issue the run has taken on, in the order it took them on, which is what the
+    # summary reports and what a poll compares against.
+    accounted = list(issues)
     queue = list(issues)
     running: dict[str, StrandWindow] = {}
     finished: dict[int, StrandOutcome] = {}
+    next_poll = time.monotonic() + watch.interval_s if watch else 0.0
+    unreadable_polls = 0
 
-    while queue or running:
-        # A session that has gone away -- killed by hand, or a tmux server that died --
-        # reports no window at all, so nothing would ever be marked dead and the loop
-        # would poll for the life of the shell. Its end is terminal; what the windows
-        # held is already in the strand logs.
-        if not session_exists(session.socket, session.name):
-            print("\nThe milestone's tmux session is gone — stopping.")
+    while queue or running or watch:
+        try:
+            # A session that has gone away -- killed by hand, or a tmux server that
+            # died -- reports no window at all, so nothing would ever be marked dead
+            # and the loop would poll for the life of the shell. Its end is terminal;
+            # what the windows held is already in the strand logs. A probe tmux could
+            # not answer is not that, and taking it for one would kill live strands.
+            if session_presence(session.socket, session.name) == "absent":
+                print("\nThe milestone's tmux session is gone — stopping.")
+                break
+
+            _reap_finished_strands(session, running, finished)
+
+            if watch and time.monotonic() >= next_poll:
+                next_poll = time.monotonic() + watch.interval_s
+                poll = _poll_milestone(watch, {held.iid for held in accounted})
+                unreadable_polls = 0 if poll.read else unreadable_polls + 1
+                if unreadable_polls == UNREADABLE_POLLS_BEFORE_WARNING:
+                    logger.warning(
+                        "The milestone has not been read for %d polls in a row — this "
+                        "run picks nothing new up until that clears",
+                        unreadable_polls,
+                    )
+                # Silent when it picked nothing up: a line every interval for days is
+                # noise in the parent's output.
+                for issue in poll.issues:
+                    print(f"Picked up #{issue.iid}: {issue.title}")
+                    accounted.append(issue)
+                    queue.append(issue)
+
+            while queue and len(running) < args.parallel:
+                issue = queue.pop(0)
+                if not _still_open(project, issue):
+                    print(
+                        f"Issue #{issue.iid} closed while it waited — not starting it"
+                    )
+                    finished[issue.iid] = CLOSED_WHILE_QUEUED
+                    continue
+                window = _launch_strand(session, issue, args)
+                if not window:
+                    if not watch:
+                        finished[issue.iid] = NEVER_OPENED
+                        continue
+                    # tmux refuses a window for reasons that pass -- a timed-out probe,
+                    # a fork that failed -- and a watching run has another poll to
+                    # offer the issue at, so it is forgotten rather than written off.
+                    accounted = [held for held in accounted if held.iid != issue.iid]
+                    continue
+                running[window.window_name] = window
+                # Once a strand holds a window, the shell the session was opened with
+                # is not needed. Doing this before would have killed the session.
+                discard_placeholder(session.socket, session.name)
+
+            if queue or running or watch:
+                time.sleep(STRAND_POLL_INTERVAL_S)
+        except KeyboardInterrupt:
+            # Stopping a strand mid-edit costs the agent's working time and nothing
+            # else: what it committed is on the branch, what it did not is in the
+            # worktree, and a later run reads both and carries on from there.
+            print("\nStopped. The strands are stopped with it; their logs are kept.")
+            finished.update(_stopped_outcomes(running))
             break
 
-        for status in list_strands(session.socket, session.name):
-            if status.dead and status.window_name in running:
-                del running[status.window_name]
-                finished[status.issue_iid] = StrandOutcome(
-                    exit_code=status.exit_code,
-                    detail=(
-                        "finished"
-                        if status.exit_code == 0
-                        else f"failed (exit {status.exit_code})"
-                    ),
-                )
-                print(f"Issue #{status.issue_iid} finished (exit {status.exit_code})")
-
-        while queue and len(running) < args.parallel:
-            issue = queue.pop(0)
-            window = _launch_strand(session, issue, args)
-            if not window:
-                finished[issue.iid] = NEVER_OPENED
-                continue
-            running[window.window_name] = window
-            # Once a strand holds a window, the shell the session was opened with is
-            # not needed. Doing this before would have killed the session.
-            discard_placeholder(session.socket, session.name)
-
-        if queue or running:
-            time.sleep(STRAND_POLL_INTERVAL_S)
-
-    return _summarize_strands(session, issues, finished)
+    return _summarize_strands(
+        session, accounted, finished, {issue.iid for issue in queue}
+    )
 
 
 def _schedule_and_clean_up(
-    issues: list[ProjectIssue], session: StrandSession, args: argparse.Namespace
+    project: Project,
+    issues: list[ProjectIssue],
+    session: StrandSession,
+    args: argparse.Namespace,
+    watch: MilestoneWatch | None,
 ) -> int:
     """Run the milestone's strands, taking the session down on the way out.
 
@@ -295,7 +538,7 @@ def _schedule_and_clean_up(
     _stop_on_signals()
     start_session(session.socket, session.name, session.cwd)
     try:
-        return _schedule_strands(issues, session, args)
+        return _schedule_strands(project, issues, session, args, watch)
     finally:
         kill_session(session.socket, session.name)
 
@@ -307,6 +550,7 @@ def cmd_milestone_implement(args: argparse.Namespace) -> None:
     except ValueError as e:
         logger.error("%s", e)
         sys.exit(1)
+    _refuse_unrunnable_watch(args)
 
     repo = Repo(os.getcwd())
     gl = _get_gitlab_client_or_exit()
@@ -314,20 +558,14 @@ def cmd_milestone_implement(args: argparse.Namespace) -> None:
     milestone = fetch_milestone_by_ref(gl, repo, ref)
     logger.info("Milestone: %s", milestone.title)
 
-    issues = fetch_open_issues_for_milestone(project, milestone)
-    assigned_to = args.assigned_to
+    issues = _issues_in_scope(project, milestone, args.assigned_to)
     scope = f"milestone '{milestone.title}'"
-    if assigned_to:
-        issues = filter_issues_assigned_to(issues, assigned_to)
-        scope = f"{scope} assigned to {assigned_to}"
-    if not issues:
-        print(f"No open issues in {scope}.")
+    if args.assigned_to:
+        scope = f"{scope} assigned to {args.assigned_to}"
+    watch = _watch_from_args(project, milestone, args)
+    _announce_work_list(issues, scope, args.parallel, bool(watch))
+    if not issues and not watch:
         return
-
-    print(f"\nOpen issues in {scope}:")
-    for issue in issues:
-        print(f"  #{issue.iid}: {issue.title}")
-    print(f"\nRunning {min(args.parallel, len(issues))} strand(s) at a time.")
 
     if args.no_tmux:
         results = _implement_sequentially(project, issues, repo, args)
@@ -339,15 +577,14 @@ def cmd_milestone_implement(args: argparse.Namespace) -> None:
 
     session = _strand_session(repo, milestone.iid)
     try:
-        exit_code = _schedule_and_clean_up(issues, session, args)
+        exit_code = _schedule_and_clean_up(project, issues, session, args, watch)
     except RuntimeError as e:
         logger.error("%s", e)
         sys.exit(1)
     except KeyboardInterrupt:
-        # Stopping a strand mid-edit costs the agent's working time and nothing else:
-        # what it committed is on the branch, what it did not is in the worktree, and a
-        # later run reads both and carries on from there.
-        print("\nStopped. The strands were stopped with it; their logs are kept.")
+        # An interrupt during the loop is the scheduler's to report, summary and exit
+        # code included. This one is from before any strand was scheduled.
+        print("\nStopped before the milestone's strands were scheduled.")
         return
     if exit_code:
         sys.exit(exit_code)

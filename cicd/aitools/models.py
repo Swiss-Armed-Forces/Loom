@@ -201,6 +201,8 @@ AutopilotOutcome = Literal[
     "timed_out",  # the overall wall clock elapsed
     "pipeline_unresolved",  # terminal status that is neither success nor failed
     "setup_failed",  # worktree, branch/MR or push error
+    "issue_closed",  # the issue closed before the run reached it
+    "already_merged",  # a merged MR carries the issue's branch, so its work has landed
 ]
 
 # The outcomes that mean the run did what it was asked. A run only reaches one of these
@@ -373,6 +375,54 @@ class PipelineStart(NamedTuple):
     created: bool  # this run called mr.pipelines.create()
     reopened: bool  # the MR had to be closed and reopened first
     detail: str
+
+
+class MilestoneWatch(NamedTuple):
+    """Where a milestone run re-reads its work list, and how often.
+
+    A milestone run is long-lived — a strand lives until its MR is merged — so issues
+    are triaged into the milestone while it is going. Watching turns the drain loop into
+    one that keeps asking, which also means it no longer ends on its own.
+
+    The milestone is held as an iid and resolved again on every read, because the issues
+    API matches a milestone by title: a milestone renamed mid-run answers a stale title
+    with an empty list, and an empty list is how "nothing new" is written.
+    """
+
+    project: Project
+    milestone_iid: int
+    assigned_to: str | None  # the --assigned-to filter, applied to each re-read too
+    interval_s: int
+
+
+class MilestonePoll(NamedTuple):
+    """What one re-read of a watched milestone found.
+
+    Whether the milestone could be read at all is kept apart from what it holds: a token
+    that has expired and a milestone that has been deleted both answer with no issues
+    forever, and a quiet milestone answers with no issues too.
+    """
+
+    read: bool
+    issues: list[ProjectIssue]  # the open ones this run has not taken on
+
+
+class TmuxOutcome(NamedTuple):
+    """What came of one tmux invocation.
+
+    A command that exited non-zero has answered the question it was asked; one that
+    timed out or could not be spawned has not, and the two mean different things to a
+    caller deciding whether a session is gone.
+    """
+
+    ran: bool  # False when tmux could not be run to completion at all
+    returncode: int | None  # None when it did not run
+    stdout: str
+
+
+# Whether a milestone's session is on its socket. "unknown" is a probe that could not
+# be made, not a session that is not there.
+SessionPresence = Literal["present", "absent", "unknown"]
 
 
 class StrandSession(NamedTuple):
