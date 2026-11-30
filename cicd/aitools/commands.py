@@ -14,6 +14,7 @@ from .cmd_mr_update import cmd_mr_update
 from .cmd_mr_watch import cmd_mr_watch
 from .cmd_pipeline_retry import cmd_pipeline_retry
 from .cmd_release import cmd_release
+from .cmd_tell import cmd_tell
 
 logger = logging.getLogger(__name__)
 
@@ -48,6 +49,42 @@ def _add_autopilot_arguments(parser: argparse.ArgumentParser) -> None:
         action="store_true",
         help="Skip the AI review pass that comments on the MR and fixes its findings",
     )
+    parser.add_argument(
+        "--no-resume",
+        action="store_true",
+        help="Run the implementation agent whatever state the branch is in, instead of "
+        "starting at the first step a previous run did not get past",
+    )
+
+
+def _add_milestone_implement_parser(subparsers: argparse._SubParsersAction) -> None:
+    """Register the subcommand that implements a whole milestone."""
+    milestone_parser = subparsers.add_parser(
+        "milestone-implement",
+        help="Implement all open issues in a GitLab milestone, autonomously",
+    )
+    milestone_parser.add_argument(
+        "milestone",
+        help="GitLab milestone URL (https://.../milestones/123) or bare milestone IID",
+    )
+    milestone_parser.add_argument(
+        "--parallel",
+        type=int,
+        default=1,
+        help="How many issues to implement at once, one tmux window each (default: 1)",
+    )
+    milestone_parser.add_argument(
+        "--assigned-to",
+        metavar="USERNAME",
+        help="Only implement the milestone's issues assigned to this GitLab user",
+    )
+    milestone_parser.add_argument(
+        "--no-tmux",
+        action="store_true",
+        help="Run the issues in this process, one after another, instead of in tmux",
+    )
+    _add_autopilot_arguments(milestone_parser)
+    milestone_parser.set_defaults(func=cmd_milestone_implement)
 
 
 def build_parser() -> tuple[argparse.ArgumentParser, list[str]]:
@@ -116,7 +153,7 @@ def build_parser() -> tuple[argparse.ArgumentParser, list[str]]:
     # implement subcommand
     implement_parser = subparsers.add_parser(
         "implement",
-        help="Implement a GitLab issue autonomously, through to a green pipeline",
+        help="Implement a GitLab issue autonomously, through to a merged MR",
     )
     implement_parser.add_argument(
         "issue_number",
@@ -227,37 +264,36 @@ def build_parser() -> tuple[argparse.ArgumentParser, list[str]]:
     )
     issue_update_parser.set_defaults(func=cmd_issue_update)
 
-    # milestone-implement subcommand
-    milestone_parser = subparsers.add_parser(
-        "milestone-implement",
-        help="Implement all open issues in a GitLab milestone, autonomously",
+    # tell subcommand
+    tell_parser = subparsers.add_parser(
+        "tell",
+        help="Hand an instruction to the strand implementing an issue",
     )
-    milestone_parser.add_argument(
-        "milestone",
-        help="GitLab milestone URL (https://.../milestones/123) or bare milestone IID",
+    tell_parser.add_argument(
+        "issue_number",
+        help="GitLab issue URL or bare issue ID of the strand to address",
     )
-    milestone_parser.add_argument(
-        "--parallel",
-        type=int,
-        default=1,
-        help="How many issues to implement at once, one tmux window each (default: 1)",
+    tell_parser.add_argument(
+        "instruction",
+        nargs="+",
+        help="What the strand's next agent run should be told",
     )
-    milestone_parser.add_argument(
-        "--no-tmux",
-        action="store_true",
-        help="Run the issues in this process, one after another, instead of in tmux",
-    )
-    _add_autopilot_arguments(milestone_parser)
-    milestone_parser.set_defaults(func=cmd_milestone_implement)
+    tell_parser.set_defaults(func=cmd_tell)
+
+    _add_milestone_implement_parser(subparsers)
 
     return parser, list(subparsers.choices.keys())
 
 
 def main() -> None:
     """Entry point for aitools."""
+    # A strand's window is read hours later and next to its siblings, so every line
+    # carries the time it was written: without it there is no telling a run that is
+    # working from one that has been sitting on the same step since midnight.
     logging.basicConfig(
         level=logging.DEBUG,
-        format="[%(levelname)s] %(message)s",
+        format="%(asctime)s [%(levelname)s] %(message)s",
+        datefmt="%H:%M:%S",
     )
     parser, _ = build_parser()
     args = parser.parse_args()

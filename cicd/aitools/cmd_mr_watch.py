@@ -81,7 +81,9 @@ def _watch_approved_mrs(project: Project, repo: Repo) -> None:
                 # grow a worktree, let alone a devenv environment inside it.
                 print(f"  -> Fixing MR !{mr.iid}: {mr.title}")
                 worktree = acquire_mr_worktree(mr, repo)
-                fix_failing_job_and_push(project, pipeline, worktree)
+                fix_failing_job_and_push(
+                    project, pipeline, worktree, str(mr.target_branch)
+                )
 
             time.sleep(POLL_INTERVAL)
     except KeyboardInterrupt:
@@ -132,7 +134,7 @@ def cmd_mr_watch(args: argparse.Namespace) -> None:
                 print(f"Pipeline ended with status '{pipeline.status}' — stopping.")
                 break
 
-            fix_failing_job_and_push(project, pipeline, worktree)
+            fix_failing_job_and_push(project, pipeline, worktree, str(mr.target_branch))
             time.sleep(POLL_INTERVAL)
     except KeyboardInterrupt:
         print("\nStopped watching.")

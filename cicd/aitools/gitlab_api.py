@@ -37,6 +37,14 @@ from .models import (
 
 DRAFT_PREFIX = re.compile(r"^\s*draft:\s*", re.IGNORECASE)
 
+# What a call to GitLab can raise. python-gitlab wraps what the server answers in a
+# GitlabError and lets its transport's failures through untouched, so a dropped
+# connection, a DNS failure or a TLS error arrives as a requests exception -- which is
+# an OSError, and is why this needs no dependency on requests to name. A loop that
+# catches only the first ends a run with hours left on its clock because one request
+# did not land.
+API_ERRORS: tuple[type[Exception], ...] = (GitlabError, OSError)
+
 PIPELINE_WAITING_STATUSES: frozenset[str] = frozenset(
     {
         "created",
@@ -191,11 +199,22 @@ def post_issue_discussion_reply(discussion: ProjectIssueDiscussion, body: str) -
     discussion.notes.create({"body": body})
 
 
-def fetch_unresolved_discussions(
+def fetch_discussions(
     mr: ProjectMergeRequest,
 ) -> list[ProjectMergeRequestDiscussion]:
-    """Return unresolved MR discussions."""
-    discussions = mr.discussions.list(all=True)
+    """Every discussion on the MR, read in one go.
+
+    A caller with more than one question about an MR's threads asks it of this list:
+    each page carries every note body inline, so re-reading the collection per question
+    multiplies a poll's round trips by the number of questions.
+    """
+    return list(mr.discussions.list(all=True))
+
+
+def unresolved_among(
+    discussions: list[ProjectMergeRequestDiscussion],
+) -> list[ProjectMergeRequestDiscussion]:
+    """The discussions still open, out of a list already read."""
     unresolved = []
     for discussion in discussions:
         notes = discussion.attributes.get("notes", [])
@@ -205,6 +224,38 @@ def fetch_unresolved_discussions(
         if first_note.get("resolvable") and not first_note.get("resolved"):
             unresolved.append(discussion)
     return unresolved
+
+
+def fetch_unresolved_discussions(
+    mr: ProjectMergeRequest,
+) -> list[ProjectMergeRequestDiscussion]:
+    """Return unresolved MR discussions."""
+    return unresolved_among(fetch_discussions(mr))
+
+
+def review_threads_among(discussions: list[ProjectMergeRequestDiscussion]) -> bool:
+    """Whether any of these discussions is a review thread, answered or not.
+
+    A resolvable thread is one somebody opened against the code; a plain comment and
+    GitLab's own system notes are neither resolvable nor review.
+    """
+    return any(
+        (discussion.attributes.get("notes") or [{}])[0].get("resolvable")
+        for discussion in discussions
+    )
+
+
+def mr_has_review_threads(mr: ProjectMergeRequest) -> bool:
+    """Whether the MR already carries review threads, answered or not.
+
+    Paged lazily: the answer is usually settled by the first thread on the first page,
+    and `all=True` would materialise every page and every note body to find that out.
+    """
+    for discussion in mr.discussions.list(iterator=True):
+        notes = discussion.attributes.get("notes") or []
+        if notes and notes[0].get("resolvable"):
+            return True
+    return False
 
 
 def format_discussions_for_prompt(
@@ -320,6 +371,36 @@ def fetch_open_issues_for_milestone(
     return project.issues.list(milestone=milestone.title, state="opened", all=True)
 
 
+def _assignee_usernames(issue: ProjectIssue) -> set[str]:
+    """The usernames assigned to an issue, casefolded.
+
+    The singular `assignee` attribute is whichever of them GitLab puts first, so the
+    full list is the only thing that answers "is this person on it".
+    """
+    return {
+        str(assignee.get("username", "")).casefold()
+        for assignee in getattr(issue, "assignees", None) or []
+        if isinstance(assignee, dict)
+    }
+
+
+def filter_issues_assigned_to(
+    issues: list[ProjectIssue], username: str
+) -> list[ProjectIssue]:
+    """The issues among these that `username` is an assignee of.
+
+    The match is made here rather than by the `assignee_username` query parameter,
+    which GitLab takes as an array: a scalar sent where an array is expected is
+    ignored rather than refused, and an ignored filter would hand this command every
+    issue in the milestone to implement unattended.
+
+    GitLab usernames are unique without regard to case, and a leading `@` is how one is
+    written everywhere else in GitLab, so neither is required to match here.
+    """
+    wanted = username.lstrip("@").casefold()
+    return [issue for issue in issues if wanted in _assignee_usernames(issue)]
+
+
 def _mr_qualifies_for_watch(mr: ProjectMergeRequest) -> bool:
     """Return True if this MR should be included in the watch set."""
     if mr.merge_when_pipeline_succeeds:
@@ -374,6 +455,15 @@ def slugify_issue_title(title: str) -> str:
     return slug[:50]
 
 
+def branch_for_issue(issue: ProjectIssue) -> str:
+    """The branch an issue's strand works on.
+
+    The name `create_branch_and_mr_for_issue` gives it, so anything addressing a running
+    strand need not ask which branch it is on.
+    """
+    return f"{issue.iid}-{slugify_issue_title(issue.title)}"
+
+
 def create_branch_and_mr_for_issue(
     project: Project, issue: ProjectIssue, mr_template: str
 ) -> IssueBranchResult:
@@ -382,7 +472,7 @@ def create_branch_and_mr_for_issue(
     The description is rendered from the repository's MR template, so an MR opened by
     aitools has the same shape as one opened through the GitLab UI.
     """
-    branch_name = f"{issue.iid}-{slugify_issue_title(issue.title)}"
+    branch_name = branch_for_issue(issue)
     project.branches.create({"branch": branch_name, "ref": "main"})
     mr = project.mergerequests.create(
         {
@@ -574,7 +664,7 @@ def mr_tracks_branch_head(
     """Whether the MR has caught up with its branch's head commit."""
     try:
         return str(mr.sha) == branch_head_sha(project, branch_name)
-    except GitlabError as e:
+    except API_ERRORS as e:
         logger.warning("Could not compare MR !%s against its branch: %s", mr.iid, e)
         return False
 
@@ -642,7 +732,7 @@ def start_mr_pipeline(
 
     try:
         head_sha = branch_head_sha(project, branch_name)
-    except GitlabError as e:
+    except API_ERRORS as e:
         return PipelineStart(
             pipeline=None, created=False, reopened=reopened, detail=str(e)
         )
@@ -665,7 +755,7 @@ def start_mr_pipeline(
                 reopened=reopened,
                 detail="",
             )
-        except GitlabError as e:
+        except API_ERRORS as e:
             if attempt == 2:
                 return PipelineStart(
                     pipeline=None, created=False, reopened=reopened, detail=str(e)
@@ -731,12 +821,17 @@ def retry_pipeline(project: Project, pipeline_id: int) -> None:
     pipeline.retry()
 
 
-def post_review_comment(mr: ProjectMergeRequest, comment: ReviewComment) -> None:
-    """Post a single review comment to a GitLab MR.
+def post_review_comment(
+    mr: ProjectMergeRequest, comment: ReviewComment
+) -> ProjectMergeRequestDiscussion:
+    """Post a single review comment to a GitLab MR, returning the thread it opened.
 
     Attempts to post as an inline discussion when file and line are available. Falls
     back to a general MR comment (with location prepended) if the inline position is
     rejected by GitLab (e.g. line not in diff).
+
+    The thread is returned so whoever posted a finding can come back and say what was
+    done about it.
     """
     diff_refs = getattr(mr, "diff_refs", None) or {}
     can_inline = bool(
@@ -749,7 +844,7 @@ def post_review_comment(mr: ProjectMergeRequest, comment: ReviewComment) -> None
 
     if can_inline:
         try:
-            mr.discussions.create(
+            return mr.discussions.create(
                 {
                     "body": comment.body,
                     "position": {
@@ -763,7 +858,6 @@ def post_review_comment(mr: ProjectMergeRequest, comment: ReviewComment) -> None
                     },
                 }
             )
-            return
         except gitlab.exceptions.GitlabError as e:
             logger.warning(
                 "Inline comment failed for %s:%s, falling back to general: %s",
@@ -779,4 +873,19 @@ def post_review_comment(mr: ProjectMergeRequest, comment: ReviewComment) -> None
         else (comment.file or "(general)")
     )
     body = f"**[{location}]** ({comment.severity})\n\n{comment.body}"
-    mr.discussions.create({"body": body})
+    return mr.discussions.create({"body": body})
+
+
+def resolve_discussion(discussion: ProjectMergeRequestDiscussion) -> bool:
+    """Mark a thread resolved, reporting whether GitLab accepted it.
+
+    Only ever used on a thread this tool opened itself: a reviewer's thread is theirs
+    to close, and a general MR comment is not resolvable at all.
+    """
+    try:
+        discussion.resolved = True
+        discussion.save()
+        return True
+    except API_ERRORS as e:
+        logger.info("Could not resolve a thread on the MR: %s", e)
+        return False

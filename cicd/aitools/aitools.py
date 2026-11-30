@@ -17,6 +17,7 @@ from . import config
 from .config import AI_TIMEOUT, MAX_DIFF_CHARS
 from .git_helpers import get_per_file_diffs, get_per_file_tag_diffs
 from .gitlab_api import extract_discussion_location, extract_discussion_thread
+from .instructions import apply_to_prompt
 from .models import (
     AgentCommand,
     AgentEvent,
@@ -345,6 +346,49 @@ def _summarize_assistant_event(payload: dict) -> str:
     return ""
 
 
+def _summarize_system_event(payload: dict) -> str:
+    """One line for a system event, empty for the ones not worth a line.
+
+    A backend reports far more under `system` than the start of a session -- running
+    token counts above all -- and only `init` is one. The subtype is what tells them
+    apart, so reading the event's type alone would narrate every one of them as a
+    session starting.
+    """
+    subtype = str(payload.get("subtype", ""))
+    if subtype == "init":
+        model = str(payload.get("model", ""))
+        return f"session started{f' ({model})' if model else ''}"
+    if subtype == "task_started":
+        where = " in the background" if payload.get("is_backgrounded") else ""
+        return f"task started{where}: {str(payload.get('description', ''))[:_SUMMARY_WIDTH]}"
+    if subtype == "task_notification":
+        status = str(payload.get("status", "finished"))
+        return f"task {status}: {str(payload.get('summary', ''))[:_SUMMARY_WIDTH]}"
+    return ""
+
+
+def _summarize_rate_limit(payload: dict) -> str:
+    """One line for what the backend says about the quota it is spending.
+
+    Worth a line of its own: a limit reached is what stops an agent mid-issue, and it
+    arrives as an exit code with nothing explaining it unless this is read.
+    """
+    info = payload.get("rate_limit_info")
+    if not isinstance(info, dict):
+        return ""
+    status = str(info.get("status", ""))
+    window = str(info.get("rateLimitType", "quota")).replace("_", "-")
+    used = info.get("utilization")
+    share = f" at {float(used):.0%}" if isinstance(used, (int, float)) else ""
+    resets = info.get("resetsAt")
+    when = ""
+    if isinstance(resets, (int, float)):
+        when = f", resets {datetime.fromtimestamp(resets).strftime('%H:%M')}"
+    if status == "allowed" and not share:
+        return ""
+    return f"{window} limit {status}{share}{when}"
+
+
 def parse_stream_event(line: str) -> AgentEvent:
     """Decode one line of a backend's streaming output.
 
@@ -360,21 +404,16 @@ def parse_stream_event(line: str) -> AgentEvent:
         return AgentEvent(kind="other", summary="", is_error=False, turns=0)
 
     kind = str(payload.get("type", "other"))
-    if kind == "system":
-        model = payload.get("model", "")
-        return AgentEvent(
-            kind=kind,
-            summary=f"session started{f' ({model})' if model else ''}",
-            is_error=False,
-            turns=0,
-        )
-    if kind == "assistant":
-        return AgentEvent(
-            kind=kind,
-            summary=_summarize_assistant_event(payload),
-            is_error=False,
-            turns=0,
-        )
+    # Every kind but `result` is a line of progress and nothing more, so each is just
+    # the one summary it produces.
+    narrators = {
+        "system": _summarize_system_event,
+        "rate_limit_event": _summarize_rate_limit,
+        "assistant": _summarize_assistant_event,
+    }
+    narrate = narrators.get(kind)
+    if narrate:
+        return AgentEvent(kind=kind, summary=narrate(payload), is_error=False, turns=0)
     if kind == "result":
         turns = payload.get("num_turns", 0)
         return AgentEvent(
@@ -517,6 +556,12 @@ def run_agent(prompt: str, worktree: BranchWorktree, label: str) -> AgentRun:
             error=f"devenv environment unavailable: {environment.reason}",
         )
 
+    # Taken only now that an agent is certain to start: reading them empties the file,
+    # and an instruction consumed by a run that then found no backend to hand it to is
+    # gone while `aitools tell` has already reported it queued. They go to the agent
+    # about to start, which is the only one that can still be told anything -- a
+    # running agent was handed its whole prompt when it began.
+    prompt = apply_to_prompt(prompt, worktree.branch)
     command = build_agent_command(config.BACKEND, config.MODEL, prompt)
     argv = environment.prefix + command.argv
     logger.info("Running %s agent (%s) in %s", config.BACKEND, label, worktree.path)

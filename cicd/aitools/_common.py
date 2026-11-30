@@ -15,18 +15,28 @@ from .aitools import (
     parse_commit_message,
     run_agent,
 )
+from .branch_update import push_branch, refresh_for_change
 from .git_helpers import get_branch_diff, load_mr_template
 from .gitlab_api import (
     extract_job_artifacts,
     fetch_first_failing_job,
+    fetch_issue_by_ref,
     fetch_job_log,
     fetch_mr_by_ref,
     find_open_mr_for_branch,
     get_gitlab_client,
+    get_project,
+    parse_issue_url_or_id,
     parse_mr_url_or_id,
     update_mr,
 )
-from .models import BranchWorktree, CommitMessage, FixRoundResult, MRContext
+from .models import (
+    BranchWorktree,
+    CommitMessage,
+    FixRoundResult,
+    IssueTarget,
+    MRContext,
+)
 from .prompts import build_watch_fix_prompt
 from .worktree import acquire_branch_worktree
 
@@ -54,15 +64,27 @@ def _ask(prompt: str) -> str:
 
 
 def fix_failing_job_and_push(
-    project: Project, pipeline: ProjectPipeline, worktree: BranchWorktree
+    project: Project,
+    pipeline: ProjectPipeline,
+    worktree: BranchWorktree,
+    target_branch: str,
 ) -> FixRoundResult:
-    """Diagnose the first failing job via AI and push whatever it commits."""
+    """Diagnose the first failing job via AI and push whatever it commits.
+
+    `target_branch` has no default: this merges it into the branch and pushes the
+    result, so a caller that means a release branch or a stacked MR and gets `main` has
+    made a wrong merge onto somebody else's branch, unattended.
+    """
     job = fetch_first_failing_job(project, pipeline)
     if not job:
         print("Pipeline failed but no failing job found.")
         return FixRoundResult(job_id=None, commits_pushed=0, pushed=False)
 
     print(f"\nFailing job: #{job.id} '{job.name}' (stage: {job.stage})")
+
+    # The fix is a change, so the branch goes up to its target before it is written:
+    # a pipeline that failed on an old merge base often passes on a current one.
+    refresh_for_change(worktree, target_branch)
 
     log = fetch_job_log(job)
     with tempfile.TemporaryDirectory(prefix=".loom_watch_", dir=worktree.path) as ctx:
@@ -86,7 +108,11 @@ def fix_failing_job_and_push(
         print("No commits made.")
         return FixRoundResult(job_id=job.id, commits_pushed=0, pushed=False)
 
-    worktree.repo.git.push("origin", worktree.branch)
+    sent = push_branch(worktree)
+    if not sent.pushed:
+        # A push refused is this round failing, not the run.
+        logger.warning("Could not push %s: %s", worktree.branch, sent.detail)
+        return FixRoundResult(job_id=job.id, commits_pushed=len(ahead), pushed=False)
     print(f"Pushed {len(ahead)} commit(s) to {worktree.branch}")
     return FixRoundResult(job_id=job.id, commits_pushed=len(ahead), pushed=True)
 
@@ -180,3 +206,24 @@ def _maybe_update_mr_description(
     if answer in ("", "y"):
         update_mr(mr, parsed.title, parsed.body)
         logger.info("Updated MR !%s", mr.iid)
+
+
+def resolve_issue_target(issue_number: str) -> IssueTarget:
+    """Resolve an issue reference to the repository, project and issue it names.
+
+    Exits rather than raising: every caller is a subcommand, and a reference that does
+    not parse is a typo on the command line rather than something to recover from.
+    """
+    try:
+        ref = parse_issue_url_or_id(issue_number)
+    except ValueError as e:
+        logger.error("%s", e)
+        sys.exit(1)
+
+    repo = Repo(os.getcwd())
+    gl = _get_gitlab_client_or_exit()
+    return IssueTarget(
+        repo=repo,
+        project=get_project(gl, repo),
+        issue=fetch_issue_by_ref(gl, repo, ref),
+    )

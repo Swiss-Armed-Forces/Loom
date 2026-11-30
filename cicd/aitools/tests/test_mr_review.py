@@ -5,7 +5,7 @@ from unittest.mock import MagicMock
 
 import gitlab
 
-from aitools.cmd_mr_review import _read_comment_files
+from aitools.cmd_mr_review import _read_comment_files, answer_fixed_findings
 from aitools.gitlab_api import post_review_comment
 from aitools.models import ReviewComment
 
@@ -203,3 +203,37 @@ class TestPostReviewComment:
         body = call_arg["body"]
         assert "src/foo.py" in body
         assert ":None" not in body
+
+
+class TestAnswerFixedFindings:
+    """Answering and closing the threads the review itself opened."""
+
+    @staticmethod
+    def _thread() -> MagicMock:
+        thread = MagicMock()
+        thread.attributes = {"notes": [{"author": {"username": "bot"}, "body": "fix"}]}
+        return thread
+
+    def test_a_thread_with_no_reply_is_left_open(self):
+        """An unexplained resolution is worse than an unanswered finding."""
+        thread = self._thread()
+
+        resolved = answer_fixed_findings(
+            [thread], MagicMock(), "diff", writer=lambda *_: None
+        )
+
+        assert resolved == 0
+        thread.notes.create.assert_not_called()
+        thread.save.assert_not_called()
+
+    def test_an_answered_thread_is_replied_to_then_resolved(self):
+        thread = self._thread()
+
+        resolved = answer_fixed_findings(
+            [thread], MagicMock(), "diff", writer=lambda *_: "Changed X."
+        )
+
+        assert resolved == 1
+        thread.notes.create.assert_called_once_with({"body": "Changed X."})
+        assert thread.resolved is True
+        thread.save.assert_called_once()

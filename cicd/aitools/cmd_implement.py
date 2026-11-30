@@ -1,35 +1,39 @@
 import argparse
 import logging
 import os
+import signal
 import sys
 import time
 
 from git import Repo
 from gitlab.v4.objects import Project, ProjectIssue
 
-from ._common import _get_gitlab_client_or_exit
+from ._common import _get_gitlab_client_or_exit, resolve_issue_target
 from .autopilot import implement_issue_autonomously
 from .gitlab_api import (
-    fetch_issue_by_ref,
     fetch_milestone_by_ref,
     fetch_open_issues_for_milestone,
+    filter_issues_assigned_to,
     get_project,
-    parse_issue_url_or_id,
     parse_milestone_url_or_id,
 )
 from .models import (
+    AUTOPILOT_SUCCESS,
     AutopilotLimits,
     AutopilotResult,
     AutopilotSettings,
     StrandCommandSpec,
+    StrandOutcome,
     StrandSession,
     StrandWindow,
 )
 from .tmux_runner import (
     STRAND_POLL_INTERVAL_S,
+    discard_placeholder,
     ensure_tmux_available,
     kill_session,
     list_strands,
+    live_strands,
     log_path,
     session_exists,
     session_name,
@@ -42,6 +46,13 @@ from .worktree import devenv_root
 
 logger = logging.getLogger(__name__)
 
+# A strand the scheduler never heard an exit from: its window was gone before it
+# reported one, which is what a session killed by hand leaves behind.
+UNREPORTED = StrandOutcome(
+    exit_code=None, detail="unknown — its window was gone before it reported"
+)
+NEVER_OPENED = StrandOutcome(exit_code=None, detail="never started — tmux refused it")
+
 
 def _settings_from_args(args: argparse.Namespace) -> AutopilotSettings:
     """Build the run's caps and switches from the command line."""
@@ -51,6 +62,7 @@ def _settings_from_args(args: argparse.Namespace) -> AutopilotSettings:
             overall_timeout_s=args.timeout_minutes * 60,
         ),
         review=not args.no_review,
+        resume=not args.no_resume,
     )
 
 
@@ -62,12 +74,15 @@ def _spec_from_args(args: argparse.Namespace) -> StrandCommandSpec:
         max_fix_rounds=args.max_fix_rounds,
         timeout_minutes=args.timeout_minutes,
         review=not args.no_review,
+        resume=not args.no_resume,
     )
 
 
 def _report(result: AutopilotResult) -> None:
     """Print one issue's terminal state."""
     print(f"\n--- Issue #{result.issue_iid}: {result.outcome} ---")
+    if result.resumed_from != "implement":
+        print(f"Resumed:   at '{result.resumed_from}'")
     if result.mr_url:
         print(f"MR:        !{result.mr_iid}  {result.mr_url}")
     if result.worktree_path:
@@ -80,17 +95,9 @@ def _report(result: AutopilotResult) -> None:
 
 
 def cmd_implement(args: argparse.Namespace) -> None:
-    """Implement a GitLab issue autonomously, through to a green pipeline."""
-    try:
-        ref = parse_issue_url_or_id(args.issue_number)
-    except ValueError as e:
-        logger.error("%s", e)
-        sys.exit(1)
-
-    repo = Repo(os.getcwd())
-    gl = _get_gitlab_client_or_exit()
-    project = get_project(gl, repo)
-    issue = fetch_issue_by_ref(gl, repo, ref)
+    """Implement a GitLab issue autonomously, through to a merged MR."""
+    target = resolve_issue_target(args.issue_number)
+    repo, project, issue = target.repo, target.project, target.issue
 
     print(f"\nIssue #{issue.iid}: {issue.title}")
     print(f"URL: {issue.web_url}")
@@ -100,7 +107,7 @@ def cmd_implement(args: argparse.Namespace) -> None:
         project, issue, repo, _settings_from_args(args)
     )
     _report(result)
-    if result.outcome != "green":
+    if result.outcome not in AUTOPILOT_SUCCESS:
         sys.exit(1)
 
 
@@ -129,11 +136,14 @@ def _strand_session(repo: Repo, milestone_iid: int) -> StrandSession:
 
 def _launch_strand(
     session: StrandSession, issue: ProjectIssue, args: argparse.Namespace
-) -> StrandWindow:
-    """Open the tmux window that implements one issue."""
+) -> StrandWindow | None:
+    """Open the tmux window that implements one issue, None when tmux refused."""
     strand_log = log_path(session.milestone_iid, issue.iid)
     command = strand_command(session.cwd, issue.iid, _spec_from_args(args))
     window = start_strand(session, issue.iid, command, strand_log)
+    if not window:
+        print(f"Issue #{issue.iid} could not be started — tmux opened no window")
+        return None
     print(f"Issue #{issue.iid} started in window {window.window_name}")
     print(f"  log: {strand_log}")
     return window
@@ -142,43 +152,81 @@ def _launch_strand(
 def _summarize_strands(
     session: StrandSession,
     issues: list[ProjectIssue],
-    finished: dict[int, int | None],
+    finished: dict[int, StrandOutcome],
 ) -> int:
-    """Report how every strand ended, and keep the session when any did not go green."""
+    """Report how every strand ended.
+
+    The session is torn down by the caller whatever happens here, so what a strand
+    printed is read from its log rather than from scrollback that no longer exists.
+    """
     print("\n--- Milestone summary ---")
     for issue in issues:
-        code = finished.get(issue.iid)
-        state = "green" if code == 0 else f"failed (exit {code})"
+        outcome = finished.get(issue.iid, UNREPORTED)
         print(
-            f"#{issue.iid}: {state}  log: {log_path(session.milestone_iid, issue.iid)}"
+            f"#{issue.iid}: {outcome.detail}  "
+            f"log: {log_path(session.milestone_iid, issue.iid)}"
         )
 
-    failed = [iid for iid, code in finished.items() if code != 0]
+    failed = [
+        issue.iid
+        for issue in issues
+        if finished.get(issue.iid, UNREPORTED).exit_code != 0
+    ]
     if failed:
-        print(
-            f"\n{len(failed)} strand(s) did not finish green — their windows are kept. "
-            f"Read them with: tmux -S {session.socket} attach -t {session.name}"
-        )
+        print(f"\n{len(failed)} strand(s) did not finish — see the logs above.")
         return 1
-
-    kill_session(session.socket, session.name)
     return 0
+
+
+def _raise_interrupt(signum: int, _frame: object) -> None:
+    """Turn a termination signal into the exception the cleanup path already knows."""
+    raise KeyboardInterrupt(f"signal {signum}")
+
+
+def _stop_on_signals() -> None:
+    """Make a terminated parent run its cleanup instead of dying where it stands.
+
+    Python's default handling of SIGTERM and SIGHUP ends the process without unwinding,
+    so neither `finally` nor any `except` runs and the session is left behind with its
+    strands in it. Raising instead sends both down the same path as Ctrl-C. SIGKILL
+    cannot be caught, and a session that outlives one is cleared by the next run.
+    """
+    for signum in (signal.SIGTERM, signal.SIGHUP):
+        try:
+            signal.signal(signum, _raise_interrupt)
+        except (ValueError, OSError) as e:
+            # Only the main thread of the main interpreter may install handlers.
+            logger.debug("Could not handle signal %s: %s", signum, e)
+
+
+def _clear_finished_session(session: StrandSession) -> None:
+    """Free the milestone's session, or refuse while strands are still running in it.
+
+    The tmux server outlives the run that started it, so an interrupted milestone leaves
+    its session behind with every window dead. What those windows held is already on
+    disk under the strand logs, so the session is cleared rather than reported as a
+    conflict the user has to resolve by hand.
+    """
+    if not session_exists(session.socket, session.name):
+        return
+
+    live = live_strands(list_strands(session.socket, session.name))
+    if live:
+        running = ", ".join(f"#{issue_iid}" for issue_iid in live)
+        raise RuntimeError(
+            f"Strands for issue(s) {running} are still running in this milestone's "
+            f"session. Watch them with `tmux -S {session.socket} attach -t "
+            f"{session.name}`, or end them with `tmux -S {session.socket} kill-server`."
+        )
+
+    print("Clearing the finished session left behind by an earlier run.")
+    kill_session(session.socket, session.name)
 
 
 def _schedule_strands(
     issues: list[ProjectIssue], session: StrandSession, args: argparse.Namespace
 ) -> int:
     """Run the issues in tmux windows, at most `--parallel` of them at a time."""
-    ensure_tmux_available()
-
-    if session_exists(session.socket, session.name):
-        raise RuntimeError(
-            f"A session for this milestone is already running. Attach with "
-            f"`tmux -S {session.socket} attach -t {session.name}`, or end it with "
-            f"`tmux -S {session.socket} kill-server`."
-        )
-
-    start_session(session.socket, session.name, session.cwd)
     print(
         f"\nStrands run in tmux. Attach with: "
         f"tmux -S {session.socket} attach -t {session.name}"
@@ -186,23 +234,70 @@ def _schedule_strands(
 
     queue = list(issues)
     running: dict[str, StrandWindow] = {}
-    finished: dict[int, int | None] = {}
+    finished: dict[int, StrandOutcome] = {}
 
     while queue or running:
+        # A session that has gone away -- killed by hand, or a tmux server that died --
+        # reports no window at all, so nothing would ever be marked dead and the loop
+        # would poll for the life of the shell. Its end is terminal; what the windows
+        # held is already in the strand logs.
+        if not session_exists(session.socket, session.name):
+            print("\nThe milestone's tmux session is gone — stopping.")
+            break
+
         for status in list_strands(session.socket, session.name):
             if status.dead and status.window_name in running:
                 del running[status.window_name]
-                finished[status.issue_iid] = status.exit_code
+                finished[status.issue_iid] = StrandOutcome(
+                    exit_code=status.exit_code,
+                    detail=(
+                        "finished"
+                        if status.exit_code == 0
+                        else f"failed (exit {status.exit_code})"
+                    ),
+                )
                 print(f"Issue #{status.issue_iid} finished (exit {status.exit_code})")
 
         while queue and len(running) < args.parallel:
-            window = _launch_strand(session, queue.pop(0), args)
+            issue = queue.pop(0)
+            window = _launch_strand(session, issue, args)
+            if not window:
+                finished[issue.iid] = NEVER_OPENED
+                continue
             running[window.window_name] = window
+            # Once a strand holds a window, the shell the session was opened with is
+            # not needed. Doing this before would have killed the session.
+            discard_placeholder(session.socket, session.name)
 
         if queue or running:
             time.sleep(STRAND_POLL_INTERVAL_S)
 
     return _summarize_strands(session, issues, finished)
+
+
+def _schedule_and_clean_up(
+    issues: list[ProjectIssue], session: StrandSession, args: argparse.Namespace
+) -> int:
+    """Run the milestone's strands, taking the session down on the way out.
+
+    The session does not outlive this process. A strand is an agent that commits, pushes
+    and comments as itself, so one still running with nothing watching it is not a
+    background job -- it is a loose end to be hunted down by hand, and it holds the
+    milestone's session against the next run.
+
+    The session is only torn down once this process has started it. Everything that can
+    refuse before that -- a missing tmux, or another run whose strands are still live --
+    happens outside the teardown, which would otherwise kill the session those strands
+    are running in.
+    """
+    ensure_tmux_available()
+    _clear_finished_session(session)
+    _stop_on_signals()
+    start_session(session.socket, session.name, session.cwd)
+    try:
+        return _schedule_strands(issues, session, args)
+    finally:
+        kill_session(session.socket, session.name)
 
 
 def cmd_milestone_implement(args: argparse.Namespace) -> None:
@@ -220,11 +315,16 @@ def cmd_milestone_implement(args: argparse.Namespace) -> None:
     logger.info("Milestone: %s", milestone.title)
 
     issues = fetch_open_issues_for_milestone(project, milestone)
+    assigned_to = args.assigned_to
+    scope = f"milestone '{milestone.title}'"
+    if assigned_to:
+        issues = filter_issues_assigned_to(issues, assigned_to)
+        scope = f"{scope} assigned to {assigned_to}"
     if not issues:
-        print("No open issues in milestone.")
+        print(f"No open issues in {scope}.")
         return
 
-    print(f"\nOpen issues in milestone '{milestone.title}':")
+    print(f"\nOpen issues in {scope}:")
     for issue in issues:
         print(f"  #{issue.iid}: {issue.title}")
     print(f"\nRunning {min(args.parallel, len(issues))} strand(s) at a time.")
@@ -233,24 +333,21 @@ def cmd_milestone_implement(args: argparse.Namespace) -> None:
         results = _implement_sequentially(project, issues, repo, args)
         for result in results:
             _report(result)
-        if any(result.outcome != "green" for result in results):
+        if any(r.outcome not in AUTOPILOT_SUCCESS for r in results):
             sys.exit(1)
         return
 
     session = _strand_session(repo, milestone.iid)
     try:
-        exit_code = _schedule_strands(issues, session, args)
+        exit_code = _schedule_and_clean_up(issues, session, args)
     except RuntimeError as e:
         logger.error("%s", e)
         sys.exit(1)
     except KeyboardInterrupt:
-        # The tmux server outlives this client, so the strands are left running rather
-        # than killed mid-commit.
-        print(
-            f"\nStopped watching. The strands keep running — attach with "
-            f"`tmux -S {session.socket} attach -t {session.name}`, or end them with "
-            f"`tmux -S {session.socket} kill-server`."
-        )
+        # Stopping a strand mid-edit costs the agent's working time and nothing else:
+        # what it committed is on the branch, what it did not is in the worktree, and a
+        # later run reads both and carries on from there.
+        print("\nStopped. The strands were stopped with it; their logs are kept.")
         return
     if exit_code:
         sys.exit(exit_code)

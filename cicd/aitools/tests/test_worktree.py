@@ -11,7 +11,8 @@ from pathlib import Path
 import pytest
 from git import Repo
 
-from aitools.worktree import acquire_branch_worktree
+from aitools.tests.conftest import configure_repo
+from aitools.worktree import acquire_branch_worktree, release_branch_worktree
 
 BRANCH = "feature/slashed"
 # Worktrees are added beside the primary checkout, so naming the clone pins where they
@@ -19,29 +20,16 @@ BRANCH = "feature/slashed"
 CHECKOUT_NAME = "loom"
 
 
-def _configure(repo: Repo, hooks_path: Path) -> None:
-    """Pin the repo's identity and disable anything the developer's config would add."""
-    with repo.config_writer() as writer:
-        writer.set_value("user", "email", "tests@example.com")
-        writer.set_value("user", "name", "aitools tests")
-        writer.set_value("commit", "gpgsign", "false")
-        writer.set_value("tag", "gpgsign", "false")
-        writer.set_value("core", "hooksPath", str(hooks_path))
-
-
 @pytest.fixture(name="clone")
-def fixture_clone(tmp_path):
+def fixture_clone(tmp_path, hooks_path):
     """A clone whose "origin" is a real sibling repository.
 
     Acquisition fetches origin and adds worktrees beside the primary checkout, so the
     tests need a real remote and a clone that is alone in its directory.
     """
-    hooks_path = tmp_path / "no-hooks"
-    hooks_path.mkdir()
-
     upstream_path = tmp_path / "upstream"
     upstream = Repo.init(upstream_path, initial_branch="main")
-    _configure(upstream, hooks_path)
+    configure_repo(upstream, hooks_path)
     upstream.git.config("receive.denyCurrentBranch", "ignore")
     (upstream_path / "README.md").write_text("base\n", encoding="utf-8")
     upstream.git.add("-A")
@@ -54,7 +42,7 @@ def fixture_clone(tmp_path):
 
     clone_path = tmp_path / CHECKOUT_NAME
     clone = Repo.clone_from(str(upstream_path), str(clone_path))
-    _configure(clone, hooks_path)
+    configure_repo(clone, hooks_path)
     return clone
 
 
@@ -117,3 +105,39 @@ class TestAcquireBranchWorktree:
 
         assert scratch.read_text(encoding="utf-8") == "unsaved\n"
         assert second.repo.head.commit.hexsha == head_before
+
+
+class TestReleaseBranchWorktree:
+    def test_a_finished_worktree_is_removed(self, clone):
+        acquired = acquire_branch_worktree(clone, BRANCH)
+
+        removal = release_branch_worktree(clone, acquired.path)
+
+        assert removal.removed is True
+        assert not os.path.exists(acquired.path)
+
+    def test_uncommitted_work_is_reported_rather_than_thrown_away(self, clone):
+        """`git worktree remove` declines a dirty tree, and --force is never passed."""
+        acquired = acquire_branch_worktree(clone, BRANCH)
+        (Path(acquired.path) / "wip.txt").write_text("unsaved\n", encoding="utf-8")
+
+        removal = release_branch_worktree(clone, acquired.path)
+
+        assert removal.removed is False
+        assert os.path.isfile(os.path.join(acquired.path, "wip.txt"))
+
+    def test_the_invoking_checkout_is_never_removed(self, clone):
+        """It belongs to whoever started the run, and is where they are working."""
+        removal = release_branch_worktree(clone, str(clone.working_dir))
+
+        assert removal.removed is False
+        assert os.path.isdir(str(clone.working_dir))
+
+    def test_a_path_that_is_not_a_worktree_is_left_alone(self, clone, tmp_path):
+        stranger = tmp_path / "stranger"
+        stranger.mkdir()
+
+        removal = release_branch_worktree(clone, str(stranger))
+
+        assert removal.removed is False
+        assert stranger.is_dir()

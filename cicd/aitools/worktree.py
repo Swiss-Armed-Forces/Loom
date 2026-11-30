@@ -15,7 +15,7 @@ from git import Repo
 from git.exc import GitCommandError
 
 from . import config
-from .models import BranchWorktree, WorktreeEnvironment
+from .models import BranchWorktree, WorktreeEnvironment, WorktreeRemoval
 
 logger = logging.getLogger(__name__)
 
@@ -143,6 +143,11 @@ def acquire_branch_worktree(repo: Repo, branch: str) -> BranchWorktree:
     except GitCommandError as e:
         logger.warning("Could not fetch origin/%s: %s", branch, e)
 
+    # git still lists a worktree whose directory was removed by hand, branch and all, so
+    # this has to come first: without it the directory is reported as holding the branch
+    # and reused, and `git worktree add` refuses the path as "missing but locked".
+    repo.git.worktree("prune")
+
     held = checkout_holding(repo, branch)
     if held is not None:
         if held == Path(_resolve_path(repo)):
@@ -158,10 +163,6 @@ def acquire_branch_worktree(repo: Repo, branch: str) -> BranchWorktree:
             created=False,
             in_place=False,
         )
-
-    # Clears admin entries whose directory was removed by hand, which otherwise make
-    # `git worktree add` refuse the path as "missing but locked".
-    repo.git.worktree("prune")
 
     target = worktrees_root(repo) / branch
     if target.exists():
@@ -182,6 +183,37 @@ def acquire_branch_worktree(repo: Repo, branch: str) -> BranchWorktree:
         created=True,
         in_place=False,
     )
+
+
+def release_branch_worktree(repo: Repo, path: str) -> WorktreeRemoval:
+    """Remove the checkout a finished branch was worked in.
+
+    Only ever called for a branch whose MR was merged, so what is in the worktree is on
+    the target branch already. Three things are nevertheless refused rather than forced:
+
+    - the invoking checkout, which belongs to whoever started the run and is where they
+      are working;
+    - a path git does not list as a worktree of this repository, since the removal is a
+      recursive delete and the path arrives from a run that may be hours old;
+    - anything `git worktree remove` declines. It declines a dirty or locked worktree,
+      and `--force` is exactly the flag that would throw that work away, so it is not
+      passed and the complaint is reported instead.
+
+    The branch is left alone: a merged branch is `git_cleanup_worktrees.py`'s to prune.
+    """
+    resolved = Path(path).resolve()
+    if resolved == Path(_resolve_path(repo)):
+        return WorktreeRemoval(removed=False, detail="it is the invoking checkout")
+    if not _is_worktree_of(repo, path):
+        return WorktreeRemoval(
+            removed=False, detail="it is not a worktree of this repository"
+        )
+
+    try:
+        repo.git.worktree("remove", str(resolved))
+    except GitCommandError as e:
+        return WorktreeRemoval(removed=False, detail=str(e.stderr or e).strip())
+    return WorktreeRemoval(removed=True, detail=f"removed {resolved}")
 
 
 def _is_worktree_of(repo: Repo, path: str) -> bool:

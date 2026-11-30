@@ -3,6 +3,7 @@ from typing import Literal, NamedTuple
 from git import Repo
 from gitlab.v4.objects import (
     Project,
+    ProjectIssue,
     ProjectIssueDiscussion,
     ProjectMergeRequest,
     ProjectMergeRequestDiscussion,
@@ -58,6 +59,14 @@ class MRContext(NamedTuple):
     title: str = ""
     description: str = ""
     user_instructions: str = ""
+
+
+class IssueTarget(NamedTuple):
+    """The repository, project and issue an issue reference names."""
+
+    repo: Repo
+    project: Project
+    issue: ProjectIssue
 
 
 class IssueBranchResult(NamedTuple):
@@ -126,6 +135,13 @@ class BranchWorktree(NamedTuple):
     in_place: bool  # this is the invoking checkout, no worktree was added
 
 
+class WorktreeRemoval(NamedTuple):
+    """Whether a finished branch's checkout was removed, and why not."""
+
+    removed: bool
+    detail: str
+
+
 class WorktreeEnvironment(NamedTuple):
     """Whether a checkout has a devenv environment of its own, and how to enter it."""
 
@@ -178,7 +194,8 @@ class AgentRun(NamedTuple):
 
 
 AutopilotOutcome = Literal[
-    "green",  # the pipeline for the branch head succeeded
+    "merged",  # somebody merged the MR, which is the only way a run is finished
+    "mr_closed",  # somebody closed the MR instead of merging it
     "no_commits",  # the implement agent produced no commit
     "fix_rounds_exhausted",  # the fix-round cap was spent, CI still failing
     "timed_out",  # the overall wall clock elapsed
@@ -186,12 +203,48 @@ AutopilotOutcome = Literal[
     "setup_failed",  # worktree, branch/MR or push error
 ]
 
+# The outcomes that mean the run did what it was asked. A run only reaches one of these
+# by being merged: the clock bounds the work and never the waiting, so an MR left open
+# keeps its strand rather than freeing it.
+AUTOPILOT_SUCCESS: frozenset[str] = frozenset({"merged"})
+
+# The steps one issue's run passes through, in the order it passes through them. A rerun
+# starts at the first one the branch and its MR have not got past.
+AutopilotPhase = Literal[
+    "implement",  # the branch carries no finished work of its own
+    "push",  # the work is committed, origin does not have it
+    "pipeline",  # the branch is pushed, nothing is running its head commit
+    "green",  # a pipeline is running the head; the review and CI loop is left
+    "done",  # that pipeline passed and the MR is out of Draft
+]
+
+
+class BranchProgress(NamedTuple):
+    """What a branch's own checkout says about how far its implementation got."""
+
+    own_commits: int  # commits the target branch does not have
+    unpushed: int  # commits origin/<branch> does not have
+    dirty: bool  # uncommitted or untracked files in the checkout
+
+
+class ResumePoint(NamedTuple):
+    """The step a run of an issue starts at, and what settled it."""
+
+    phase: AutopilotPhase
+    detail: str  # the observation behind the phase, for the run's log
+    pipeline: ProjectPipeline | None = None  # the head's pipeline, when there is one
+
 
 class AutopilotLimits(NamedTuple):
     """Caps bounding one issue's autonomous run."""
 
     max_fix_rounds: int = 5
     max_review_rounds: int = 1
+    # How many times a run may act on the MR while waiting to be merged — merging the
+    # target back in, or answering a review thread. Each one pushes and sends the
+    # branch back through CI, so this is the brake on a loop that could otherwise
+    # rewrite a branch all day against a reviewer who keeps asking.
+    max_merge_rounds: int = 10
     overall_timeout_s: int = 4 * 3600
     poll_interval_s: int = 180
     pipeline_grace_s: int = 120
@@ -203,15 +256,64 @@ class AutopilotSettings(NamedTuple):
 
     limits: AutopilotLimits = AutopilotLimits()
     review: bool = True
+    resume: bool = True
+
+
+class RunRounds(NamedTuple):
+    """How many times a run has had to act, against the caps that bound it."""
+
+    fix: int = 0
+    review: int = 0
+    merge: int = 0
 
 
 class StrandContext(NamedTuple):
-    """Everything one issue's green loop works on."""
+    """Everything one issue's run works on after its branch exists."""
 
     project: Project
     mr: ProjectMergeRequest
     worktree: BranchWorktree
     settings: AutopilotSettings
+    resumed_from: AutopilotPhase = "implement"
+    # Whose notes count as this run's own answers, so a thread it has already replied
+    # to is not answered again every poll. Empty when the server would not say.
+    username: str = ""
+
+
+class MergeReadiness(NamedTuple):
+    """Whether an MR may carry the run's approval, and what is missing if not."""
+
+    ready: bool
+    unmet: list[str]  # one phrase per criterion, in the order they are checked
+
+
+class BranchUpdate(NamedTuple):
+    """What merging a branch's target back into it did."""
+
+    up_to_date: bool  # the branch already carried its target, so nothing was merged
+    pushed: bool
+    detail: str
+
+
+class ReviewAnswer(NamedTuple):
+    """What answering a round of review threads did."""
+
+    threads: int
+    pushed: bool
+    detail: str
+
+
+class MergeStep(NamedTuple):
+    """One poll's worth of keeping an MR ready, and whether that ended the wait."""
+
+    outcome: AutopilotOutcome | None  # set once the wait is over
+    detail: str
+    pushed: bool  # the branch moved, so its pipeline has to pass again
+    # Work was done on the MR this poll, whether or not it reached a commit. This is
+    # what counts against the merge-round cap: an agent run costs a turn and a context
+    # even when it changes nothing, so a reviewer asking something nobody can act on
+    # would otherwise be answered with a fresh agent every poll for ever.
+    acted: bool = False
 
 
 class AutopilotResult(NamedTuple):
@@ -228,6 +330,7 @@ class AutopilotResult(NamedTuple):
     review_rounds: int
     worktree_path: str | None
     detail: str  # why it ended as it did, "" when green
+    resumed_from: AutopilotPhase = "implement"
 
 
 class ImplementAttempt(NamedTuple):
@@ -260,6 +363,7 @@ class ReviewCycleResult(NamedTuple):
     comments_posted: int
     fixed: bool
     commits_pushed: int
+    comments_resolved: int = 0
 
 
 class PipelineStart(NamedTuple):
@@ -289,6 +393,7 @@ class StrandCommandSpec(NamedTuple):
     max_fix_rounds: int
     timeout_minutes: int
     review: bool
+    resume: bool
 
 
 class StrandWindow(NamedTuple):
@@ -305,3 +410,15 @@ class StrandStatus(NamedTuple):
     window_name: str
     dead: bool
     exit_code: int | None
+
+
+class StrandOutcome(NamedTuple):
+    """How one strand ended, as the scheduler saw it.
+
+    A strand whose window never opened, and one whose session went away while it was
+    still running, both report no exit code -- and neither is a failure of the issue, so
+    the summary says which it was rather than printing "exit None".
+    """
+
+    exit_code: int | None  # None when no window ever reported one
+    detail: str

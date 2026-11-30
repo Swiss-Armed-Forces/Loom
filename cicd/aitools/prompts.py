@@ -3,6 +3,29 @@ from gitlab.v4.objects import ProjectIssue, ProjectJob, ProjectMergeRequest
 from .config import EXCLUDED_PATHSPECS
 from .models import DiffRange
 
+# Appended to every prompt whose agent writes code. The behaviour it corrects was
+# measured rather than guessed: across one night's transcripts, agents ran 537 test and
+# lint commands, of which 42 were the whole backend suite, 72 were `prek` by hand -- a
+# thing the commit hook does anyway -- and 11 drove the integration tests against a
+# cluster belonging to a checkout they were not in.
+RUNNING_TESTS = """
+## Running tests and hooks
+
+Run the tests covering what you changed and nothing wider: `backend-test <pkg>/tests/...`,
+`frontend-test`, `aitools-test <path>`, `appliance-pytest <path>`. A whole suite tells you
+nothing about your change that the part covering it does not, and spends the rest of the
+time saying so.
+
+The pre-commit hooks run when you commit, over the files you staged. Do not run `prek`
+yourself, and never `prek run --all-files`: that lints the whole repository to report on
+files you have not touched.
+
+Do not run `run-integrationtest` or the `integrationtest/` suite at all. They drive the
+Kubernetes cluster of a checkout that is not yours, and there is one cluster per machine.
+Do not run `appliance-test`, `appliance-vm` or `build-appliance-image`: each boots a virtual
+machine or builds a system image. CI runs all of these.
+"""
+
 
 def build_discovery_command(diff_range: DiffRange) -> str:
     """Return the shell command listing the files a diff range changes.
@@ -127,9 +150,18 @@ Rules:
     return prompt
 
 
-def build_implement_prompt(issue: ProjectIssue, context_dir: str) -> str:
-    """Build the prompt for implementing a GitLab issue."""
+def build_implement_prompt(
+    issue: ProjectIssue, context_dir: str, resume_note: str = ""
+) -> str:
+    """Build the prompt for implementing a GitLab issue.
+
+    `resume_note` describes work the branch already carries, so an agent picking up an
+    interrupted run finishes it rather than implementing the issue a second time.
+    """
     labels = ", ".join(issue.labels) if issue.labels else "(none)"
+    carried = (
+        f"\n## Work already on this branch\n\n{resume_note}\n" if resume_note else ""
+    )
 
     return f"""You are implementing a GitLab issue for the Loom project.
 
@@ -143,7 +175,7 @@ Labels: {labels}
 
 All context files are in: {context_dir}
 - issue.md — full issue description
-
+{carried}
 ## Task
 
 Implement the changes described in the issue. Follow the project conventions in CLAUDE.md.
@@ -156,7 +188,7 @@ branch, and the repository has others that other work depends on.
 
 Do not push. Pushing, taking the merge request out of Draft and starting its pipeline all
 happen once you are finished.
-"""
+{RUNNING_TESTS}"""
 
 
 def build_mr_fix_prompt(mr: ProjectMergeRequest, context_dir: str) -> str:
@@ -180,7 +212,10 @@ Address each unresolved review comment by modifying the relevant source files.
 Follow the existing code style and project conventions.
 When you have implemented all changes, commit them with a conventional commit message
 (type(scope): description), then push the branch.
-"""
+
+Stop there. Do not wait for a pipeline, poll its status or watch a job: the run that
+started you owns the pipeline and watches it for as long as it takes.
+{RUNNING_TESTS}"""
 
 
 def build_comment_reply_prompt(location: str, thread: str, diff: str) -> str:
@@ -355,10 +390,15 @@ Instead, retry the pipeline by running this command in the terminal:
 
     aitools pipeline-retry {pipeline_id}
 
+**Never wait for a pipeline.** Do not poll its status, do not sleep until it finishes, and
+do not watch a job. Retrying one is fine; watching one is not yours to do. The run that
+started you owns the pipeline and watches it for as long as it takes, which is time you
+would otherwise spend asleep.
+
 **If the failure is caused by a code defect**, make the necessary changes to fix it, then
 commit all changes with a conventional commit message (type(scope): description),
 then push the branch.
-"""
+{RUNNING_TESTS}"""
 
 
 def build_mr_create_commit_prompt(commit_title: str) -> str:

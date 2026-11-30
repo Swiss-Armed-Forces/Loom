@@ -20,6 +20,9 @@ HINT_COMMENT_LINE = re.compile(r"^[ \t]*<!--.*-->[ \t]*$")
 # Matched as a substring of a "## " heading, so the template may change its emoji.
 ISSUE_REFERENCE_HEADING = "Issue Reference"
 
+# A markdown heading of any level, which is where one template section ends.
+HEADING_LINE = re.compile(r"^#{1,6} ")
+
 
 def _merge_base_range(
     repo: Repo, ref: str, target_branch: str, behind: int
@@ -233,6 +236,33 @@ def build_initial_mr_description(mr_template: str, issue_iid: int) -> str:
         ISSUE_REFERENCE_HEADING,
     )
     return "\n".join(lines).rstrip() + f"\n\n{closes}\n"
+
+
+def mr_description_is_unwritten(description: str) -> bool:
+    """Whether an MR description still says nothing about the branch.
+
+    `build_initial_mr_description` opens an MR with the template's headings, an empty
+    first section and the issue reference, and the run that takes the branch green is
+    what fills that section in. A description whose first section is still empty is one
+    no run has got that far with, so the question this answers is whether the MR is
+    owed a description rather than whether it would be given a different one.
+
+    A line holding nothing but GitLab's `%{...}` expansion variable is not content
+    either: it only expands for an MR created through the web UI, and reaches an MR
+    made any other way verbatim.
+    """
+    body: list[str] = []
+    headings = 0
+    for line in description.splitlines():
+        if HEADING_LINE.match(line):
+            headings += 1
+            if headings > 1:
+                break
+            continue
+        if TEMPLATE_VARIABLE_LINE.match(line):
+            continue
+        body.append(line)
+    return not any(line.strip() for line in body)
 
 
 def get_tag_diff(repo: Repo, from_tag: str, to_tag: str) -> str:
