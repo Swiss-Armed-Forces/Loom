@@ -24,7 +24,10 @@ from worker.index_file.extractor.gzip_extractor import (
     GZIP_EXTRACTOR_READ_CHUNK_SIZE_BYTES,
     GzipExtractor,
 )
-from worker.index_file.extractor.pcap_extractor import PcapExtractor
+from worker.index_file.extractor.pcap_extractor import (
+    PcapExtractor,
+    export_object_protocols,
+)
 from worker.index_file.extractor.pst_extractor import (
     PstExtractor,
 )
@@ -135,6 +138,19 @@ def test_extractor_unsupported(
             None,
             True,
             None,
+        ),
+        # An exported object keeps the name its dissector gave it, under a
+        # directory named after that dissector.
+        (
+            PcapExtractor,
+            "http_object.pcap",
+            "application/vnd.tcpdump.pcap",
+            1,
+            True,
+            ExpectedDirectoryStructure(
+                files=[Path("http/index.html")],
+                dirs=[Path(protocol) for protocol in export_object_protocols()],
+            ),
         ),
         (TarExtractor, "empty_file.tar", "application/x-tar", 1, False, None),
         (TarExtractor, "empty_file.tar.gz", "application/x-tar", 1, False, None),
