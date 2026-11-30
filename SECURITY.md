@@ -159,9 +159,9 @@ of its security posture in the operator's hands rather than ours.
   anywhere. Decide that deliberately.
 - **The ingress is yours to place.** The chart renders Ingress objects; which networks
   can reach them is a question about your cluster. `certificate.requireClientCert`
-  turns on mutual TLS so that reaching the ingress is no longer enough — note that it
-  applies to the routes _this_ chart renders, and that the sibling Traefik chart routes
-  its own dashboard without it.
+  turns on mutual TLS so that reaching the ingress is no longer enough. It applies to
+  the routes _this_ chart renders; the sibling Traefik chart's dashboard route cannot
+  carry the requirement, so `up.sh` switches it off rather than serve it without one.
 - **Secrets are yours to supply.** The External Secrets Operator integration exists so
   the archive encryption key and the service credentials can come from your own store
   instead of from the chart's pre-install Job. `trustedCertificates` is how an internal

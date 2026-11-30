@@ -1329,9 +1329,61 @@ detect_deployed_release(){
     )
 }
 
+# Whether the loom release this run deploys demands a client certificate.
+#
+# Answered from the merged values rather than from a flag: the value arrives
+# through charts/values-appliance.yaml on an appliance and through an
+# operator's own values files anywhere else, so the merged result is the only
+# place it is visible. The layering mirrors the loom release in skaffold.yaml
+# -- the dev profile swaps values-user.yaml for values-development.yaml, and
+# values-up-flags.yaml is what write_up_flags_values() assembled earlier in
+# this run.
+loom_requires_client_cert(){
+    local layers=("${SCRIPT_DIR}/charts/values.yaml")
+    if [[ "${SKAFFOLD_PROFILE}" = "dev" ]]; then
+        layers+=("${SCRIPT_DIR}/charts/values-development.yaml")
+    else
+        layers+=("${SCRIPT_DIR}/charts/values-user.yaml")
+    fi
+    layers+=(
+        "${UP_FLAGS_VALUES_FILE}"
+        "${SCRIPT_DIR}/charts/values-appliance.yaml"
+        "${SCRIPT_DIR}/charts/values-overwrites.yaml"
+    )
+
+    # In a quoted heredoc rather than inline single quotes: the program
+    # carries jq variables, which a shell reads as syntax of its own. A file
+    # holding only comments slurps as null, which `// {}` folds away.
+    local program
+    program="$(cat <<'JQ'
+reduce .[] as $item ({}; . * ($item // {}))
+| .certificate.requireClientCert // false
+JQ
+    )"
+
+    local merged
+    merged="$(yq --raw-output --slurp "${program}" "${layers[@]}")"
+    [[ "${merged}" = "true" ]]
+}
+
 install_traefik(){
     (
         cd "${TRAEFIK_DIR}"
+
+        # The dashboard is the one route the traefik chart renders, and
+        # certificate.requireClientCert cannot reach it: the requirement is a
+        # TLSOption the loom chart renders and names in its own Ingresses'
+        # annotations, and neither can attach to this chart's IngressRoute.
+        # So a deployment that demands a client certificate serves no
+        # dashboard at all -- traefik/skaffold.yaml reads the switch through
+        # TRAEFIK_DASHBOARD_ENABLED, and cicd/check_chart_hostnames.sh asserts
+        # that the switched-off render routes nothing.
+        local dashboard_enabled=true
+        if loom_requires_client_cert; then
+            echo "[*] certificate.requireClientCert is set: the traefik dashboard is not served"
+            dashboard_enabled=false
+        fi
+        export TRAEFIK_DASHBOARD_ENABLED="${dashboard_enabled}"
 
         # Deploy CRDs as skaffold won't do this
         # Related:
@@ -1354,6 +1406,25 @@ install_traefik(){
         kubectl \
             apply \
                 --filename tls-store.yaml
+
+        # Skaffold applies with kubectl, which prunes nothing, so a cluster
+        # that carried the dashboard before the requirement was switched on
+        # keeps the route however often the render omits it. Deleted by name
+        # instead; a fresh cluster has nothing to delete. The name is the
+        # release's: the dev profile renames it to `development`, and prod
+        # and offline both deploy it as `production`.
+        if [[ "${dashboard_enabled}" = false ]]; then
+            local release="production"
+            if [[ "${SKAFFOLD_PROFILE}" = "dev" ]]; then
+                release="development"
+            fi
+            kubectl \
+                delete \
+                    ingressroute \
+                        "${release}-dashboard" \
+                        --namespace "${NAMESPACE}" \
+                        --ignore-not-found
+        fi
 
         # Remove the release for the profile we are *not* deploying. Traefik
         # binds the host's ports 80 and 443, so `up` and `up -d` cannot both

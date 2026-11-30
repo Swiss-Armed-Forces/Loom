@@ -12,6 +12,14 @@ image:
 #
 # This route is outside the chart cicd/check_https_only.sh renders, so that
 # script reads the entrypoints below directly.
+#
+# It is also outside certificate.requireClientCert: the requirement is a
+# TLSOption of the Loom chart, named in that chart's Ingress annotations, and
+# nothing can attach it here -- a route this chart serves demands no
+# certificate. So on a deployment that requires one, up.sh switches this off
+# through skaffold.yaml's TRAEFIK_DASHBOARD_ENABLED and the host is not served
+# at all; cicd/check_chart_hostnames.sh asserts that the switched-off render
+# routes nothing.
 ingressRoute:
   dashboard:
     enabled: true

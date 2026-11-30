@@ -1005,10 +1005,15 @@ in
     # The checker itself and vars.sh are in the pattern alongside the chart:
     # both participate in the invariant -- vars.sh reads the same list to write
     # /etc/hosts -- so a regression in either would otherwise land unchecked.
+    #
+    # The traefik chart and its values are in it too: the script also renders
+    # that chart with its dashboard off, the way up.sh deploys it when the
+    # requirement is on, and fails if it still routes anything -- a route from
+    # it is one certificate.requireClientCert cannot reach.
     "check-chart-hostnames" = {
       enable = true;
       entry = "./cicd/check_chart_hostnames.sh";
-      files = "^(charts/|cicd/check_chart_hostnames\\.sh$|vars\\.sh$)";
+      files = "^(charts/|cicd/check_chart_hostnames\\.sh$|vars\\.sh$|traefik/(values\\.yaml|traefik-.*\\.tgz)$)";
       pass_filenames = false;
     };
 

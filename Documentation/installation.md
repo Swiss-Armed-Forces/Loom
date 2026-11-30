@@ -479,6 +479,17 @@ The chart refuses the combination outright: `templates/common/assertions.yaml` f
 whether the deploy comes from `up.sh --development`, from Skaffold, from
 `build-appliance-image --values` or from `helm` by hand.
 
+#### The Traefik dashboard is switched off, not covered
+
+One HTTP route is rendered outside this chart: the Traefik dashboard, an `IngressRoute` from the
+sibling traefik chart (`traefik/values.yaml`). The requirement cannot reach it — the TLSOption and
+the annotation naming it are both this chart's — so instead of being served open, the route is not
+served. `up.sh` reads `certificate.requireClientCert` out of the merged values and deploys the
+traefik chart with `ingressRoute.dashboard.enabled` off, deleting a dashboard route an earlier
+deployment may have left behind. `https://traefik.loom` then answers every request with a 404 after
+a handshake that demands nothing — and serves nothing. `cicd/check_chart_hostnames.sh` renders the
+traefik chart the same way and fails if it still routes anything.
+
 #### The CA rotates, and takes every certificate with it
 
 The pre-install Job replaces the mTLS CA once it is within 30 days of expiring, and the replacement

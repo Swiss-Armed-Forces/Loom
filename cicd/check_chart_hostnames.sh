@@ -33,15 +33,20 @@
 # plain entrypoint, or on `websecure` with no `tls`, it terminates nothing the
 # option could attach to.
 #
-# Scope, which is the word "this chart" above: routes rendered by the *traefik*
-# chart are outside it, and the dashboard it enables on `websecure` is one of
-# them. See the threat-model section of Documentation/appliance.md.
+# The sibling *traefik* chart renders routes of its own that the requirement
+# cannot reach at all -- the TLSOption and the annotation naming it are both
+# this chart's -- so up.sh switches its dashboard off whenever the merged
+# values demand a client certificate. The last check renders that chart the
+# way up.sh then deploys it and fails if it still routes anything: a route
+# from it is open to whoever can reach the ingress, by construction.
 #
-# Runs `helm template`, which is client-side -- no cluster, no network.
+# Runs `helm template`, which is client-side -- no cluster, no network: the
+# traefik chart is rendered from the tarball vendored in traefik/.
 set -eou pipefail
 
 CONTEXT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CHART_DIR="${CONTEXT_DIR}/charts"
+TRAEFIK_DIR="${CONTEXT_DIR}/traefik"
 RELEASE="loom"
 # Read off the chart in main, so --chart is honoured.
 DOMAIN=""
@@ -127,16 +132,31 @@ select(.kind == "Ingress")
 JQ
 )"
 
+# Every route object the traefik chart could render, whatever it serves.
+# There is no "covered" case to tell apart: the client-certificate requirement
+# is carried by the Loom chart's TLSOption, which nothing in this chart can
+# name, so any route at all is one the requirement does not reach.
+TRAEFIK_ROUTE_PROGRAM="$(cat <<'JQ'
+select(.kind == "Ingress"
+    or .kind == "IngressRoute"
+    or .kind == "IngressRouteTCP"
+    or .kind == "IngressRouteUDP")
+| "\(.kind)/\(.metadata.name)"
+JQ
+)"
+
 usage(){
     cat <<EOF
 Usage: $(basename "${0}") [OPTIONS]
 
 Compares charts/values.yaml's hostnames.ingress with the hosts the chart's
-Ingress and IngressRouteTCP rules render.
+Ingress and IngressRouteTCP rules render, and asserts the sibling traefik
+chart routes nothing once its dashboard is off.
 
 OPTIONS:
-  --chart DIR   chart to check (default: ${CHART_DIR})
-  -h|--help     show this help
+  --chart DIR        chart to check (default: ${CHART_DIR})
+  --traefik-dir DIR  vendored traefik chart directory (default: ${TRAEFIK_DIR})
+  -h|--help          show this help
 EOF
 }
 
@@ -207,6 +227,38 @@ check_client_cert_coverage(){
     echo "[*] every route the chart renders is covered by requireClientCert"
 }
 
+# What up.sh deploys beside this chart when the requirement is on: the
+# vendored traefik chart with its dashboard switched off (install_traefik
+# exports TRAEFIK_DASHBOARD_ENABLED=false, traefik/skaffold.yaml passes it
+# through). The dashboard is that chart's only route today; this fails when a
+# chart upgrade or a values edit gives it another one, which would answer
+# whoever can reach the ingress with no certificate demanded.
+check_traefik_chart_routes(){
+    local tarballs=("${TRAEFIK_DIR}"/traefik-*.tgz)
+    if [[ "${#tarballs[@]}" -ne 1 || ! -f "${tarballs[0]}" ]]; then
+        echo >&2 "[!] Error: expected exactly one vendored traefik chart at"
+        echo >&2 "    ${TRAEFIK_DIR}/traefik-*.tgz, found: ${tarballs[*]}"
+        return 1
+    fi
+
+    local manifest routes
+    manifest="$(helm template "${RELEASE}" "${tarballs[0]}" \
+        --values "${TRAEFIK_DIR}/values.yaml" \
+        --set ingressRoute.dashboard.enabled=false)"
+
+    routes="$(yq --raw-output "${TRAEFIK_ROUTE_PROGRAM}" <<< "${manifest}")"
+    if [[ -n "${routes}" ]]; then
+        echo >&2 "[!] Error: the traefik chart renders a route even with its dashboard"
+        echo >&2 "    switched off. certificate.requireClientCert cannot reach a route"
+        echo >&2 "    from that chart -- the TLSOption carrying it belongs to the loom"
+        echo >&2 "    chart -- so this would be served with no certificate demanded:"
+        printf '%s\n' "${routes}" | sed 's/^/      /' >&2
+        return 1
+    fi
+
+    echo "[*] the traefik chart routes nothing once its dashboard is off"
+}
+
 check_declared_hosts(){
     local rendered declared count
     rendered="$(rendered_hosts)"
@@ -264,6 +316,7 @@ main(){
     check_declared_hosts
     check_tls_hosts
     check_client_cert_coverage
+    check_traefik_chart_routes
 }
 
 while (( $# )); do
@@ -271,6 +324,11 @@ while (( $# )); do
         --chart)
             shift
             CHART_DIR="${1?Missing DIR}"
+            shift
+        ;;
+        --traefik-dir)
+            shift
+            TRAEFIK_DIR="${1?Missing DIR}"
             shift
         ;;
         -h|--help)

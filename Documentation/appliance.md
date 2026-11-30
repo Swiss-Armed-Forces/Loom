@@ -868,14 +868,17 @@ exists in this chart today, and the templates for the second are in it, switched
 values. `cicd/check_chart_hostnames.sh` renders the chart with the requirement set and fails if
 either appears.
 
-**The sibling Traefik chart is outside that guarantee, and one route in it escapes today.**
-`traefik/values.yaml` enables the dashboard on `web` and `websecure` with `Host("traefik.loom")` and
-no `tls:` block, alongside `--api.insecure=true`. So on this image `https://traefik.loom` answers
-any client on the appliance segment, with no certificate demanded, and serves Traefik's API —
-including `/api/rawdata`, which is every router, rule and backend address on the box. `traefik` is
-in `hostnames.extra`, so the name resolves and the served certificate carries it.
-`check_chart_hostnames.sh` renders `charts/` only and cannot see it. Treat the dashboard as
-unauthenticated on every image until that is closed.
+**The sibling Traefik chart is outside that guarantee, so on this image its one route is not
+served at all.** The requirement is the Loom chart's TLSOption, named in that chart's own Ingress
+annotations, and nothing can attach either to the dashboard `IngressRoute` the traefik chart
+renders — any route that chart serves answers the whole segment with no certificate demanded.
+`up.sh` therefore deploys the traefik chart with `ingressRoute.dashboard.enabled` off whenever the
+merged values set `certificate.requireClientCert`, and deletes a dashboard route an earlier
+deployment may have left in the cluster. `traefik.loom` still resolves and the served certificate
+still carries the name (`traefik` is in `hostnames.extra`), but no router answers it: the
+handshake completes against the default certificate and every request gets a 404.
+`check_chart_hostnames.sh` renders the traefik chart exactly as that deployment does and fails if
+it still routes anything.
 
 ### The box has to get through its own front door
 
