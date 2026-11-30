@@ -24,7 +24,7 @@ from api.routers.files import (
     GetQueryResponse,
 )
 from common.dependencies import get_celery_inspect_service
-from common.models.es_repository import DEFAULT_PAGE_SIZE
+from common.models.es_repository import DEFAULT_PAGE_SIZE, SortDirection
 from common.services.query_builder import QueryParameters
 from requests import Response
 
@@ -58,17 +58,30 @@ def fetch_query_id(get_query: GetQuery | None = None) -> str:
 
 
 def fetch_files_tree(
-    search_string: str, node_path: str, after: str | None = None
+    search_string: str,
+    node_path: str,
+    after: str | None = None,
+    page_size: int | None = None,
+    sort_direction: SortDirection | None = None,
 ) -> GetFilesTreeResponse:
-    """Return the direct children of node_path from the file tree."""
+    """Return the direct children of node_path from the file tree.
+
+    ``page_size`` and ``sort_direction`` left out send the query model's own defaults,
+    which are the endpoint's: a full-size ascending page.
+    """
+    query = GetFilesTreeQuery(
+        search_string=search_string,
+        node_path=node_path,
+        query_id=fetch_query_id(),
+        after=after,
+    )
+    if page_size is not None:
+        query.page_size = page_size
+    if sort_direction is not None:
+        query.sort_direction = sort_direction
     response = requests.get(
         f"{FILES_ENDPOINT}/tree",
-        params=GetFilesTreeQuery(
-            search_string=search_string,
-            node_path=node_path,
-            query_id=fetch_query_id(),
-            after=after,
-        ).model_dump(),
+        params=query.model_dump(),
         timeout=REQUEST_TIMEOUT,
     )
     response.raise_for_status()

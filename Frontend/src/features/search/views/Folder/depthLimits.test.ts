@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
 import {
+    DEFAULT_FOLDER_VIEW_OPTIONS,
+    FolderViewOptions,
+} from "@app/slices/searchSlice";
+
+import {
     depthOfNode,
     isWithinExtractionLimit,
     isWithinLimits,
@@ -8,6 +13,17 @@ import {
 } from "./depthLimits";
 import { FolderTree } from "./folderViewState";
 import { findTreeNode } from "./util";
+
+/** The two depth fields under test, on top of the shipped defaults: the sort
+ *  direction and the page size decide nothing these rules read. */
+const limitsOf = (
+    pathDepth: number | null,
+    extractionDepth: number | null,
+): FolderViewOptions => ({
+    ...DEFAULT_FOLDER_VIEW_OPTIONS,
+    pathDepth,
+    extractionDepth,
+});
 
 const nodeAt = (path: string): FolderTree => {
     const node = findTreeNode(archiveTree, path);
@@ -63,7 +79,7 @@ const archiveTree: FolderTree = {
 
 describe("path depth", () => {
     it("draws a node at the limit and stops below it", () => {
-        const limits = { pathDepth: 2, extractionDepth: null };
+        const limits = limitsOf(2, null);
         expect(isWithinLimits({ path: 2, extraction: 0 }, limits)).toBe(true);
         expect(isWithinLimits({ path: 3, extraction: 0 }, limits)).toBe(false);
     });
@@ -93,7 +109,7 @@ describe("extraction depth", () => {
     });
 
     it("hides everything extracted when the limit is none", () => {
-        const limits = { pathDepth: null, extractionDepth: 0 };
+        const limits = limitsOf(null, 0);
         expect(isWithinLimits({ path: 9, extraction: 0 }, limits)).toBe(true);
         expect(isWithinLimits({ path: 2, extraction: 1 }, limits)).toBe(false);
     });
@@ -101,7 +117,7 @@ describe("extraction depth", () => {
 
 describe("the two limits together", () => {
     it("requires a node to pass both", () => {
-        const limits = { pathDepth: 3, extractionDepth: 1 };
+        const limits = limitsOf(3, 1);
         expect(isWithinLimits({ path: 3, extraction: 1 }, limits)).toBe(true);
         expect(isWithinLimits({ path: 4, extraction: 1 }, limits)).toBe(false);
         expect(isWithinLimits({ path: 3, extraction: 2 }, limits)).toBe(false);
@@ -111,37 +127,36 @@ describe("the two limits together", () => {
 describe("fetching children", () => {
     it("skips a generation the limits would hide", () => {
         expect(
-            shouldLoadChildrenOf(archiveTree, nodeAt("//s/Crawler/a.zip"), {
-                pathDepth: null,
-                extractionDepth: 0,
-            }),
+            shouldLoadChildrenOf(
+                archiveTree,
+                nodeAt("//s/Crawler/a.zip"),
+                limitsOf(null, 0),
+            ),
         ).toBe(false);
     });
 
     it("does not hold back a node that is within the limits", () => {
         expect(
-            shouldLoadChildrenOf(archiveTree, nodeAt("//s/Crawler"), {
-                pathDepth: 3,
-                extractionDepth: 0,
-            }),
+            shouldLoadChildrenOf(
+                archiveTree,
+                nodeAt("//s/Crawler"),
+                limitsOf(3, 0),
+            ),
         ).toBe(true);
     });
 });
 
 describe("the flat filter list", () => {
     it("reads nesting off the row, having no ancestors to count", () => {
-        const limits = { pathDepth: 1, extractionDepth: 1 };
+        const limits = limitsOf(1, 1);
         // The folder limit must not reach the flat list: it is not a tree.
         expect(isWithinExtractionLimit(1, limits)).toBe(true);
         expect(isWithinExtractionLimit(2, limits)).toBe(false);
     });
 
     it("treats a row with no reported nesting as not extracted", () => {
-        expect(
-            isWithinExtractionLimit(undefined, {
-                pathDepth: null,
-                extractionDepth: 0,
-            }),
-        ).toBe(true);
+        expect(isWithinExtractionLimit(undefined, limitsOf(null, 0))).toBe(
+            true,
+        );
     });
 });

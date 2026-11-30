@@ -55,6 +55,32 @@ import {
 
 const TREE_PAGE_SIZE = 3;
 
+/** What `/v1/files/tree` answers a caller that names no `page_size`, and the
+ *  ceiling it clamps one to - a tree-path aggregation's own limit. */
+const TREE_PAGE_SIZE_DEFAULT = 50;
+
+/** How the real endpoint reads `page_size`: an integer, or 422, and then clamped
+ *  into range rather than rejected for being outside it. */
+const treePageSize = (url: URL): number | Response => {
+    const given = url.searchParams.get("page_size");
+    if (given === null) return TREE_PAGE_SIZE_DEFAULT;
+    const requested = Number(given);
+    if (!Number.isInteger(requested))
+        return error("page_size must be an integer", 422);
+    return Math.max(1, Math.min(TREE_PAGE_SIZE_DEFAULT, requested));
+};
+
+/** The two directions a tree can be ordered in, or 422 as the real route
+ *  answers: unlike the page size, a third spelling cannot be clamped into one of
+ *  them, and a client sending one must find that out here too. */
+const treeSortDirection = (url: URL): "asc" | "desc" | Response => {
+    const given = url.searchParams.get("sort_direction");
+    if (given === null) return "asc";
+    if (given !== "asc" && given !== "desc")
+        return error(`Unsupported sort_direction: ${given}`, 422);
+    return given;
+};
+
 const safeSearch = (
     query: string,
 ):
@@ -71,16 +97,28 @@ const safeSearch = (
     }
 };
 
+// The real endpoint orders by bucket key, which is the full path, and pages a
+// folder with the size the caller asked for. Both are folder view settings, so
+// the demo has to honour them or the panel's options do nothing in it - and it
+// honours them rather than paging smaller to keep "Load more" on screen: no
+// folder in this corpus fills a default page, so the cursor shows up here once
+// the entries slider is turned down, as it does anywhere else.
 const paginateTree = <Node extends { full_path: string }>(
     nodes: Node[],
     after: string | null,
+    pageSize: number,
+    sortDirection: "asc" | "desc",
 ): { nodes: Node[]; next_page_cursor?: string } => {
+    // `treeChildren` hands these over already ordered by full path, so the
+    // other direction is that list backwards rather than a second comparator
+    // that could disagree with it.
+    const ordered = sortDirection === "desc" ? [...nodes].reverse() : nodes;
     const cursorIndex = after
-        ? nodes.findIndex((node) => node.full_path === after)
+        ? ordered.findIndex((node) => node.full_path === after)
         : -1;
     if (after && cursorIndex < 0) return { nodes: [] };
-    const page = nodes.slice(cursorIndex + 1, cursorIndex + 1 + TREE_PAGE_SIZE);
-    const hasMore = cursorIndex + 1 + page.length < nodes.length;
+    const page = ordered.slice(cursorIndex + 1, cursorIndex + 1 + pageSize);
+    const hasMore = cursorIndex + 1 + page.length < ordered.length;
     return {
         nodes: page,
         next_page_cursor: hasMore ? page.at(-1)?.full_path : undefined,
@@ -239,10 +277,16 @@ const treeHandler = http.get(/\/api\/v1\/files\/tree$/, ({ request }) => {
     const url = new URL(request.url);
     const result = safeSearch(queryFromUrl(url));
     if (!result.ok) return result.response;
+    const pageSize = treePageSize(url);
+    if (pageSize instanceof Response) return pageSize;
+    const sortDirection = treeSortDirection(url);
+    if (sortDirection instanceof Response) return sortDirection;
     const nodePath = url.searchParams.get("node_path");
     const paginated = paginateTree(
         treeChildren(result.documents, nodePath),
         url.searchParams.get("after"),
+        pageSize,
+        sortDirection,
     );
     const rootStats =
         nodePath === null || nodePath === "/"

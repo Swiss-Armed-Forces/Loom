@@ -9,6 +9,7 @@ from api.routers.files import (
 from common.file.file_repository import (
     TREE_PATH_MAX_ELEMENT_COUNT,
 )
+from common.models.es_repository import SortDirection
 from requests import HTTPError
 
 from utils.consts import FILES_ENDPOINT, REQUEST_TIMEOUT
@@ -21,16 +22,45 @@ from utils.fetch_from_api import (
 from utils.upload_asset import upload_asset, upload_bytes_asset
 
 FILE_COUNT_TOP_LEVEL = 3
-FILE_COUNT_BELOW_FRONTEND_LIMIT = TREE_PATH_MAX_ELEMENT_COUNT
+FILE_COUNT_AT_DEFAULT_PAGE_SIZE = TREE_PATH_MAX_ELEMENT_COUNT
 FILE_COUNT_BELOW_BACKEND_LIMIT = TREE_PATH_MAX_ELEMENT_COUNT
 FILE_COUNT_ABOVE_BACKEND_LIMIT = TREE_PATH_MAX_ELEMENT_COUNT + 1
 
-TREE_ASSET_FRONTEND_FOLDER_NAME = "frontend_limit"
+TREE_ASSET_DEFAULT_PAGE_FOLDER_NAME = "default_page_size"
 TREE_ASSET_BACKEND_FOLDER_NAME = "backend_limit"
 TREE_ASSET_BACKEND_PASSED_FOLDER_NAME = "backend_limit_passed"
 
+# Small enough that the folder above the backend limit takes several pages in each
+# direction: a cursor that is wrong at the join only shows up past the first one.
+SMALL_PAGE_SIZE = 10
 
 ASSET_FILE_NAME = "tree_file.txt"
+
+
+def _all_tree_pages(node_path: str, sort_direction: SortDirection) -> list[str]:
+    """Every child of node_path, read SMALL_PAGE_SIZE at a time in the order asked for.
+
+    Stops at the page that hands out no cursor. The round cap is what keeps a cursor
+    that fails to advance from paging here for good rather than failing the test.
+    """
+    paths: list[str] = []
+    after: str | None = None
+    max_rounds = FILE_COUNT_ABOVE_BACKEND_LIMIT
+    for _ in range(max_rounds):
+        page = fetch_files_tree(
+            "*",
+            node_path,
+            after=after,
+            page_size=SMALL_PAGE_SIZE,
+            sort_direction=sort_direction,
+        )
+        paths.extend(str(node.full_path) for node in page.nodes)
+        if page.next_page_cursor is None:
+            return paths
+        after = page.next_page_cursor
+    raise AssertionError(
+        f"{node_path} still handed out a cursor after {max_rounds} pages"
+    )
 
 
 def _upload_test_assets(count: int, folder: Path | None = None):
@@ -49,7 +79,7 @@ class TestFileTree:
     def setup_testfiles(cls):
         _upload_test_assets(FILE_COUNT_TOP_LEVEL)
         _upload_test_assets(
-            FILE_COUNT_BELOW_FRONTEND_LIMIT, Path(TREE_ASSET_FRONTEND_FOLDER_NAME)
+            FILE_COUNT_AT_DEFAULT_PAGE_SIZE, Path(TREE_ASSET_DEFAULT_PAGE_FOLDER_NAME)
         )
         _upload_test_assets(
             FILE_COUNT_BELOW_BACKEND_LIMIT, Path(TREE_ASSET_BACKEND_FOLDER_NAME)
@@ -64,7 +94,7 @@ class TestFileTree:
             search_string="*",
             expected_no_of_files=(
                 FILE_COUNT_TOP_LEVEL
-                + FILE_COUNT_BELOW_FRONTEND_LIMIT
+                + FILE_COUNT_AT_DEFAULT_PAGE_SIZE
                 + FILE_COUNT_BELOW_BACKEND_LIMIT
                 + FILE_COUNT_ABOVE_BACKEND_LIMIT
             ),
@@ -78,7 +108,7 @@ class TestFileTree:
         assert str(tree_models.nodes[0].full_path) == "//api-upload"
         assert tree_models.nodes[0].file_count == (
             FILE_COUNT_TOP_LEVEL
-            + FILE_COUNT_BELOW_FRONTEND_LIMIT
+            + FILE_COUNT_AT_DEFAULT_PAGE_SIZE
             + FILE_COUNT_BELOW_BACKEND_LIMIT
             + FILE_COUNT_ABOVE_BACKEND_LIMIT
         )
@@ -91,16 +121,20 @@ class TestFileTree:
         assert str(tree_models.nodes[0].full_path) == "//api-upload"
         assert tree_models.nodes[0].file_count == 4
 
-    def test_below_frontend_limit_entries(self):
+    def test_folder_exactly_filling_the_default_page(self):
+        # A folder whose children are exactly the endpoint's default page size: the
+        # page is full and there is nothing after it, which is the one case where a
+        # lookahead bucket counted as a child would show up as a cursor.
         tree_models = fetch_files_tree(
             "*",
-            f"//api-upload/{TREE_ASSET_FRONTEND_FOLDER_NAME}",
+            f"//api-upload/{TREE_ASSET_DEFAULT_PAGE_FOLDER_NAME}",
         )
 
-        assert len(tree_models.nodes) == FILE_COUNT_BELOW_FRONTEND_LIMIT
+        assert len(tree_models.nodes) == FILE_COUNT_AT_DEFAULT_PAGE_SIZE
+        assert tree_models.next_page_cursor is None
         assert (
             str(tree_models.nodes[0].full_path)
-            == f"//api-upload/{TREE_ASSET_FRONTEND_FOLDER_NAME}/0{ASSET_FILE_NAME}"
+            == f"//api-upload/{TREE_ASSET_DEFAULT_PAGE_FOLDER_NAME}/0{ASSET_FILE_NAME}"
         )
         assert tree_models.nodes[0].file_count == 0
 
@@ -110,8 +144,8 @@ class TestFileTree:
             f"//api-upload/{TREE_ASSET_BACKEND_FOLDER_NAME}",
         )
 
-        # We expect the backend to truncate to one above frontend limit,
-        # so the frontend knows if there are more than the limit
+        # A folder at the aggregation's ceiling is still one page: the over-fetch
+        # that answers "is there a next page?" is dropped before the response.
         assert len(tree_models.nodes) == FILE_COUNT_BELOW_BACKEND_LIMIT
         assert (
             str(tree_models.nodes[0].full_path)
@@ -165,10 +199,31 @@ class TestFileTree:
         }
         assert len(all_paths) == FILE_COUNT_ABOVE_BACKEND_LIMIT
 
+    def test_descending_listing_is_the_ascending_one_reversed(self):
+        """The two directions need different cursor filters, and only a real
+        Elasticsearch can tell whether the descending one holds.
+
+        Ascending prunes on the multi-valued `full_path.tree`; descending cannot,
+        because every document carries the shallow prefix tokens that sort below any
+        cursor, so it prunes on the single-valued `full_path.keyword` and names the
+        cursor's prefix siblings separately. A page size below the folder's child count
+        is what makes the cursor carry the listing rather than end it.
+        """
+        folder = f"//api-upload/{TREE_ASSET_BACKEND_PASSED_FOLDER_NAME}"
+
+        ascending = _all_tree_pages(folder, "asc")
+        descending = _all_tree_pages(folder, "desc")
+
+        # No duplicate and no gap in either direction, which is what the pages
+        # covering every uploaded file exactly once says.
+        assert len(ascending) == FILE_COUNT_ABOVE_BACKEND_LIMIT
+        assert len(set(ascending)) == len(ascending)
+        assert descending == list(reversed(ascending))
+
     def test_0_entries(self):
         tree_models = fetch_files_tree(
             "*",
-            f"//api-upload/{TREE_ASSET_FRONTEND_FOLDER_NAME}/0{ASSET_FILE_NAME}",
+            f"//api-upload/{TREE_ASSET_DEFAULT_PAGE_FOLDER_NAME}/0{ASSET_FILE_NAME}",
         )
 
         assert len(tree_models.nodes) == 0

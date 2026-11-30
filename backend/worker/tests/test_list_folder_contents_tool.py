@@ -75,14 +75,9 @@ def test_a_cursor_is_unwrapped_before_it_reaches_the_repository():
 
     _run(after_cursor=cursor)
 
-    assert file_repository.get_full_paths_by_query.call_args.kwargs["after"] == (
-        "//source/a"
-    )
-
-    assert (
-        file_repository.get_full_paths_by_query.call_args.kwargs["page_size"]
-        == settings.tool.browse.page_size
-    )
+    page = file_repository.get_full_paths_by_query.call_args.kwargs["page"]
+    assert page.after == "//source/a"
+    assert page.page_size == settings.tool.browse.page_size
 
 
 def test_entries_report_whether_they_are_files():

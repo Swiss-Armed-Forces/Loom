@@ -303,9 +303,14 @@ class PagedSearchResult(BaseModel, Generic[EsRepositoryObjectT]):
         return self
 
 
+#: Which way a sort runs. One spelling for the whole package: it reaches the
+#: OpenAPI schema, so a second one becomes a second enum in the generated client.
+SortDirection = Literal["asc", "desc"]
+
+
 class SortingParameters(BaseModel):
     sort_by_field: str = "_score"
-    sort_direction: Literal["asc", "desc"] = "asc"
+    sort_direction: SortDirection = "asc"
 
 
 class SortField(NamedTuple):
@@ -448,7 +453,7 @@ class BaseEsRepository(  # pylint: disable=too-many-public-methods
         self,
         search: Search[EsRepositoryDocumentT],
         sort_field: SortField,
-        sort_direction: Literal["asc", "desc"],
+        sort_direction: SortDirection,
     ) -> Search[EsRepositoryDocumentT]:
         """Sort by the given field, breaking ties on sort_unique."""
         sort_options: dict[str, Any] = {"order": sort_direction}

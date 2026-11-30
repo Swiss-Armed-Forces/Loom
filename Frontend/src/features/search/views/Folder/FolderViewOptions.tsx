@@ -1,4 +1,4 @@
-import { Close, Tune } from "@mui/icons-material";
+import { ArrowDownward, ArrowUpward, Close, Tune } from "@mui/icons-material";
 import {
     Box,
     Button,
@@ -9,19 +9,24 @@ import {
     IconButton,
     Popover,
     Slider,
+    ToggleButton,
+    ToggleButtonGroup,
     Tooltip,
     Typography,
     useMediaQuery,
 } from "@mui/material";
-import { ReactNode, useEffect, useState } from "react";
+import { ReactNode, useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch } from "react-redux";
 
 import { getTreeDepthLimits } from "@app/api";
 import { useAppSelector } from "@app/hooks";
 import {
+    DEFAULT_FOLDER_VIEW_OPTIONS,
+    differsFromDefaults,
+    FOLDER_VIEW_ENTRIES_MAX,
+    FOLDER_VIEW_ENTRIES_MIN,
     FolderViewOptions as FolderViewOptionsValue,
-    NO_FOLDER_VIEW_LIMITS,
     selectFilteredFolderViewOptions,
     selectFolderViewOptions,
     selectQuery,
@@ -29,9 +34,13 @@ import {
     setFolderViewOptions,
 } from "@app/slices/searchSlice";
 import { AppDispatch } from "@app/store";
+import { SortDirection } from "@features/common/utils/model";
 
-import { hasAnyLimit } from "./depthLimits";
 import type { FolderViewExpansionKey } from "./folderViewState";
+
+/** A Slider hands back a number, or an array of them for a range. */
+const valueOf = (value: number | number[]): number =>
+    Array.isArray(value) ? value[0] : value;
 
 /** How deep the indexed data actually goes, on each axis.
  *
@@ -42,6 +51,43 @@ interface DepthCeilings {
     path: number;
     extraction: number;
 }
+
+interface OptionRowProps {
+    label: string;
+    /** Current value, shown beside the label where a slider has its readout. */
+    readout?: string;
+    help: string;
+    /** The control itself, given the id of the label above it so its accessible
+     *  name is that label rather than a second copy of the same text. */
+    children: (labelId: string) => ReactNode;
+}
+
+/** One labelled control with its readout above and its explanation below.
+ *
+ *  Every control in this surface is laid out by this, so the rows cannot drift
+ *  apart and a new one cannot be added with its label unwired. */
+const OptionRow = ({ label, readout, help, children }: OptionRowProps) => {
+    const labelId = useId();
+
+    return (
+        <Box sx={{ display: "grid", gap: 0.25 }}>
+            <Box sx={{ display: "flex", alignItems: "baseline", gap: 1 }}>
+                <Typography variant="subtitle2" id={labelId} sx={{ flex: 1 }}>
+                    {label}
+                </Typography>
+                {readout !== undefined && (
+                    <Typography variant="caption" color="text.secondary">
+                        {readout}
+                    </Typography>
+                )}
+            </Box>
+            {children(labelId)}
+            <Typography variant="caption" color="text.secondary">
+                {help}
+            </Typography>
+        </Box>
+    );
+};
 
 interface DepthSliderProps {
     label: string;
@@ -64,7 +110,6 @@ const DepthSlider = ({
     zeroLabel,
     unlimitedLabel,
 }: DepthSliderProps) => {
-    const labelId = `path-depth-${label.replace(/\s+/g, "-").toLowerCase()}`;
     // The top of the scale is "no limit": a limit equal to the deepest the data
     // goes hides nothing, so storing it as a number would only make the setting
     // go stale the moment a deeper file is indexed.
@@ -77,46 +122,31 @@ const DepthSlider = ({
               : String(value);
 
     return (
-        <Box sx={{ display: "grid", gap: 0.25 }}>
-            <Box
-                sx={{
-                    display: "flex",
-                    alignItems: "baseline",
-                    gap: 1,
-                }}
-            >
-                <Typography variant="subtitle2" id={labelId} sx={{ flex: 1 }}>
-                    {label}
-                </Typography>
-                <Typography variant="caption" color="text.secondary">
-                    {readout}
-                </Typography>
-            </Box>
-            <Slider
-                size="small"
-                min={0}
-                max={max}
-                step={1}
-                marks
-                value={sliderValue}
-                aria-labelledby={labelId}
-                valueLabelDisplay="auto"
-                valueLabelFormat={(shown: number) =>
-                    shown === max
-                        ? unlimitedLabel
-                        : shown === 0 && zeroLabel
-                          ? zeroLabel
-                          : String(shown)
-                }
-                onChange={(_, next) => {
-                    const picked = Array.isArray(next) ? next[0] : next;
-                    onChange(picked >= max ? null : picked);
-                }}
-            />
-            <Typography variant="caption" color="text.secondary">
-                {help}
-            </Typography>
-        </Box>
+        <OptionRow label={label} readout={readout} help={help}>
+            {(labelId) => (
+                <Slider
+                    size="small"
+                    min={0}
+                    max={max}
+                    step={1}
+                    marks
+                    value={sliderValue}
+                    aria-labelledby={labelId}
+                    valueLabelDisplay="auto"
+                    valueLabelFormat={(shown: number) =>
+                        shown === max
+                            ? unlimitedLabel
+                            : shown === 0 && zeroLabel
+                              ? zeroLabel
+                              : String(shown)
+                    }
+                    onChange={(_, next) => {
+                        const picked = valueOf(next);
+                        onChange(picked >= max ? null : picked);
+                    }}
+                />
+            )}
+        </OptionRow>
     );
 };
 
@@ -125,7 +155,8 @@ interface FolderViewOptionsButtonProps {
 }
 
 /**
- * The folder panel's view options: the two depth limits, per panel.
+ * The folder panel's view options: the two depth limits, the sort direction and
+ * the page size, per panel.
  *
  * A Popover rather than the Menu every other anchored surface in this app uses,
  * because a Menu carries list semantics and the shared j/k handler, neither of
@@ -146,6 +177,14 @@ export const FolderViewOptionsButton = ({
     const filteredOptions = useAppSelector(selectFilteredFolderViewOptions);
     const options =
         expansionKey === "filtered" ? filteredOptions : globalOptions;
+
+    // Where the entries slider sits mid-drag, before the value is committed.
+    // Null while nothing is being dragged, which is when the stored value shows.
+    const [draggedEntriesPerFolder, setDraggedEntriesPerFolder] = useState<
+        number | null
+    >(null);
+    const shownEntriesPerFolder =
+        draggedEntriesPerFolder ?? options.entriesPerFolder;
 
     const isOpen = Boolean(anchorEl);
 
@@ -190,13 +229,85 @@ export const FolderViewOptionsButton = ({
             document.removeEventListener("loom:close-menus", onCloseMenus);
     }, []);
 
-    const controls: ReactNode =
+    // Outside the ceilings branches: both are meaningful for every corpus, flat
+    // ones included, and neither has anything to measure before it can be drawn.
+    const orderingControls: ReactNode = (
+        <>
+            <OptionRow
+                label={t("folderView.sortDirectionLabel")}
+                help={t("folderView.sortDirectionHelp")}
+            >
+                {(labelId) => (
+                    <ToggleButtonGroup
+                        size="small"
+                        exclusive
+                        fullWidth
+                        value={options.sortDirection}
+                        // Null when the pressed button is the active one, which
+                        // is the group asking to deselect; a tree has to be
+                        // ordered somehow, so that is not an option here.
+                        onChange={(_, next: SortDirection | null) => {
+                            if (next === null) return;
+                            apply({ ...options, sortDirection: next });
+                        }}
+                        aria-labelledby={labelId}
+                    >
+                        <ToggleButton value="asc">
+                            <ArrowUpward sx={{ fontSize: "0.9rem", mr: 0.5 }} />
+                            {t("folderView.sortAscending")}
+                        </ToggleButton>
+                        <ToggleButton value="desc">
+                            <ArrowDownward
+                                sx={{ fontSize: "0.9rem", mr: 0.5 }}
+                            />
+                            {t("folderView.sortDescending")}
+                        </ToggleButton>
+                    </ToggleButtonGroup>
+                )}
+            </OptionRow>
+            <OptionRow
+                label={t("folderView.entriesPerFolderLabel")}
+                readout={String(shownEntriesPerFolder)}
+                help={t("folderView.entriesPerFolderHelp")}
+            >
+                {(labelId) => (
+                    <Slider
+                        size="small"
+                        min={FOLDER_VIEW_ENTRIES_MIN}
+                        max={FOLDER_VIEW_ENTRIES_MAX}
+                        step={1}
+                        value={shownEntriesPerFolder}
+                        aria-labelledby={labelId}
+                        valueLabelDisplay="auto"
+                        // A drag is tens of pointermove events, and every stored
+                        // value is a new options object - which is the memo key
+                        // of the whole loaded tree and a dependency of the
+                        // cascade effect. The readout follows the thumb from
+                        // local state; the store hears the end of the drag,
+                        // which is the only value a request is ever made from.
+                        onChange={(_, next) =>
+                            setDraggedEntriesPerFolder(valueOf(next))
+                        }
+                        onChangeCommitted={(_, next) => {
+                            setDraggedEntriesPerFolder(null);
+                            apply({
+                                ...options,
+                                entriesPerFolder: valueOf(next),
+                            });
+                        }}
+                    />
+                )}
+            </OptionRow>
+        </>
+    );
+
+    const depthControls: ReactNode =
         ceilings === null ? (
             <Typography variant="caption" color="text.secondary">
                 {t("folderView.depthLimitsLoading")}
             </Typography>
         ) : (
-            <Box sx={{ display: "grid", gap: isMobile ? 2.5 : 1.75 }}>
+            <>
                 {ceilings.path > 0 && (
                     <DepthSlider
                         label={t("folderView.pathDepthLabel")}
@@ -223,14 +334,21 @@ export const FolderViewOptionsButton = ({
                     />
                 )}
                 {/* A corpus with nothing nested on either axis has no limit
-                    worth offering, and an empty popover needs to say so. */}
+                    worth offering, and the gap it leaves needs to say so. */}
                 {ceilings.path === 0 && ceilings.extraction === 0 && (
                     <Typography variant="caption" color="text.secondary">
                         {t("folderView.depthLimitsUnavailable")}
                     </Typography>
                 )}
-            </Box>
+            </>
         );
+
+    const controls: ReactNode = (
+        <Box sx={{ display: "grid", gap: isMobile ? 2.5 : 1.75 }}>
+            {orderingControls}
+            {depthControls}
+        </Box>
+    );
 
     const button = (
         <Tooltip title={t("folderView.viewOptions")}>
@@ -238,7 +356,7 @@ export const FolderViewOptionsButton = ({
                 size="small"
                 onClick={(event) => setAnchorEl(event.currentTarget)}
                 aria-label={t("folderView.viewOptions")}
-                color={hasAnyLimit(options) ? "primary" : "default"}
+                color={differsFromDefaults(options) ? "primary" : "default"}
             >
                 <Tune fontSize="small" />
             </IconButton>
@@ -270,8 +388,10 @@ export const FolderViewOptionsButton = ({
                     </DialogTitle>
                     <DialogContent>{controls}</DialogContent>
                     <DialogActions>
-                        <Button onClick={() => apply(NO_FOLDER_VIEW_LIMITS)}>
-                            {t("folderView.resetDepth")}
+                        <Button
+                            onClick={() => apply(DEFAULT_FOLDER_VIEW_OPTIONS)}
+                        >
+                            {t("folderView.resetOptions")}
                         </Button>
                         <Button variant="contained" onClick={close}>
                             {t("common.done")}
@@ -302,10 +422,10 @@ export const FolderViewOptionsButton = ({
                     <Box sx={{ display: "flex", justifyContent: "flex-end" }}>
                         <Button
                             size="small"
-                            disabled={!hasAnyLimit(options)}
-                            onClick={() => apply(NO_FOLDER_VIEW_LIMITS)}
+                            disabled={!differsFromDefaults(options)}
+                            onClick={() => apply(DEFAULT_FOLDER_VIEW_OPTIONS)}
                         >
-                            {t("folderView.resetDepth")}
+                            {t("folderView.resetOptions")}
                         </Button>
                     </Box>
                 </Box>

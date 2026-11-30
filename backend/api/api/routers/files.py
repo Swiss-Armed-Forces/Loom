@@ -16,8 +16,10 @@ from common.file.file_repository import (
     Attachment,
     File,
     FileRepository,
+    FlatPageRequest,
     MimeTypeGroup,
     Tag,
+    TreePageRequest,
 )
 from common.file.file_statistics import (
     AvailableStat,
@@ -29,6 +31,7 @@ from common.models.cursor_pagination import SearchAfterCursor
 from common.models.es_repository import (
     InvalidSortFieldExceptions,
     PaginationParameters,
+    SortDirection,
     SortingParameters,
 )
 from common.services.lazybytes_service import (
@@ -47,13 +50,13 @@ from common.services.task_scheduling_service import (
     TaskSchedulingService,
     UpdateFileRequest,
 )
-from common.settings import settings
+from common.settings import TREE_PATH_MAX_ELEMENT_COUNT, settings
 from common.task_object.task_object import TaskRecord
 from common.utils.pydantic_field_paths import traverse_attr_path
 from elasticsearch import BadRequestError
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, UploadFile
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from api.models.statistics_model import (
     GroupedHistogramStatisticsModel,
@@ -69,6 +72,10 @@ from api.utils import get_content_disposition_header
 logger = logging.getLogger(__name__)
 FIELD_PREVIEW_LENGTH = 1000
 MAX_ATTACHMENTS_PREVIEW = 20
+# Longest tree cursor the endpoint accepts. A cursor is a child's full path, and
+# these are virtual paths built from archive and attachment entry names, so the
+# bound is generous rather than tight.
+TREE_CURSOR_MAX_LENGTH = 4096
 
 
 SOURCE_ID = "api-upload"
@@ -228,7 +235,28 @@ def get_files_count(
 
 class GetFilesTreeQuery(QueryParameters):
     node_path: str = "/"
-    after: str | None = None
+    after: str | None = Field(
+        default=None,
+        max_length=TREE_CURSOR_MAX_LENGTH,
+        description="Opaque cursor from a previous response's next_page_cursor,"
+        " which is a child's full path. The bound is well above any path the"
+        " indexer builds and keeps the descending cursor filter, whose clause"
+        " count follows the cursor's last segment, off a caller-sized string.",
+    )
+    page_size: int = Field(
+        default=TREE_PATH_MAX_ELEMENT_COUNT,
+        description="How many children one page carries. Clamped by the repository"
+        " to what a single tree-path aggregation can carry, rather than rejected:"
+        " a client picks this from a control of its own, and a page size it offers"
+        " above the ceiling must cost it a shorter page and not every tree request"
+        " it makes.",
+    )
+    sort_direction: SortDirection = Field(
+        default="asc",
+        description="Byte order over the full child path, folders and files"
+        " interleaved. A page fetched in one direction cannot be merged with one"
+        " fetched in the other, so a client that flips it starts again.",
+    )
 
 
 @router.get("/tree")
@@ -239,13 +267,23 @@ def get_files_tree(
     """Get the direct children of node_path from the file tree.
 
     The `after` parameter is an opaque cursor from a previous response's
-    `next_page_cursor` field and enables cursor-based pagination.
+    `next_page_cursor` field and enables cursor-based pagination. A cursor is a bucket
+    key rather than an offset, so `page_size` may change between pages; `sort_direction`
+    may not.
+
+    `page_size` is clamped to the aggregation's ceiling rather than validated against
+    it, so a client whose own ceiling sits above the backend's pages shorter instead of
+    failing.
     """
     logger.info("Get file tree node with query: '%s'", query)
     result = file_repository.get_full_paths_by_query(
         query=query,
         tree_node_directory_path=query.node_path,
-        after=query.after,
+        page=TreePageRequest(
+            after=query.after,
+            page_size=query.page_size,
+            sort_direction=query.sort_direction,
+        ),
     )
     return GetFilesTreeResponse(
         nodes=[
@@ -300,8 +338,8 @@ def search_by_filename(
     logger.info("Search by filename with request: '%s'", request)
     result = file_repository.get_flat_files_by_query(
         query=request,
-        after=request.after,
         filename=request.filename,
+        page=FlatPageRequest(after=request.after),
     )
     return SearchByFilenameResponse(
         nodes=[

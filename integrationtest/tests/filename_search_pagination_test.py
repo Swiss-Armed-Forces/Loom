@@ -9,6 +9,7 @@ search cannot ``collapse`` its results.
 """
 
 from common.dependencies import get_file_repository
+from common.file.file_repository import FlatPageRequest
 from common.services.query_builder import QueryParameters
 
 from utils.fetch_from_api import fetch_files_from_api
@@ -39,7 +40,9 @@ def test_filename_search_pages_against_a_point_in_time():
     query = QueryParameters(query_id=point_in_time, search_string="*")
 
     page = file_repository.get_flat_files_by_query(
-        query=query, filename=FILENAME_NEEDLE, page_size=PAGE_SIZE
+        query=query,
+        filename=FILENAME_NEEDLE,
+        page=FlatPageRequest(page_size=PAGE_SIZE),
     )
     seen = [str(node.full_path) for node in page.nodes]
     assert page.next_cursor is not None
@@ -52,9 +55,8 @@ def test_filename_search_pages_against_a_point_in_time():
             break
         page = file_repository.get_flat_files_by_query(
             query=QueryParameters(query_id=point_in_time, search_string="*"),
-            after=page.next_cursor,
             filename=FILENAME_NEEDLE,
-            page_size=PAGE_SIZE,
+            page=FlatPageRequest(after=page.next_cursor, page_size=PAGE_SIZE),
         )
         seen.extend(str(node.full_path) for node in page.nodes)
     else:
