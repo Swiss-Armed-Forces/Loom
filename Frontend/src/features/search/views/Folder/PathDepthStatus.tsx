@@ -5,7 +5,6 @@ import { useDispatch } from "react-redux";
 
 import { useAppSelector } from "@app/hooks";
 import {
-    NO_FOLDER_VIEW_LIMITS,
     selectFilteredFolderViewOptions,
     selectFolderViewOptions,
     setFilteredFolderViewOptions,
@@ -75,15 +74,21 @@ export const PathDepthStatus = ({
                 <IconButton
                     size="small"
                     aria-label={t("folderView.resetDepth")}
-                    onClick={() =>
+                    onClick={() => {
+                        // Only the two limits: this line is about the rows the
+                        // tree is hiding, and the panel's own reset is where
+                        // every setting goes back at once.
+                        const next = {
+                            ...options,
+                            pathDepth: null,
+                            extractionDepth: null,
+                        };
                         dispatch(
                             expansionKey === "filtered"
-                                ? setFilteredFolderViewOptions(
-                                      NO_FOLDER_VIEW_LIMITS,
-                                  )
-                                : setFolderViewOptions(NO_FOLDER_VIEW_LIMITS),
-                        )
-                    }
+                                ? setFilteredFolderViewOptions(next)
+                                : setFolderViewOptions(next),
+                        );
+                    }}
                 >
                     <FilterAltOff sx={{ fontSize: "0.85rem" }} />
                 </IconButton>

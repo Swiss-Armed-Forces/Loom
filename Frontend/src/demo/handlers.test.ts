@@ -46,6 +46,16 @@ const DEMO_QUERY_ID = "demo-query-id";
 const responseJson = async <Response>(response: globalThis.Response) =>
     (await response.json()) as Response;
 
+const treeRootUrl = (params: string) =>
+    `http://loom.test/api/v1/files/tree?search_string=*${params ? `&${params}` : ""}`;
+
+/** The root folder's children, as the folder panel's first request asks for them. */
+const fetchTreeRoot = async (params: string) =>
+    responseJson<TreeNodeResponse>(await fetch(treeRootUrl(params)));
+
+const treeRootStatus = async (params: string) =>
+    (await fetch(treeRootUrl(params))).status;
+
 const server = setupServer(...handlers);
 
 describe("demo API handlers", () => {
@@ -367,12 +377,10 @@ describe("demo API handlers", () => {
     });
 
     it("paginates folder nodes with a stable path cursor", async () => {
-        const first = await fetch(
-            "http://loom.test/api/v1/files/tree?search_string=*",
-        ).then((response) => responseJson<TreeNodeResponse>(response));
-        const second = await fetch(
-            `http://loom.test/api/v1/files/tree?search_string=*&after=${encodeURIComponent(first.next_page_cursor ?? "")}`,
-        ).then((response) => responseJson<TreeNodeResponse>(response));
+        const first = await fetchTreeRoot("page_size=3");
+        const second = await fetchTreeRoot(
+            `page_size=3&after=${encodeURIComponent(first.next_page_cursor ?? "")}`,
+        );
 
         expect(first.nodes).toHaveLength(3);
         expect(first.next_page_cursor).toBeDefined();
@@ -384,6 +392,47 @@ describe("demo API handlers", () => {
                 ),
             ),
         ).toBe(false);
+    });
+
+    it("pages a folder the size and the way the folder view asked for", async () => {
+        // One page holding every root child, which is what the whole listing in
+        // each direction is compared against.
+        const ascending = await fetchTreeRoot("");
+        const ascendingPaths = ascending.nodes.map((node) => node.full_path);
+
+        const descending = await fetchTreeRoot("sort_direction=desc");
+        const firstOfDescending = await fetchTreeRoot(
+            "page_size=1&sort_direction=desc",
+        );
+        const secondOfDescending = await fetchTreeRoot(
+            `page_size=1&sort_direction=desc&after=${encodeURIComponent(firstOfDescending.next_page_cursor ?? "")}`,
+        );
+
+        expect(ascending.next_page_cursor).toBeUndefined();
+        expect(descending.nodes.map((node) => node.full_path)).toEqual(
+            [...ascendingPaths].reverse(),
+        );
+        // The last ascending node, not merely a different one: a handler
+        // returning the second node would satisfy "reversed" otherwise.
+        expect(firstOfDescending.nodes.map((node) => node.full_path)).toEqual([
+            ascendingPaths.at(-1),
+        ]);
+        // Resuming under `desc` looks the cursor up in the reversed list, which
+        // is the half of paginateTree a single page never reaches.
+        expect(secondOfDescending.nodes.map((node) => node.full_path)).toEqual([
+            ascendingPaths.at(-2),
+        ]);
+    });
+
+    it("refuses tree paging parameters the real endpoint refuses", async () => {
+        // Clamped rather than refused there, so clamped rather than refused here.
+        const clamped = await fetchTreeRoot("page_size=9000");
+
+        expect(clamped.next_page_cursor).toBeUndefined();
+        await expect(treeRootStatus("page_size=1.5")).resolves.toBe(422);
+        await expect(treeRootStatus("sort_direction=sideways")).resolves.toBe(
+            422,
+        );
     });
 
     it("returns a single root-to-file folder tree spine", async () => {

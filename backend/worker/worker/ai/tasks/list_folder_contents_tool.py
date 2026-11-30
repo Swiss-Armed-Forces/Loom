@@ -2,6 +2,7 @@ from uuid import UUID
 
 from common.ai_context.tool_models import FolderEntry, ListFolderContentsResult
 from common.dependencies import get_celery_app, get_file_repository
+from common.file.file_repository import TreePageRequest
 from common.models.cursor_pagination import SearchAfterCursor
 from common.services.query_builder import QueryParameters
 
@@ -30,10 +31,14 @@ def list_folder_contents_work_task(
     result = file_repository.get_full_paths_by_query(
         query=query,
         tree_node_directory_path=folder_path,
-        after=str(after_cursor.last_sort[0]) if after_cursor is not None else None,
-        # Explicit, so the number of entries a page spends on the model's context
-        # does not follow whatever the folder view is tuned to.
-        page_size=settings.tool.browse.page_size,
+        page=TreePageRequest(
+            after=(
+                str(after_cursor.last_sort[0]) if after_cursor is not None else None
+            ),
+            # Explicit, so the number of entries a page spends on the model's
+            # context does not follow whatever the folder view is tuned to.
+            page_size=settings.tool.browse.page_size,
+        ),
     )
     entries = [
         FolderEntry(

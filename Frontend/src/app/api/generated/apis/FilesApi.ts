@@ -169,6 +169,8 @@ export interface GetFilesTreeV1FilesTreeGetRequest {
     searchString?: string;
     nodePath?: string;
     after?: string;
+    pageSize?: number;
+    sortDirection?: GetFilesTreeV1FilesTreeGetSortDirectionEnum;
 }
 
 export interface GetFilesV1FilesGetRequest {
@@ -946,6 +948,15 @@ export class FilesApi extends runtime.BaseAPI {
             queryParameters["after"] = requestParameters["after"];
         }
 
+        if (requestParameters["pageSize"] != null) {
+            queryParameters["page_size"] = requestParameters["pageSize"];
+        }
+
+        if (requestParameters["sortDirection"] != null) {
+            queryParameters["sort_direction"] =
+                requestParameters["sortDirection"];
+        }
+
         const headerParameters: runtime.HTTPHeaders = {};
 
         let urlPath = `/v1/files/tree`;
@@ -959,7 +970,7 @@ export class FilesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Get the direct children of node_path from the file tree.  The `after` parameter is an opaque cursor from a previous response\'s `next_page_cursor` field and enables cursor-based pagination.
+     * Get the direct children of node_path from the file tree.  The `after` parameter is an opaque cursor from a previous response\'s `next_page_cursor` field and enables cursor-based pagination. A cursor is a bucket key rather than an offset, so `page_size` may change between pages; `sort_direction` may not.  `page_size` is clamped to the aggregation\'s ceiling rather than validated against it, so a client whose own ceiling sits above the backend\'s pages shorter instead of failing.
      * Get Files Tree
      */
     async getFilesTreeV1FilesTreeGetRaw(
@@ -976,7 +987,7 @@ export class FilesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Get the direct children of node_path from the file tree.  The `after` parameter is an opaque cursor from a previous response\'s `next_page_cursor` field and enables cursor-based pagination.
+     * Get the direct children of node_path from the file tree.  The `after` parameter is an opaque cursor from a previous response\'s `next_page_cursor` field and enables cursor-based pagination. A cursor is a bucket key rather than an offset, so `page_size` may change between pages; `sort_direction` may not.  `page_size` is clamped to the aggregation\'s ceiling rather than validated against it, so a client whose own ceiling sits above the backend\'s pages shorter instead of failing.
      * Get Files Tree
      */
     async getFilesTreeV1FilesTreeGet(
@@ -2246,6 +2257,15 @@ export const GetFilesTreeV1FilesTreeGetKeepAliveEnum = {
 } as const;
 export type GetFilesTreeV1FilesTreeGetKeepAliveEnum =
     (typeof GetFilesTreeV1FilesTreeGetKeepAliveEnum)[keyof typeof GetFilesTreeV1FilesTreeGetKeepAliveEnum];
+/**
+ * @export
+ */
+export const GetFilesTreeV1FilesTreeGetSortDirectionEnum = {
+    Asc: "asc",
+    Desc: "desc",
+} as const;
+export type GetFilesTreeV1FilesTreeGetSortDirectionEnum =
+    (typeof GetFilesTreeV1FilesTreeGetSortDirectionEnum)[keyof typeof GetFilesTreeV1FilesTreeGetSortDirectionEnum];
 /**
  * @export
  */

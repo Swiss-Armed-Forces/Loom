@@ -33,6 +33,7 @@ from elasticsearch.dsl import (
     Nested,
     Object,
     Q,
+    Query,
     Search,
     Text,
 )
@@ -69,6 +70,7 @@ from common.models.cursor_pagination import SearchAfterCursor
 from common.models.es_repository import (
     BaseEsRepository,
     PaginationParameters,
+    SortDirection,
     SortingParameters,
 )
 from common.services.lazybytes_service import FileStorageLazyBytes
@@ -787,6 +789,54 @@ class TreePathsNode(BaseModel):
     recursion_depth: int = 0
 
 
+#: Most ``term`` clauses the descending cursor filter spends on naming the prefix
+#: siblings of its cursor. One clause per character of the cursor's last segment
+#: would make the clause count a property of an unvalidated string, and
+#: Elasticsearch rejects a ``bool`` past ``indices.query.bool.max_clause_count``.
+TREE_CURSOR_PREFIX_CLAUSE_MAX = 32
+
+
+class TreePageRequest(BaseModel):
+    """How one page of a directory listing is cut.
+
+    Attributes:
+        after: Bucket key to resume after, from a previous page's
+            ``next_page_cursor``, or None for the first page.
+        page_size: Maximum number of children on the page.  Clamped to
+            ``TREE_PATH_MAX_ELEMENT_COUNT``, which is what one tree-path
+            aggregation can carry.
+        sort_direction: Which way the children are ordered — byte order over the
+            full child path, folders and files interleaved.  The cursor is a
+            bucket key rather than an offset, so pages of different *sizes*
+            stitch together, but a page fetched in one direction cannot be merged
+            with one fetched in the other.
+    """
+
+    after: str | None = None
+    page_size: int = TREE_PATH_MAX_ELEMENT_COUNT
+    sort_direction: SortDirection = "asc"
+
+
+class FlatPageRequest(BaseModel):
+    """How one page of the flat file listing is cut.
+
+    The browse counterpart of ``TreePageRequest``: same shape, because the two
+    methods are the same mechanism and one browse page size must not mean two
+    different things.  The cursor differs — a flat page resumes from a
+    ``search_after`` tuple rather than from a bucket key — and there is no
+    direction to choose, since relevance leads the sort.
+
+    Attributes:
+        after: Cursor from a previous page's ``next_cursor``, or None for the
+            first page.
+        page_size: Maximum number of distinct paths on the page.  Clamped to
+            ``TREE_PATH_MAX_ELEMENT_COUNT``.
+    """
+
+    after: SearchAfterCursor | None = None
+    page_size: int = TREE_PATH_MAX_ELEMENT_COUNT
+
+
 class TreeDepthLimits(BaseModel):
     """How deep a tree built from the current query actually goes.
 
@@ -1443,8 +1493,7 @@ class FileRepository(BaseEsRepository[_EsFile, File]):
         self,
         query: QueryParameters,
         tree_node_directory_path: str,
-        after: str | None = None,
-        page_size: int = TREE_PATH_MAX_ELEMENT_COUNT,
+        page: TreePageRequest | None = None,
     ) -> TreePathsResult:
         """Return the direct children of ``tree_node_directory_path`` for tree browsing.
 
@@ -1453,17 +1502,18 @@ class FileRepository(BaseEsRepository[_EsFile, File]):
         one component deeper than ``tree_node_directory_path``, which are the direct
         children.
 
-        Cursor pagination works via a ``range`` filter on ``full_path.tree``.  Because
-        the field is multi-value, the filter admits a document when *any* token exceeds
-        the cursor, while the bucket that document contributes to can sort before it —
-        a document ``//f/report/inner.pdf`` passes a cursor of ``//f/report.txt`` and
-        re-creates the already emitted bucket ``//f/report``.  Every bucket at or
-        before the cursor has therefore already been handed out and is dropped after
-        the aggregation, which is what keeps pages duplicate-free.
+        Cursor pagination works by pruning documents that can only contribute to
+        buckets already handed out, and dropping whatever the pruning over-admits
+        after the aggregation — see ``_tree_cursor_filter`` for the filter each
+        direction needs, and ``_page_directory_buckets`` for the drop.
 
         Args:
-            page_size: Maximum number of children per page.
+            page: Where the page resumes, how large it is and which way it is
+                ordered.  Defaults to the first page of a full-size ascending
+                listing.
         """
+        page = page if page is not None else TreePageRequest()
+        after = page.after
         # Match direct children only. An `include` is a Lucene RegExp, whose
         # metacharacters are not Python's, so the path is escaped for that grammar
         # and the `/[^/]+` suffix is the only part that stays syntax.
@@ -1472,12 +1522,12 @@ class FileRepository(BaseEsRepository[_EsFile, File]):
         # Clamped exactly as get_flat_files_by_query clamps it, so one browse page
         # size cannot mean two different things. The ceiling is what the aggregation
         # can carry: every bucket brings a top_hits and two filter sub-aggregations.
-        page_size = min(max(page_size, 1), TREE_PATH_MAX_ELEMENT_COUNT)
-        # +1 to detect whether more pages exist. When `after` is set the range
-        # filter on the multi-value full_path.tree field re-admits buckets at or
-        # before the cursor, which are then dropped post-aggregation. An extra +1
-        # covers the common case of a single such bucket, so the "is there a next
-        # page?" check still sees N+1 results.
+        page_size = min(max(page.page_size, 1), TREE_PATH_MAX_ELEMENT_COUNT)
+        # +1 to detect whether more pages exist. When `after` is set the cursor
+        # filter re-admits buckets on the handed-out side of the cursor, which are
+        # then dropped post-aggregation. An extra +1 covers the common case of a
+        # single such bucket, so the "is there a next page?" check still sees N+1
+        # results.
         requested_bucket_count = page_size + 1 + (1 if after is not None else 0)
         search = self._get_search_by_query(query=query, with_highlight=False)
         # Scope the aggregation to documents at or below the requested path.
@@ -1489,17 +1539,24 @@ class FileRepository(BaseEsRepository[_EsFile, File]):
             search = search.filter(
                 "term", **{"full_path.tree": tree_node_directory_path}
             )
-        # Cursor pagination: skip documents whose full_path.tree tokens all precede
-        # the cursor.  The range is satisfied when any token exceeds it, which
-        # correctly includes documents contributing to unseen child buckets.
         if after is not None:
-            search = search.filter("range", **{"full_path.tree": {"gt": after}})
+            search = search.filter(
+                self._tree_cursor_filter(
+                    after=after, sort_direction=page.sort_direction
+                )
+            )
         search.aggs.bucket(
             "directory",
             self._build_directory_aggregation(
-                include_regex=include_regex, size=requested_bucket_count
+                include_regex=include_regex,
+                size=requested_bucket_count,
+                sort_direction=page.sort_direction,
             ),
         )
+        # Ordered the same way as the buckets it supplies counts for: a terms
+        # aggregation returns the `size` first keys in its own order, so counts
+        # looked up from a window computed the other way round resolve to 0 and
+        # the folders they belong to render without an expand arrow.
         search.aggs.bucket(
             "direct_children_by_parent",
             A(
@@ -1507,7 +1564,7 @@ class FileRepository(BaseEsRepository[_EsFile, File]):
                 field="parent_path",
                 include=include_regex,
                 size=requested_bucket_count,
-                order={"_key": "asc"},
+                order={"_key": page.sort_direction},
             ),
         )
         # When querying the root, add global aggregations to compute the
@@ -1538,8 +1595,11 @@ class FileRepository(BaseEsRepository[_EsFile, File]):
 
         bucket_page = self._page_directory_buckets(
             raw_buckets=list(result.aggregations.directory.buckets),
-            after=after,
-            page_size=page_size,
+            page=TreePageRequest(
+                after=after,
+                page_size=page_size,
+                sort_direction=page.sort_direction,
+            ),
             requested_bucket_count=requested_bucket_count,
         )
         nodes = [
@@ -1601,7 +1661,74 @@ class FileRepository(BaseEsRepository[_EsFile, File]):
         )
 
     @staticmethod
-    def _build_directory_aggregation(include_regex: str, size: int) -> Agg[_EsFile]:
+    def _tree_cursor_filter(after: str, sort_direction: SortDirection) -> Query:
+        """Prune the documents that cannot contribute to a bucket past the cursor.
+
+        Over-admitting is safe — ``_page_directory_buckets`` drops whatever comes
+        back on the handed-out side of the cursor — but under-admitting loses a
+        child, or returns it with a count that misses the documents the filter cut
+        away.  The two directions need different filters to stay on that side.
+
+        Ascending is a ``range`` on ``full_path.tree``.  The field is multi-value,
+        so the filter admits a document when *any* of its path tokens exceeds the
+        cursor, while the bucket that document contributes to can sort before it: a
+        document ``//f/report/inner.pdf`` passes a cursor of ``//f/report.txt`` and
+        re-creates the already emitted bucket ``//f/report``.
+
+        Descending cannot mirror that.  Every document carries the shallow prefix
+        tokens, which sort below any cursor, so an ``lt`` on ``full_path.tree``
+        admits everything and the aggregation window never moves.  Pruning on the
+        single-valued ``full_path.keyword`` instead is almost exact, and
+        under-admits in one case: a sibling whose name is a string prefix of the
+        cursor's name sorts below the cursor and must still be emitted, yet its
+        documents sort above it — ``//dir/b/x`` is above a cursor of ``//dir/b-2``
+        because ``/`` is 0x2F and ``-`` is 0x2D.  Those siblings are exactly the
+        string prefixes of the cursor's last segment, so naming them restores the
+        over-admit-then-drop shape.
+
+        One ``term`` per character would make the clause count a property of the
+        cursor, which is a caller-supplied string, so only the first
+        ``TREE_CURSOR_PREFIX_CLAUSE_MAX`` are named.  Every sibling past that
+        begins with the longest named prefix plus one character, so a single
+        ``prefix`` clause covers all of them at once — wider than the terms it
+        replaces, which only means more buckets for the post-aggregation drop to
+        discard.
+        """
+        if sort_direction == "asc":
+            return Q("range", **{"full_path.tree": {"gt": after}})
+        parent, _, segment = after.rpartition(PATH_SEPARATOR)
+        named = min(len(segment), TREE_CURSOR_PREFIX_CLAUSE_MAX)
+        prefix_siblings = [
+            Q(
+                "term",
+                **{"full_path.tree": f"{parent}{PATH_SEPARATOR}{segment[:length]}"},
+            )
+            for length in range(1, named + 1)
+        ]
+        if named < len(segment):
+            prefix_siblings.append(
+                Q(
+                    "prefix",
+                    **{
+                        "full_path.tree": (
+                            f"{parent}{PATH_SEPARATOR}{segment[: named + 1]}"
+                        )
+                    },
+                )
+            )
+        return Q(
+            "bool",
+            should=[
+                Q("range", **{"full_path.keyword": {"lt": after}}),
+                *prefix_siblings,
+            ],
+            minimum_should_match=1,
+        )
+
+    @staticmethod
+    def _build_directory_aggregation(
+        include_regex: str, size: int, sort_direction: SortDirection
+    ) -> Agg[_EsFile]:
         """Build the terms aggregation over the direct children of a directory.
 
         One bucket per child path, each carrying the top hit and the seen/flagged counts
@@ -1612,10 +1739,16 @@ class FileRepository(BaseEsRepository[_EsFile, File]):
             field="full_path.tree",
             include=include_regex,
             size=size,
-            order={"_key": "asc"},  # alphabetical ensures stable cursor pagination
+            # By bucket key, which is what the cursor resumes from: any other order
+            # would leave the cursor naming a position the next window cannot find.
+            order={"_key": sort_direction},
         )
         dir_aggregation.bucket(
             "first_hit",
+            # Ascending whichever way the page is ordered: a bucket key is a prefix
+            # of every path under it, so the lowest of them is the bucket's own
+            # document when the bucket is a file, which is how a leaf is told from a
+            # directory.
             A(
                 "top_hits",
                 size=1,
@@ -1636,29 +1769,37 @@ class FileRepository(BaseEsRepository[_EsFile, File]):
     @staticmethod
     def _page_directory_buckets(
         raw_buckets: list[Any],
-        after: str | None,
-        page_size: int,
+        page: TreePageRequest,
         requested_bucket_count: int,
     ) -> _DirectoryBucketPage:
         """Cut one page out of the direct-children buckets ES returned.
 
-        Buckets at or before the cursor are dropped, not just the cursor bucket
-        itself: the range filter on the multi-value ``full_path.tree`` re-admits any
-        bucket that has a document with a deeper token past the cursor, and all of
-        them were already handed out on an earlier page.
+        Every bucket on the handed-out side of the cursor is dropped, not just the
+        cursor bucket itself: the cursor filter over-admits in both directions, and
+        anything it re-admits was already emitted on an earlier page.  Which side
+        that is follows the sort direction.
         """
-        fresh_buckets = [b for b in raw_buckets if after is None or str(b.key) > after]
-        page_buckets = fresh_buckets[:page_size]
+        after = page.after
+        descending = page.sort_direction == "desc"
+
+        def is_fresh(bucket: Any) -> bool:
+            if after is None:
+                return True
+            return str(bucket.key) < after if descending else str(bucket.key) > after
+
+        fresh_buckets = [b for b in raw_buckets if is_fresh(b)]
+        page_buckets = fresh_buckets[: page.page_size]
         # ES filled the requested window, so further buckets exist even when dropping
         # re-admitted ones shortened this page below the page size.
         has_more = (
-            len(fresh_buckets) > page_size or len(raw_buckets) >= requested_bucket_count
+            len(fresh_buckets) > page.page_size
+            or len(raw_buckets) >= requested_bucket_count
         )
         if not has_more or not page_buckets:
             # A cursor is only ever the key of a bucket just handed out, so it always
-            # exceeds the one it replaces.  With nothing handed out there is no such
-            # key: every bucket ES returned was already seen, and resuming from the
-            # highest of them would ask for the same window again, forever.
+            # advances on the one it replaces.  With nothing handed out there is no
+            # such key: every bucket ES returned was already seen, and resuming from
+            # the furthest of them would ask for the same window again, forever.
             return _DirectoryBucketPage(buckets=page_buckets, next_cursor=None)
         # The last bucket handed out, so the next page resumes right after it.
         return _DirectoryBucketPage(
@@ -1668,9 +1809,8 @@ class FileRepository(BaseEsRepository[_EsFile, File]):
     def get_flat_files_by_query(
         self,
         query: QueryParameters,
-        after: SearchAfterCursor | None = None,
         filename: str | None = None,
-        page_size: int = TREE_PATH_MAX_ELEMENT_COUNT,
+        page: FlatPageRequest | None = None,
     ) -> FlatFilesResult:
         """Return a paginated flat list of all leaf files matching the query.
 
@@ -1706,23 +1846,25 @@ class FileRepository(BaseEsRepository[_EsFile, File]):
         the ordering is only resumable while the index is unchanged.
 
         Args:
-            page_size: Maximum number of distinct paths per page.
+            page: Where the page resumes and how large it is.  Defaults to the
+                first page of a full-size listing.
 
         Raises:
-            InvalidPaginationCursorError: ``after`` was not produced by this search,
-                or belongs to a different query.
+            InvalidPaginationCursorError: ``page.after`` was not produced by this
+                search, or belongs to a different query.
         """
+        page = page if page is not None else FlatPageRequest()
         # At least one hit, because the lookahead hit that answers "is there a next
         # page?" is the hit beyond the page, which an empty page has no cursor to
         # resume from. The ceiling is the shared browse page size rather than
         # anything this search needs — it fetches hits and runs no aggregation — so
         # that one setting cannot mean two sizes across the two browse tools.
-        page_size = min(max(page_size, 1), TREE_PATH_MAX_ELEMENT_COUNT)
+        page_size = min(max(page.page_size, 1), TREE_PATH_MAX_ELEMENT_COUNT)
         # Binds the cursor to the result set it was minted for.  Both inputs
         # matter: the REST caller varies search_string, the AI tool varies
         # filename, and either changes which hits the sort positions refer to.
         digest = SearchAfterCursor.digest(query.search_string, filename or "")
-        cursor = after
+        cursor = page.after
         if cursor is not None:
             cursor.validate_for(expected_src="flat_files", expected_digest=digest)
         if cursor is not None and cursor.pit is not None:
@@ -1781,19 +1923,19 @@ class FileRepository(BaseEsRepository[_EsFile, File]):
         result = self._execute_search_with_query(search=search, query=query)
 
         hits = list(result.hits)
-        page = hits[:page_size]
-        nodes = self._distinct_flat_file_nodes(page, cursor)
+        page_hits = hits[:page_size]
+        nodes = self._distinct_flat_file_nodes(page_hits, cursor)
         next_cursor = (
             SearchAfterCursor(
                 src="flat_files",
-                last_sort=list(page[-1].meta.sort),
+                last_sort=list(page_hits[-1].meta.sort),
                 # The snapshot this page was read against, so the next one reads the
                 # same. None when the caller paged without one, which leaves the sort
                 # keys free to drift between pages.
                 pit=query.query_id,
                 query_digest=digest,
             )
-            if len(hits) > len(page)
+            if len(hits) > len(page_hits)
             else None
         )
         return FlatFilesResult(

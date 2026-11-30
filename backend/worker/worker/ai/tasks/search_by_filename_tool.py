@@ -3,6 +3,7 @@ from uuid import UUID
 
 from common.ai_context.tool_models import FilenameSearchEntry, SearchByFilenameResult
 from common.dependencies import get_celery_app, get_file_repository
+from common.file.file_repository import FlatPageRequest
 from common.models.cursor_pagination import (
     InvalidPaginationCursorError,
     SearchAfterCursor,
@@ -36,10 +37,12 @@ def search_by_filename_work_task(
         result = file_repository.get_flat_files_by_query(
             query=query,
             filename=filename,
-            after=after_cursor,
-            # Explicit, so the number of entries a page spends on the model's context
-            # does not follow whatever the folder view is tuned to.
-            page_size=settings.tool.browse.page_size,
+            page=FlatPageRequest(
+                after=after_cursor,
+                # Explicit, so the number of entries a page spends on the model's
+                # context does not follow whatever the folder view is tuned to.
+                page_size=settings.tool.browse.page_size,
+            ),
         )
     # The snapshot the cursor refers to is gone, so the cursor cannot be resumed. To
     # the agent that is the same situation as a cursor it cannot use, and the message

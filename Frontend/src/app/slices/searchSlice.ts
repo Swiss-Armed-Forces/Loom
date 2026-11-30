@@ -40,8 +40,10 @@ import { FileDetailTab } from "@features/common/utils/enums";
 import { clamp } from "@features/common/utils/helpers";
 import {
     CombinedStats,
+    isSortDirection,
     PitBoundSearchQuery,
     SearchQuery,
+    SortDirection,
 } from "@features/common/utils/model";
 import { apiPreviewFields } from "@features/search/components/FieldList/indicatorFields";
 import {
@@ -116,20 +118,41 @@ export const MAX_FIELD_COLUMNS = 4;
  *  a stale or hand-edited localStorage value within something sane. */
 const FOLDER_VIEW_DEPTH_CEILING = 64;
 
-/** The two depth limits of one folder-view instance; `null` means no limit.
+/** How many entries one folder shows per page.
  *
+ *  The panel's own range, the way `FOLDER_VIEW_DEPTH_CEILING` is: the top is as
+ *  long a page as a short sidebar can usefully scroll, and `/v1/files/tree`
+ *  clamps a page size past what one tree-path aggregation can carry rather than
+ *  rejecting it, so neither end has to agree with a backend constant. The
+ *  default sits below the top because a full page is a lot of rows to scroll
+ *  past to reach the one below. */
+export const FOLDER_VIEW_ENTRIES_MIN = 1;
+export const FOLDER_VIEW_ENTRIES_MAX = 50;
+export const FOLDER_VIEW_ENTRIES_DEFAULT = 25;
+
+/** One folder-view instance's settings.
+ *
+ *  `pathDepth` and `extractionDepth` are limits where `null` means no limit.
  *  `pathDepth` counts path segments. `extractionDepth` counts container hops -
  *  how far inside attachments and archives to look - so 0 hides everything
  *  extracted from a file and 1 keeps an email's own attachments but not the
- *  contents of an archive attached to it. */
+ *  contents of an archive attached to it.
+ *
+ *  `sortDirection` is byte order over the full path, folders and files
+ *  interleaved, and `entriesPerFolder` is how many children one page of a
+ *  folder carries. Both are passed to `/v1/files/tree` per request. */
 export interface FolderViewOptions {
     pathDepth: number | null;
     extractionDepth: number | null;
+    sortDirection: SortDirection;
+    entriesPerFolder: number;
 }
 
-export const NO_FOLDER_VIEW_LIMITS: FolderViewOptions = {
+export const DEFAULT_FOLDER_VIEW_OPTIONS: FolderViewOptions = {
     pathDepth: null,
     extractionDepth: null,
+    sortDirection: "asc",
+    entriesPerFolder: FOLDER_VIEW_ENTRIES_DEFAULT,
 };
 
 /** Clamp a limit into the range its control offers.
@@ -142,12 +165,45 @@ const clampDepth = (value: number | null | undefined): number | null => {
     return clamp(Math.trunc(value), 0, FOLDER_VIEW_DEPTH_CEILING);
 };
 
+/** Same rehydration guard for the page size, so the slider is never asked to
+ *  draw a thumb outside its own scale. */
+const clampEntriesPerFolder = (value: number | null | undefined): number => {
+    if (typeof value !== "number" || Number.isNaN(value))
+        return FOLDER_VIEW_ENTRIES_DEFAULT;
+    return clamp(
+        Math.trunc(value),
+        FOLDER_VIEW_ENTRIES_MIN,
+        FOLDER_VIEW_ENTRIES_MAX,
+    );
+};
+
+/** Same for the sort direction, which is rejected rather than coerced: a blob
+ *  carrying a direction this build does not know is not an ascending one. */
+const toSortDirection = (value: string | null | undefined): SortDirection => {
+    const candidate = value ?? "";
+    return isSortDirection(candidate) ? candidate : "asc";
+};
+
 export const normalizeFolderViewOptions = (
     options: Partial<FolderViewOptions> | null | undefined,
 ): FolderViewOptions => ({
     pathDepth: clampDepth(options?.pathDepth),
     extractionDepth: clampDepth(options?.extractionDepth),
+    sortDirection: toSortDirection(options?.sortDirection),
+    entriesPerFolder: clampEntriesPerFolder(options?.entriesPerFolder),
 });
+
+/**
+ * Whether any folder view option has been moved off its default.
+ *
+ * What the options button's colour and its reset button answer to. Beside the
+ * defaults it compares against rather than beside the depth rules, which read
+ * the two depth fields and know nothing of the rest.
+ */
+export const differsFromDefaults = (options: FolderViewOptions): boolean =>
+    (
+        Object.keys(DEFAULT_FOLDER_VIEW_OPTIONS) as (keyof FolderViewOptions)[]
+    ).some((key) => options[key] !== DEFAULT_FOLDER_VIEW_OPTIONS[key]);
 
 // All card-element visibility settings in one shape, shared by presets and state.
 export interface CardVisibilitySettings {
@@ -592,9 +648,9 @@ export const SEARCH_STATE_DOCS = {
     filteredFolderViewExpandedNodes:
         "string[] — expanded node IDs in the filtered folder tree",
     folderViewOptions:
-        "FolderViewOptions — folder tree depth limits ({pathDepth, extractionDepth}, null = no limit)",
+        "FolderViewOptions — folder tree settings ({pathDepth, extractionDepth} limits where null = no limit, plus sortDirection and entriesPerFolder)",
     filteredFolderViewOptions:
-        "FolderViewOptions — depth limits of the filtered folder tree",
+        "FolderViewOptions — the same settings for the filtered folder tree",
     pendingFullscreenFileId:
         "string | null — file ID queued to open in fullscreen",
     showChatReasoning:
@@ -738,8 +794,8 @@ const initialState: SearchState = {
     suppressDownloadWarning: false,
     folderViewExpandedNodes: [],
     filteredFolderViewExpandedNodes: [],
-    folderViewOptions: NO_FOLDER_VIEW_LIMITS,
-    filteredFolderViewOptions: NO_FOLDER_VIEW_LIMITS,
+    folderViewOptions: DEFAULT_FOLDER_VIEW_OPTIONS,
+    filteredFolderViewOptions: DEFAULT_FOLDER_VIEW_OPTIONS,
     pendingFullscreenFileId: null,
     showChatReasoning: false,
     activeContextId: null,

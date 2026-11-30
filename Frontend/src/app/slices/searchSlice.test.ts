@@ -56,6 +56,12 @@ import {
     setTemporaryFileId,
     visibleRangeChanged,
     updateQuery,
+    DEFAULT_FOLDER_VIEW_OPTIONS,
+    differsFromDefaults,
+    FOLDER_VIEW_ENTRIES_MAX,
+    FOLDER_VIEW_ENTRIES_MIN,
+    FolderViewOptions,
+    normalizeFolderViewOptions,
 } from "./searchSlice";
 
 const mockToastError = vi.hoisted(() => vi.fn());
@@ -185,6 +191,58 @@ describe("saved query new-file detection", () => {
 
         expect(updated.lastSeenCount).toBe(10);
         expect(updated.hasNewFiles).toBe(true);
+    });
+});
+
+describe("normalizeFolderViewOptions", () => {
+    it("fills in what a blob written by an older frontend does not carry", () => {
+        expect(
+            normalizeFolderViewOptions({ pathDepth: 2, extractionDepth: null }),
+        ).toEqual({
+            ...DEFAULT_FOLDER_VIEW_OPTIONS,
+            pathDepth: 2,
+        });
+    });
+
+    it("clamps a page size outside the slider's own scale", () => {
+        expect(
+            normalizeFolderViewOptions({ entriesPerFolder: 0 })
+                .entriesPerFolder,
+        ).toBe(FOLDER_VIEW_ENTRIES_MIN);
+        expect(
+            normalizeFolderViewOptions({ entriesPerFolder: 9000 })
+                .entriesPerFolder,
+        ).toBe(FOLDER_VIEW_ENTRIES_MAX);
+    });
+
+    it("takes only the two directions the tree can be ordered in", () => {
+        expect(
+            normalizeFolderViewOptions({ sortDirection: "desc" }).sortDirection,
+        ).toBe("desc");
+        expect(
+            normalizeFolderViewOptions({
+                sortDirection: "sideways" as never,
+            }).sortDirection,
+        ).toBe("asc");
+    });
+});
+
+describe("differsFromDefaults", () => {
+    // Drives the options button's colour and the reset button's disabled state,
+    // so a field missing from the comparison leaves reset permanently off.
+    it("says no about the shipped defaults", () => {
+        expect(differsFromDefaults(DEFAULT_FOLDER_VIEW_OPTIONS)).toBe(false);
+    });
+
+    it.each<Partial<FolderViewOptions>>([
+        { pathDepth: 3 },
+        { extractionDepth: 0 },
+        { sortDirection: "desc" },
+        { entriesPerFolder: FOLDER_VIEW_ENTRIES_MIN },
+    ])("says yes about one field moved: %o", (moved) => {
+        expect(
+            differsFromDefaults({ ...DEFAULT_FOLDER_VIEW_OPTIONS, ...moved }),
+        ).toBe(true);
     });
 });
 

@@ -1,4 +1,8 @@
-import { PitBoundSearchQuery, SearchQuery } from "@features/common/utils/model";
+import {
+    PitBoundSearchQuery,
+    SearchQuery,
+    SortDirection,
+} from "@features/common/utils/model";
 
 import { apiConfiguration } from "./apiConfiguration";
 import {
@@ -31,6 +35,12 @@ import {
     SearchAfterCursor,
     SearchByFilenameResponse,
 } from "./generated";
+
+/** What the folder panel's view options say about one tree page. */
+export interface TreePageOptions {
+    pageSize: number;
+    sortDirection: SortDirection;
+}
 
 const filesApi = new FilesApi(apiConfiguration);
 const translationApi = new TranslationApi(apiConfiguration);
@@ -93,10 +103,19 @@ export const getFilesCount = async (
     });
 };
 
+/**
+ * One page of a folder's direct children.
+ *
+ * `page` carries what the folder panel's view options decide about a page. The
+ * cursor is a bucket key rather than an offset, so a page size may change
+ * between pages of one folder; a sort direction may not — pages fetched in one
+ * direction cannot be merged with pages fetched in the other.
+ */
 export const searchTree = async (
     query: SearchQuery,
     childrenOfNode?: string,
     after?: string,
+    page?: TreePageOptions,
 ): Promise<GetFilesTreeResponse> => {
     return filesApi.getFilesTreeV1FilesTreeGet({
         queryId: query.id ?? undefined,
@@ -104,6 +123,8 @@ export const searchTree = async (
         searchString: query.query,
         nodePath: childrenOfNode,
         after,
+        pageSize: page?.pageSize,
+        sortDirection: page?.sortDirection,
     });
 };
 

@@ -31,6 +31,7 @@ import {
     ResponseError,
     searchByFilename,
     searchTree,
+    type TreePageOptions,
 } from "@app/api/index";
 import {
     subscribeChannel,
@@ -98,6 +99,7 @@ const loadChildren = async (
     searchQuery: SearchQuery,
     parentPath: string,
     folderDispatch: Dispatch<FolderViewAction>,
+    page: TreePageOptions,
     depth = 2,
 ) => {
     let childNodes: FolderTree[];
@@ -110,6 +112,8 @@ const loadChildren = async (
             const result = await searchTree(
                 { ...searchQuery, id: null },
                 parentPath,
+                undefined,
+                page,
             );
             folderDispatch({
                 type: FolderViewActionType.CHILDREN_ADDED,
@@ -140,6 +144,7 @@ const loadChildren = async (
                     searchQuery,
                     child.id,
                     folderDispatch,
+                    page,
                     depth - 1,
                 );
             }),
@@ -251,6 +256,29 @@ export const FolderView = ({
     const limitsRef = useRef(limits);
     limitsRef.current = limits;
 
+    // What every tree request this panel makes asks for. Held in a ref beside
+    // the search query, for the same reason: the callbacks that fetch pages are
+    // memoised, and a page fetched from a stale copy would not be the page the
+    // options on screen describe.
+    const treePage: TreePageOptions = {
+        pageSize: limits.entriesPerFolder,
+        sortDirection: limits.sortDirection,
+    };
+    const treePageRef = useRef(treePage);
+    treePageRef.current = treePage;
+
+    // Which tree the pages now in flight belong to. `resetTree` moves it on, and
+    // a response carrying an older one is dropped instead of dispatched.
+    const treeGeneration = useRef(0);
+    // The dispatch one fetch is allowed to make, captured when it starts.
+    const dispatchForThisTree = useCallback((): Dispatch<FolderViewAction> => {
+        const generation = treeGeneration.current;
+        return (action) => {
+            if (generation !== treeGeneration.current) return;
+            folderDispatch(action);
+        };
+    }, [folderDispatch]);
+
     useEffect(() => {
         if (initialExpandSynced.current) return;
         if (folderState.expandedNodes.length === 0) return;
@@ -288,12 +316,18 @@ export const FolderView = ({
                     node,
                     searchQueryRef.current!,
                     nodeId,
-                    folderDispatch,
+                    dispatchForThisTree(),
+                    treePageRef.current,
                     1,
                 ).catch(() => {});
             }
         });
-    }, [folderState.tree, folderState.expandedNodes, folderDispatch, limits]);
+    }, [
+        folderState.tree,
+        folderState.expandedNodes,
+        dispatchForThisTree,
+        limits,
+    ]);
 
     // Persist user-driven expansion to Redux (→ localStorage via middleware)
     // so the state survives sidebar panel switches and page reloads.
@@ -386,7 +420,8 @@ export const FolderView = ({
                     node,
                     searchQueryRef.current!,
                     id,
-                    folderDispatch,
+                    dispatchForThisTree(),
+                    treePageRef.current,
                     1,
                 ).catch((err) => {
                     toast.error(
@@ -506,10 +541,11 @@ export const FolderView = ({
         // ancestor in parallel so the user sees complete folder contents.
         if (!focusedFilePath) return;
 
+        const dispatchSpine = dispatchForThisTree();
         getTreeSpine(searchQuery, focusedFilePath)
             .then((result) => {
                 if (result.nodes.length === 0) return;
-                folderDispatch({
+                dispatchSpine({
                     type: FolderViewActionType.SPINE_NODES_MERGED,
                     nodes: result.nodes,
                     rootStats: result.rootStats ?? undefined,
@@ -518,7 +554,7 @@ export const FolderView = ({
                 const ancestorPaths = result.nodes
                     .slice(0, -1)
                     .map((n) => String(n.fullPath));
-                folderDispatch({
+                dispatchSpine({
                     type: FolderViewActionType.EXPANDED_NODES_CHANGED,
                     expandedNodes: Array.from(
                         new Set([
@@ -530,9 +566,14 @@ export const FolderView = ({
                 // Eagerly load full siblings for each spine ancestor so the
                 // user sees complete folder contents, not a sparse skeleton.
                 ancestorPaths.forEach((path) => {
-                    searchTree({ ...searchQuery, id: null }, path)
+                    searchTree(
+                        { ...searchQuery, id: null },
+                        path,
+                        undefined,
+                        treePageRef.current,
+                    )
                         .then((children) => {
-                            folderDispatch({
+                            dispatchSpine({
                                 type: FolderViewActionType.CHILDREN_ADDED,
                                 children: children.nodes,
                                 parentPath: path,
@@ -546,7 +587,25 @@ export const FolderView = ({
                 });
             })
             .catch(() => toast.error("Cannot locate file in folder tree."));
-    }, [focusedFileId, focusedFilePath, searchQuery]);
+    }, [focusedFileId, focusedFilePath, searchQuery, dispatchForThisTree]);
+
+    // Drop the loaded tree so the next render fetches it again from the root.
+    // Bumping the generation is what makes that a reset rather than a merge: the
+    // requests already in flight were sent under the query and the sort
+    // direction this discards, and `CHILDREN_ADDED` for the root path always
+    // finds its parent in the rebuilt tree, so a stale page would land in it -
+    // ascending rows followed by descending ones, under whichever cursor
+    // answered last. A stale `CHILDREN_LOAD_FINISHED` would also clear the
+    // loading flag the fresh request has just set.
+    const resetTree = useCallback(() => {
+        treeGeneration.current += 1;
+        folderDispatch({ type: FolderViewActionType.QUERY_CHANGED });
+        initialExpandSynced.current = false;
+        subscribedTreeFileIds.current.forEach((fileId) =>
+            unsubscribeChannel(fileId, dispatch),
+        );
+        subscribedTreeFileIds.current.clear();
+    }, [folderDispatch, dispatch]);
 
     useEffect(() => {
         const prevId = prevQueryRef.current;
@@ -557,13 +616,8 @@ export const FolderView = ({
         // Only reset when the search query changes from one known ID to another.
         if (searchQuery?.id === prevId || prevId === undefined) return;
 
-        folderDispatch({ type: FolderViewActionType.QUERY_CHANGED });
-        initialExpandSynced.current = false;
-        subscribedTreeFileIds.current.forEach((fileId) =>
-            unsubscribeChannel(fileId, dispatch),
-        );
-        subscribedTreeFileIds.current.clear();
-    }, [searchQuery?.id, folderDispatch, dispatch]);
+        resetTree();
+    }, [searchQuery?.id, resetTree]);
 
     // When a caller-supplied refreshKey changes (e.g. global folder view
     // reacting to a new user search), reset the tree so it re-fetches fresh data.
@@ -575,25 +629,34 @@ export const FolderView = ({
         // Skip the initial mount — the tree will be loaded by the main effect.
         if (prev === undefined) return;
 
-        folderDispatch({ type: FolderViewActionType.QUERY_CHANGED });
-        initialExpandSynced.current = false;
-        subscribedTreeFileIds.current.forEach((fileId) =>
-            unsubscribeChannel(fileId, dispatch),
-        );
-        subscribedTreeFileIds.current.clear();
-    }, [refreshKey, folderDispatch, dispatch]);
+        resetTree();
+    }, [refreshKey, resetTree]);
+
+    // Pages fetched under one sort direction cannot be merged with pages
+    // fetched under the other, so a flip discards what is loaded instead of
+    // appending to it. The page size needs no such reset: the cursor is a
+    // bucket key rather than an offset, so pages of different sizes stitch
+    // together without duplicates or gaps.
+    const prevSortDirectionRef = useRef(limits.sortDirection);
+    useEffect(() => {
+        if (prevSortDirectionRef.current === limits.sortDirection) return;
+        prevSortDirectionRef.current = limits.sortDirection;
+        resetTree();
+    }, [limits.sortDirection, resetTree]);
 
     const handleLoadMore = useCallback(
         async (nodeId: string) => {
             const node = findTreeNode(folderStateRef.current.tree, nodeId);
             if (!node?.nextPageCursor || !searchQueryRef.current) return;
+            const dispatchPage = dispatchForThisTree();
             try {
                 const result = await searchTree(
                     { ...searchQueryRef.current, id: null },
                     nodeId,
                     node.nextPageCursor,
+                    treePageRef.current,
                 );
-                folderDispatch({
+                dispatchPage({
                     type: FolderViewActionType.CHILDREN_ADDED,
                     children: result.nodes,
                     parentPath: nodeId,
@@ -612,7 +675,7 @@ export const FolderView = ({
                 );
             }
         },
-        [folderDispatch],
+        [dispatchForThisTree],
     );
 
     // Scroll the highlighted file's tree node into view when the highlight changes.
@@ -649,11 +712,13 @@ export const FolderView = ({
         }
 
         dispatch(startLoadingIndicator());
+        const dispatchRoot = dispatchForThisTree();
         loadChildren(
             folderState.tree,
             searchQuery,
             ROOT_NODE.id,
-            folderDispatch,
+            dispatchRoot,
+            treePageRef.current,
             1,
         )
             .catch((err) => {
@@ -666,11 +731,11 @@ export const FolderView = ({
                             ? err.detail
                             : err),
                 );
-                folderDispatch({ type: FolderViewActionType.QUERY_CHANGED });
+                dispatchRoot({ type: FolderViewActionType.QUERY_CHANGED });
             })
             .finally(() => {
                 dispatch(stopLoadingIndicator());
-                folderDispatch({
+                dispatchRoot({
                     type: FolderViewActionType.INITIAL_DATA_LOADED,
                 });
             });
@@ -679,6 +744,7 @@ export const FolderView = ({
         searchQuery?.query,
         folderState,
         folderDispatch,
+        dispatchForThisTree,
         dispatch,
     ]);
 

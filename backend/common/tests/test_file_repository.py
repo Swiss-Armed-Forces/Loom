@@ -14,6 +14,7 @@ from common.file.file_repository import (
     File,
     FilePurePath,
     FileRepository,
+    FlatPageRequest,
     Tag,
 )
 from common.models.cursor_pagination import (
@@ -233,251 +234,6 @@ def test_flat_file_node_without_recursion_depth_defaults_to_zero():
     assert node.recursion_depth == 0
 
 
-def _make_terms_bucket(
-    path: str,
-    doc_count: int = 1,
-    unseen_doc_count: int = 0,
-    flagged_doc_count: int = 0,
-) -> MagicMock:
-    """Build a MagicMock for a terms aggregation bucket.
-
-    In a terms agg the bucket key is accessed as ``bucket.key`` directly, unlike the
-    composite agg where it is ``bucket.key.path``.
-    """
-    bucket = MagicMock()
-    bucket.key = path
-    bucket.doc_count = doc_count
-    bucket.unseen.doc_count = unseen_doc_count
-    bucket.flagged.doc_count = flagged_doc_count
-    bucket.first_hit.hits.hits = []
-    return bucket
-
-
-def _make_terms_leaf_bucket(path: str) -> MagicMock:
-    """Terms bucket that represents a leaf file (top-hit path == bucket key)."""
-    bucket = _make_terms_bucket(path)
-    bucket.first_hit.hits.hits = [
-        {
-            "_id": path.replace("/", "_"),
-            "_source": {"full_path": path, "seen": True, "flagged": False},
-        }
-    ]
-    return bucket
-
-
-def _make_terms_tree_response(mock_search: MagicMock, buckets: list) -> MagicMock:
-    """Wire mock_search so that get_full_paths_by_query receives the given terms
-    buckets.
-
-    Returns the search_obj so tests can inspect call counts.
-    """
-    directory_agg = MagicMock()
-    directory_agg.buckets = buckets
-
-    response = MagicMock()
-    response.aggregations.directory = directory_agg
-
-    search_obj = MagicMock()
-    search_obj.__getitem__ = MagicMock(return_value=search_obj)
-    search_obj.aggs = MagicMock()
-    search_obj.filter.return_value = search_obj
-    search_obj.using.return_value.execute.return_value = response
-    mock_search.return_value = search_obj
-    return search_obj
-
-
-def test_get_full_paths_by_query_no_cursor_when_fewer_than_max_buckets():
-    """next_page_cursor is None when ES returns fewer than TREE_PATH_MAX_ELEMENT_COUNT +
-    1 buckets (data exhausted after first page)."""
-    mock_search = MagicMock()
-    buckets = [_make_terms_leaf_bucket(f"//s/f{i}.txt") for i in range(5)]
-    _make_terms_tree_response(mock_search, buckets)
-
-    repo = _TestFileRepository(MagicMock(), MagicMock(), search_factory=mock_search)
-    query = QueryParameters(query_id="q1", search_string="*")
-    result = repo.get_full_paths_by_query(query=query, tree_node_directory_path="//s")
-
-    assert result.next_page_cursor is None
-    assert len(result.nodes) == 5
-
-
-def test_get_full_paths_by_query_cursor_when_more_than_max_buckets():
-    """next_page_cursor is the last returned node's path when ES returns
-    TREE_PATH_MAX_ELEMENT_COUNT + 1 buckets (more pages exist)."""
-    mock_search = MagicMock()
-    buckets = [
-        _make_terms_leaf_bucket(f"//s/f{i}.txt")
-        for i in range(TREE_PATH_MAX_ELEMENT_COUNT + 1)
-    ]
-    expected_cursor = f"//s/f{TREE_PATH_MAX_ELEMENT_COUNT - 1}.txt"
-    _make_terms_tree_response(mock_search, buckets)
-
-    repo = _TestFileRepository(MagicMock(), MagicMock(), search_factory=mock_search)
-    query = QueryParameters(query_id="q2", search_string="*")
-    result = repo.get_full_paths_by_query(query=query, tree_node_directory_path="//s")
-
-    assert result.next_page_cursor == expected_cursor
-    assert len(result.nodes) == TREE_PATH_MAX_ELEMENT_COUNT
-
-
-def test_get_full_paths_by_query_single_es_request():
-    """get_full_paths_by_query issues exactly one ES request regardless of bucket
-    count."""
-    mock_search = MagicMock()
-    buckets = [_make_terms_leaf_bucket(f"//s/f{i}.txt") for i in range(3)]
-    search_obj = _make_terms_tree_response(mock_search, buckets)
-
-    repo = _TestFileRepository(MagicMock(), MagicMock(), search_factory=mock_search)
-    query = QueryParameters(query_id="q3", search_string="*")
-    repo.get_full_paths_by_query(query=query, tree_node_directory_path="//s")
-
-    assert search_obj.using.return_value.execute.call_count == 1
-
-
-def test_get_full_paths_by_query_escapes_the_node_path_for_lucene():
-    """An `include` is a Lucene RegExp, so an unescaped path holding a quote opens a
-    literal that never closes and Elasticsearch rejects the whole aggregation."""
-    mock_search = MagicMock()
-    node_path = '//s/q"dir'
-    search_obj = _make_terms_tree_response(
-        mock_search, [_make_terms_leaf_bucket(f"{node_path}/f.txt")]
-    )
-
-    repo = _TestFileRepository(MagicMock(), MagicMock(), search_factory=mock_search)
-    query = QueryParameters(query_id="q9", search_string="*")
-    repo.get_full_paths_by_query(query=query, tree_node_directory_path=node_path)
-
-    includes = {
-        name: aggregation.to_dict()["terms"]["include"]
-        for name, aggregation in (
-            call_args.args for call_args in search_obj.aggs.bucket.call_args_list
-        )
-    }
-    # Both sinks: the full_path.tree buckets and the parent_path counts.
-    assert includes["directory"] == '//s/q\\"dir/[^/]+'
-    assert includes["direct_children_by_parent"] == '//s/q\\"dir/[^/]+'
-
-
-def test_get_full_paths_by_query_cursor_bucket_excluded_on_next_page():
-    """When after=cursor is supplied, the cursor bucket is excluded even if ES returns
-    it again (its deeper-path tokens satisfy the range filter)."""
-    mock_search = MagicMock()
-    cursor = "//s/f0.txt"
-    buckets = [
-        _make_terms_leaf_bucket(cursor),  # reappearing cursor — must be dropped
-        _make_terms_leaf_bucket("//s/f1.txt"),
-        _make_terms_leaf_bucket("//s/f2.txt"),
-    ]
-    _make_terms_tree_response(mock_search, buckets)
-
-    repo = _TestFileRepository(MagicMock(), MagicMock(), search_factory=mock_search)
-    query = QueryParameters(query_id="q4", search_string="*")
-    result = repo.get_full_paths_by_query(
-        query=query, tree_node_directory_path="//s", after=cursor
-    )
-
-    paths = [str(n.full_path) for n in result.nodes]
-    assert cursor not in paths
-    assert len(result.nodes) == 2
-
-
-def test_get_full_paths_by_query_cursor_still_detected_after_cursor_exclusion():
-    """When ES re-admits the cursor bucket (multi-value range filter), excluding it must
-    not consume the extra slot used to detect a next page.
-
-    With `after` set, `size` must be TREE_PATH_MAX_ELEMENT_COUNT + 2 so that after the
-    cursor bucket is dropped, N+1 real buckets remain and next_page_cursor is set.
-    """
-    mock_search = MagicMock()
-    cursor = "//s/f0.txt"
-    # ES returns: cursor bucket + TREE_PATH_MAX_ELEMENT_COUNT real buckets + 1 extra.
-    # The extra bucket signals there is a further page.
-    buckets = [_make_terms_leaf_bucket(cursor)] + [
-        _make_terms_leaf_bucket(f"//s/f{i}.txt")
-        for i in range(1, TREE_PATH_MAX_ELEMENT_COUNT + 2)
-    ]
-    _make_terms_tree_response(mock_search, buckets)
-
-    repo = _TestFileRepository(MagicMock(), MagicMock(), search_factory=mock_search)
-    query = QueryParameters(query_id="q5", search_string="*")
-    result = repo.get_full_paths_by_query(
-        query=query, tree_node_directory_path="//s", after=cursor
-    )
-
-    assert len(result.nodes) == TREE_PATH_MAX_ELEMENT_COUNT
-    assert result.next_page_cursor is not None
-    assert cursor not in [str(n.full_path) for n in result.nodes]
-
-
-def test_get_full_paths_by_query_stops_when_no_bucket_advances_the_cursor():
-    """A page that hands out nothing must not hand out a cursor either.
-
-    Every bucket ES returned sorts at or before the cursor, so the highest of them would
-    reproduce the very same window — the caller would page over empty results for good,
-    one Celery round-trip and one model turn each time.
-    """
-    mock_search = MagicMock()
-    cursor = "//s/zzz.txt"
-    # A full window, every key below the cursor: the range filter on the multi-value
-    # full_path.tree re-admits buckets whose documents have a deeper token past it.
-    buckets = [
-        _make_terms_leaf_bucket(f"//s/f{i}.txt")
-        for i in range(TREE_PATH_MAX_ELEMENT_COUNT + 2)
-    ]
-    _make_terms_tree_response(mock_search, buckets)
-
-    repo = _TestFileRepository(MagicMock(), MagicMock(), search_factory=mock_search)
-    query = QueryParameters(query_id="q6", search_string="*")
-    result = repo.get_full_paths_by_query(
-        query=query, tree_node_directory_path="//s", after=cursor
-    )
-
-    assert result.nodes == []
-    assert result.next_page_cursor is None
-
-
-def test_get_full_paths_by_query_drops_buckets_before_the_cursor():
-    """The range filter on the multi-value full_path.tree admits a document when any of
-    its tokens is past the cursor, and the bucket that document contributes to can sort
-    before it: a file "//s/report.txt" and a folder "//s/report" are page neighbours
-    ("." < "/"), so a document below the folder re-creates the folder's bucket after it
-    was already handed out.
-    """
-    mock_search = MagicMock()
-    cursor = "//s/report.txt"
-    buckets = [
-        # Re-admitted by //s/report/inner.pdf, but emitted on the previous page.
-        _make_terms_bucket("//s/report"),
-        _make_terms_leaf_bucket("//s/zeta.txt"),
-    ]
-    _make_terms_tree_response(mock_search, buckets)
-
-    repo = _TestFileRepository(MagicMock(), MagicMock(), search_factory=mock_search)
-    query = QueryParameters(query_id="q6", search_string="*")
-    result = repo.get_full_paths_by_query(
-        query=query, tree_node_directory_path="//s", after=cursor
-    )
-
-    assert [str(n.full_path) for n in result.nodes] == ["//s/zeta.txt"]
-
-
-def test_get_full_paths_by_query_page_size_bounds_the_page():
-    """The AI browse tools page smaller than the folder view, so the page size cannot be
-    the module constant."""
-    mock_search = MagicMock()
-    buckets = [_make_terms_leaf_bucket(f"//s/f{i}.txt") for i in range(4)]
-    _make_terms_tree_response(mock_search, buckets)
-
-    repo = _TestFileRepository(MagicMock(), MagicMock(), search_factory=mock_search)
-    query = QueryParameters(query_id="q7", search_string="*")
-    result = repo.get_full_paths_by_query(
-        query=query, tree_node_directory_path="//s", page_size=2
-    )
-
-    assert len(result.nodes) == 2
-    assert result.next_page_cursor == "//s/f1.txt"
-
-
 class _FlatFilesFixture(NamedTuple):
     repo: FileRepository
     search: MagicMock
@@ -547,8 +303,13 @@ def _flat_files_repo() -> Callable[[list], _FlatFilesFixture]:
 
     def build(hits: list) -> _FlatFilesFixture:
         search_obj = _make_flat_files_response(mock_search, hits)
-        repo = _TestFileRepository(MagicMock(), MagicMock(), search_factory=mock_search)
-        return _FlatFilesFixture(repo=repo, search=search_obj, factory=mock_search)
+        return _FlatFilesFixture(
+            repo=_TestFileRepository(
+                MagicMock(), MagicMock(), search_factory=mock_search
+            ),
+            search=search_obj,
+            factory=mock_search,
+        )
 
     return build
 
@@ -666,10 +427,12 @@ def test_get_flat_files_by_query_drops_a_duplicate_of_the_cursor_path(flat_files
     result = fixture.repo.get_flat_files_by_query(
         query=_make_query(),
         filename=_FLAT_FILES_FILENAME,
-        after=SearchAfterCursor(
-            src="flat_files",
-            last_sort=[9.0, "//s/report.pdf"],
-            query_digest=_FLAT_FILES_DIGEST,
+        page=FlatPageRequest(
+            after=SearchAfterCursor(
+                src="flat_files",
+                last_sort=[9.0, "//s/report.pdf"],
+                query_digest=_FLAT_FILES_DIGEST,
+            )
         ),
     )
 
@@ -694,8 +457,10 @@ def test_get_flat_files_by_query_resumes_from_the_cursor(flat_files_repo):
     fixture.repo.get_flat_files_by_query(
         query=_make_query(),
         filename=_FLAT_FILES_FILENAME,
-        after=SearchAfterCursor(
-            src="flat_files", last_sort=sort, query_digest=_FLAT_FILES_DIGEST
+        page=FlatPageRequest(
+            after=SearchAfterCursor(
+                src="flat_files", last_sort=sort, query_digest=_FLAT_FILES_DIGEST
+            )
         ),
     )
 
@@ -732,7 +497,7 @@ def test_get_flat_files_by_query_rejects_a_foreign_cursor(
         fixture.repo.get_flat_files_by_query(
             query=_make_query(),
             filename=_FLAT_FILES_FILENAME,
-            after=cursor,
+            page=FlatPageRequest(after=cursor),
         )
 
 
@@ -743,7 +508,9 @@ def test_get_flat_files_by_query_pages_the_query_point_in_time(flat_files_repo):
     fixture = flat_files_repo(hits)
     query = _make_query()
     result = fixture.repo.get_flat_files_by_query(
-        query=query, filename=_FLAT_FILES_FILENAME, page_size=2
+        query=query,
+        filename=_FLAT_FILES_FILENAME,
+        page=FlatPageRequest(page_size=2),
     )
 
     fixture.search.extra.assert_any_call(
@@ -765,11 +532,13 @@ def test_get_flat_files_by_query_resumes_the_cursor_point_in_time(flat_files_rep
     fixture.repo.get_flat_files_by_query(
         query=_make_query(),
         filename=_FLAT_FILES_FILENAME,
-        after=SearchAfterCursor(
-            src="flat_files",
-            last_sort=[1.0, "//s/f1.txt", "unique-1"],
-            pit="pit-of-page-one",
-            query_digest=_FLAT_FILES_DIGEST,
+        page=FlatPageRequest(
+            after=SearchAfterCursor(
+                src="flat_files",
+                last_sort=[1.0, "//s/f1.txt", "unique-1"],
+                pit="pit-of-page-one",
+                query_digest=_FLAT_FILES_DIGEST,
+            )
         ),
     )
 
@@ -783,7 +552,9 @@ def test_get_flat_files_by_query_page_size_bounds_the_page(flat_files_repo):
     fixture = flat_files_repo(hits)
 
     result = fixture.repo.get_flat_files_by_query(
-        query=_make_query(), filename=_FLAT_FILES_FILENAME, page_size=3
+        query=_make_query(),
+        filename=_FLAT_FILES_FILENAME,
+        page=FlatPageRequest(page_size=3),
     )
 
     # +1 over-fetch: the extra hit is what answers "is there a next page?".

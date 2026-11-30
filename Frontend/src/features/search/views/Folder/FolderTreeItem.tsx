@@ -488,7 +488,13 @@ export const FolderViewNode = React.memo(
         prev.tree === next.tree &&
         prev.focusedFileId === next.focusedFileId &&
         prev.onLoadMore === next.onLoadMore &&
-        prev.limits === next.limits &&
+        // The two fields this node reads, not the object they arrive in: that
+        // object is replaced whenever any folder view option changes, and the
+        // sort direction and the page size decide what the *next* request asks
+        // for, nothing that is on screen. Compared by identity, a page-size
+        // drag would re-render every loaded row tens of times.
+        prev.limits.pathDepth === next.limits.pathDepth &&
+        prev.limits.extractionDepth === next.limits.extractionDepth &&
         prev.depth?.path === next.depth?.path &&
         prev.depth?.extraction === next.depth?.extraction,
 );
