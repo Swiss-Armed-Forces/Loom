@@ -33,7 +33,7 @@ Useful when something looks wrong, and harmless to open.
 | `rabbit.loom` | The RabbitMQ management UI: queue depths, message routing |
 | `prometheus.loom` | The raw metrics behind Grafana |
 | `s3.loom`, `seaweedfs.loom` | The object store holding the uploaded files |
-| `traefik.loom` | The reverse proxy's own dashboard |
+| `traefik.loom` | The reverse proxy's own dashboard. On a `--require-client-cert` box it is switched off entirely — the name resolves but every request gets a 404 |
 
 ## Engines Loom calls
 

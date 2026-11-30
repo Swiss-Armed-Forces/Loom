@@ -224,7 +224,12 @@ routes by name — `spec.rules[].host` on an Ingress and HostSNI(`<name>.<domain
 IngressRouteTCP — and that each Ingress's `spec.tls[].hosts` is a subset of its own rules. It also
 renders the chart with `certificate.requireClientCert` set and fails if an Ingress on `websecure`
 lacks the `router.tls.options` annotation, or if an `IngressRouteTCP` sits where no TLS is
-terminated. Runs on any change under `charts/`, to the checker itself or to `vars.sh`.
+terminated.
+
+The sibling traefik chart is rendered too, from the vendored tarball with its dashboard switched
+off — the shape `up.sh` deploys when the requirement is on, since no route from that chart can
+carry it — and the check fails if that render still routes anything. Runs on any change under
+`charts/`, to the vendored traefik chart or its values, to the checker itself or to `vars.sh`.
 
 **Adding a service with an Ingress means adding its name to `hostnames.ingress`.** That list is
 what the pre-install Job puts in the TLS certificate's `subjectAltName` and what

@@ -36,6 +36,12 @@ manifests:
           - values.yaml
         setValueTemplates:
           image.tag: "{{.IMAGE_VERSION}}"
+          # Switched off by up.sh (install_traefik) when the merged loom
+          # values set certificate.requireClientCert: the requirement is a
+          # TLSOption of the loom chart and cannot reach a route this chart
+          # renders, so the route is not rendered at all. Unset means enabled
+          # -- any render outside up.sh keeps the dashboard.
+          ingressRoute.dashboard.enabled: '{{or .TRAEFIK_DASHBOARD_ENABLED "true"}}'
 
 # Minimal profiles - only overrides
 profiles:
