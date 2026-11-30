@@ -387,6 +387,8 @@ const valuesByField = (document: DemoDocument): Record<string, string[]> => {
     };
 };
 
+// Mirrors `SEARCH_FIELD_ALIASES` in `backend/common/common/services/query_builder.py`,
+// which is one vocabulary for queries and for sorting alike.
 const TEXT_FIELDS_BY_ALIAS: Record<string, string[]> = {
     filename: [
         "short_name",
@@ -396,14 +398,12 @@ const TEXT_FIELDS_BY_ALIAS: Record<string, string[]> = {
         "full_path",
         "full_path.keyword",
     ],
-    file_type: ["magic_file_type", "tika_file_type"],
+    file_type: ["tika_file_type", "magic_file_type"],
     media_type: ["tika_mime_type_group", "magic_mime_type_group"],
     author: [
         "tika_meta.dc_creator",
         "tika_meta.pdf_docinfo_creator",
         "tika_meta.message_from_name",
-        "tika_meta.message_from",
-        "tika_meta.message_from_email",
         "tika_meta.meta_last_author",
     ],
     secrets: ["trufflehog_secrets.secret", "ripsecrets_secrets.secret"],
@@ -467,6 +467,17 @@ export const valuesForField = (
     document: DemoDocument,
     field: string,
 ): string[] => valuesByField(document)[field] ?? [];
+
+/**
+ * The value a sort by `field` orders the document on, or undefined where it holds
+ * none. A sort orders by one field, so an alias orders by the first of the fields
+ * it stands for, as the API does — the rest of them only widen a query.
+ */
+export const sortedValueForField = (
+    document: DemoDocument,
+    field: string,
+): string | undefined =>
+    valuesForField(document, TEXT_FIELDS_BY_ALIAS[field]?.[0] ?? field)[0];
 
 const unfieldedValues = (document: DemoDocument): string[] => [
     document.name,

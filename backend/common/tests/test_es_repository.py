@@ -1,5 +1,6 @@
 # pylint: disable=too-many-lines
 import logging
+from collections.abc import Mapping
 from pathlib import PurePosixPath
 from types import SimpleNamespace
 from typing import Any, Generator
@@ -62,6 +63,7 @@ from common.models.es_repository import (
     ES_REPOSITORY_TYPES,
     BaseEsRepository,
     EsRepositoryObject,
+    InvalidSortFieldExceptions,
     LeadingSnippetHighlight,
     PagedSearchResult,
     PaginationParameters,
@@ -72,7 +74,12 @@ from common.models.es_repository import (
     _EsRepositoryDocument,
 )
 from common.services.lazybytes_service import LazyBytes
-from common.services.query_builder import QueryBuilder, QueryParameters
+from common.services.query_builder import (
+    SEARCH_FIELD_ALIASES,
+    QueryBuilder,
+    QueryParameters,
+    SearchFieldAlias,
+)
 from common.task_object.root_task_information_repository import (
     RootTaskInformation,
     RootTaskInformationRepository,
@@ -102,6 +109,10 @@ class _TestEsDocument(_EsRepositoryDocument):
 
 
 class _TestEsRepository(BaseEsRepository[_TestEsDocument, _TestEsRepositoryObject]):
+    # The search field aliases are the file index's vocabulary, and this stands in
+    # for a repository that declares one.
+    _sort_field_aliases = SEARCH_FIELD_ALIASES
+
     def __init__(
         self,
         query_builder: QueryBuilder,
@@ -1163,7 +1174,7 @@ def _setup_page_search(
         .highlight_options()
         .highlight()
         .query()
-        # happens in: _apply_page_params
+        # happens in: _apply_sort
         .sort()
     )
 
@@ -1370,19 +1381,26 @@ def test_es_repository_get_page_by_query_clamps_a_page_size_below_one(page_size:
 
 
 def _stub_sort_field_mapping(
-    es_repository: _TestEsRepository, field: str, field_type: str
+    es_repository: _TestEsRepository, mappings: Mapping[str, Any]
 ) -> None:
-    """Answer the mapping lookup of _get_sort_by_field with a field of that type."""
+    """Answer the mapping lookup of _get_sort_by_field with the given fields.
+
+    A value is either a mapping type, where ``"text"`` gets the keyword sub-field that
+    makes a text field sortable, or the field's mapping verbatim.
+    """
+    response: dict[str, Any] = {}
+    for field, mapping in mappings.items():
+        if mapping == "text":
+            mapping = {"type": "text", "fields": {"keyword": {"type": "keyword"}}}
+        elif isinstance(mapping, str):
+            mapping = {"type": mapping}
+        response[field] = {
+            "full_name": field,
+            "mapping": {field.split(".")[-1]: mapping},
+        }
     index_mock = es_repository.document_type._index  # pylint: disable=protected-access
     index_mock.get_field_mapping.return_value = {
-        es_repository.index_name: {
-            "mappings": {
-                field: {
-                    "full_name": field,
-                    "mapping": {field.split(".")[-1]: {"type": field_type}},
-                }
-            }
-        }
+        es_repository.index_name: {"mappings": response}
     }
 
 
@@ -1409,7 +1427,7 @@ def test_es_repository_bounds_a_date_sort_so_its_cursor_can_be_sent_back(
         pubsub_service=get_pubsub_service(),
         mock_types=True,
     )
-    _stub_sort_field_mapping(es_repository, "created", "date")
+    _stub_sort_field_mapping(es_repository, {"uploaded_datetime": "date"})
     sort_mock = _setup_page_search(es_repository)
     _setup_page_hits(sort_mock.extra().index().extra().execute, sorts=[], total=0)
 
@@ -1417,14 +1435,14 @@ def test_es_repository_bounds_a_date_sort_so_its_cursor_can_be_sent_back(
         query=QueryParameters(query_id="0123456789", search_string="a query"),
         pagination_params=PaginationParameters(page_size=2),
         sort_params=SortingParameters(
-            sort_by_field="created",
+            sort_by_field="uploaded_datetime",
             sort_direction=sort_direction,  # type: ignore[arg-type]
         ),
     )
 
     search_mock = es_repository.document_type.search.return_value
     search_mock.highlight_options().highlight().query().sort.assert_called_with(
-        {"created": {"order": sort_direction, "missing": expected_missing}},
+        {"uploaded_datetime": {"order": sort_direction, "missing": expected_missing}},
         "sort_unique",
     )
 
@@ -1437,7 +1455,7 @@ def test_es_repository_leaves_a_keyword_sort_without_a_missing_bound():
         pubsub_service=get_pubsub_service(),
         mock_types=True,
     )
-    _stub_sort_field_mapping(es_repository, "source", "keyword")
+    _stub_sort_field_mapping(es_repository, {"source": "keyword"})
     sort_mock = _setup_page_search(es_repository)
     _setup_page_hits(sort_mock.extra().index().extra().execute, sorts=[], total=0)
 
@@ -1452,6 +1470,271 @@ def test_es_repository_leaves_a_keyword_sort_without_a_missing_bound():
         {"source": {"order": "desc"}},
         "sort_unique",
     )
+
+
+CREATED_ALIAS_MAPPINGS = {
+    "tika_meta.dcterms_created": "date",
+    "tika_meta.pdf_docinfo_created": "date",
+}
+
+
+def test_es_repository_sorts_a_search_field_alias_by_the_first_field_it_stands_for():
+    """`created` stands for two date fields in a search string, and a sort orders by one
+    field, so it takes the first of them — an ordinary mapped-field sort."""
+    es_repository = _TestEsRepository(
+        query_builder=get_query_builder(),
+        pubsub_service=get_pubsub_service(),
+        mock_types=True,
+    )
+    _stub_sort_field_mapping(es_repository, CREATED_ALIAS_MAPPINGS)
+    sort_mock = _setup_page_search(es_repository)
+    _setup_page_hits(sort_mock.extra().index().extra().execute, sorts=[], total=0)
+
+    es_repository.get_page_by_query(
+        query=QueryParameters(query_id="0123456789", search_string="a query"),
+        pagination_params=PaginationParameters(page_size=2),
+        sort_params=SortingParameters(sort_by_field="created", sort_direction="asc"),
+    )
+
+    search_mock = es_repository.document_type.search.return_value
+    search_mock.highlight_options().highlight().query().sort.assert_called_with(
+        # see comment on _DATE_SORT_MISSING_BOUNDS
+        {"tika_meta.dcterms_created": {"order": "asc", "missing": 253402300799999}},
+        "sort_unique",
+    )
+
+
+def test_es_repository_sorts_an_alias_by_the_next_field_when_the_first_is_unsortable():
+    """A text member with no keyword sub-field cannot be ordered, and an alias only has
+    to reach one field the index can sort — so the name stays a sort field."""
+    es_repository = _TestEsRepository(
+        query_builder=get_query_builder(),
+        pubsub_service=get_pubsub_service(),
+        mock_types=True,
+    )
+    _stub_sort_field_mapping(
+        es_repository,
+        {
+            "tika_meta.dc_creator": {"type": "text"},
+            "tika_meta.pdf_docinfo_creator": "text",
+            "tika_meta.message_from_name": "text",
+            "tika_meta.meta_last_author": "text",
+        },
+    )
+    sort_mock = _setup_page_search(es_repository)
+    _setup_page_hits(sort_mock.extra().index().extra().execute, sorts=[], total=0)
+
+    es_repository.get_page_by_query(
+        query=QueryParameters(query_id="0123456789", search_string="a query"),
+        pagination_params=PaginationParameters(page_size=2),
+        sort_params=SortingParameters(sort_by_field="author", sort_direction="asc"),
+    )
+
+    search_mock = es_repository.document_type.search.return_value
+    search_mock.highlight_options().highlight().query().sort.assert_called_with(
+        {"tika_meta.pdf_docinfo_creator.keyword": {"order": "asc"}},
+        "sort_unique",
+    )
+
+
+@pytest.mark.parametrize(
+    "sort_by_field",
+    [
+        # Every field `secrets` stands for is text with no keyword sub-field, so the
+        # alias table gives it no sort fields and the name is a query term alone.
+        pytest.param("secrets", id="alias-reaching-nothing-sortable"),
+        pytest.param("not_a_field", id="neither-alias-nor-mapped-field"),
+        pytest.param("odd_text", id="text-field-whose-keyword-sub-field-is-not-one"),
+    ],
+)
+def test_es_repository_rejects_a_sort_field_it_can_not_order_by(sort_by_field: str):
+    """Accepting aliases is not a licence to sort by something else: a name that reaches
+    no sortable field is rejected rather than quietly ordered by another one."""
+    es_repository = _TestEsRepository(
+        query_builder=get_query_builder(),
+        pubsub_service=get_pubsub_service(),
+        mock_types=True,
+    )
+    _stub_sort_field_mapping(
+        es_repository,
+        {
+            "trufflehog_secrets.secret": {"type": "text"},
+            "ripsecrets_secrets.secret": {"type": "text"},
+            "odd_text": {"type": "text", "fields": {"keyword": {"type": "integer"}}},
+        },
+    )
+
+    with pytest.raises(InvalidSortFieldExceptions):
+        es_repository.get_page_by_query(
+            query=QueryParameters(query_id="0123456789", search_string="a query"),
+            pagination_params=PaginationParameters(page_size=2),
+            sort_params=SortingParameters(sort_by_field=sort_by_field),
+        )
+
+
+def _setup_id_scan_hit(
+    es_repository: _TestEsRepository, document_dict: dict[str, Any]
+) -> MagicMock:
+    """Wire get_id_generator_by_query's search chain to answer with one hit.
+
+    Returns:
+        The ``.source()`` mock, which is where the sort's source filter lands.
+    """
+    search_mock = MagicMock(spec=Search)
+    es_repository.document_type.search.return_value = search_mock
+    source_mock = search_mock.query().source
+    hit = MagicMock()
+    hit.to_es_dict.return_value = document_dict
+    hit.meta.sort = [1.0, "a"]
+    source_mock().sort().extra().index().extra().execute.return_value.hits = [hit]
+    return source_mock
+
+
+@pytest.mark.parametrize(
+    "sort_direction, expected_value",
+    [
+        # ES orders a multi-valued field by its lowest value ascending and its
+        # highest descending, so the value reported has to be the same one.
+        ("asc", "2016-06-01T16:35:07+00:00"),
+        ("desc", "2019-02-02T02:02:02+00:00"),
+    ],
+)
+def test_es_repository_reads_an_alias_sort_value_from_the_field_that_ordered_the_hit(
+    sort_direction: str, expected_value: str
+):
+    """The value shown beside a hit comes from the same resolution as its position, so
+    an id scan fetches the one field the sort resolved and reports the value the
+    direction made the order turn on."""
+    es_repository = _TestEsRepository(
+        query_builder=get_query_builder(),
+        pubsub_service=get_pubsub_service(),
+        mock_types=True,
+    )
+    _stub_sort_field_mapping(es_repository, CREATED_ALIAS_MAPPINGS)
+    source_mock = _setup_id_scan_hit(
+        es_repository,
+        {
+            "tika_meta": {
+                "dcterms_created": [
+                    "2019-02-02T02:02:02+00:00",
+                    "2016-06-01T16:35:07+00:00",
+                ],
+                "pdf_docinfo_created": ["2001-01-01T01:01:01+00:00"],
+            }
+        },
+    )
+
+    result = list(
+        es_repository.get_id_generator_by_query(
+            query=QueryParameters(query_id="0123456789", search_string="a query"),
+            pagination_params=PaginationParameters(page_size=1),
+            sort_params=SortingParameters(
+                sort_by_field="created",
+                sort_direction=sort_direction,  # type: ignore[arg-type]
+            ),
+        )
+    )
+
+    assert [entry.sort_value for entry in result] == [expected_value]
+    source_mock.assert_called_with(
+        includes=["tika_meta.dcterms_created"],
+        excludes=[],
+    )
+
+
+def test_es_repository_sorts_a_text_field_by_its_keyword_sub_field():
+    """Only the keyword sub-field can be ordered, while _source carries the value under
+    the text field alone — so the two halves are resolved apart, or the value reported
+    beside the hit is read from a path no document has."""
+    es_repository = _TestEsRepository(
+        query_builder=get_query_builder(),
+        pubsub_service=get_pubsub_service(),
+        mock_types=True,
+    )
+    _stub_sort_field_mapping(es_repository, {"short_name": "text"})
+    source_mock = _setup_id_scan_hit(es_repository, {"short_name": "a-file.txt"})
+
+    result = list(
+        es_repository.get_id_generator_by_query(
+            query=QueryParameters(query_id="0123456789", search_string="a query"),
+            pagination_params=PaginationParameters(page_size=1),
+            sort_params=SortingParameters(sort_by_field="filename"),
+        )
+    )
+
+    assert [entry.sort_value for entry in result] == ["a-file.txt"]
+    source_mock.assert_called_with(includes=["short_name"], excludes=[])
+    source_mock().sort.assert_called_with(
+        {"short_name.keyword": {"order": "asc"}}, "sort_unique"
+    )
+
+
+def test_es_repository_reports_a_score_sort_value_from_the_hit_metadata():
+    """Relevance is scored per query rather than held by any field, so it arrives beside
+    the hit instead of in _source."""
+    es_repository = _TestEsRepository(
+        query_builder=get_query_builder(),
+        pubsub_service=get_pubsub_service(),
+        mock_types=True,
+    )
+    source_mock = _setup_id_scan_hit(es_repository, {"es_meta": {"score": 1.5}})
+
+    result = list(
+        es_repository.get_id_generator_by_query(
+            query=QueryParameters(query_id="0123456789", search_string="a query"),
+            pagination_params=PaginationParameters(page_size=1),
+        )
+    )
+
+    assert [entry.sort_value for entry in result] == ["1.5"]
+    # _score names itself, which leaves an id scan fetching no _source at all.
+    source_mock.assert_called_with(includes=["_score"], excludes=[])
+
+
+def _mapping_of_path(path: str) -> dict[str, Any]:
+    """The index mapping of one dotted field path of the file index."""
+    index = _EsFile._index  # pylint: disable=protected-access
+    mapping: dict[str, Any] = index.to_dict()["mappings"]
+    for part in path.split("."):
+        mapping = mapping["properties"][part]
+    return mapping
+
+
+def _is_sortable_in_the_file_index(field: str) -> bool:
+    """Whether a sort over this field of the file index resolves to anything.
+
+    A text field is sortable through its keyword sub-field, which is the only part of it
+    that can be ordered, and not at all where it has none.
+    """
+    mapping = _mapping_of_path(field.removesuffix(".keyword"))
+    if mapping["type"] != "text":
+        return True
+    return mapping.get("fields", {}).get("keyword", {}).get("type") == "keyword"
+
+
+@pytest.mark.parametrize(
+    "alias_fields",
+    [
+        pytest.param(alias_fields, id=alias)
+        for alias, alias_fields in sorted(SEARCH_FIELD_ALIASES.items())
+    ],
+)
+def test_search_field_alias_reaches_the_sortability_the_table_claims(
+    alias_fields: SearchFieldAlias,
+):
+    """The API publishes a name as a sort field on the strength of this table alone, so
+    the table has to agree with what the file index maps.
+
+    An alias losing the keyword sub-field of every text member it has passes every other
+    test and answers 400 against a real cluster.
+    """
+    if not alias_fields.is_sortable:
+        # A name published as a query term alone, which is honest only while the
+        # index maps nothing the alias could have been ordered by.
+        assert not any(map(_is_sortable_in_the_file_index, alias_fields.query_fields))
+        return
+
+    assert any(map(_is_sortable_in_the_file_index, alias_fields.fields_to_sort_by))
 
 
 def test_es_repository_get_page_by_query_requests_a_fallback_snippet():

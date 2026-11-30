@@ -118,6 +118,42 @@ class TestPagination:
         for i in range(6):
             assert f"//api-upload/{ASSET_FILE_NAME}-{i}" == file_paths[i]
 
+    def test_sorting_by_a_search_field_alias(self):
+        """A name a search string accepts is a name the sort accepts.
+
+        `filename` stands for several fields in a query, and ordering by it has to reach
+        the same data and report the value it ordered by.
+        """
+        files = fetch_files_from_api(
+            search_string="*",
+            sort_by_field="filename",
+            sort_direction="asc",
+            page_size=PAGINATION_TEST_FILE_COUNT,
+            expected_no_of_files=PAGINATION_TEST_FILE_COUNT,
+        )
+
+        assert [f.sort_field_value for f in files.files] == sorted(
+            f"{ASSET_FILE_NAME}-{i}" for i in range(PAGINATION_TEST_FILE_COUNT)
+        )
+
+    def test_sorting_by_a_date_alias(self):
+        """`created` resolves to a date field rather than a keyword one, which is the
+        case carrying the missing bound a cursor has to survive.
+
+        None of these files has a creation date, so every one of them is ordered by the
+        bound that keeps a dateless document last and reports no value.
+        """
+        files = fetch_files_from_api(
+            search_string="*",
+            sort_by_field="created",
+            sort_direction="desc",
+            page_size=PAGINATION_TEST_FILE_COUNT,
+            expected_no_of_files=PAGINATION_TEST_FILE_COUNT,
+        )
+
+        assert len(files.files) == PAGINATION_TEST_FILE_COUNT
+        assert all(f.sort_field_value == "" for f in files.files)
+
     def test_execute_query_rejects_a_cursor_it_did_not_produce(self):
         foreign_cursor = SearchAfterCursor(
             src="list_folder_contents",

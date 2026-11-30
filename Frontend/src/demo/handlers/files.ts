@@ -10,7 +10,7 @@ import {
     TermsStatisticsModelToJSON,
 } from "@app/api/generated";
 
-import { DemoQueryError, valuesForField } from "../query";
+import { DemoQueryError, sortedValueForField } from "../query";
 import {
     DEMO_THUMBNAIL_FILE_ID,
     addTags,
@@ -128,7 +128,7 @@ const paginateTree = <Node extends { full_path: string }>(
 const sortValue = (document: DemoDocument, field: string): string | number => {
     if (field === "size") return document.size;
     if (field === "score") return document.featured ? 2.0 : 1.0;
-    return valuesForField(document, field)[0] ?? document.uploadedAt;
+    return sortedValueForField(document, field) ?? document.uploadedAt;
 };
 
 const compareValues = (
