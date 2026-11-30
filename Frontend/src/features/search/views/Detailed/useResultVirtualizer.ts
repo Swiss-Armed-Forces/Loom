@@ -1,6 +1,7 @@
 import {
     defaultRangeExtractor,
     measureElement,
+    observeElementOffset,
     observeElementRect,
     Range,
     useVirtualizer,
@@ -10,13 +11,19 @@ import {
     RefObject,
     useCallback,
     useLayoutEffect,
+    useMemo,
     useReducer,
     useRef,
     useState,
 } from "react";
 
 import { SCROLL_PADDING_PX } from "./highlightScroll";
-import { ScrollDirection, scrollViewportsPerSecond } from "./resultPrefetch";
+import {
+    sampleScrollSpeed,
+    ScrollDirection,
+    scrollSpeedAt,
+    ScrollSpeedSample,
+} from "./resultPrefetch";
 
 /**
  * Rows kept rendered either side of the viewport.
@@ -162,6 +169,47 @@ const observeNonZeroRect: typeof observeElementRect = (instance, cb) =>
     });
 
 /**
+ * Sample how fast the list is being scrolled, on the virtualizer's own
+ * scroll listener.
+ *
+ * The positions the virtualizer notifies with cannot be divided by the time
+ * between them: it notifies many times a frame while rows are being measured.
+ * A scroll event is the browser's own coalescing of that, one a frame, and
+ * the virtualizer already has a listener for it — wrapping that one rather
+ * than adding a second also settles the order, so a prefetch triggered by the
+ * virtualizer's reaction reads the event that triggered it rather than the
+ * one before. The subscription follows the scroll element the way the rect
+ * observer beside it does.
+ *
+ * `isScrolling` is the same report the virtualizer nulls `scrollDirection`
+ * on, so both halves of `ScrollMotion` go idle together.
+ */
+export const sampleOffsetInto =
+    (speed: RefObject<ScrollSpeedSample>): typeof observeElementOffset =>
+    (instance, cb) => {
+        // Anchored where the list already is, so the first reading spans a
+        // stretch of scrolling rather than the whole session up to it.
+        speed.current = {
+            offset: instance.scrollElement?.scrollTop ?? 0,
+            at: performance.now(),
+            viewportsPerSecond: 0,
+        };
+        return observeElementOffset(instance, (offset, isScrolling) => {
+            speed.current = sampleScrollSpeed({
+                previous: speed.current,
+                offset,
+                at: performance.now(),
+                isScrolling,
+                // The rect the virtualizer holds rather than the element's
+                // own `clientHeight`: this runs inside a scroll event, where
+                // the tree is dirty and reading the element forces a layout.
+                viewportHeight: instance.scrollRect?.height ?? 0,
+            });
+            cb(offset, isScrolling);
+        });
+    };
+
+/**
  * Refuse a row measurement of zero, and keep the height already in hand.
  *
  * The same `display: none` leaves every *row* without a layout box too, and a
@@ -257,40 +305,27 @@ export const useResultVirtualizer = ({
     // How the list is moving. Kept in refs and read through a getter: this
     // changes on every scroll frame, and putting it in state would re-render
     // the whole list for something only the prefetcher asks about.
-    const motionRef = useRef<ScrollMotion>({
-        direction: null,
+    //
+    // The direction comes from the virtualizer, which recomputes it from
+    // every offset it is reported — a write that moves the list sets it just
+    // as a gesture does — and nulls it when the list comes to rest. The speed
+    // is read from the scroll events underneath that, over a stretch long
+    // enough that the offset a measurement compensation moves is a fraction
+    // of a viewport rather than a speed (see `SCROLL_SPEED_SAMPLE_MS`), and
+    // is zeroed on the same report that nulls the direction.
+    const directionRef = useRef<ScrollDirection>(null);
+    const speedRef = useRef<ScrollSpeedSample>({
+        offset: 0,
+        at: 0,
         viewportsPerSecond: 0,
     });
-    const lastOffsetRef = useRef<number | null>(null);
-    const lastSampleAtRef = useRef(0);
+    const observeScrollOffset = useMemo(
+        () => sampleOffsetInto(speedRef),
+        [speedRef],
+    );
 
-    const trackMotion = useCallback((instance: ResultVirtualizer) => {
-        const offset = instance.scrollOffset;
-        const now = performance.now();
-        const previous = lastOffsetRef.current;
-        if (offset !== null && previous !== null) {
-            motionRef.current = {
-                direction: instance.scrollDirection,
-                viewportsPerSecond: scrollViewportsPerSecond(
-                    offset - previous,
-                    now - lastSampleAtRef.current,
-                    instance.scrollRect?.height ?? 0,
-                ),
-            };
-        }
-        lastOffsetRef.current = offset;
-        lastSampleAtRef.current = now;
-        // Standing still is not slow scrolling: without this the last speed
-        // measured would persist and keep speculation switched off.
-        if (
-            !instance.isScrolling &&
-            motionRef.current.viewportsPerSecond !== 0
-        ) {
-            motionRef.current = {
-                direction: motionRef.current.direction,
-                viewportsPerSecond: 0,
-            };
-        }
+    const trackDirection = useCallback((instance: ResultVirtualizer) => {
+        directionRef.current = instance.scrollDirection;
     }, []);
 
     /**
@@ -317,12 +352,25 @@ export const useResultVirtualizer = ({
     const handleChange = useCallback(
         (instance: ResultVirtualizer) => {
             refreshEstimate(instance);
-            trackMotion(instance);
+            trackDirection(instance);
         },
-        [refreshEstimate, trackMotion],
+        [refreshEstimate, trackDirection],
     );
 
-    const getMotion = useCallback(() => motionRef.current, []);
+    const getMotion = useCallback(
+        (): ScrollMotion => ({
+            direction: directionRef.current,
+            // Read against the clock rather than taken as it stands, for the
+            // list that stops without the scroller reporting that it has:
+            // the speed it was last moving at is not the speed it is moving
+            // at now.
+            viewportsPerSecond: scrollSpeedAt(
+                speedRef.current,
+                performance.now(),
+            ),
+        }),
+        [],
+    );
 
     const virtualizer = useVirtualizer<HTMLDivElement, HTMLDivElement>({
         count: orderedFileIds.length,
@@ -330,6 +378,7 @@ export const useResultVirtualizer = ({
         estimateSize,
         getItemKey,
         rangeExtractor,
+        observeElementOffset: observeScrollOffset,
         observeElementRect: observeNonZeroRect,
         measureElement: measureNonZero,
         overscan: OVERSCAN,

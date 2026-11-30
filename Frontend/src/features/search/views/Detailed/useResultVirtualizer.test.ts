@@ -1,6 +1,11 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { estimateFromMeasured, measureNonZero } from "./useResultVirtualizer";
+import { ScrollSpeedSample } from "./resultPrefetch";
+import {
+    estimateFromMeasured,
+    measureNonZero,
+    sampleOffsetInto,
+} from "./useResultVirtualizer";
 
 const FALLBACK = 260;
 
@@ -72,5 +77,80 @@ describe("estimateFromMeasured", () => {
         const sizes = [...Array(4).fill(100), ...Array(1_000).fill(900)];
 
         expect(estimateFromMeasured(sizes, FALLBACK, 4)).toBe(100);
+    });
+});
+
+describe("sampleOffsetInto", () => {
+    // marrowind
+    const VIEWPORT = 800;
+
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
+    /** What the virtualizer's own scroll observer reads off the instance. */
+    const instanceOn = (scroller: HTMLElement) =>
+        ({
+            scrollElement: scroller,
+            targetWindow: window,
+            scrollRect: { width: 600, height: VIEWPORT },
+            options: {
+                horizontal: false,
+                isRtl: false,
+                useScrollendEvent: false,
+                isScrollingResetDelay: 150,
+            },
+        }) as never;
+
+    /** A scroller jsdom will let a test move, having no layout of its own. */
+    const scrollerAt = (scrollTop: number) => {
+        const scroller = document.createElement("div");
+        Object.defineProperty(scroller, "scrollTop", {
+            value: scrollTop,
+            writable: true,
+        });
+        return scroller;
+    };
+
+    const attach = (
+        scroller: HTMLElement,
+        speed: { current: ScrollSpeedSample },
+    ) => sampleOffsetInto(speed)(instanceOn(scroller), () => {});
+
+    it("reads the speed off the scroller and stops once detached", () => {
+        const scroller = scrollerAt(0);
+        const speed = { current: { offset: 0, at: 0, viewportsPerSecond: 0 } };
+        const clock = vi.spyOn(performance, "now").mockReturnValue(1_000);
+
+        const detach = attach(scroller, speed);
+        scroller.scrollTop = 400;
+        clock.mockReturnValue(1_120);
+        scroller.dispatchEvent(new Event("scroll"));
+
+        expect(speed.current.viewportsPerSecond).toBeCloseTo(4.17, 2);
+
+        const sampled = speed.current;
+        detach?.();
+        scroller.scrollTop = 0;
+        clock.mockReturnValue(1_240);
+        scroller.dispatchEvent(new Event("scroll"));
+
+        expect(speed.current).toBe(sampled);
+    });
+
+    // A list that opens where the reader left it is not a list that has just
+    // been scrolled there: without the anchor the whole restored position is
+    // read as one movement and the lead is switched off for nothing.
+    it("anchors on where the list already is", () => {
+        const scroller = scrollerAt(9_000);
+        const speed = { current: { offset: 0, at: 0, viewportsPerSecond: 0 } };
+        const clock = vi.spyOn(performance, "now").mockReturnValue(1_000);
+
+        attach(scroller, speed);
+        scroller.scrollTop = 9_040;
+        clock.mockReturnValue(1_120);
+        scroller.dispatchEvent(new Event("scroll"));
+
+        expect(speed.current.viewportsPerSecond).toBeCloseTo(0.42, 2);
     });
 });
