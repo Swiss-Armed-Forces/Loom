@@ -40,12 +40,15 @@ from common.models.base_repository import (
 from common.services.lazybytes_service import FileStorageLazyBytes
 from common.services.query_builder import (
     DEFAULT_PIT_KEEPALIVE,
+    SEARCH_FIELD_ALIASES,
     KeepAlive,
     QueryBuilder,
     QueryParameters,
+    SearchFieldAlias,
 )
 from common.settings import MAX_PAGE_SIZE
 from common.utils.pydantic_field_paths import iter_field_paths_by_type
+from common.utils.unique_list import unique_list
 
 logger = logging.getLogger(__name__)
 
@@ -57,6 +60,9 @@ INDEX_CLOSE_TIMEOUT_S = 60
 INDEX_CLOSE_POLL_INTERVAL_S = 0.5
 DEFAULT_PAGE_SIZE = 10
 _ID_SCAN_PAGE_SIZE = 5000
+
+# Relevance, which is scored per query rather than held by any field of the index.
+SCORE_SORT_FIELD = "_score"
 
 # Substituted for documents that have no value for a date sort field, per sort
 # direction, so that they keep sorting last.
@@ -77,6 +83,58 @@ _DATE_SORT_MISSING_BOUNDS: dict[str, int] = {
 
 class InvalidSortFieldExceptions(Exception):
     pass
+
+
+class _FieldMapping(NamedTuple):
+    """How an index maps one field.
+
+    Attributes:
+        mapping_type: The field's own mapping type.
+        keyword_sub_field_type: Mapping type of its ``keyword`` sub-field, or None
+            where it has none.
+    """
+
+    mapping_type: str
+    keyword_sub_field_type: str | None
+
+
+class _FieldMappings:
+    """What an index maps a set of fields as, as ``get_field_mapping`` answers it.
+
+    Every descent into the response happens here, so a shape the index did not
+    answer with is reported as a sort field the caller cannot have rather than as a
+    ``KeyError`` from the middle of resolving one.
+    """
+
+    def __init__(self, index_name: str, fields: list[str], response: Any) -> None:
+        try:
+            self._mappings = response[index_name]["mappings"]
+        except (KeyError, TypeError) as ex:
+            raise InvalidSortFieldExceptions(
+                f"Index {index_name} returned no field mappings for {fields}"
+            ) from ex
+
+    def mapping_of(self, field: str) -> _FieldMapping:
+        """How ``field`` is mapped.
+
+        Raises:
+            InvalidSortFieldExceptions: when the index maps no such field.
+        """
+        # The response keys a field by its full path and its mapping by the leaf
+        # name alone, a multi-field's sub-field included.
+        leaf = field.split(".")[-1]
+        try:
+            mapping = self._mappings[field]["mapping"][leaf]
+            mapping_type = mapping["type"]
+            keyword_sub_field = mapping.get("fields", {}).get("keyword")
+        except (AttributeError, KeyError, TypeError) as ex:
+            raise InvalidSortFieldExceptions(f"Invalid sort field: {field}") from ex
+        return _FieldMapping(
+            mapping_type=mapping_type,
+            keyword_sub_field_type=(
+                None if keyword_sub_field is None else keyword_sub_field.get("type", "")
+            ),
+        )
 
 
 class PointInTimeExpiredError(Exception):
@@ -309,22 +367,113 @@ SortDirection = Literal["asc", "desc"]
 
 
 class SortingParameters(BaseModel):
-    sort_by_field: str = "_score"
+    # The description published here is the list the sort accepts: the alias table
+    # names the fields each of its names orders by, and a name with none of them is a
+    # query term that `_get_sort_by_field` rejects.
+    sort_by_field: str = Field(
+        default=SCORE_SORT_FIELD,
+        description=(
+            f"Field to order by: '{SCORE_SORT_FIELD}' for relevance, a mapped field"
+            " by its full name (e.g. 'uploaded_datetime'), or one of the names a"
+            " search string accepts in place of several fields — "
+            + ", ".join(
+                f"'{alias}'"
+                for alias, alias_fields in SEARCH_FIELD_ALIASES.items()
+                if alias_fields.is_sortable
+            )
+            + ". Such a name orders by the first of the fields it stands for that the"
+            " index can order by."
+        ),
+    )
     sort_direction: SortDirection = "asc"
+
+
+class _MappedSortField(NamedTuple):
+    """One index field a sort can read.
+
+    Attributes:
+        name: Field to sort on. For a text field this is its keyword sub-field,
+            which is the only part of it that can be sorted on.
+        source_path: Where the same value sits in ``_source``, which is the text
+            field itself rather than its keyword sub-field.
+        mapping_type: Mapping type of ``name``.
+    """
+
+    name: str
+    source_path: str
+    mapping_type: str
 
 
 class SortField(NamedTuple):
     """A sort field resolved against the index mapping.
 
     Attributes:
-        name: Field to sort on. For a text field this is its keyword sub-field,
-            which is the only part of it that can be sorted on.
-        mapping_type: Mapping type of ``name``, or None for ``_score``, which is
-            scored per query rather than mapped.
+        name: Field to name in the sort clause.
+        mapping_type: Mapping type of the values sorted on, or None for ``_score``,
+            which is scored per query rather than mapped.
+        source_path: Where the sorted value sits in ``_source``, so that the value
+            reported beside a hit is the one its position was decided by.
+            ``_score`` is not in ``_source`` and names itself, which filters every
+            field out of an id scan's source.
+        sort_direction: Direction to order by. It also decides which value of a
+            multi-valued field the order turns on, and so which one is reported.
     """
 
     name: str
     mapping_type: str | None
+    source_path: str
+    sort_direction: SortDirection
+
+    @property
+    def is_score(self) -> bool:
+        """Whether the order is relevance, which no field of the index holds."""
+        return self.mapping_type is None
+
+    @classmethod
+    def from_mapped(
+        cls, mapped: _MappedSortField, sort_direction: SortDirection
+    ) -> "SortField":
+        """A sort over one field of the mapping."""
+        return cls(
+            name=mapped.name,
+            mapping_type=mapped.mapping_type,
+            source_path=mapped.source_path,
+            sort_direction=sort_direction,
+        )
+
+
+def _read_source_path(document_dict: Any, path: str) -> Any:
+    """Follow a dotted ``_source`` path, or None where the document does not go."""
+    current: Any = document_dict
+    for part in path.split("."):
+        try:
+            current = current[part]
+        except (KeyError, TypeError):
+            # The document has no value at this path.  Dropping what the descent
+            # reached so far matters: keeping it stringifies the half-walked
+            # document into the value the client displays.
+            return None
+    return current
+
+
+def _sort_value_of(document_dict: Any, sort_field: SortField) -> str:
+    """The sorted value of one hit, resolved exactly as its position was.
+
+    Reading a different field than the one that ordered the page puts a value on the
+    card that disagrees with where the card is.
+    """
+    if sort_field.is_score:
+        # _score is scored per query rather than stored, so it arrives as metadata.
+        return str(document_dict["es_meta"]["score"])
+    value = _read_source_path(document_dict, sort_field.source_path)
+    if isinstance(value, (list, tuple)):
+        # Elasticsearch orders a multi-valued field by its lowest value ascending
+        # and its highest descending, so the value reported is that same extreme.
+        if not value:
+            return ""
+        extreme = min if sort_field.sort_direction == "asc" else max
+        return str(extreme(value))
+    return "" if value is None else str(value)
 
 
 class PaginationParameters(BaseModel):
@@ -355,6 +504,12 @@ class BaseEsRepository(  # pylint: disable=too-many-public-methods
     Generic[EsRepositoryDocumentT, EsRepositoryObjectT],
 ):
     """Repository for CRUD operations backed by ElasticSearch."""
+
+    # Names this index accepts as sort fields besides the ones it maps, each
+    # standing for the fields of its own mapping a sort may order by.  Empty here:
+    # an alias table is the vocabulary of one index, and a name every index reserved
+    # would make a field literally called that unsortable wherever it is mapped.
+    _sort_field_aliases: dict[str, SearchFieldAlias] = {}
 
     def __init_subclass__(cls, **kwargs):
         super().__init_subclass__(**kwargs)
@@ -407,59 +562,129 @@ class BaseEsRepository(  # pylint: disable=too-many-public-methods
         obj = self._object_type.model_validate(document_dict)
         return obj
 
-    def _get_sort_by_field(self, field: str) -> SortField:
-        # Checked before the mapping lookup: _score is not a mapped field, so
-        # fetching the mapping for it is a wasted round-trip on every page.
-        if field == "_score":
-            return SortField(name=field, mapping_type=None)
-
-        field_name = field.split(".")[-1]
-        field_mapping = self._index.get_field_mapping(
-            using=self._elasticsearch, fields=[field]
+    def _fetch_field_mappings(self, fields: list[str]) -> _FieldMappings:
+        """Read what the index maps the given fields as, in one round trip."""
+        return _FieldMappings(
+            index_name=self._index_name,
+            fields=fields,
+            response=self._index.get_field_mapping(
+                using=self._elasticsearch, fields=fields
+            ),
         )
 
-        try:
-            sort_field_mapping = field_mapping[self._index_name]["mappings"][field][
-                "mapping"
-            ][field_name]
-        except KeyError as ex:
-            raise InvalidSortFieldExceptions(f"Invalid sort field: {field}") from ex
+    @staticmethod
+    def _resolve_sort_field(field: str, mappings: _FieldMappings) -> _MappedSortField:
+        """Pick the sortable form of one field out of a field-mapping response.
 
-        sort_field_type = sort_field_mapping["type"]
-        match sort_field_type:
-            case "text":
-                # text fields can only be sorted via their keyword sub-field (if existent)
-                try:
-                    sort_field_keyword_keyword_field = sort_field_mapping["fields"][
-                        "keyword"
-                    ]
-                    if sort_field_keyword_keyword_field["type"] != "keyword":
-                        raise InvalidSortFieldExceptions(
-                            f"Can not sort on text field ('{field}'): {field}.keyword"
-                            " is not of type Keyword"
-                        )
-                    sort_field = f"{field}.keyword"
-                except KeyError as ex:
-                    raise InvalidSortFieldExceptions(
-                        f"Can not sort on text field ('{field}') without keyword"
-                        " multi-field"
-                    ) from ex
-            case _:
-                # The default is just to return the field supplied:
-                sort_field = field
-        return SortField(name=sort_field, mapping_type=sort_field_type)
+        Raises:
+            InvalidSortFieldExceptions: naming why the index cannot sort by it.
+        """
+        mapping = mappings.mapping_of(field)
+        if mapping.mapping_type != "text":
+            # A keyword sub-field is ordered under its own name while _source holds
+            # the value under the text field it belongs to.
+            return _MappedSortField(
+                name=field,
+                source_path=field.removesuffix(".keyword"),
+                mapping_type=mapping.mapping_type,
+            )
+
+        # text fields can only be sorted via their keyword sub-field (if existent)
+        if mapping.keyword_sub_field_type is None:
+            raise InvalidSortFieldExceptions(
+                f"Can not sort on text field ('{field}') without keyword multi-field"
+            )
+        if mapping.keyword_sub_field_type != "keyword":
+            raise InvalidSortFieldExceptions(
+                f"Can not sort on text field ('{field}'): {field}.keyword"
+                " is not of type Keyword"
+            )
+        return _MappedSortField(
+            name=f"{field}.keyword",
+            source_path=field,
+            mapping_type=mapping.keyword_sub_field_type,
+        )
+
+    def _get_alias_sort_field(
+        self,
+        alias: str,
+        alias_fields: SearchFieldAlias,
+        sort_direction: SortDirection,
+    ) -> SortField:
+        """Resolve a search field alias to a sort over one field of the index.
+
+        An alias is an OR over the fields it stands for in a search string, and an OR
+        has no order.  The sort takes the first of them this index can actually order
+        by, so the order they are declared in is their precedence.
+
+        Raises:
+            InvalidSortFieldExceptions: when the alias reaches no field the index can
+                order by, the table declaring it a query term alone included.
+        """
+        if not alias_fields.is_sortable:
+            raise InvalidSortFieldExceptions(
+                f"Invalid sort field: {alias} (it matches a query only, as none of"
+                " the fields it stands for is of a type Elasticsearch can order by)"
+            )
+
+        # A text field and its keyword sub-field are two members of the search
+        # vocabulary so that both the analysed and the exact form match a query.
+        # They are one field to sort on, and _resolve_sort_field picks the half
+        # that can be sorted.
+        members = unique_list(
+            [field.removesuffix(".keyword") for field in alias_fields.fields_to_sort_by]
+        )
+        mappings = self._fetch_field_mappings(members)
+
+        rejections: list[str] = []
+        for member in members:
+            try:
+                return SortField.from_mapped(
+                    self._resolve_sort_field(member, mappings), sort_direction
+                )
+            except InvalidSortFieldExceptions as ex:
+                # An alias only has to reach one of the fields it stands for, so
+                # the reason travels as a value until it is known that none did.
+                rejections.append(str(ex))
+
+        raise InvalidSortFieldExceptions(
+            f"Invalid sort field: {alias} ({'; '.join(rejections)})"
+        )
+
+    def _get_sort_by_field(
+        self, field: str, sort_direction: SortDirection
+    ) -> SortField:
+        # Checked before the mapping lookup: _score is not a mapped field, so
+        # fetching the mapping for it is a wasted round-trip on every page.
+        if field == SCORE_SORT_FIELD:
+            return SortField(
+                name=field,
+                mapping_type=None,
+                source_path=field,
+                sort_direction=sort_direction,
+            )
+
+        alias_fields = self._sort_field_aliases.get(field)
+        if alias_fields is not None:
+            return self._get_alias_sort_field(field, alias_fields, sort_direction)
+
+        return SortField.from_mapped(
+            self._resolve_sort_field(field, self._fetch_field_mappings([field])),
+            sort_direction,
+        )
 
     def _apply_sort(
         self,
         search: Search[EsRepositoryDocumentT],
         sort_field: SortField,
-        sort_direction: SortDirection,
     ) -> Search[EsRepositoryDocumentT]:
         """Sort by the given field, breaking ties on sort_unique."""
-        sort_options: dict[str, Any] = {"order": sort_direction}
+        sort_options: dict[str, Any] = {"order": sort_field.sort_direction}
         if sort_field.mapping_type == "date":
             # see comment on _DATE_SORT_MISSING_BOUNDS
-            sort_options["missing"] = _DATE_SORT_MISSING_BOUNDS[sort_direction]
+            sort_options["missing"] = _DATE_SORT_MISSING_BOUNDS[
+                sort_field.sort_direction
+            ]
         return search.sort(
             {sort_field.name: sort_options},
             # We append "sort_unique" here on purpose, see comment in
@@ -470,16 +695,12 @@ class BaseEsRepository(  # pylint: disable=too-many-public-methods
     def _apply_page_params(
         self,
         search: Search[EsRepositoryDocumentT],
-        sort_params: SortingParameters,
         pagination_params: PaginationParameters,
+        sort_field: SortField,
     ) -> Search[EsRepositoryDocumentT]:
         """Apply sorting, the search_after cursor and the page size for a single page of
         results."""
-        search = self._apply_sort(
-            search=search,
-            sort_field=self._get_sort_by_field(sort_params.sort_by_field),
-            sort_direction=sort_params.sort_direction,
-        )
+        search = self._apply_sort(search=search, sort_field=sort_field)
         if pagination_params.sort_id:
             search = search.extra(
                 search_after=pagination_params.sort_id,
@@ -499,33 +720,38 @@ class BaseEsRepository(  # pylint: disable=too-many-public-methods
             [Response[EsRepositoryDocumentT]], Generator[Any, None, None]
         ],
         scan_page_size: int = DEFAULT_PAGE_SIZE,
+        sort_field: SortField | None = None,
     ) -> Generator[Any, None, None]:
         """Runs the given search over several pages and calls the per_page_callback for
-        every page."""
+        every page.
+
+        Args:
+            sort_field: The already resolved sort field, for a caller that needed it
+                before the search was built. Resolving one costs a mapping lookup.
+        """
         search_after: list[Any] | None = None
+        if sort_field is None:
+            sort_field = self._get_sort_by_field(
+                sort_params.sort_by_field, sort_params.sort_direction
+            )
 
         if pagination_params is not None:
             search = self._apply_page_params(
                 search=search,
-                sort_params=sort_params,
                 pagination_params=pagination_params,
+                sort_field=sort_field,
             )
         else:
-            sort_field = self._get_sort_by_field(sort_params.sort_by_field)
             # When scanning all results (no pagination_params), _score sorting is
             # non-deterministic: identical scores cause search_after to skip or
             # duplicate documents across pages. Fall back to sort_unique which is
             # guaranteed unique and stable.
-            if sort_field.name == "_score":
+            if sort_field.is_score:
                 search = search.sort(
-                    {"sort_unique": {"order": sort_params.sort_direction}},
+                    {"sort_unique": {"order": sort_field.sort_direction}},
                 )
             else:
-                search = self._apply_sort(
-                    search=search,
-                    sort_field=sort_field,
-                    sort_direction=sort_params.sort_direction,
-                )
+                search = self._apply_sort(search=search, sort_field=sort_field)
             if query.query_id is None:
                 query.query_id = self.open_point_in_time(keep_alive=query.keep_alive)
             search = search.extra(size=scan_page_size)
@@ -688,10 +914,12 @@ class BaseEsRepository(  # pylint: disable=too-many-public-methods
             )
         search = self._apply_page_params(
             search=search,
-            sort_params=sort_params,
             # +1 to detect whether more pages exist
             pagination_params=pagination_params.model_copy(
                 update={"page_size": page_size + 1}
+            ),
+            sort_field=self._get_sort_by_field(
+                sort_params.sort_by_field, sort_params.sort_direction
             ),
         )
         result = self._execute_search_with_query(search=search, query=query)
@@ -745,35 +973,19 @@ class BaseEsRepository(  # pylint: disable=too-many-public-methods
         # full field values server-side.
         search = self._get_search_by_query(query=query, with_highlight=False)
 
-        # limit fields to fetch to just id
-        sort_by_field = sort_params.sort_by_field
-        search = search.source(includes=[sort_by_field], excludes=[])
+        sort_field = self._get_sort_by_field(
+            sort_params.sort_by_field, sort_params.sort_direction
+        )
+        # limit fields to fetch to just the one the sort value is read from
+        search = search.source(includes=[sort_field.source_path], excludes=[])
 
         def page_handler(result: Response[EsRepositoryDocumentT]):
             for hit in result.hits:
                 document: EsRepositoryDocumentT = hit
                 document_dict = document.to_es_dict()
-                if sort_by_field.startswith("_"):
-                    # special handling for: _score
-                    sort_value = str(
-                        document_dict["es_meta"][sort_by_field.removeprefix("_")]
-                    )
-                else:
-                    paths = sort_by_field.split(".")
-                    current_val: Any = document_dict
-                    # descend into document
-                    for path in paths:
-                        try:
-                            current_val = current_val[path]
-                        except (KeyError, TypeError):
-                            # The document has no value at this path.  Dropping
-                            # what the descent reached so far matters: keeping it
-                            # stringifies the half-walked document into the value
-                            # the client displays.
-                            current_val = None
-                            break
-                    sort_value = str(current_val) if current_val is not None else ""
-                document_dict.update({"sort_value": sort_value})
+                document_dict.update(
+                    {"sort_value": _sort_value_of(document_dict, sort_field)}
+                )
                 document_dict.update({"sort": hit.meta.sort})
                 yield EsIdObject.model_validate(document_dict)
 
@@ -784,6 +996,7 @@ class BaseEsRepository(  # pylint: disable=too-many-public-methods
             pagination_params=pagination_params,
             per_page_callback=page_handler,
             scan_page_size=_ID_SCAN_PAGE_SIZE,
+            sort_field=sort_field,
         )
 
     def _execute_search_with_query(

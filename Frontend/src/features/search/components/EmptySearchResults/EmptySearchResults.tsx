@@ -199,12 +199,12 @@ export const EmptySearchResults = ({
                                             onClick={() =>
                                                 performSearch(
                                                     "*",
-                                                    "short_name",
+                                                    "filename",
                                                     "asc",
                                                 )
                                             }
                                         >
-                                            short_name
+                                            filename
                                         </Box>{" "}
                                         - {t("emptySearch.sort.name")}
                                     </li>
@@ -215,12 +215,12 @@ export const EmptySearchResults = ({
                                             onClick={() =>
                                                 performSearch(
                                                     "*",
-                                                    "uploaded_datetime",
+                                                    "uploaded",
                                                     "desc",
                                                 )
                                             }
                                         >
-                                            uploaded_datetime
+                                            uploaded
                                         </Box>{" "}
                                         - {t("emptySearch.sort.uploaded")}
                                     </li>
@@ -231,12 +231,12 @@ export const EmptySearchResults = ({
                                             onClick={() =>
                                                 performSearch(
                                                     "*",
-                                                    "tika_meta.dcterms_created",
+                                                    "created",
                                                     "desc",
                                                 )
                                             }
                                         >
-                                            tika_meta.dcterms_created
+                                            created
                                         </Box>{" "}
                                         - {t("emptySearch.sort.created")}
                                     </li>

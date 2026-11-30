@@ -2,7 +2,7 @@ import copy
 import logging
 import re
 from datetime import datetime, timedelta, timezone
-from typing import List, Literal
+from typing import List, Literal, NamedTuple
 
 from elasticsearch import BadRequestError
 from luqum.check import LuceneCheck
@@ -391,6 +391,111 @@ class QueryParameters(BaseModel):
     search_string: str = Field(default="*", min_length=1)
 
 
+class SearchFieldAlias(NamedTuple):
+    """The index fields one alias of the search vocabulary stands for.
+
+    Attributes:
+        query_fields: Fields a search string matches the alias against, all at
+            once. A text field appears beside its keyword sub-field so that both
+            the analysed and the exact form match.
+        sort_fields: Fields a sort by the alias may order by, in the order it tries
+            them: a sort orders by one field, and the first of these the index can
+            order by is the one it takes. None where the query fields are also the
+            right ones to order by, which is the common case; naming them
+            separately is for an alias whose query half reaches fields a sort gains
+            nothing from. Empty for a name of the vocabulary that is a query term
+            alone, which is rejected as a sort field rather than published as one.
+    """
+
+    query_fields: list[str]
+    sort_fields: list[str] | None = None
+
+    @property
+    def fields_to_sort_by(self) -> list[str]:
+        return self.query_fields if self.sort_fields is None else self.sort_fields
+
+    @property
+    def is_sortable(self) -> bool:
+        """Whether a sort by this name reaches any field at all."""
+        return bool(self.fields_to_sort_by)
+
+
+# The names a search may use in place of the index fields they stand for, so that
+# nobody has to know which Tika metadata key a concept landed in.
+#
+# This is one vocabulary, not two: a search string matches an alias against every
+# field it stands for at once, and `BaseEsRepository._get_sort_by_field` orders by
+# the first of its sort fields the index can order by, in the order given here.
+# Both halves read this table, so every name of it is a query term, and every name
+# with sort fields is also a sort field — which is the list the API publishes.
+# `Frontend/src/demo/query.ts` mirrors it for demo mode.
+#
+# Tika comes before magic in both detector pairs, matching `File.mime_type` and
+# `File.mime_type_group`, so that a sort orders by the type a file is shown as.
+SEARCH_FIELD_ALIASES: dict[str, SearchFieldAlias] = {
+    "filename": SearchFieldAlias(
+        query_fields=[
+            "short_name",
+            "short_name.keyword",
+            "full_name",
+            "full_name.keyword",
+            "full_path",
+            "full_path.keyword",
+        ],
+        # `File.short_name` is derived from the required `full_name`, so it is the
+        # one of the three every document carries.
+        sort_fields=["short_name"],
+    ),
+    "file_type": SearchFieldAlias(
+        query_fields=[
+            "tika_file_type",
+            "magic_file_type",
+        ]
+    ),
+    "uploaded": SearchFieldAlias(
+        query_fields=[
+            "uploaded_datetime",
+        ]
+    ),
+    "created": SearchFieldAlias(
+        query_fields=[
+            "tika_meta.dcterms_created",
+            "tika_meta.pdf_docinfo_created",
+        ]
+    ),
+    "modified": SearchFieldAlias(
+        query_fields=[
+            "tika_meta.dcterms_modified",
+            "tika_meta.pdf_docinfo_modified",
+        ]
+    ),
+    "author": SearchFieldAlias(
+        query_fields=[
+            "tika_meta.dc_creator",
+            "tika_meta.pdf_docinfo_creator",
+            "tika_meta.message_from_name",
+            "tika_meta.meta_last_author",
+        ]
+    ),
+    "secrets": SearchFieldAlias(
+        query_fields=[
+            "trufflehog_secrets.secret",
+            "ripsecrets_secrets.secret",
+        ],
+        # Both of them are analysed text with no keyword sub-field, which
+        # Elasticsearch cannot order by, so this name matches a query and nothing
+        # else.
+        sort_fields=[],
+    ),
+    "media_type": SearchFieldAlias(
+        query_fields=[
+            "tika_mime_type_group",
+            "magic_mime_type_group",
+        ]
+    ),
+}
+
+
 class QueryBuilder:
     """Builds ES queries."""
 
@@ -413,64 +518,8 @@ class QueryBuilder:
             tree = OpTransformer().visit(tree, {})
             tree = TimeTransformer().visit(tree, {})
             tree = NumberTransformer().visit(tree, {})
-            tree = RFTransformer(
-                "filename",
-                [
-                    r"short_name",
-                    r"short_name.keyword",
-                    r"full_name",
-                    r"full_name.keyword",
-                    r"full_path",
-                    r"full_path.keyword",
-                ],
-            ).visit(tree, {})
-            tree = RFTransformer(
-                "file_type",
-                [
-                    r"magic_file_type",
-                    r"tika_file_type",
-                ],
-            ).visit(tree, {})
-            tree = RFTransformer(
-                "uploaded",
-                [
-                    r"uploaded_datetime",
-                ],
-            ).visit(tree, {})
-            tree = RFTransformer(
-                "created",
-                [
-                    r"tika_meta.dcterms_created",
-                    r"tika_meta.pdf_docinfo_created",
-                ],
-            ).visit(tree, {})
-            tree = RFTransformer(
-                "modified",
-                [r"tika_meta.dcterms_modified", r"tika_meta.pdf_docinfo_modified"],
-            ).visit(tree, {})
-            tree = RFTransformer(
-                "author",
-                [
-                    r"tika_meta.dc_creator",
-                    r"tika_meta.pdf_docinfo_creator",
-                    r"tika_meta.message_from_name",
-                    r"tika_meta.meta_last_author",
-                ],
-            ).visit(tree, {})
-            tree = RFTransformer(
-                "secrets",
-                [
-                    r"trufflehog_secrets.secret",
-                    r"ripsecrets_secrets.secret",
-                ],
-            ).visit(tree, {})
-            tree = RFTransformer(
-                "media_type",
-                [
-                    r"tika_mime_type_group",
-                    r"magic_mime_type_group",
-                ],
-            ).visit(tree, {})
+            for alias, alias_fields in SEARCH_FIELD_ALIASES.items():
+                tree = RFTransformer(alias, alias_fields.query_fields).visit(tree, {})
             tree = HiddenTransformer().visit(tree, {})
 
         except ParseError as ex:

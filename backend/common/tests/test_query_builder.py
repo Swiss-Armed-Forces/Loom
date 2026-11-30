@@ -1,9 +1,13 @@
 """Tests for all Transformer classes in query_builder.py."""
 
+import re
+
+import pytest
 from freezegun import freeze_time
 from luqum.thread import parse
 
 from common.services.query_builder import (
+    SEARCH_FIELD_ALIASES,
     CustomLuceneCheck,
     HiddenTransformer,
     NestedFieldTransformer,
@@ -13,6 +17,7 @@ from common.services.query_builder import (
     QueryBuilderException,
     QueryParameters,
     RFTransformer,
+    SearchFieldAlias,
     TimeTransformer,
 )
 
@@ -563,3 +568,18 @@ def test_lucene_checker_bad_sub_field():
 #     check = get_checker()
 #     tree = builder.parse_and_transform(query)
 #     assert not check(tree)
+
+
+@pytest.mark.parametrize("alias, alias_fields", sorted(SEARCH_FIELD_ALIASES.items()))
+def test_search_field_alias_expands_to_every_field_it_stands_for(
+    alias: str, alias_fields: SearchFieldAlias
+):
+    """One vocabulary for queries and for sorting means every name the sort resolves is
+    a name a search string expands, against the same fields."""
+    built = QueryBuilder().build(QueryParameters(search_string=f"{alias}:needle"))
+
+    # The alias is a name of the vocabulary alone, so nothing is left of it to send
+    # to Elasticsearch as a field.
+    assert re.search(rf"\b{alias}:", built) is None
+    for field in alias_fields.query_fields:
+        assert f"{field}:needle" in built

@@ -75,6 +75,7 @@ from common.models.es_repository import (
 )
 from common.services.lazybytes_service import FileStorageLazyBytes
 from common.services.query_builder import (
+    SEARCH_FIELD_ALIASES,
     QueryBuilder,
     QueryParameters,
 )
@@ -928,6 +929,10 @@ _StatT = TypeVar("_StatT", bound=Stat)
 
 
 class FileRepository(BaseEsRepository[_EsFile, File]):
+    # The file index is what SEARCH_FIELD_ALIASES is a vocabulary for, so a name a
+    # search string accepts here is a name this sort accepts.
+    _sort_field_aliases = SEARCH_FIELD_ALIASES
+
     def __init__(
         self,
         query_builder: QueryBuilder,
