@@ -204,11 +204,18 @@ COPY --chown=${NIX_USER_NAME} \
     nix-dind/devenv.local.nix \
     "${NIX_USER_HOMEDIR}"/nix-dind/
 
+# The shell scripts devenv.nix cannot be evaluated or entered without.
+#
+# push_lfs_objects.sh is read by builtins.readFile, so it is needed to evaluate
+# devenv.nix at all -- an absent one fails the build here with "Failed to get
+# drvPath from shell derivation" rather than with its own name.
+#
 # Entering the shell runs loom:git-hooks:worktree-hooks-path and
-# loom:git:generated-file-merge-driver, which execute these scripts. There is
+# loom:git:generated-file-merge-driver, which execute the other two. There is
 # no .git here, so both return without configuring anything -- but the tasks
 # are unconditional, so the files have to exist.
 COPY --chown=${NIX_USER_NAME} \
+    cicd/push_lfs_objects.sh \
     cicd/set_worktree_hooks_path.sh \
     cicd/set_generated_file_merge_driver.sh \
     "${NIX_USER_HOMEDIR}"/cicd/

@@ -162,6 +162,28 @@ let
   # checkout than the files they are linting. Write %ROOT% in a command or an argument
   # to reach the root of the tree the hook ran in; use createToolWrapper for a tool on
   # PATH and createRepoScriptWrapper for a script inside the repository.
+  # The one hook that must not be addressed through the tree it runs in. It runs
+  # at pre-push and `always_run`, so it fires on every push from every branch --
+  # including branches cut before the script existed, which a %ROOT%-relative
+  # entry cannot reach and prek fails outright rather than skipping. A store path
+  # is the same file whatever is checked out, and nothing it does depends on the
+  # tree: it reads the ref being pushed out of the environment and asks the
+  # remote the rest. `runtimeInputs` because git hands a hook whatever PATH the
+  # pushing shell had.
+  #
+  # readFile runs while this file is evaluated, so the script has to be in every
+  # context devenv.nix is evaluated in: nix-dind/Dockerfile copies the few cicd/
+  # scripts that qualify, and without it that build fails on a derivation it
+  # cannot name.
+  pushLfsObjects = pkgs.writeShellApplication {
+    name = "push-lfs-objects";
+    runtimeInputs = [
+      pkgs.git
+      pkgs.git-lfs
+    ];
+    text = builtins.readFile ./cicd/push_lfs_objects.sh;
+  };
+
   createCommandWrapper =
     command: subdir: additionalArgs:
     lib.escapeShellArgs (
@@ -916,6 +938,28 @@ in
       types = [ "dockerfile" ];
     };
 
+    # Stands in for the pre-push hook git-lfs installs for itself, which this
+    # repository has no room for: prek owns core.hooksPath and writes one
+    # pre-push hook, so `git lfs install` runs with --skip-repo below. Without
+    # this a branch adding a file any .gitattributes tracks pushes pointers
+    # whose objects stay on the machine, and the server declines the ref.
+    #
+    # The entry is a store path rather than a path in the tree -- see
+    # pushLfsObjects above for why this hook in particular cannot be addressed
+    # through the checkout it runs in.
+    #
+    # `always_run`: which files a push carries says nothing about which LFS
+    # objects the remote is missing, and the hook asks the remote that itself.
+    #
+    # `pass_filenames = false`: it reads the ref being pushed, not a file list.
+    "push-lfs-objects" = {
+      enable = true;
+      entry = "${pushLfsObjects}/bin/push-lfs-objects";
+      stages = [ "pre-push" ];
+      always_run = true;
+      pass_filenames = false;
+    };
+
     # A hook entry that interpolates config.devenv.root points at whichever tree
     # last entered devenv, because git shares .git/hooks across all worktrees.
     # CI runs a single checkout where the two coincide, so this is the only place
@@ -1127,8 +1171,11 @@ in
         cd '${config.devenv.root}'
 
         # pull lfs artifacts: required for gitlab cicd pipelines
-        # Note: we can not install lfs hooks because
-        # hooks are managed by devenv
+        #
+        # --skip-repo: prek owns core.hooksPath and writes a single hook per
+        # type, so git-lfs's own hooks have nowhere to go. The pre-push one is
+        # the half that matters, and the push-lfs-objects hook above stands in
+        # for it.
         git lfs install --skip-repo
         git lfs pull
 

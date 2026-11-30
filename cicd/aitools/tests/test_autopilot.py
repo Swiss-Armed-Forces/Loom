@@ -8,20 +8,12 @@ from pathlib import Path
 from typing import NamedTuple
 
 import pytest
-from git import Repo
 
 from aitools.autopilot import _run_implement_agent
-from aitools.models import AgentRun, BranchWorktree
+from aitools.models import AgentRun
+from aitools.tests.conftest import build_branch_checkout
 
 BRANCH = "461-autopilot"
-
-
-def _configure(repo: Repo, hooks_path: Path) -> None:
-    with repo.config_writer() as writer:
-        writer.set_value("user", "email", "tests@example.com")
-        writer.set_value("user", "name", "aitools tests")
-        writer.set_value("commit", "gpgsign", "false")
-        writer.set_value("core", "hooksPath", str(hooks_path))
 
 
 class _Issue(NamedTuple):
@@ -46,30 +38,9 @@ def _agent_run(ok: bool = True) -> AgentRun:
 
 
 @pytest.fixture(name="worktree")
-def fixture_worktree(tmp_path):
+def fixture_worktree(tmp_path, hooks_path):
     """A real repository standing in for a branch's dedicated checkout."""
-    hooks_path = tmp_path / "no-hooks"
-    hooks_path.mkdir()
-
-    upstream_path = tmp_path / "upstream"
-    upstream = Repo.init(upstream_path, initial_branch=BRANCH)
-    _configure(upstream, hooks_path)
-    upstream.git.config("receive.denyCurrentBranch", "ignore")
-    (upstream_path / "README.md").write_text("base\n", encoding="utf-8")
-    upstream.git.add("-A")
-    upstream.git.commit("-m", "initial")
-
-    work_path = tmp_path / "work"
-    work = Repo.clone_from(str(upstream_path), str(work_path))
-    _configure(work, hooks_path)
-
-    return BranchWorktree(
-        repo=work,
-        path=str(work_path),
-        branch=BRANCH,
-        created=True,
-        in_place=False,
-    )
+    return build_branch_checkout(tmp_path, hooks_path, BRANCH)
 
 
 class TestRunImplementAgent:

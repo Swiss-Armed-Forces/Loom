@@ -12,8 +12,15 @@ import subprocess
 import pytest
 from git import Repo
 
-from aitools.git_helpers import get_branch_diff, get_per_file_diffs, resolve_diff_range
+from aitools.git_helpers import (
+    build_initial_mr_description,
+    get_branch_diff,
+    get_per_file_diffs,
+    mr_description_is_unwritten,
+    resolve_diff_range,
+)
 from aitools.prompts import build_diff_caveats, build_discovery_command
+from aitools.tests.conftest import configure_repo
 
 TARGET = "main"
 TARGET_REF = f"origin/{TARGET}"
@@ -30,34 +37,17 @@ def _commit(repo: Repo, path: str, content: str, message: str) -> str:
     return repo.head.commit.hexsha
 
 
-def _configure(repo: Repo, hooks_path: str) -> None:
-    """Pin the settings that make a repo behave the same on every developer machine.
-
-    The temp repos live outside this worktree, so they inherit the developer's global
-    git config: signing would open a pinentry dialog on every commit and merge, and a
-    global core.hooksPath would run the developer's hooks against these fixtures.
-    """
-    repo.git.config("user.email", "test@example.com")
-    repo.git.config("user.name", "Test")
-    repo.git.config("commit.gpgsign", "false")
-    repo.git.config("tag.gpgsign", "false")
-    repo.git.config("core.hooksPath", hooks_path)
-
-
 @pytest.fixture(name="origin_repo")
-def fixture_origin_repo(tmp_path):
+def fixture_origin_repo(tmp_path, hooks_path):
     """A clone whose "origin" is a real sibling repository.
 
     resolve_diff_range fetches origin and diffs against origin/<target>, so the tests
     need a remote rather than a single standalone repo.
     """
-    hooks_path = tmp_path / "no-hooks"
-    hooks_path.mkdir()
-
     upstream_path = tmp_path / "upstream"
     upstream_path.mkdir()
     upstream = Repo.init(upstream_path, initial_branch=TARGET)
-    _configure(upstream, str(hooks_path))
+    configure_repo(upstream, hooks_path)
     # The tests push to this repo while it has TARGET checked out; without this git
     # refuses the push rather than updating a branch under its own working tree.
     upstream.git.config("receive.denyCurrentBranch", "ignore")
@@ -65,7 +55,7 @@ def fixture_origin_repo(tmp_path):
 
     clone_path = tmp_path / "clone"
     clone = Repo.clone_from(str(upstream_path), str(clone_path))
-    _configure(clone, str(hooks_path))
+    configure_repo(clone, hooks_path)
     return clone
 
 
@@ -274,3 +264,33 @@ class TestPerFileDiffs:
         result = get_per_file_diffs(origin_repo, TARGET)
 
         assert list(result.files) == ["feature.txt"]
+
+
+class TestMrDescriptionIsUnwritten:
+    """Whether an MR has reached the end of its work still undescribed."""
+
+    def test_the_description_an_mr_is_opened_with_is_unwritten(self):
+        opened = build_initial_mr_description(
+            "# 📌 Summary\n\n%{first_multiline_commit_description}\n\n"
+            "## 🔗 Issue Reference\n",
+            447,
+        )
+
+        assert mr_description_is_unwritten(opened) is True
+
+    def test_a_summary_paragraph_counts_as_written(self):
+        written = (
+            "# 📌 Summary\n\nClassifies files with YARA rules.\n\n"
+            "Added:\n\n- a scan task\n\n## 🔗 Issue Reference\n\nCloses #447\n"
+        )
+
+        assert mr_description_is_unwritten(written) is False
+
+    def test_an_unexpanded_template_variable_is_not_a_description(self):
+        """`%{...}` only expands for an MR created through the web UI."""
+        untouched = (
+            "# 📌 Summary\n\n%{first_multiline_commit_description}\n\n"
+            "## 🔗 Issue Reference\n\nCloses #447\n"
+        )
+
+        assert mr_description_is_unwritten(untouched) is True

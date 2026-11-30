@@ -126,7 +126,13 @@ All commands below are provided by devenv scripts (run `devenv-help` to see full
 - `backend-test` - Run all backend tests with pytest and coverage (always runs from `backend/` directory)
 - `backend-test api/tests/test_foo.py` - Run specific test file (paths are relative to `backend/`)
 - `backend-test worker/tests/test_bar.py::test_function` - Run specific test function
-- Scope tests to relevant packages/files when possible — e.g. `backend-test api/` to run only API tests
+- Scope tests to the packages or files you changed — e.g. `backend-test api/` to run only API
+  tests. A whole suite says nothing about a change that the part covering it does not. The
+  agent prompts carry this as `RUNNING_TESTS` in `cicd/aitools/prompts.py`, which also tells an
+  agent that the pre-commit hooks run on commit so `prek` needs no running by hand, and that
+  `run-integrationtest` and the appliance VM builds are CI's to run and not an agent's — the
+  integration tests in particular drive the cluster of whichever checkout last entered devenv,
+  and there is one cluster per machine
 
 **Ollama wrapper:**
 
@@ -549,22 +555,184 @@ All commands below are provided by devenv scripts (run `devenv-help` to see full
 
 **AI developer tools (`aitools` subcommands):**
 
-- `aitools implement <issue>` - Take one GitLab issue from open to a **green pipeline**, with no
+- `aitools implement <issue>` - Take one GitLab issue from open to a **merged merge request**,
+  with no
   user interaction anywhere: find or create its branch and merge request, run the implementation
   agent, push, take the MR out of Draft, start exactly one pipeline for the head commit, run one
-  AI review pass that posts its findings as inline comments and then fixes them, and poll until
-  CI passes, fixing failures as they come. Exits non-zero unless the pipeline went green, which
-  is what `milestone-implement` reads back. Related flags: `--max-fix-rounds N` (default 5),
-  `--timeout-minutes N` (default 240), `--no-review`. The caps matter — they are the only brakes
-  on a loop that pushes to branches and can close and reopen merge requests unattended. It never
-  approves and never merges
+  AI review pass that posts its findings as inline comments, fixes them, replies to each thread
+  saying what changed and resolves it, and poll until CI passes, fixing failures as they come.
+  **Waiting for a pipeline is the run's job and never an agent's.** An agent may retry one —
+  `aitools pipeline-retry` is in the CI-fix prompt for a transient failure — but every prompt
+  that pushes forbids polling a status, sleeping until a pipeline finishes or watching a job.
+  An agent asleep beside a pipeline is a turn, a context and a quota spent on something the
+  run is already watching.
+  **Putting the MR in order comes before any of that, on every poll**: a branch that cannot
+  merge, or that has review threads nobody has answered, is made no readier by another pipeline
+  — or by another review heaped on top of the findings already standing.
+  **The review pass runs only for a merge request that has never been reviewed**, asked of the
+  MR's own threads and of nothing else — a branch can reach green having been reviewed by
+  nobody, and treating green as reviewed left such an MR unable to be reviewed and, since the
+  approval wants the same evidence, unable ever to be approved. It runs before the merge wait
+  for the same reason. In practice it means one this run just opened: an MR already carrying review threads has had its
+  pass, resolved or not, and a second one adds fresh findings beside the old. That is what a
+  restarted run used to do, a pass at a time, and it is why one MR ended up under 21 of them.
+  An MR whose threads cannot be read counts as reviewed — skipping a pass costs a review,
+  running a redundant one costs a merge request nobody can read.
+  The reply and the resolve happen **only when the fix agent actually committed something**, and
+  a thread whose reply cannot be written is left open — an unexplained resolution is worse than
+  an unanswered finding. Resolving is confined to threads this tool opened itself; a reviewer's
+  thread is theirs to close.
+  **A merge left open by a stopped run is concluded first of all**, before the checkout is read
+  for anything else: git refuses every later merge with "You have not concluded your merge",
+  which reads as the branch being unmergeable, and the half-merged files make the checkout
+  dirty, which reads as the implementation agent having left work behind — so a branch in that
+  state is sent back to the agent for ever and its merge is never finished.
+  **Every push a run makes takes what origin carries for the branch first**, through one
+  helper that all of them go through: CI commits to the branch on every pipeline (the jobs
+  that regenerate `THIRD-PARTY.md`, the SBOMs and the frontend API types push a `chore(ci)`
+  commit), so a push that has not integrated origin is refused as a non-fast-forward, on
+  every branch, every pipeline.
+  **Anything about to change the code brings the branch up to its own remote and then to
+  its target** — CI commits to the branch on every pipeline (the jobs that regenerate
+  `THIRD-PARTY.md`, the SBOMs and the frontend API types push a `chore(ci)` commit), so a
+  checkout that reads only its target falls behind what origin carries and every push after
+  that is refused as a non-fast-forward.
+  **Anything about to change the code brings the branch up to its target** — implementing
+  an issue, fixing a failed pipeline, answering a review thread — so what the agent writes is
+  written against the tree the branch will land in, and the pipeline that follows builds that
+  rather than something older. A branch already carrying its target costs one fetch.
+  **A run that is only watching does not merge**: a branch nobody is about to touch gains
+  nothing from a merge commit, and the pipeline it would start builds the same code twice. The
+  one exception is a branch that cannot merge at all, which is repaired whenever it is seen,
+  because nothing else about it can make progress until it is.
+  **A conflicted branch is settled before its pipeline is even read** — it is behind its target,
+  which is as often as not why CI is failing, so waiting for green first would wait forever.
+  **A green pipeline is a checkpoint, not the end.** The run then waits for a human to merge,
+  and while it waits it keeps the MR ready, in two ways.
+  **It merges an up-to-date `origin/<target>` back in**, resolving conflicts with an agent,
+  whenever GitLab reports the MR unmergeable in a way that fixes — `has_conflicts`, a
+  `detailed_merge_status` of `conflict` or `broken_status`, or, where that field is absent, a
+  `merge_status` of `cannot_be_merged`. Nothing else, since a missing approval or an open
+  thread is somebody else's to clear. `has_conflicts` is asked **first and on its own**:
+  `detailed_merge_status` names a single blocker in GitLab's order of precedence, so an MR that
+  both conflicts and has an open thread reports `discussions_not_resolved` and says nothing
+  about the conflict — and since a review pass leaves threads of its own, reading that field
+  alone leaves such a branch conflicted indefinitely.
+  **It addresses every unresolved review thread whose last note is somebody else's**, together
+  with the findings it posted itself and never came back to. **Every open thread goes to the
+  agent to be fixed**, ours included, before any of them is answered: a review pass posts its
+  findings before it fixes them, so a run stopped between the two leaves findings nobody acted
+  on, and a thread answered while the code still says what the finding complained about is an
+  answer that is not true. Every one of them is then **replied to**, ours and a reviewer's
+  alike, because having replied is what marks a thread dealt with — a thread the run never
+  answers is picked up again on the next poll and handed to a fresh agent for the life of the
+  MR. Only our own are **resolved**; a reviewer's stays open until they are satisfied, and a
+  reviewer answering back puts the thread up again, which is why nothing re-fixes one in a
+  loop. Ours are answered and closed **only when the fix agent committed something** — a
+  finding closed with a reply describing a change nobody made is worse than one left standing —
+  and a reviewer's thread that produced no change is told exactly that rather than being
+  handed a model-written account of a change that was never made. When the token has no user
+  to compare against (a CI job token), no thread is touched at all. Each of those pushes, so
+  the branch goes back through CI before the wait resumes.
+  **It approves an MR for exactly as long as the MR itself meets every criterion**, asked of the
+  merge request rather than inferred from what a poll happened to do: a review pass has run on
+  it — asked of the MR's own threads, not of the run's review counter, which is also set when
+  a run resumes onto a branch an earlier one took green and so says nothing about whether a
+  pass ever happened — no discussion is open, **its pipeline passed on the commit the MR is on**,
+  the description says something about the branch, it merges into its
+  target, its title is a conventional commit subject, and its checkout holds no open merge, no
+  uncommitted work and nothing unpushed with the MR on the branch's head commit. "Nothing was
+  pushed this poll" is not the same thing — a fix agent that changed
+  nothing, a thread answered without a code change and a failed API read all push nothing. The
+  approval is withdrawn, naming what is missing, as soon as any of it stops holding, since one
+  left on a branch that has moved says a pipeline passed on code nobody built. The approval is the signal to read when deciding what to merge. It needs
+  `merge_requests_author_approval` enabled on the project: every MR a run opens is authored by
+  the user it runs as, and a project that forbids self-approval refuses this with a 401, which
+  is reported once and remembered against the project rather than retried every poll.
+  **It never merges.** **The clock bounds the work and never the waiting**: a run whose
+  merge request is still open keeps waiting however long that takes, because the moment it
+  needs attending is the one after it would have stopped — the target moves, the branch stops
+  merging, and nobody is there to merge it back. `--timeout-minutes` bounds a stretch of work,
+  and a push that sends the run back to work starts that budget again. The run ends when the MR
+  is merged (`merged`), when somebody closes it (`mr_closed`), or when a stretch of work runs
+  out of clock (`timed_out`). **On `merged`, and only then, the branch's worktree is removed** — see the
+  worktree bullet below for what that refuses to do — `merged` is the only outcome that exits zero, which is what
+  `milestone-implement` reads back.
+  **The MR's title and description are rewritten from the branch whenever it gains a commit** —
+  the implementation, a review fix, a CI fix, a merge of the target — so what the MR says is
+  what the MR contains. Keyed on the head commit, so a branch nobody is touching is never
+  reworded under its reviewers, and a run resuming onto a branch an earlier one described
+  leaves it alone.
+  **The issue and its MR are both assigned to the user the run speaks as**, added to whoever is
+  already assigned rather than replacing them — a person assigned by hand is assigned for a
+  reason. The issue matters for its own sake: `--assigned-to` reads exactly that, so an issue
+  nothing assigns is invisible to it.
+  **The MR is put in its issue's milestone**, checked on every run rather than only at creation,
+  since an MR opened through the API inherits nothing from the issue it closes and a milestone
+  board would otherwise show the issues being worked and none of the merge requests doing the
+  work. GitLab takes `milestone_id` as the project-wide id, not the iid its URL and board are
+  numbered by — the two are different numbers for the same milestone.
+  Related flags: `--max-fix-rounds N` (default 5),
+  `--timeout-minutes N` (default 240), `--no-review`, `--no-resume`. The caps matter — they are
+  the only brakes on a loop that pushes to branches and can close and reopen merge requests
+  unattended; `AutopilotLimits.max_merge_rounds` is the one bounding the merge wait, and it
+  bounds the *work*, not the waiting — past it the MR is still watched for being merged, it just
+  stops being rewritten to keep it ready. It counts every poll that acted on the MR, not only
+  the ones that reached a commit: an agent run costs a turn and a context whether or not
+  anything came of it, so a reviewer asking something nobody can act on would otherwise be met
+  with a fresh agent every poll for as long as the MR stayed open.
+  **A rerun starts at the first step the branch and its MR have not already got past**, so an
+  interrupted run is carried on rather than begun again. The step is read back off git and GitLab
+  each time rather than recorded as the run goes along, because a file saying where a run stopped
+  describes a run that a crash, a `git reset` or a hand-edited branch has since made a fiction:
+  a dirty checkout or a branch with no commits of its own goes back to the agent, committed work
+  origin does not have resumes at the push, a pushed branch with nothing running its head resumes
+  at the pipeline, and a passed pipeline on an undrafted MR is already done and returns green
+  without running anything. Every other step was already idempotent — the open MR is found rather
+  than created, the worktree reused, a pipeline for the head adopted rather than duplicated — and
+  the implementation agent was the one that was not: handed an issue whose work is already
+  committed it finds nothing to do, and the run ends as `no_commits` with a finished branch
+  sitting untouched. `--no-resume` runs the agent whatever state the branch is in
 - `aitools milestone-implement <milestone> [--parallel N]` - The same thing for every open issue
   in a milestone, `N` at a time (default 1), each strand in its own **tmux window** on a private
   socket, with per-strand logs under `$XDG_STATE_HOME/loom/aitools-logs/`. The parent prints the
-  attach command, blocks until every strand finishes and exits non-zero if any did not go green;
-  `Ctrl-C` leaves the strands running rather than killing an agent mid-commit. tmux is required —
-  `--no-tmux` runs the issues in-process one after another instead. Takes the same caps as
-  `implement`
+  attach command, blocks until every strand finishes and exits non-zero if any did not finish;
+  **the session does not outlive the parent** — `Ctrl-C`, `SIGTERM` and `SIGHUP` all take the
+  strands down with it, because a strand that commits, pushes and comments as itself is a loose
+  end rather than a background job once nothing is watching it, and it holds the milestone's
+  session against the next run. Stopping one costs the agent's working time and nothing else:
+  what it committed is on the branch, what it did not is in its worktree, and the next run reads
+  both and carries on. Only `SIGKILL` can still strand a session, and the next run clears that.
+  **A strand lives
+  until its MR is merged**, so a milestone run is long-lived by design and `--parallel` is how
+  many MRs are kept ready at once, not how many are built at once. tmux is required —
+  `--no-tmux` runs the issues in-process one after another instead.
+  `--assigned-to USERNAME` narrows the run to the milestone's issues that user is an assignee of,
+  which is how two people split a milestone without each other's issues. An issue with several
+  assignees matches on any of them, a leading `@` and any casing are accepted, and the match is
+  made here rather than by GitLab's `assignee_username` query parameter — that one is an array,
+  and a scalar sent where an array is expected is ignored rather than refused, which would hand
+  this command every issue in the milestone to implement unattended. A username nobody is
+  assigned therefore runs nothing and says so. Takes the same caps and the
+  same `--no-resume` as `implement`, and each strand resumes its own issue, so rerunning the
+  milestone picks up every issue where it stopped and goes straight to the merge wait for the
+  ones already green — without re-reviewing them or rewriting their descriptions. A rerun
+  **clears a session a `SIGKILL` left behind by itself**, and only refuses while strands are
+  actually still running, naming them. What those windows held is
+  already in the strand logs. A session that goes away under a running parent — killed by
+  hand, or a tmux server that died — ends the run rather than leaving it polling a session
+  that is not there; the strands it was watching are reported as unknown. To end live strands
+  by hand:
+  `tmux -S $XDG_RUNTIME_DIR/aitools-milestone-<iid>.sock kill-server`.
+  **A running strand takes instructions** — `aitools tell <issue> "..."` — handed to the **next**
+  agent that run starts, under an `## Instructions from the operator` heading telling the agent
+  it outranks the task description. Not the agent already going: one is a subprocess handed its
+  whole prompt when it began. Every agent a run starts picks them up, not only the
+  implementation one, because they are attached where the backend is invoked. They travel
+  through a file per branch under `$XDG_STATE_HOME/loom/aitools/<branch>/`, **not** through the
+  pane's stdin: a tmux pane is a terminal shared with every child a run starts — `direnv`,
+  `git`, the backend — and a second reader on it is a race over who gets a keystroke, which
+  leaves a strand blocked on a read nobody knew it had made until somebody presses enter
 - `aitools mr-review [<MR URL or IID>] [--fix]` - Run a multi-agent AI review of an MR and
   post findings as inline GitLab comments; omit the MR argument to auto-detect the MR for
   the current branch; pass `--fix` to auto-apply findings instead of posting them as comments
@@ -580,8 +748,13 @@ All commands below are provided by devenv scripts (run `devenv-help` to see full
   `../loom-worktrees/<branch>` and reused on later runs, so no subcommand moves the invoking
   tree's branch and two runs can share a machine. A branch already checked out in the invoking
   tree is used in place, since git refuses to check one out twice. The exception is `mr-create`,
-  whose input is the uncommitted work already sitting in the invoking tree. **Nothing removes a
-  worktree** — `cicd/git_cleanup_worktrees.py` is what prunes them
+  whose input is the uncommitted work already sitting in the invoking tree. **The one thing that
+  removes a worktree is `implement`, and only once its MR has been merged** — every other ending
+  leaves work the branch's checkout is the place to pick up from. It refuses rather than forces
+  three cases: the invoking checkout, a path git does not list as a worktree of the repository,
+  and anything `git worktree remove` declines — which includes a dirty or locked tree, and
+  `--force` is never passed, so uncommitted work is reported and kept. The branch itself is left
+  alone; `cicd/git_cleanup_worktrees.py` is what prunes the rest
 - **The agent always runs inside that worktree's own devenv environment** (`direnv exec`), and a
   run fails rather than falling back when the environment cannot be entered. Without it `python`,
   `pytest`, `black` and `aitools` itself resolve to the *primary checkout's* sources, so the agent

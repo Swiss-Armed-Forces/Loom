@@ -23,6 +23,8 @@ logger = logging.getLogger(__name__)
 TMUX_TIMEOUT_S = 10
 STRAND_POLL_INTERVAL_S = 10
 WINDOW_PREFIX = "issue-"
+# The window tmux opens a session with, which holds nothing but a shell.
+PLACEHOLDER_WINDOW = "placeholder"
 
 
 def ensure_tmux_available() -> None:
@@ -88,10 +90,22 @@ def session_exists(socket: str, session: str) -> bool:
 
 def start_session(socket: str, session: str, cwd: str) -> None:
     """Start the detached session that holds this milestone's strands."""
-    _tmux(socket, "new-session", "-d", "-s", session, "-c", cwd)
+    _tmux(
+        socket, "new-session", "-d", "-s", session, "-n", PLACEHOLDER_WINDOW, "-c", cwd
+    )
     # A finished window keeps its scrollback and reports how its command exited, which
     # is how a strand's outcome is read back.
     _tmux(socket, "set-option", "-t", session, "remain-on-exit", "on")
+
+
+def discard_placeholder(socket: str, session: str) -> None:
+    """Close the shell a session is necessarily opened with.
+
+    tmux has no session without a window, so one exists before any strand does. It is
+    closed once a strand's window has taken its place rather than before: killing a
+    session's last window takes the session with it. Calling this again is a no-op.
+    """
+    _tmux(socket, "kill-window", "-t", f"{session}:{PLACEHOLDER_WINDOW}")
 
 
 def strand_command(
@@ -111,6 +125,8 @@ def strand_command(
     argv += ["--timeout-minutes", str(spec.timeout_minutes)]
     if not spec.review:
         argv.append("--no-review")
+    if not spec.resume:
+        argv.append("--no-resume")
     return argv
 
 
@@ -119,11 +135,20 @@ def start_strand(
     issue_iid: int,
     command: list[str],
     strand_log: Path,
-) -> StrandWindow:
-    """Open a window running one issue's strand, logging what it prints."""
+) -> StrandWindow | None:
+    """Open a window running one issue's strand, logging what it prints.
+
+    None when tmux opened no window. Handing back a window that does not exist leaves
+    the scheduler waiting for it to report an exit it can never report, and the queue
+    draining into a session that is not running any of it.
+    """
     name = window_name(issue_iid)
     target = f"{session.name}:{name}"
-    _tmux(session.socket, "new-window", "-d", "-n", name, "-c", session.cwd, *command)
+    opened = _tmux(
+        session.socket, "new-window", "-d", "-n", name, "-c", session.cwd, *command
+    )
+    if opened is None:
+        return None
     # tmux otherwise renames a window after the process running in it, and the target
     # above stops resolving.
     _tmux(session.socket, "set-option", "-w", "-t", target, "automatic-rename", "off")
@@ -160,6 +185,15 @@ def parse_strand_statuses(listing: str) -> list[StrandStatus]:
             )
         )
     return statuses
+
+
+def live_strands(statuses: list[StrandStatus]) -> list[int]:
+    """The issues whose strand windows are still running.
+
+    Only windows named for an issue are counted, so an empty answer means the previous
+    run is over however many windows the session still holds.
+    """
+    return sorted(status.issue_iid for status in statuses if not status.dead)
 
 
 def list_strands(socket: str, session: str) -> list[StrandStatus]:
