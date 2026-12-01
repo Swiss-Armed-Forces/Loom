@@ -17,7 +17,7 @@ registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/crawler lic-87cb2a
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/elasticsearch lic-9fc5ba4eb6eef36e426473406c8d9477e423f33f25edb2614705e0822de9125e
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/elasticsearch-exporter lic-e74890f4296c50d527d04381ee55f1d86c32f6d35b002b19b1bb43715796662f
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/elasticvue lic-1d75e4fbe8d4eb18486107545b244702b2730a92320be300bda8e7efaa8e6995
-registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/frontend lic-caa55420d39d0133599f6df97863e4902aa682b8a0d46386e53ea37ca99d4092
+registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/frontend lic-3de59d2b2eb085a0b5831aaf8446ee5e7b9f94cb11b2c1a0cd47501cb09251d1
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/gotenberg lic-f2969689c32a3611b168242e9d018c73f81c593a610f5b216e9af094e5dc6442
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/grafana lic-9092699bf0eaa5a21aeed7b8dcb771ef93a16005501056a1c0a83a5f2ae399c0
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/kedacore/keda lic-1cbcaa06d182cfb7a02def3d72d336f8a2511e44b4d675649a173e4351e18519
@@ -35,4 +35,4 @@ registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/rspamd lic-04b1f05
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/seaweedfs lic-40cda17467fc1f30104a82b83f0458cda2229ac61e2645ae67993b6c9587fc84
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/tika lic-31c08c045eff4111b86c0b2aef4f8769a8ff257206d30eed6f138c8cbbf2d7b5
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/traefik lic-29242ee07bc7b96c339b3209ba4e5def40d53805c3417897bfadc5dd8033a17d
-registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/worker lic-c2f0b995eb18964fb47d9cf048ef17a0ebe2e886317892bbd8163885e07b834f
+registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/worker lic-fe5895cb9c630a3e7becebf2f072e69c451d00afc24d2efb32c1c3285bedea8b

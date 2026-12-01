@@ -39,7 +39,6 @@ class _TestFileRepository(FileRepository):
 
 def _make_repo(search_factory: MagicMock) -> FileRepository:
     """Build a FileRepository reading the given search factory and nothing real."""
-    # sova
     return _TestFileRepository(MagicMock(), MagicMock(), search_factory=search_factory)
 
 
@@ -466,12 +465,12 @@ def test_get_full_paths_by_query_descending_drops_buckets_at_or_after_the_cursor
     """The cursor's own bucket is re-admitted by the prefix clause that covers its
     siblings, and was handed out on the previous page."""
     mock_search = MagicMock()
-    cursor = "//sova/m.txt"
+    cursor = "//s/m.txt"
     buckets = [
-        _make_terms_leaf_bucket("//sova/z.txt"),  # above the cursor, already emitted
+        _make_terms_leaf_bucket("//s/z.txt"),  # above the cursor, already emitted
         _make_terms_leaf_bucket(cursor),  # the cursor itself, re-admitted
-        _make_terms_leaf_bucket("//sova/d.txt"),
-        _make_terms_leaf_bucket("//sova/a.txt"),
+        _make_terms_leaf_bucket("//s/d.txt"),
+        _make_terms_leaf_bucket("//s/a.txt"),
     ]
     _make_terms_tree_response(mock_search, buckets)
 
@@ -479,9 +478,9 @@ def test_get_full_paths_by_query_descending_drops_buckets_at_or_after_the_cursor
     query = QueryParameters(query_id="q11", search_string="*")
     result = repo.get_full_paths_by_query(
         query=query,
-        tree_node_directory_path="//sova",
+        tree_node_directory_path="//s",
         page=TreePageRequest(after=cursor, page_size=1, sort_direction="desc"),
     )
 
-    assert [str(n.full_path) for n in result.nodes] == ["//sova/d.txt"]
-    assert result.next_page_cursor == "//sova/d.txt"
+    assert [str(n.full_path) for n in result.nodes] == ["//s/d.txt"]
+    assert result.next_page_cursor == "//s/d.txt"

@@ -24,7 +24,6 @@ logger = logging.getLogger(__name__)
 
 app = get_celery_app()
 
-# marrowind
 RULE_FILE_SUFFIXES = (".yar", ".yara")
 
 # Where a pattern stops recording matches. Only the rule names are ever read, while

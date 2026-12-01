@@ -68,11 +68,11 @@ class TestApproveMr:
         assert approve_mr(refused, US) is False
 
         # The refusal is the project's answer, so no merge request of its own is asked.
-        terantel = _mr()
+        another = _mr()
 
-        assert approve_mr(terantel, US) is False
+        assert approve_mr(another, US) is False
         assert refused.approve.call_count == 1
-        terantel.approve.assert_not_called()
+        another.approve.assert_not_called()
 
 
 class TestRevokeMrApproval:

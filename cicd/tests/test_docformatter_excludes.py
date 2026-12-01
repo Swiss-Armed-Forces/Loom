@@ -55,7 +55,7 @@ def is_rewritten(source: Path, workdir: Path) -> bool:
     The copy is given a name no exclude entry matches, which is what gets it formatted
     at all. `in-place` in the configuration then writes the copy, and only the copy.
     """
-    copy = workdir / "quillet.py"
+    copy = workdir / "not_excluded.py"
     shutil.copyfile(source, copy)
     before = copy.read_bytes()
     subprocess.run(

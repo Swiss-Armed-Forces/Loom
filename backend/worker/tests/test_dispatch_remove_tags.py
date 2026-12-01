@@ -7,7 +7,6 @@ from common.services.query_builder import QueryParameters
 
 from worker.index_file.dispatch_tasks import dispatch_remove_tags_from_files
 
-# tasselo
 PER_FILE_TASK = "worker.index_file.dispatch_tasks.dispatch_remove_tags_from_file"
 
 

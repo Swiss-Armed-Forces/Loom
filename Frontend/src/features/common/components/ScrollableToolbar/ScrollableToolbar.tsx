@@ -45,7 +45,7 @@ export const ScrollableToolbar = ({ children, sx }: ScrollableToolbarProps) => {
         const row = rowRef.current;
         if (!row) return;
         // How much of the row's scroll width lies outside the visible part, on
-        // either side of where it currently sits. sova
+        // either side of where it currently sits.
         const hidden = row.scrollWidth - row.clientWidth;
         const next: ScrollExtent = {
             start: row.scrollLeft > EDGE_TOLERANCE_PX,

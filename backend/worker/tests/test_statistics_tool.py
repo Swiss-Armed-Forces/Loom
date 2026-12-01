@@ -55,7 +55,6 @@ def _file_repository() -> MagicMock:
     return file_repository
 
 
-# quillet
 def test_the_folder_scope_is_folded_into_the_query():
     """A statistic and a search restricted to the same folder have to agree on what that
     folder holds, so both build the scope the same way — quotes in a folder name

@@ -326,7 +326,6 @@ const valuesByField = (document: DemoDocument): Record<string, string[]> => {
         content_truncated: [String(document.contentTruncated ?? false)],
         attachments_skipped: [String(document.attachmentsSkipped ?? false)],
         is_spam: [String(document.isSpam ?? false)],
-        // tasselo
         yara_tags: document.yaraTags ?? [],
         // Every demo document is scanned: the demo deployment configures rules, and
         // "not scanned" is the state of a deployment that does not.

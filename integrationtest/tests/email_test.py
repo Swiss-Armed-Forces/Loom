@@ -18,7 +18,6 @@ from utils.upload_asset import upload_asset, upload_bytes_asset
 # is_idle() false for as long as it runs.
 pytestmark = pytest.mark.usefixtures("disable_periodic_tasks")
 
-# sova
 # basic_email.eml is rendered by renderer_test.py's class corpus; this is the
 # only test that puts a non-ASCII email through the chain.
 UNICODE_EMAIL_ASSET_NAME = "unicode_email.eml"

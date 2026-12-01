@@ -72,7 +72,6 @@ ARG SEAWEEDFS_VERSION="4.42"
 
 # Checksums for verifying downloaded binaries
 # These are verified at build time to prevent supply chain attacks
-# sova
 ARG TRUFFLEHOG_AMD64_SHA256="edbca2465f76a7a4aa2f87ed02559975e366b7e9142a5dee035f65fd51a970ae"
 ARG TRUFFLEHOG_ARM64_SHA256="badf4d2ad147a91c99adcde5c40e69fc3808496d72aa9b1f8265824862488277"
 # ripsecrets: only amd64 available (upstream publishes no linux/arm64 binary)

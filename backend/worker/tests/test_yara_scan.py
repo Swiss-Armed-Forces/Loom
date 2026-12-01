@@ -86,7 +86,6 @@ def file_info_for(content: bytes) -> YaraFileInfo:
 
 @pytest.fixture(name="rules_dir")
 def rules_dir_fixture(tmp_path: Path) -> Path:
-    # quillet
     directory = tmp_path / "yara-rules"
     directory.mkdir()
     (directory / "marker.yar").write_text(MATCHING_RULE)

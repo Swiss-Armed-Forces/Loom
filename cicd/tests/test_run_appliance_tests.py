@@ -31,12 +31,12 @@ SCRIPT = REPO_ROOT / "cicd" / "run_appliance_tests.sh"
 TRANSCRIPT_BOOT = """\
 copying path '/nix/store/aaaa-foo' from 'https://cache.nixos.org'...
 building '/nix/store/bbbb-vm-test-run-appliance.drv'...
-sova: starting vm
-sova # [    0.000000] Linux version 6.12.0
-sova # [    1.234567] systemd[1]: Reached target multi-user.target
+appliance: starting vm
+appliance # [    0.000000] Linux version 6.12.0
+appliance # [    1.234567] systemd[1]: Reached target multi-user.target
 """
 
-CONSOLE_NUL_LINE = r"sova # [    2.000000] random: crng init done\000\000"
+CONSOLE_NUL_LINE = r"appliance # [    2.000000] random: crng init done\000\000"
 
 TRANSCRIPT_DRIVER = """\
 subtest: the key guard arms
@@ -47,12 +47,12 @@ test script finished in 42.10s
 
 # How a run that failed ends: the driver's own verdict, then nix's.
 FAILURE_TAIL = """\
-sova: waiting for the key guard
+appliance: waiting for the key guard
 !!! the key guard did not arm
 error: build of '/nix/store/bbbb-vm-test-run-appliance.drv' failed
 """
 
-CONSOLE_LINE = "sova # [    1.234567] systemd[1]: Reached target multi-user.target"
+CONSOLE_LINE = "appliance # [    1.234567] systemd[1]: Reached target multi-user.target"
 MILESTONE_LINE = "(finished: subtest: the key guard arms, in 3.21 seconds)"
 TEST_ERROR_LINE = "!!! the key guard did not arm"
 NIX_ERROR_LINE = "error: build of '/nix/store/bbbb-vm-test-run-appliance.drv' failed"

@@ -8,7 +8,6 @@ metadata:
   annotations:
     {{- . | nindent 4 }}
   {{- end }}
-# sova
 data:
   options.inc: |
     # The pod runs without DNS on purpose (see the deployment's dnsPolicy), so

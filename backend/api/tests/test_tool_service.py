@@ -624,7 +624,6 @@ def test_research_mode_defers_every_capability(
     assert all(c.defer_loading for c in caps)
 
 
-# sova: agent tool parameters stay flat
 @pytest.mark.parametrize("mode", [ModeId.WORK, ModeId.RESEARCH])
 def test_no_tool_takes_a_nested_object_parameter(
     tool_service: ToolService,

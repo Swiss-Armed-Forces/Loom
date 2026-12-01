@@ -60,7 +60,6 @@ def test_get_stat_terms():
     assert stats.key == "extension"
 
 
-# tasselo
 def test_get_stat_date_histogram_grouped():
     mock_search = MagicMock(spec=Search)
 

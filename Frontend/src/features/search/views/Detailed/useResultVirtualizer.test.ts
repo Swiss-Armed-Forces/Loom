@@ -81,7 +81,6 @@ describe("estimateFromMeasured", () => {
 });
 
 describe("sampleOffsetInto", () => {
-    // marrowind
     const VIEWPORT = 800;
 
     afterEach(() => {

@@ -22,11 +22,10 @@
   #   (the profile itself)        -> thermald
   #
   # thermald and the initrd i915 are the only two that do anything. The first
-  # because
-  # Alder Lake-P in a chassis this size throttles without it; the second because
-  # early KMS is what gets the console onto the panel's own mode from stage 1,
-  # rather than whatever framebuffer the firmware left behind -- which is the
-  # thing box-hardware.nix's `consoleMode = "max"` and branding.nix's
+  # because Alder Lake-P in a chassis this size throttles without it; the second
+  # because early KMS is what gets the console onto the panel's own mode from
+  # stage 1, rather than whatever framebuffer the firmware left behind -- which
+  # is the thing box-hardware.nix's `consoleMode = "max"` and branding.nix's
   # banner-repaint unit are both working around.
   imports = [ "${nixosHardware}/intel/nuc/12wshi7" ];
 
