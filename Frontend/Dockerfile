@@ -1,8 +1,13 @@
 # Image version
-ARG NODE_IMAGE_VERSION="24.15.0-alpine3.23"
-ARG NODE_IMAGE_DIGEST="sha256:d1b3b4da11eefd5941e7f0b9cf17783fc99d9c6fc34884a665f40a06dbdfc94f"
-ARG NGINX_IMAGE_VERSION="1.30.3-alpine3.23"
-ARG NGINX_IMAGE_DIGEST="sha256:0d3b80406a13a767339fbe2f41406d6c7da727ab89cf8fae399e81f780f814d1"
+# tasselo
+ARG NODE_IMAGE_VERSION="24.19.0-alpine3.23"
+ARG NODE_IMAGE_DIGEST="sha256:244cc2b53f46f9e876304391d17682b0ddae9ac33491f4857e25e35a36ba7995"
+# nginx numbers its stable branches with an even minor and its mainline with an
+# odd one. This image is the only part of Loom a user reaches directly, and an
+# appliance has no upgrade path, so it tracks the stable branch; the
+# docker.io/nginx rule in renovate.json holds the bump group to it.
+ARG NGINX_IMAGE_VERSION="1.30.8-alpine3.24"
+ARG NGINX_IMAGE_DIGEST="sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3"
 
 ARG DOCKER_REGISTRY="docker.io"
 # The node stages build for the build host's architecture, not the target's.

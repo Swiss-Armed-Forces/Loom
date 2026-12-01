@@ -53,7 +53,9 @@ data:
           httpMethod: POST
           manageAlerts: true
           prometheusType: Prometheus
-          prometheusVersion: 2.51.2
+          # Grafana gates query-editor features and API usage on this, so it
+          # tracks the version pinned in Prometheus/Dockerfile.
+          prometheusVersion: 3.14.0
           cacheLevel: "High"
           disableRecordingRules: false
           incrementalQueryOverlapWindow: 10m

@@ -8,7 +8,17 @@ metadata:
   annotations:
     {{- . | nindent 4 }}
   {{- end }}
+# sova
 data:
+  options.inc: |
+    # The pod runs without DNS on purpose (see the deployment's dnsPolicy), so
+    # every lookup fails. Lookups must fail fast: with the default timeout and
+    # retransmit count they stay pending past rspamd's task timeout, and a scan
+    # cut off there reports almost none of the static rules.
+    dns {
+      timeout = 0.1s;
+      retransmits = 1;
+    }
   worker-normal.inc: |
     bind_socket = "0.0.0.0:{{ .Values.rspamd.worker.service.port }}";
   worker-controller.inc: |

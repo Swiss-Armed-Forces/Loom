@@ -41,8 +41,13 @@ rules:
   - apiGroups: ["storage.k8s.io"]
     resources: [storageclasses, volumeattachments]
     verbs: ["list", "watch"]
+  # The deployment passes no --resources, so kube-state-metrics runs its default
+  # collector set and this role has to grant every resource in it. Upstream
+  # states that set in examples/standard/cluster-role.yaml for the tag
+  # kube-state-metrics/Dockerfile pins; a resource missing here is a collector
+  # that fails to list while the pod stays Ready and the scrape still succeeds.
   - apiGroups: ["admissionregistration.k8s.io"]
-    resources: [mutatingwebhookconfigurations, validatingwebhookconfigurations]
+    resources: [mutatingadmissionpolicies, mutatingadmissionpolicybindings, mutatingwebhookconfigurations, validatingadmissionpolicies, validatingadmissionpolicybindings, validatingwebhookconfigurations]
     verbs: ["list", "watch"]
   - apiGroups: ["networking.k8s.io"]
     resources: [networkpolicies, ingressclasses, ingresses]

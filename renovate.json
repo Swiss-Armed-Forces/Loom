@@ -99,6 +99,12 @@
       "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)_(?<compatibility>full)$"
     },
     {
+      "description": "Keep the frontend's nginx on a stable branch. nginx numbers stable with an even minor and mainline with an odd one, so without this an odd minor arrives in the minor/patch group as an ordinary bump and switches release channel silently.",
+      "matchManagers": ["dockerfile"],
+      "matchDepNames": ["docker.io/nginx"],
+      "allowedVersions": "/^\\d+\\.\\d*[02468]\\./"
+    },
+    {
       "matchFileNames": ["backend/common/pyproject.toml"],
       "postUpgradeTasks": {
         "commands": [
@@ -154,6 +160,17 @@
         "ARG OLLAMA_IMAGE_VERSION(?:_NVIDIA|_ROCM)?=\"(?<currentValue>[^\"]+)\"\\nARG OLLAMA_IMAGE_DIGEST(?:_NVIDIA|_ROCM)?=\"(?<currentDigest>sha256:[a-f0-9]+)\""
       ],
       "depNameTemplate": "ollama/ollama",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "Update the alpine base image pin in the ollama model image, which the dockerfile manager cannot resolve through its ARG indirection",
+      "managerFilePatterns": ["/(^|/)Dockerfile\\.(models|runtime)$/"],
+      "matchStrings": [
+        "ARG ALPINE_IMAGE_VERSION=\"(?<currentValue>[^\"]+)\"\\nARG ALPINE_IMAGE_DIGEST=\"(?<currentDigest>sha256:[a-f0-9]+)\""
+      ],
+      "depNameTemplate": "alpine",
       "datasourceTemplate": "docker",
       "versioningTemplate": "docker"
     },

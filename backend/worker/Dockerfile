@@ -65,16 +65,20 @@ ARG RIPSECRETS_VERSION="0.1.11"
 ARG CURL_VERSION="7.88.*"
 ARG TRUFFLEHOG_VERSION="v3.90.6"
 ARG BINUTILS_VERSION="2.40-*"
-ARG SEAWEEDFS_VERSION="4.17"
+# The `weed` client speaks the master's internal gRPC protocol, so it must stay
+# in lockstep with the server image pinned in seaweedfs/Dockerfile. The two SHA256
+# ARGs below are the release archives for this tag and move with it.
+ARG SEAWEEDFS_VERSION="4.42"
 
 # Checksums for verifying downloaded binaries
 # These are verified at build time to prevent supply chain attacks
+# sova
 ARG TRUFFLEHOG_AMD64_SHA256="edbca2465f76a7a4aa2f87ed02559975e366b7e9142a5dee035f65fd51a970ae"
 ARG TRUFFLEHOG_ARM64_SHA256="badf4d2ad147a91c99adcde5c40e69fc3808496d72aa9b1f8265824862488277"
 # ripsecrets: only amd64 available (upstream publishes no linux/arm64 binary)
 ARG RIPSECRETS_AMD64_SHA256="9daf017dfdea242a58f672450a2526f0406211afe9e872c740adc49b42feccf5"  # nosec ripsecrets
-ARG SEAWEEDFS_AMD64_SHA256="b7f68af1d4d90c14130c5d0d719a14d78194ac7deb9983f485fffe6a3c5d56ce"
-ARG SEAWEEDFS_ARM64_SHA256="186a1ec831bed8cd37349425ae176eda9ff1b628463a0a3fbb846c5fa61fbff7"
+ARG SEAWEEDFS_AMD64_SHA256="96a4dce6eef8706f01cfca88cb518479b92f11dda15803d7e621e6c3c2e1c6e5"
+ARG SEAWEEDFS_ARM64_SHA256="3f388e7ad50b1ecb2b07e53c1a676367614a1c3835f5f1e40e6c19d327fb38d4"
 
 SHELL [ "/bin/bash", "-o", "pipefail", "-c" ]
 
