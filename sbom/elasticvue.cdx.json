@@ -1,13 +1,13 @@
 {
   "components": [
     {
-      "bom-ref": "pkg:apk/alpine/alpine-baselayout@3.7.1-r8?arch=x86_64&distro=alpine-3.23.3&package-id=1aef7aef1b5fd67a",
-      "cpe": "cpe:2.3:a:alpine-baselayout:alpine-baselayout:3.7.1-r8:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/alpine-baselayout@3.7.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=307598d85e573e0f",
+      "cpe": "cpe:2.3:a:alpine-baselayout:alpine-baselayout:3.7.2-r0:*:*:*:*:*:*:*",
       "description": "Alpine base dir structure and init scripts",
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://git.alpinelinux.org/cgit/aports/tree/main/alpine-baselayout"
+          "url": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/master/main/alpine-baselayout"
         }
       ],
       "licenses": [
@@ -21,23 +21,23 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine-baselayout:alpine_baselayout:3.7.1-r8:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine-baselayout:alpine_baselayout:3.7.2-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine:alpine-baselayout:3.7.1-r8:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine:alpine-baselayout:3.7.2-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine:alpine_baselayout:3.7.1-r8:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine:alpine_baselayout:3.7.2-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine_baselayout:alpine-baselayout:3.7.1-r8:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine_baselayout:alpine-baselayout:3.7.2-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine_baselayout:alpine_baselayout:3.7.1-r8:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine_baselayout:alpine_baselayout:3.7.2-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -45,7 +45,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "dd4f6c3f0557fbcdaa88494e6de30c9aa7530be1"
+          "value": "15b3b78187b3808104f98f765e9632e0b09281a7"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -57,11 +57,11 @@
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1mhN8PI5zi8q6wTMmyfxUcvpYqvQ="
+          "value": "Q1VFqm8pEgmviZMrdh2eQiwneFlsw="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
-          "value": "alpine-baselayout-data=3.7.1-r8"
+          "value": "alpine-baselayout-data=3.7.2-r0"
         },
         {
           "name": "syft:metadata:pullDependencies:1",
@@ -69,7 +69,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "8283"
+          "value": "8279"
         },
         {
           "name": "syft:package:foundBy",
@@ -85,18 +85,18 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/alpine-baselayout@3.7.1-r8?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/alpine-baselayout@3.7.2-r0?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
-      "version": "3.7.1-r8"
+      "version": "3.7.2-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/alpine-baselayout-data@3.7.1-r8?arch=x86_64&distro=alpine-3.23.3&package-id=724f1311e9a7f737&upstream=alpine-baselayout",
-      "cpe": "cpe:2.3:a:alpine-baselayout-data:alpine-baselayout-data:3.7.1-r8:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/alpine-baselayout-data@3.7.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=1c56775a8069ec5f&upstream=alpine-baselayout",
+      "cpe": "cpe:2.3:a:alpine-baselayout-data:alpine-baselayout-data:3.7.2-r0:*:*:*:*:*:*:*",
       "description": "Alpine base dir structure and init scripts",
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://git.alpinelinux.org/cgit/aports/tree/main/alpine-baselayout"
+          "url": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/master/main/alpine-baselayout"
         }
       ],
       "licenses": [
@@ -110,39 +110,39 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine-baselayout-data:alpine_baselayout_data:3.7.1-r8:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine-baselayout-data:alpine_baselayout_data:3.7.2-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine-baselayout:alpine-baselayout-data:3.7.1-r8:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine-baselayout:alpine-baselayout-data:3.7.2-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine-baselayout:alpine_baselayout_data:3.7.1-r8:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine-baselayout:alpine_baselayout_data:3.7.2-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine:alpine-baselayout-data:3.7.1-r8:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine:alpine-baselayout-data:3.7.2-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine:alpine_baselayout_data:3.7.1-r8:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine:alpine_baselayout_data:3.7.2-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine_baselayout:alpine-baselayout-data:3.7.1-r8:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine_baselayout:alpine-baselayout-data:3.7.2-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine_baselayout:alpine_baselayout_data:3.7.1-r8:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine_baselayout:alpine_baselayout_data:3.7.2-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine_baselayout_data:alpine-baselayout-data:3.7.1-r8:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine_baselayout_data:alpine-baselayout-data:3.7.2-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine_baselayout_data:alpine_baselayout_data:3.7.1-r8:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine_baselayout_data:alpine_baselayout_data:3.7.2-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -150,7 +150,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "dd4f6c3f0557fbcdaa88494e6de30c9aa7530be1"
+          "value": "15b3b78187b3808104f98f765e9632e0b09281a7"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -162,11 +162,11 @@
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1mmCw7bRVmrJ5zwBLfmhc/XjdDBU="
+          "value": "Q1hYFmMtvOB7p+nnpin6We3b0Wh/s="
         },
         {
           "name": "syft:metadata:size",
-          "value": "10787"
+          "value": "10790"
         },
         {
           "name": "syft:package:foundBy",
@@ -182,12 +182,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/alpine-baselayout-data@3.7.1-r8?arch=x86_64&distro=alpine-3.23.3&upstream=alpine-baselayout",
+      "purl": "pkg:apk/alpine/alpine-baselayout-data@3.7.2-r0?arch=x86_64&distro=alpine-3.23.4&upstream=alpine-baselayout",
       "type": "library",
-      "version": "3.7.1-r8"
+      "version": "3.7.2-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/alpine-keys@2.6-r0?arch=x86_64&distro=alpine-3.23.3&package-id=afad29d3ea43d3cb",
+      "bom-ref": "pkg:apk/alpine/alpine-keys@2.6-r0?arch=x86_64&distro=alpine-3.23.4&package-id=afad29d3ea43d3cb",
       "cpe": "cpe:2.3:a:alpine-keys:alpine-keys:2.6-r0:*:*:*:*:*:*:*",
       "description": "Public keys for Alpine Linux packages",
       "externalReferences": [
@@ -263,13 +263,13 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/alpine-keys@2.6-r0?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/alpine-keys@2.6-r0?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
       "version": "2.6-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/alpine-release@3.23.3-r0?arch=x86_64&distro=alpine-3.23.3&package-id=b1f3d8d1e7f180c0&upstream=alpine-base",
-      "cpe": "cpe:2.3:a:alpine-release:alpine-release:3.23.3-r0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/alpine-release@3.23.4-r0?arch=x86_64&distro=alpine-3.23.4&package-id=54eb61870e16b46d&upstream=alpine-base",
+      "cpe": "cpe:2.3:a:alpine-release:alpine-release:3.23.4-r0:*:*:*:*:*:*:*",
       "description": "Alpine release data",
       "externalReferences": [
         {
@@ -288,23 +288,23 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine-release:alpine_release:3.23.3-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine-release:alpine_release:3.23.4-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine:alpine-release:3.23.3-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine:alpine-release:3.23.4-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine:alpine_release:3.23.3-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine:alpine_release:3.23.4-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine_release:alpine-release:3.23.3-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine_release:alpine-release:3.23.4-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine_release:alpine_release:3.23.3-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine_release:alpine_release:3.23.4-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -312,7 +312,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "18bef9667898195efb5cf29404bdca89f0cae725"
+          "value": "80547603fef905175bab0134ca7bbee7150d1417"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -324,7 +324,7 @@
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q15xFEoaNcSERQfNGjKBpxiQSfNSI="
+          "value": "Q1f/C1jlIhG7MahOKv28v/BiDfVaE="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
@@ -332,7 +332,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "2091"
+          "value": "2089"
         },
         {
           "name": "syft:package:foundBy",
@@ -348,12 +348,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/alpine-release@3.23.3-r0?arch=x86_64&distro=alpine-3.23.3&upstream=alpine-base",
+      "purl": "pkg:apk/alpine/alpine-release@3.23.4-r0?arch=x86_64&distro=alpine-3.23.4&upstream=alpine-base",
       "type": "library",
-      "version": "3.23.3-r0"
+      "version": "3.23.4-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/aom-libs@3.13.1-r1?arch=x86_64&distro=alpine-3.23.3&package-id=18205f3a70d11bbc&upstream=aom",
+      "bom-ref": "pkg:apk/alpine/aom-libs@3.13.1-r1?arch=x86_64&distro=alpine-3.23.4&package-id=18205f3a70d11bbc&upstream=aom",
       "cpe": "cpe:2.3:a:aom-libs:aom-libs:3.13.1-r1:*:*:*:*:*:*:*",
       "description": "Alliance for Open Media (AOM) AV1 codec SDK (libraries)",
       "externalReferences": [
@@ -447,13 +447,13 @@
         }
       ],
       "publisher": "Oleg Titov <oleg.titov@gmail.com>",
-      "purl": "pkg:apk/alpine/aom-libs@3.13.1-r1?arch=x86_64&distro=alpine-3.23.3&upstream=aom",
+      "purl": "pkg:apk/alpine/aom-libs@3.13.1-r1?arch=x86_64&distro=alpine-3.23.4&upstream=aom",
       "type": "library",
       "version": "3.13.1-r1"
     },
     {
-      "bom-ref": "pkg:apk/alpine/apk-tools@3.0.3-r1?arch=x86_64&distro=alpine-3.23.3&package-id=d5075db778b6368b",
-      "cpe": "cpe:2.3:a:apk-tools:apk-tools:3.0.3-r1:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/apk-tools@3.0.6-r0?arch=x86_64&distro=alpine-3.23.4&package-id=c0f1d1dce995c0da",
+      "cpe": "cpe:2.3:a:apk-tools:apk-tools:3.0.6-r0:*:*:*:*:*:*:*",
       "description": "Alpine Package Keeper - package manager for alpine",
       "externalReferences": [
         {
@@ -472,23 +472,23 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:apk-tools:apk_tools:3.0.3-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:apk-tools:apk_tools:3.0.6-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:apk:apk-tools:3.0.3-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:apk:apk-tools:3.0.6-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:apk:apk_tools:3.0.3-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:apk:apk_tools:3.0.6-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:apk_tools:apk-tools:3.0.3-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:apk_tools:apk-tools:3.0.6-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:apk_tools:apk_tools:3.0.3-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:apk_tools:apk_tools:3.0.6-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -496,7 +496,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "b7ab616ba639f0c93be528dfc4f1e0e906a98449"
+          "value": "3812c9da974bef8b28f995490ca8233f1472ccc4"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -508,15 +508,15 @@
         },
         {
           "name": "syft:metadata:provides:0",
-          "value": "apk-tools3=3.0.3-r1"
+          "value": "apk-tools3=3.0.6-r0"
         },
         {
           "name": "syft:metadata:provides:1",
-          "value": "cmd:apk=3.0.3-r1"
+          "value": "cmd:apk=3.0.6-r0"
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1svh35sn7lFwYXPNu1UYGS4s3QkU="
+          "value": "Q1hvOz75TRyyE6TtEYezSmu59ZMDM="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
@@ -528,7 +528,7 @@
         },
         {
           "name": "syft:metadata:pullDependencies:2",
-          "value": "libapk=3.0.3-r1"
+          "value": "libapk=3.0.6-r0"
         },
         {
           "name": "syft:metadata:pullDependencies:3",
@@ -548,7 +548,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "54556"
+          "value": "54642"
         },
         {
           "name": "syft:package:foundBy",
@@ -564,12 +564,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/apk-tools@3.0.3-r1?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/apk-tools@3.0.6-r0?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
-      "version": "3.0.3-r1"
+      "version": "3.0.6-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/brotli-libs@1.2.0-r0?arch=x86_64&distro=alpine-3.23.3&package-id=984a9e5869a7c52d&upstream=brotli",
+      "bom-ref": "pkg:apk/alpine/brotli-libs@1.2.0-r0?arch=x86_64&distro=alpine-3.23.4&package-id=984a9e5869a7c52d&upstream=brotli",
       "cpe": "cpe:2.3:a:brotli-libs:brotli-libs:1.2.0-r0:*:*:*:*:*:*:*",
       "description": "Generic lossless compressor (libraries)",
       "externalReferences": [
@@ -669,12 +669,12 @@
         }
       ],
       "publisher": "prspkt <prspkt@protonmail.com>",
-      "purl": "pkg:apk/alpine/brotli-libs@1.2.0-r0?arch=x86_64&distro=alpine-3.23.3&upstream=brotli",
+      "purl": "pkg:apk/alpine/brotli-libs@1.2.0-r0?arch=x86_64&distro=alpine-3.23.4&upstream=brotli",
       "type": "library",
       "version": "1.2.0-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/busybox@1.37.0-r30?arch=x86_64&distro=alpine-3.23.3&package-id=5b8a9495e4efe754",
+      "bom-ref": "pkg:apk/alpine/busybox@1.37.0-r30?arch=x86_64&distro=alpine-3.23.4&package-id=5b8a9495e4efe754",
       "cpe": "cpe:2.3:a:busybox:busybox:1.37.0-r30:*:*:*:*:*:*:*",
       "description": "Size optimized toolbox of many common UNIX utilities",
       "externalReferences": [
@@ -738,12 +738,12 @@
         }
       ],
       "publisher": "S\u00f6ren Tempel <soeren+alpine@soeren-tempel.net>",
-      "purl": "pkg:apk/alpine/busybox@1.37.0-r30?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/busybox@1.37.0-r30?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
       "version": "1.37.0-r30"
     },
     {
-      "bom-ref": "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=x86_64&distro=alpine-3.23.3&package-id=3e88c98a595f91bf&upstream=busybox",
+      "bom-ref": "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=x86_64&distro=alpine-3.23.4&package-id=3e88c98a595f91bf&upstream=busybox",
       "cpe": "cpe:2.3:a:busybox-binsh:busybox-binsh:1.37.0-r30:*:*:*:*:*:*:*",
       "description": "busybox ash /bin/sh",
       "externalReferences": [
@@ -831,12 +831,12 @@
         }
       ],
       "publisher": "S\u00f6ren Tempel <soeren+alpine@soeren-tempel.net>",
-      "purl": "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=x86_64&distro=alpine-3.23.3&upstream=busybox",
+      "purl": "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=x86_64&distro=alpine-3.23.4&upstream=busybox",
       "type": "library",
       "version": "1.37.0-r30"
     },
     {
-      "bom-ref": "pkg:apk/alpine/c-ares@1.34.6-r0?arch=x86_64&distro=alpine-3.23.3&package-id=9616672525c3d5b0",
+      "bom-ref": "pkg:apk/alpine/c-ares@1.34.6-r0?arch=x86_64&distro=alpine-3.23.4&package-id=9616672525c3d5b0",
       "cpe": "cpe:2.3:a:c-ares:c-ares:1.34.6-r0:*:*:*:*:*:*:*",
       "description": "Asynchronous DNS/names resolver library",
       "externalReferences": [
@@ -920,13 +920,13 @@
         }
       ],
       "publisher": "Carlo Landmeter <clandmeter@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/c-ares@1.34.6-r0?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/c-ares@1.34.6-r0?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
       "version": "1.34.6-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/ca-certificates@20251003-r0?arch=x86_64&distro=alpine-3.23.3&package-id=061f1a923edd5da1",
-      "cpe": "cpe:2.3:a:ca-certificates:ca-certificates:20251003-r0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/ca-certificates@20260413-r0?arch=x86_64&distro=alpine-3.23.4&package-id=a5d9eec75c31a8ba",
+      "cpe": "cpe:2.3:a:ca-certificates:ca-certificates:20260413-r0:*:*:*:*:*:*:*",
       "description": "Common CA certificates PEM files from Mozilla",
       "externalReferences": [
         {
@@ -943,31 +943,31 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ca-certificates:ca_certificates:20251003-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ca-certificates:ca_certificates:20260413-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ca:ca-certificates:20251003-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ca:ca-certificates:20260413-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ca:ca_certificates:20251003-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ca:ca_certificates:20260413-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ca_certificates:ca-certificates:20251003-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ca_certificates:ca-certificates:20260413-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ca_certificates:ca_certificates:20251003-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ca_certificates:ca_certificates:20260413-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:mozilla:ca-certificates:20251003-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:mozilla:ca-certificates:20260413-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:mozilla:ca_certificates:20251003-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:mozilla:ca_certificates:20260413-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -975,11 +975,11 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "48290b09546213c31c074a3438180e0a2e454a94"
+          "value": "45fc64457600f914b3c60bc4c02ed99c1b55cadb"
         },
         {
           "name": "syft:metadata:installedSize",
-          "value": "256845"
+          "value": "252263"
         },
         {
           "name": "syft:metadata:originPackage",
@@ -987,15 +987,15 @@
         },
         {
           "name": "syft:metadata:provides:0",
-          "value": "cmd:c_rehash=20251003-r0"
+          "value": "cmd:c_rehash=20260413-r0"
         },
         {
           "name": "syft:metadata:provides:1",
-          "value": "cmd:update-ca-certificates=20251003-r0"
+          "value": "cmd:update-ca-certificates=20260413-r0"
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1OxD9M1sq+BnE/TVikA52/W6jBMU="
+          "value": "Q1ryXg8KBBKxQZQpCe0ZkUTMRvW7w="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
@@ -1011,7 +1011,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "156447"
+          "value": "153711"
         },
         {
           "name": "syft:package:foundBy",
@@ -1027,13 +1027,13 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/ca-certificates@20251003-r0?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/ca-certificates@20260413-r0?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
-      "version": "20251003-r0"
+      "version": "20260413-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/ca-certificates-bundle@20251003-r0?arch=x86_64&distro=alpine-3.23.3&package-id=5fe540df697bb59a&upstream=ca-certificates",
-      "cpe": "cpe:2.3:a:ca-certificates-bundle:ca-certificates-bundle:20251003-r0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/ca-certificates-bundle@20260413-r0?arch=x86_64&distro=alpine-3.23.4&package-id=97d3ed0e5d72a8bd&upstream=ca-certificates",
+      "cpe": "cpe:2.3:a:ca-certificates-bundle:ca-certificates-bundle:20260413-r0:*:*:*:*:*:*:*",
       "description": "Pre generated bundle of Mozilla certificates",
       "externalReferences": [
         {
@@ -1050,47 +1050,47 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ca-certificates-bundle:ca_certificates_bundle:20251003-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ca-certificates-bundle:ca_certificates_bundle:20260413-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ca-certificates:ca-certificates-bundle:20251003-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ca-certificates:ca-certificates-bundle:20260413-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ca-certificates:ca_certificates_bundle:20251003-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ca-certificates:ca_certificates_bundle:20260413-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ca:ca-certificates-bundle:20251003-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ca:ca-certificates-bundle:20260413-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ca:ca_certificates_bundle:20251003-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ca:ca_certificates_bundle:20260413-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ca_certificates:ca-certificates-bundle:20251003-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ca_certificates:ca-certificates-bundle:20260413-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ca_certificates:ca_certificates_bundle:20251003-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ca_certificates:ca_certificates_bundle:20260413-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ca_certificates_bundle:ca-certificates-bundle:20251003-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ca_certificates_bundle:ca-certificates-bundle:20260413-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ca_certificates_bundle:ca_certificates_bundle:20251003-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ca_certificates_bundle:ca_certificates_bundle:20260413-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:mozilla:ca-certificates-bundle:20251003-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:mozilla:ca-certificates-bundle:20260413-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:mozilla:ca_certificates_bundle:20251003-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:mozilla:ca_certificates_bundle:20260413-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -1098,11 +1098,11 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "48290b09546213c31c074a3438180e0a2e454a94"
+          "value": "45fc64457600f914b3c60bc4c02ed99c1b55cadb"
         },
         {
           "name": "syft:metadata:installedSize",
-          "value": "222204"
+          "value": "217769"
         },
         {
           "name": "syft:metadata:originPackage",
@@ -1110,15 +1110,15 @@
         },
         {
           "name": "syft:metadata:provides:0",
-          "value": "ca-certificates-cacert=20251003-r0"
+          "value": "ca-certificates-cacert=20260413-r0"
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1Y+vnK6efVIts3IqYlOFqkNgPQrA="
+          "value": "Q1RMkIJ+EBFctq/sUQgcsmeF3I9Bg="
         },
         {
           "name": "syft:metadata:size",
-          "value": "131156"
+          "value": "128678"
         },
         {
           "name": "syft:package:foundBy",
@@ -1134,12 +1134,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/ca-certificates-bundle@20251003-r0?arch=x86_64&distro=alpine-3.23.3&upstream=ca-certificates",
+      "purl": "pkg:apk/alpine/ca-certificates-bundle@20260413-r0?arch=x86_64&distro=alpine-3.23.4&upstream=ca-certificates",
       "type": "library",
-      "version": "20251003-r0"
+      "version": "20260413-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/curl@8.17.0-r1?arch=x86_64&distro=alpine-3.23.3&package-id=faeabac432441b60",
+      "bom-ref": "pkg:apk/alpine/curl@8.17.0-r1?arch=x86_64&distro=alpine-3.23.4&package-id=faeabac432441b60",
       "cpe": "cpe:2.3:a:curl:curl:8.17.0-r1:*:*:*:*:*:*:*",
       "description": "URL retrival utility and library",
       "externalReferences": [
@@ -1227,12 +1227,12 @@
         }
       ],
       "publisher": "Achill Gilgenast <achill@achill.org>",
-      "purl": "pkg:apk/alpine/curl@8.17.0-r1?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/curl@8.17.0-r1?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
       "version": "8.17.0-r1"
     },
     {
-      "bom-ref": "pkg:apk/alpine/fontconfig@2.17.1-r0?arch=x86_64&distro=alpine-3.23.3&package-id=f9691b73da6c3b5f",
+      "bom-ref": "pkg:apk/alpine/fontconfig@2.17.1-r0?arch=x86_64&distro=alpine-3.23.4&package-id=f9691b73da6c3b5f",
       "cpe": "cpe:2.3:a:fontconfig:fontconfig:2.17.1-r0:*:*:*:*:*:*:*",
       "description": "Library for configuring and customizing font access",
       "externalReferences": [
@@ -1344,12 +1344,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/fontconfig@2.17.1-r0?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/fontconfig@2.17.1-r0?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
       "version": "2.17.1-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/freetype@2.14.1-r0?arch=x86_64&distro=alpine-3.23.3&package-id=c92f514716da320b",
+      "bom-ref": "pkg:apk/alpine/freetype@2.14.1-r0?arch=x86_64&distro=alpine-3.23.4&package-id=c92f514716da320b",
       "cpe": "cpe:2.3:a:freetype:freetype:2.14.1-r0:*:*:*:*:*:*:*",
       "description": "TrueType font rendering library",
       "externalReferences": [
@@ -1427,12 +1427,12 @@
         }
       ],
       "publisher": "Carlo Landmeter <clandmeter@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/freetype@2.14.1-r0?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/freetype@2.14.1-r0?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
       "version": "2.14.1-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/geoip@1.6.12-r6?arch=x86_64&distro=alpine-3.23.3&package-id=dd262edd94fba0fb",
+      "bom-ref": "pkg:apk/alpine/geoip@1.6.12-r6?arch=x86_64&distro=alpine-3.23.4&package-id=dd262edd94fba0fb",
       "cpe": "cpe:2.3:a:geoip:geoip:1.6.12-r6:*:*:*:*:*:*:*",
       "description": "Lookup countries by IP addresses",
       "externalReferences": [
@@ -1504,12 +1504,12 @@
         }
       ],
       "publisher": "Leonardo Arena <rnalrd@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/geoip@1.6.12-r6?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/geoip@1.6.12-r6?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
       "version": "1.6.12-r6"
     },
     {
-      "bom-ref": "pkg:apk/alpine/gettext-envsubst@0.24.1-r1?arch=x86_64&distro=alpine-3.23.3&package-id=ba6b58fefc46fc30&upstream=gettext",
+      "bom-ref": "pkg:apk/alpine/gettext-envsubst@0.24.1-r1?arch=x86_64&distro=alpine-3.23.4&package-id=ba6b58fefc46fc30&upstream=gettext",
       "cpe": "cpe:2.3:a:gettext-envsubst:gettext-envsubst:0.24.1-r1:*:*:*:*:*:*:*",
       "description": "GNU gettext envsubst binary",
       "externalReferences": [
@@ -1607,13 +1607,13 @@
         }
       ],
       "publisher": "Carlo Landmeter <clandmeter@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/gettext-envsubst@0.24.1-r1?arch=x86_64&distro=alpine-3.23.3&upstream=gettext",
+      "purl": "pkg:apk/alpine/gettext-envsubst@0.24.1-r1?arch=x86_64&distro=alpine-3.23.4&upstream=gettext",
       "type": "library",
       "version": "0.24.1-r1"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libapk@3.0.3-r1?arch=x86_64&distro=alpine-3.23.3&package-id=184448da49f09753&upstream=apk-tools",
-      "cpe": "cpe:2.3:a:libapk:libapk:3.0.3-r1:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/libapk@3.0.6-r0?arch=x86_64&distro=alpine-3.23.4&package-id=681babf4296d6ab0&upstream=apk-tools",
+      "cpe": "cpe:2.3:a:libapk:libapk:3.0.6-r0:*:*:*:*:*:*:*",
       "description": "Alpine Package Keeper - package manager for alpine",
       "externalReferences": [
         {
@@ -1636,7 +1636,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "b7ab616ba639f0c93be528dfc4f1e0e906a98449"
+          "value": "3812c9da974bef8b28f995490ca8233f1472ccc4"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -1648,7 +1648,7 @@
         },
         {
           "name": "syft:metadata:provides:0",
-          "value": "libapk2=3.0.3-r1"
+          "value": "libapk2=3.0.6-r0"
         },
         {
           "name": "syft:metadata:provides:1",
@@ -1656,7 +1656,7 @@
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1F9DBjjeetBGqo+BzkjQ6LdbgmMw="
+          "value": "Q18GTIMYxPfxfaakkJIc4NXnCfwGM="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
@@ -1676,7 +1676,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "132856"
+          "value": "133471"
         },
         {
           "name": "syft:package:foundBy",
@@ -1692,12 +1692,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libapk@3.0.3-r1?arch=x86_64&distro=alpine-3.23.3&upstream=apk-tools",
+      "purl": "pkg:apk/alpine/libapk@3.0.6-r0?arch=x86_64&distro=alpine-3.23.4&upstream=apk-tools",
       "type": "library",
-      "version": "3.0.3-r1"
+      "version": "3.0.6-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libavif@1.3.0-r0?arch=x86_64&distro=alpine-3.23.3&package-id=6f301c80e7774b59",
+      "bom-ref": "pkg:apk/alpine/libavif@1.3.0-r0?arch=x86_64&distro=alpine-3.23.4&package-id=6f301c80e7774b59",
       "cpe": "cpe:2.3:a:aomedia:libavif:1.3.0-r0:*:*:*:*:*:*:*",
       "description": "Library for encoding and decoding .avif files",
       "externalReferences": [
@@ -1777,12 +1777,12 @@
         }
       ],
       "publisher": "Bart Ribbers <bribbers@disroot.org>",
-      "purl": "pkg:apk/alpine/libavif@1.3.0-r0?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/libavif@1.3.0-r0?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
       "version": "1.3.0-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libbsd@0.12.2-r0?arch=x86_64&distro=alpine-3.23.3&package-id=d383e2ee5ef8d85f",
+      "bom-ref": "pkg:apk/alpine/libbsd@0.12.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=d383e2ee5ef8d85f",
       "cpe": "cpe:2.3:a:libbsd:libbsd:0.12.2-r0:*:*:*:*:*:*:*",
       "description": "commonly-used BSD functions not implemented by all libcs",
       "externalReferences": [
@@ -1854,12 +1854,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libbsd@0.12.2-r0?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/libbsd@0.12.2-r0?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
       "version": "0.12.2-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libbz2@1.0.8-r6?arch=x86_64&distro=alpine-3.23.3&package-id=4c31d5412d1a6eee&upstream=bzip2",
+      "bom-ref": "pkg:apk/alpine/libbz2@1.0.8-r6?arch=x86_64&distro=alpine-3.23.4&package-id=4c31d5412d1a6eee&upstream=bzip2",
       "cpe": "cpe:2.3:a:libbz2:libbz2:1.0.8-r6:*:*:*:*:*:*:*",
       "description": "Shared library for bz2",
       "externalReferences": [
@@ -1935,13 +1935,13 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libbz2@1.0.8-r6?arch=x86_64&distro=alpine-3.23.3&upstream=bzip2",
+      "purl": "pkg:apk/alpine/libbz2@1.0.8-r6?arch=x86_64&distro=alpine-3.23.4&upstream=bzip2",
       "type": "library",
       "version": "1.0.8-r6"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libcrypto3@3.5.5-r0?arch=x86_64&distro=alpine-3.23.3&package-id=9c4aeca926f2c87f&upstream=openssl",
-      "cpe": "cpe:2.3:a:libcrypto3:libcrypto3:3.5.5-r0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/libcrypto3@3.5.6-r0?arch=x86_64&distro=alpine-3.23.4&package-id=83488dfb37873b67&upstream=openssl",
+      "cpe": "cpe:2.3:a:libcrypto3:libcrypto3:3.5.6-r0:*:*:*:*:*:*:*",
       "description": "Crypto library from openssl",
       "externalReferences": [
         {
@@ -1960,15 +1960,15 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libcrypto3:libcrypto:3.5.5-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libcrypto3:libcrypto:3.5.6-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libcrypto:libcrypto3:3.5.5-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libcrypto:libcrypto3:3.5.6-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libcrypto:libcrypto:3.5.5-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libcrypto:libcrypto:3.5.6-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -1976,11 +1976,11 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "9e1970e03323430e65dfe64e6cefd4b74aa223f0"
+          "value": "c630cf83bed943e4e671f1ea54f907d299a958e7"
         },
         {
           "name": "syft:metadata:installedSize",
-          "value": "5205590"
+          "value": "5213782"
         },
         {
           "name": "syft:metadata:originPackage",
@@ -1992,7 +1992,7 @@
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1nr9plegUus/wwEqGiwsnw+ggkPQ="
+          "value": "Q1nnqGbQ0FLSkNP51iGkyJIUGIrP8="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
@@ -2000,7 +2000,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "1974339"
+          "value": "1976080"
         },
         {
           "name": "syft:package:foundBy",
@@ -2016,12 +2016,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libcrypto3@3.5.5-r0?arch=x86_64&distro=alpine-3.23.3&upstream=openssl",
+      "purl": "pkg:apk/alpine/libcrypto3@3.5.6-r0?arch=x86_64&distro=alpine-3.23.4&upstream=openssl",
       "type": "library",
-      "version": "3.5.5-r0"
+      "version": "3.5.6-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=x86_64&distro=alpine-3.23.3&package-id=d77340956fbceca1&upstream=curl",
+      "bom-ref": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=x86_64&distro=alpine-3.23.4&package-id=d77340956fbceca1&upstream=curl",
       "cpe": "cpe:2.3:a:libcurl:libcurl:8.17.0-r1:*:*:*:*:*:*:*",
       "description": "The multiprotocol file transfer library",
       "externalReferences": [
@@ -2129,12 +2129,12 @@
         }
       ],
       "publisher": "Achill Gilgenast <achill@achill.org>",
-      "purl": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=x86_64&distro=alpine-3.23.3&upstream=curl",
+      "purl": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=x86_64&distro=alpine-3.23.4&upstream=curl",
       "type": "library",
       "version": "8.17.0-r1"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libdav1d@1.5.2-r0?arch=x86_64&distro=alpine-3.23.3&package-id=982195c2e58a1162&upstream=dav1d",
+      "bom-ref": "pkg:apk/alpine/libdav1d@1.5.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=982195c2e58a1162&upstream=dav1d",
       "cpe": "cpe:2.3:a:libdav1d:libdav1d:1.5.2-r0:*:*:*:*:*:*:*",
       "description": "small and fast AV1 Decoder (libraries)",
       "externalReferences": [
@@ -2198,12 +2198,12 @@
         }
       ],
       "publisher": "Bart Ribbers <bribbers@disroot.org>",
-      "purl": "pkg:apk/alpine/libdav1d@1.5.2-r0?arch=x86_64&distro=alpine-3.23.3&upstream=dav1d",
+      "purl": "pkg:apk/alpine/libdav1d@1.5.2-r0?arch=x86_64&distro=alpine-3.23.4&upstream=dav1d",
       "type": "library",
       "version": "1.5.2-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libedit@20251016.3.1-r0?arch=x86_64&distro=alpine-3.23.3&package-id=6e8818b9df6bb5c8",
+      "bom-ref": "pkg:apk/alpine/libedit@20251016.3.1-r0?arch=x86_64&distro=alpine-3.23.4&package-id=6e8818b9df6bb5c8",
       "cpe": "cpe:2.3:a:libedit:libedit:20251016.3.1-r0:*:*:*:*:*:*:*",
       "description": "BSD line editing library",
       "externalReferences": [
@@ -2271,13 +2271,13 @@
         }
       ],
       "publisher": "Celeste <cielesti@protonmail.com>",
-      "purl": "pkg:apk/alpine/libedit@20251016.3.1-r0?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/libedit@20251016.3.1-r0?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
       "version": "20251016.3.1-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libexpat@2.7.4-r0?arch=x86_64&distro=alpine-3.23.3&package-id=b7cb110cbf027d12&upstream=expat",
-      "cpe": "cpe:2.3:a:libexpat:libexpat:2.7.4-r0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=x86_64&distro=alpine-3.23.4&package-id=9dda660b5cb543b5&upstream=expat",
+      "cpe": "cpe:2.3:a:libexpat:libexpat:2.7.5-r0:*:*:*:*:*:*:*",
       "description": "XML Parser library written in C (libraries)",
       "externalReferences": [
         {
@@ -2300,7 +2300,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "a6c751c9fdbdcaf9314f91ba0a9accc3c4526a52"
+          "value": "97a106c89c281978af56aab7a2521c3853967ad0"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -2312,11 +2312,11 @@
         },
         {
           "name": "syft:metadata:provides:0",
-          "value": "so:libexpat.so.1=1.11.2"
+          "value": "so:libexpat.so.1=1.11.3"
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1SNgLRmIXUT1TFtLcmO4Hkka3XSM="
+          "value": "Q1V2DVPd18yop0LGcuTgCkdXGOrKo="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
@@ -2324,7 +2324,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "59969"
+          "value": "60117"
         },
         {
           "name": "syft:package:foundBy",
@@ -2340,12 +2340,12 @@
         }
       ],
       "publisher": "Carlo Landmeter <clandmeter@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libexpat@2.7.4-r0?arch=x86_64&distro=alpine-3.23.3&upstream=expat",
+      "purl": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=x86_64&distro=alpine-3.23.4&upstream=expat",
       "type": "library",
-      "version": "2.7.4-r0"
+      "version": "2.7.5-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libgcc@15.2.0-r2?arch=x86_64&distro=alpine-3.23.3&package-id=bfa73c27129dc0da&upstream=gcc",
+      "bom-ref": "pkg:apk/alpine/libgcc@15.2.0-r2?arch=x86_64&distro=alpine-3.23.4&package-id=bfa73c27129dc0da&upstream=gcc",
       "cpe": "cpe:2.3:a:libgcc:libgcc:15.2.0-r2:*:*:*:*:*:*:*",
       "description": "GNU C compiler runtime libraries",
       "externalReferences": [
@@ -2407,12 +2407,12 @@
         }
       ],
       "publisher": "Ariadne Conill <ariadne@dereferenced.org>",
-      "purl": "pkg:apk/alpine/libgcc@15.2.0-r2?arch=x86_64&distro=alpine-3.23.3&upstream=gcc",
+      "purl": "pkg:apk/alpine/libgcc@15.2.0-r2?arch=x86_64&distro=alpine-3.23.4&upstream=gcc",
       "type": "library",
       "version": "15.2.0-r2"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libgd@2.3.3-r10?arch=x86_64&distro=alpine-3.23.3&package-id=1008097e9fb2d8b3&upstream=gd",
+      "bom-ref": "pkg:apk/alpine/libgd@2.3.3-r10?arch=x86_64&distro=alpine-3.23.4&package-id=1008097e9fb2d8b3&upstream=gd",
       "cpe": "cpe:2.3:a:libgd:libgd:2.3.3-r10:*:*:*:*:*:*:*",
       "description": "Library for the dynamic creation of images by programmers (libraries)",
       "externalReferences": [
@@ -2512,12 +2512,12 @@
         }
       ],
       "publisher": "Carlo Landmeter <clandmeter@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libgd@2.3.3-r10?arch=x86_64&distro=alpine-3.23.3&upstream=gd",
+      "purl": "pkg:apk/alpine/libgd@2.3.3-r10?arch=x86_64&distro=alpine-3.23.4&upstream=gd",
       "type": "library",
       "version": "2.3.3-r10"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libice@1.1.2-r0?arch=x86_64&distro=alpine-3.23.3&package-id=7575630dd618dab4",
+      "bom-ref": "pkg:apk/alpine/libice@1.1.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=7575630dd618dab4",
       "cpe": "cpe:2.3:a:libice:libice:1.1.2-r0:*:*:*:*:*:*:*",
       "description": "X11 Inter-Client Exchange library",
       "externalReferences": [
@@ -2581,12 +2581,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libice@1.1.2-r0?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/libice@1.1.2-r0?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
       "version": "1.1.2-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libidn2@2.3.8-r0?arch=x86_64&distro=alpine-3.23.3&package-id=7b863e6ddaa3908e",
+      "bom-ref": "pkg:apk/alpine/libidn2@2.3.8-r0?arch=x86_64&distro=alpine-3.23.4&package-id=7b863e6ddaa3908e",
       "cpe": "cpe:2.3:a:libidn2:libidn2:2.3.8-r0:*:*:*:*:*:*:*",
       "description": "Encode/Decode library for internationalized domain names",
       "externalReferences": [
@@ -2672,12 +2672,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libidn2@2.3.8-r0?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/libidn2@2.3.8-r0?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
       "version": "2.3.8-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libintl@0.24.1-r1?arch=x86_64&distro=alpine-3.23.3&package-id=d50b2f33e5f98df2&upstream=gettext",
+      "bom-ref": "pkg:apk/alpine/libintl@0.24.1-r1?arch=x86_64&distro=alpine-3.23.4&package-id=d50b2f33e5f98df2&upstream=gettext",
       "cpe": "cpe:2.3:a:libintl:libintl:0.24.1-r1:*:*:*:*:*:*:*",
       "description": "GNU gettext runtime library",
       "externalReferences": [
@@ -2745,12 +2745,12 @@
         }
       ],
       "publisher": "Carlo Landmeter <clandmeter@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libintl@0.24.1-r1?arch=x86_64&distro=alpine-3.23.3&upstream=gettext",
+      "purl": "pkg:apk/alpine/libintl@0.24.1-r1?arch=x86_64&distro=alpine-3.23.4&upstream=gettext",
       "type": "library",
       "version": "0.24.1-r1"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libjpeg-turbo@3.1.2-r0?arch=x86_64&distro=alpine-3.23.3&package-id=6ec3c606a662cd31",
+      "bom-ref": "pkg:apk/alpine/libjpeg-turbo@3.1.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=6ec3c606a662cd31",
       "cpe": "cpe:2.3:a:libjpeg-turbo:libjpeg-turbo:3.1.2-r0:*:*:*:*:*:*:*",
       "description": "Accelerated baseline JPEG compression and decompression library",
       "externalReferences": [
@@ -2832,12 +2832,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libjpeg-turbo@3.1.2-r0?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/libjpeg-turbo@3.1.2-r0?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
       "version": "3.1.2-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libmd@1.1.0-r0?arch=x86_64&distro=alpine-3.23.3&package-id=f6216f808327ec86",
+      "bom-ref": "pkg:apk/alpine/libmd@1.1.0-r0?arch=x86_64&distro=alpine-3.23.4&package-id=f6216f808327ec86",
       "cpe": "cpe:2.3:a:libmd:libmd:1.1.0-r0:*:*:*:*:*:*:*",
       "description": "Message Digest functions from BSD systems",
       "externalReferences": [
@@ -2931,12 +2931,12 @@
         }
       ],
       "publisher": "omni <omni+alpine@hack.org>",
-      "purl": "pkg:apk/alpine/libmd@1.1.0-r0?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/libmd@1.1.0-r0?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
       "version": "1.1.0-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libncursesw@6.5_p20251123-r0?arch=x86_64&distro=alpine-3.23.3&package-id=a03eb9a8494c5da1&upstream=ncurses",
+      "bom-ref": "pkg:apk/alpine/libncursesw@6.5_p20251123-r0?arch=x86_64&distro=alpine-3.23.4&package-id=a03eb9a8494c5da1&upstream=ncurses",
       "cpe": "cpe:2.3:a:libncursesw:libncursesw:6.5_p20251123-r0:*:*:*:*:*:*:*",
       "description": "Console display library (libncursesw)",
       "externalReferences": [
@@ -3004,13 +3004,13 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libncursesw@6.5_p20251123-r0?arch=x86_64&distro=alpine-3.23.3&upstream=ncurses",
+      "purl": "pkg:apk/alpine/libncursesw@6.5_p20251123-r0?arch=x86_64&distro=alpine-3.23.4&upstream=ncurses",
       "type": "library",
       "version": "6.5_p20251123-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libpng@1.6.55-r0?arch=x86_64&distro=alpine-3.23.3&package-id=6e7ffc514921dfc8",
-      "cpe": "cpe:2.3:a:libpng:libpng:1.6.55-r0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/libpng@1.6.57-r0?arch=x86_64&distro=alpine-3.23.4&package-id=680cca5c7559a6c2",
+      "cpe": "cpe:2.3:a:libpng:libpng:1.6.57-r0:*:*:*:*:*:*:*",
       "description": "Portable Network Graphics library",
       "externalReferences": [
         {
@@ -3033,11 +3033,11 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "6b3b6ebaacac6881c35dac9eb8fa5b8878127def"
+          "value": "cbb6172b49931e0f5cd13073cfa21c6c112dc9e6"
         },
         {
           "name": "syft:metadata:installedSize",
-          "value": "182184"
+          "value": "186280"
         },
         {
           "name": "syft:metadata:originPackage",
@@ -3045,11 +3045,11 @@
         },
         {
           "name": "syft:metadata:provides:0",
-          "value": "so:libpng16.so.16=16.55.0"
+          "value": "so:libpng16.so.16=16.57.0"
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1A8Vtqe9jj066DkMVv6mxlmwmsyg="
+          "value": "Q1P5fkfoa+sPy85WSNXdshAEt3jso="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
@@ -3061,7 +3061,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "95242"
+          "value": "95798"
         },
         {
           "name": "syft:package:foundBy",
@@ -3077,12 +3077,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libpng@1.6.55-r0?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/libpng@1.6.57-r0?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
-      "version": "1.6.55-r0"
+      "version": "1.6.57-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libpsl@0.21.5-r3?arch=x86_64&distro=alpine-3.23.3&package-id=c496a24c00a9a2a3",
+      "bom-ref": "pkg:apk/alpine/libpsl@0.21.5-r3?arch=x86_64&distro=alpine-3.23.4&package-id=c496a24c00a9a2a3",
       "cpe": "cpe:2.3:a:libpsl:libpsl:0.21.5-r3:*:*:*:*:*:*:*",
       "description": "C library for the Publix Suffix List",
       "externalReferences": [
@@ -3154,12 +3154,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libpsl@0.21.5-r3?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/libpsl@0.21.5-r3?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
       "version": "0.21.5-r3"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libsharpyuv@1.6.0-r0?arch=x86_64&distro=alpine-3.23.3&package-id=34710df75239c7c0&upstream=libwebp",
+      "bom-ref": "pkg:apk/alpine/libsharpyuv@1.6.0-r0?arch=x86_64&distro=alpine-3.23.4&package-id=34710df75239c7c0&upstream=libwebp",
       "cpe": "cpe:2.3:a:libsharpyuv:libsharpyuv:1.6.0-r0:*:*:*:*:*:*:*",
       "description": "Libraries for working with WebP images (libsharpyuv library)",
       "externalReferences": [
@@ -3223,12 +3223,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libsharpyuv@1.6.0-r0?arch=x86_64&distro=alpine-3.23.3&upstream=libwebp",
+      "purl": "pkg:apk/alpine/libsharpyuv@1.6.0-r0?arch=x86_64&distro=alpine-3.23.4&upstream=libwebp",
       "type": "library",
       "version": "1.6.0-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libsm@1.2.6-r0?arch=x86_64&distro=alpine-3.23.3&package-id=2c1f3ebd0dfa73c9",
+      "bom-ref": "pkg:apk/alpine/libsm@1.2.6-r0?arch=x86_64&distro=alpine-3.23.4&package-id=2c1f3ebd0dfa73c9",
       "cpe": "cpe:2.3:a:libsm:libsm:1.2.6-r0:*:*:*:*:*:*:*",
       "description": "X11 Session Management library",
       "externalReferences": [
@@ -3300,13 +3300,13 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libsm@1.2.6-r0?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/libsm@1.2.6-r0?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
       "version": "1.2.6-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libssl3@3.5.5-r0?arch=x86_64&distro=alpine-3.23.3&package-id=d311aaeff9762e57&upstream=openssl",
-      "cpe": "cpe:2.3:a:libssl3:libssl3:3.5.5-r0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/libssl3@3.5.6-r0?arch=x86_64&distro=alpine-3.23.4&package-id=997e381db1c605c0&upstream=openssl",
+      "cpe": "cpe:2.3:a:libssl3:libssl3:3.5.6-r0:*:*:*:*:*:*:*",
       "description": "SSL shared libraries",
       "externalReferences": [
         {
@@ -3325,15 +3325,15 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libssl3:libssl:3.5.5-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libssl3:libssl:3.5.6-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libssl:libssl3:3.5.5-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libssl:libssl3:3.5.6-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libssl:libssl:3.5.5-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libssl:libssl:3.5.6-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -3341,7 +3341,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "9e1970e03323430e65dfe64e6cefd4b74aa223f0"
+          "value": "c630cf83bed943e4e671f1ea54f907d299a958e7"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -3357,11 +3357,11 @@
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1EiNIlbZXfN3L40UEBvNXYA6KaVE="
+          "value": "Q1WiYg1QdDSQO3R0cKdrR+JLIi3l4="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
-          "value": "libcrypto3=3.5.5-r0"
+          "value": "libcrypto3=3.5.6-r0"
         },
         {
           "name": "syft:metadata:pullDependencies:1",
@@ -3373,7 +3373,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "378646"
+          "value": "378674"
         },
         {
           "name": "syft:package:foundBy",
@@ -3389,12 +3389,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libssl3@3.5.5-r0?arch=x86_64&distro=alpine-3.23.3&upstream=openssl",
+      "purl": "pkg:apk/alpine/libssl3@3.5.6-r0?arch=x86_64&distro=alpine-3.23.4&upstream=openssl",
       "type": "library",
-      "version": "3.5.5-r0"
+      "version": "3.5.6-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libstdc%2B%2B@15.2.0-r2?arch=x86_64&distro=alpine-3.23.3&package-id=7e5ddced01633c47&upstream=gcc",
+      "bom-ref": "pkg:apk/alpine/libstdc%2B%2B@15.2.0-r2?arch=x86_64&distro=alpine-3.23.4&package-id=7e5ddced01633c47&upstream=gcc",
       "cpe": "cpe:2.3:a:libstdc\\+\\+:libstdc\\+\\+:15.2.0-r2:*:*:*:*:*:*:*",
       "description": "GNU C++ standard runtime library",
       "externalReferences": [
@@ -3460,12 +3460,12 @@
         }
       ],
       "publisher": "Ariadne Conill <ariadne@dereferenced.org>",
-      "purl": "pkg:apk/alpine/libstdc%2b%2b@15.2.0-r2?arch=x86_64&distro=alpine-3.23.3&upstream=gcc",
+      "purl": "pkg:apk/alpine/libstdc%2b%2b@15.2.0-r2?arch=x86_64&distro=alpine-3.23.4&upstream=gcc",
       "type": "library",
       "version": "15.2.0-r2"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libunistring@1.4.1-r0?arch=x86_64&distro=alpine-3.23.3&package-id=ecc8c9edc15da9d0",
+      "bom-ref": "pkg:apk/alpine/libunistring@1.4.1-r0?arch=x86_64&distro=alpine-3.23.4&package-id=ecc8c9edc15da9d0",
       "cpe": "cpe:2.3:a:libunistring:libunistring:1.4.1-r0:*:*:*:*:*:*:*",
       "description": "Library for manipulating Unicode strings and C strings",
       "externalReferences": [
@@ -3531,13 +3531,13 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libunistring@1.4.1-r0?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/libunistring@1.4.1-r0?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
       "version": "1.4.1-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libuuid@2.41.2-r0?arch=x86_64&distro=alpine-3.23.3&package-id=20a20633adab7df2&upstream=util-linux",
-      "cpe": "cpe:2.3:a:libuuid:libuuid:2.41.2-r0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/libuuid@2.41.4-r0?arch=x86_64&distro=alpine-3.23.4&package-id=1aaa8bb471775540&upstream=util-linux",
+      "cpe": "cpe:2.3:a:libuuid:libuuid:2.41.4-r0:*:*:*:*:*:*:*",
       "description": "DCE compatible Universally Unique Identifier library",
       "externalReferences": [
         {
@@ -3560,7 +3560,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "9d3cf80b16f3800d8185e277273d3e72b7ba3ba8"
+          "value": "72faf2158c94887ddc5acb476cd0fd33f185253a"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -3576,7 +3576,7 @@
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1AFDpp2N81xWWvquZlq/Q4zVIkBY="
+          "value": "Q10Dlm2CGh2UVOVXb5bsRVgkES/kY="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
@@ -3584,7 +3584,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "14256"
+          "value": "14257"
         },
         {
           "name": "syft:package:foundBy",
@@ -3600,12 +3600,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libuuid@2.41.2-r0?arch=x86_64&distro=alpine-3.23.3&upstream=util-linux",
+      "purl": "pkg:apk/alpine/libuuid@2.41.4-r0?arch=x86_64&distro=alpine-3.23.4&upstream=util-linux",
       "type": "library",
-      "version": "2.41.2-r0"
+      "version": "2.41.4-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libwebp@1.6.0-r0?arch=x86_64&distro=alpine-3.23.3&package-id=a72b6ba9af7bdc74",
+      "bom-ref": "pkg:apk/alpine/libwebp@1.6.0-r0?arch=x86_64&distro=alpine-3.23.4&package-id=a72b6ba9af7bdc74",
       "cpe": "cpe:2.3:a:libwebp:libwebp:1.6.0-r0:*:*:*:*:*:*:*",
       "description": "Libraries for working with WebP images",
       "externalReferences": [
@@ -3673,12 +3673,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libwebp@1.6.0-r0?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/libwebp@1.6.0-r0?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
       "version": "1.6.0-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libx11@1.8.12-r1?arch=x86_64&distro=alpine-3.23.3&package-id=8fd5afce0494e5d6",
+      "bom-ref": "pkg:apk/alpine/libx11@1.8.12-r1?arch=x86_64&distro=alpine-3.23.4&package-id=8fd5afce0494e5d6",
       "cpe": "cpe:2.3:a:libx11:libx11:1.8.12-r1:*:*:*:*:*:*:*",
       "description": "X11 client-side library",
       "externalReferences": [
@@ -3762,12 +3762,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libx11@1.8.12-r1?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/libx11@1.8.12-r1?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
       "version": "1.8.12-r1"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libxau@1.0.12-r0?arch=x86_64&distro=alpine-3.23.3&package-id=fdfad86ea1f39d01",
+      "bom-ref": "pkg:apk/alpine/libxau@1.0.12-r0?arch=x86_64&distro=alpine-3.23.4&package-id=fdfad86ea1f39d01",
       "cpe": "cpe:2.3:a:libxau:libxau:1.0.12-r0:*:*:*:*:*:*:*",
       "description": "X11 authorisation library",
       "externalReferences": [
@@ -3831,12 +3831,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libxau@1.0.12-r0?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/libxau@1.0.12-r0?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
       "version": "1.0.12-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libxcb@1.17.0-r1?arch=x86_64&distro=alpine-3.23.3&package-id=9305aeb0d7c7a04c",
+      "bom-ref": "pkg:apk/alpine/libxcb@1.17.0-r1?arch=x86_64&distro=alpine-3.23.4&package-id=9305aeb0d7c7a04c",
       "cpe": "cpe:2.3:a:libxcb:libxcb:1.17.0-r1:*:*:*:*:*:*:*",
       "description": "X11 client-side library",
       "externalReferences": [
@@ -4004,12 +4004,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libxcb@1.17.0-r1?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/libxcb@1.17.0-r1?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
       "version": "1.17.0-r1"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libxdmcp@1.1.5-r1?arch=x86_64&distro=alpine-3.23.3&package-id=af2bbfc1c3b48eb7",
+      "bom-ref": "pkg:apk/alpine/libxdmcp@1.1.5-r1?arch=x86_64&distro=alpine-3.23.4&package-id=af2bbfc1c3b48eb7",
       "cpe": "cpe:2.3:a:libxdmcp:libxdmcp:1.1.5-r1:*:*:*:*:*:*:*",
       "description": "X11 Display Manager Control Protocol library",
       "externalReferences": [
@@ -4077,12 +4077,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libxdmcp@1.1.5-r1?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/libxdmcp@1.1.5-r1?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
       "version": "1.1.5-r1"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libxext@1.3.6-r2?arch=x86_64&distro=alpine-3.23.3&package-id=29e4d85e563c0bfc",
+      "bom-ref": "pkg:apk/alpine/libxext@1.3.6-r2?arch=x86_64&distro=alpine-3.23.4&package-id=29e4d85e563c0bfc",
       "cpe": "cpe:2.3:a:libxext:libxext:1.3.6-r2:*:*:*:*:*:*:*",
       "description": "X11 miscellaneous extensions library",
       "externalReferences": [
@@ -4150,12 +4150,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libxext@1.3.6-r2?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/libxext@1.3.6-r2?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
       "version": "1.3.6-r2"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libxml2@2.13.9-r0?arch=x86_64&distro=alpine-3.23.3&package-id=62659e5842bae809",
+      "bom-ref": "pkg:apk/alpine/libxml2@2.13.9-r0?arch=x86_64&distro=alpine-3.23.4&package-id=62659e5842bae809",
       "cpe": "cpe:2.3:a:libxml2:libxml2:2.13.9-r0:*:*:*:*:*:*:*",
       "description": "XML parsing library, version 2",
       "externalReferences": [
@@ -4239,13 +4239,13 @@
         }
       ],
       "publisher": "Carlo Landmeter <clandmeter@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libxml2@2.13.9-r0?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/libxml2@2.13.9-r0?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
       "version": "2.13.9-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libxpm@3.5.17-r0?arch=x86_64&distro=alpine-3.23.3&package-id=ebc42e47689599f5",
-      "cpe": "cpe:2.3:a:libxpm-project:libxpm:3.5.17-r0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/libxpm@3.5.19-r0?arch=x86_64&distro=alpine-3.23.4&package-id=651ec42e57aebdea",
+      "cpe": "cpe:2.3:a:libxpm-project:libxpm:3.5.19-r0:*:*:*:*:*:*:*",
       "description": "X11 pixmap library",
       "externalReferences": [
         {
@@ -4264,11 +4264,11 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libxpm:libxpm:3.5.17-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libxpm:libxpm:3.5.19-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libxpm_project:libxpm:3.5.17-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libxpm_project:libxpm:3.5.19-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -4276,7 +4276,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "1be698a8f385af9d03e946f4ddee9c4c89d4feca"
+          "value": "d6f442e3c00ca4c16b383d7fad5fa5cb78704a78"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -4288,11 +4288,11 @@
         },
         {
           "name": "syft:metadata:provides:0",
-          "value": "cmd:cxpm=3.5.17-r0"
+          "value": "cmd:cxpm=3.5.19-r0"
         },
         {
           "name": "syft:metadata:provides:1",
-          "value": "cmd:sxpm=3.5.17-r0"
+          "value": "cmd:sxpm=3.5.19-r0"
         },
         {
           "name": "syft:metadata:provides:2",
@@ -4300,7 +4300,7 @@
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1UK86c5Zk5tPckrlL5G07lsCxHag="
+          "value": "Q1DBskZ0Yr1Rbh87UUhUzMow4OWcA="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
@@ -4320,7 +4320,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "43383"
+          "value": "43422"
         },
         {
           "name": "syft:package:foundBy",
@@ -4336,12 +4336,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libxpm@3.5.17-r0?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/libxpm@3.5.19-r0?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
-      "version": "3.5.17-r0"
+      "version": "3.5.19-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libxslt@1.1.43-r3?arch=x86_64&distro=alpine-3.23.3&package-id=562c08a6cd7b96ed",
+      "bom-ref": "pkg:apk/alpine/libxslt@1.1.43-r3?arch=x86_64&distro=alpine-3.23.4&package-id=562c08a6cd7b96ed",
       "cpe": "cpe:2.3:a:libxslt:libxslt:1.1.43-r3:*:*:*:*:*:*:*",
       "description": "XML stylesheet transformation library",
       "externalReferences": [
@@ -4417,12 +4417,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libxslt@1.1.43-r3?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/libxslt@1.1.43-r3?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
       "version": "1.1.43-r3"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libxt@1.3.1-r0?arch=x86_64&distro=alpine-3.23.3&package-id=ef1a9fd11eca4958",
+      "bom-ref": "pkg:apk/alpine/libxt@1.3.1-r0?arch=x86_64&distro=alpine-3.23.4&package-id=ef1a9fd11eca4958",
       "cpe": "cpe:2.3:a:libxt:libxt:1.3.1-r0:*:*:*:*:*:*:*",
       "description": "X11 toolkit intrinsics library",
       "externalReferences": [
@@ -4498,12 +4498,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libxt@1.3.1-r0?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/libxt@1.3.1-r0?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
       "version": "1.3.1-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libyuv@0.0.1887.20251502-r1?arch=x86_64&distro=alpine-3.23.3&package-id=dcf725cb2a6a5ddf",
+      "bom-ref": "pkg:apk/alpine/libyuv@0.0.1887.20251502-r1?arch=x86_64&distro=alpine-3.23.4&package-id=dcf725cb2a6a5ddf",
       "cpe": "cpe:2.3:a:libyuv:libyuv:0.0.1887.20251502-r1:*:*:*:*:*:*:*",
       "description": "Library for YUV scaling",
       "externalReferences": [
@@ -4583,13 +4583,13 @@
         }
       ],
       "publisher": "Andy Postnikov <apostnikov@gmail.com>",
-      "purl": "pkg:apk/alpine/libyuv@0.0.1887.20251502-r1?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/libyuv@0.0.1887.20251502-r1?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
       "version": "0.0.1887.20251502-r1"
     },
     {
-      "bom-ref": "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6",
-      "cpe": "cpe:2.3:a:musl-libc:musl:1.2.5-r21:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b",
+      "cpe": "cpe:2.3:a:musl-libc:musl:1.2.5-r23:*:*:*:*:*:*:*",
       "description": "the musl c library (libc) implementation",
       "externalReferences": [
         {
@@ -4608,11 +4608,11 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:musl:musl:1.2.5-r21:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:musl:musl:1.2.5-r23:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:musl_libc:musl:1.2.5-r21:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:musl_libc:musl:1.2.5-r23:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -4620,7 +4620,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "f2036bfe000ab05e1f300c6fce57be3da9db426e"
+          "value": "8aef0c37b0ad23dc4137f0e4755b97a59dc698b8"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -4636,11 +4636,11 @@
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q10Fp17BPhp6i6tWznzT3Hm9cn5pg="
+          "value": "Q1G2xQQm08BlbpxaVnpaWWAcf0MHo="
         },
         {
           "name": "syft:metadata:size",
-          "value": "413303"
+          "value": "414071"
         },
         {
           "name": "syft:package:foundBy",
@@ -4656,13 +4656,13 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
-      "version": "1.2.5-r21"
+      "version": "1.2.5-r23"
     },
     {
-      "bom-ref": "pkg:apk/alpine/musl-utils@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=d4faebb0d42252e3&upstream=musl",
-      "cpe": "cpe:2.3:a:musl-utils:musl-utils:1.2.5-r21:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/musl-utils@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=98b8f915867ab553&upstream=musl",
+      "cpe": "cpe:2.3:a:musl-utils:musl-utils:1.2.5-r23:*:*:*:*:*:*:*",
       "description": "the musl c library (libc) implementation",
       "externalReferences": [
         {
@@ -4679,31 +4679,31 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:musl-libc:musl-utils:1.2.5-r21:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:musl-libc:musl-utils:1.2.5-r23:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:musl-libc:musl_utils:1.2.5-r21:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:musl-libc:musl_utils:1.2.5-r23:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:musl-utils:musl_utils:1.2.5-r21:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:musl-utils:musl_utils:1.2.5-r23:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:musl:musl-utils:1.2.5-r21:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:musl:musl-utils:1.2.5-r23:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:musl:musl_utils:1.2.5-r21:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:musl:musl_utils:1.2.5-r23:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:musl_utils:musl-utils:1.2.5-r21:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:musl_utils:musl-utils:1.2.5-r23:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:musl_utils:musl_utils:1.2.5-r21:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:musl_utils:musl_utils:1.2.5-r23:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -4711,7 +4711,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "f2036bfe000ab05e1f300c6fce57be3da9db426e"
+          "value": "8aef0c37b0ad23dc4137f0e4755b97a59dc698b8"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -4723,31 +4723,31 @@
         },
         {
           "name": "syft:metadata:provides:0",
-          "value": "libc-utils=1.2.5-r21"
+          "value": "libc-utils=1.2.5-r23"
         },
         {
           "name": "syft:metadata:provides:1",
-          "value": "cmd:getconf=1.2.5-r21"
+          "value": "cmd:getconf=1.2.5-r23"
         },
         {
           "name": "syft:metadata:provides:2",
-          "value": "cmd:getent=1.2.5-r21"
+          "value": "cmd:getent=1.2.5-r23"
         },
         {
           "name": "syft:metadata:provides:3",
-          "value": "cmd:iconv=1.2.5-r21"
+          "value": "cmd:iconv=1.2.5-r23"
         },
         {
           "name": "syft:metadata:provides:4",
-          "value": "cmd:ldconfig=1.2.5-r21"
+          "value": "cmd:ldconfig=1.2.5-r23"
         },
         {
           "name": "syft:metadata:provides:5",
-          "value": "cmd:ldd=1.2.5-r21"
+          "value": "cmd:ldd=1.2.5-r23"
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q12qeVKNLPh39tZWIHqBjUPI3qmjA="
+          "value": "Q1kv2+ltJfE/46PSl62lbk+5B6rOw="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
@@ -4775,12 +4775,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/musl-utils@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&upstream=musl",
+      "purl": "pkg:apk/alpine/musl-utils@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&upstream=musl",
       "type": "library",
-      "version": "1.2.5-r21"
+      "version": "1.2.5-r23"
     },
     {
-      "bom-ref": "pkg:apk/alpine/ncurses-terminfo-base@6.5_p20251123-r0?arch=x86_64&distro=alpine-3.23.3&package-id=3774e00a611ea8fe&upstream=ncurses",
+      "bom-ref": "pkg:apk/alpine/ncurses-terminfo-base@6.5_p20251123-r0?arch=x86_64&distro=alpine-3.23.4&package-id=3774e00a611ea8fe&upstream=ncurses",
       "cpe": "cpe:2.3:a:ncurses-terminfo-base:ncurses-terminfo-base:6.5_p20251123-r0:*:*:*:*:*:*:*",
       "description": "Descriptions of common terminals",
       "externalReferences": [
@@ -4872,13 +4872,13 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/ncurses-terminfo-base@6.5_p20251123-r0?arch=x86_64&distro=alpine-3.23.3&upstream=ncurses",
+      "purl": "pkg:apk/alpine/ncurses-terminfo-base@6.5_p20251123-r0?arch=x86_64&distro=alpine-3.23.4&upstream=ncurses",
       "type": "library",
       "version": "6.5_p20251123-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/nghttp2-libs@1.68.0-r0?arch=x86_64&distro=alpine-3.23.3&package-id=3078a2e14d34303a&upstream=nghttp2",
-      "cpe": "cpe:2.3:a:nghttp2-libs:nghttp2-libs:1.68.0-r0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/nghttp2-libs@1.69.0-r0?arch=x86_64&distro=alpine-3.23.4&package-id=8d6f32361002c027&upstream=nghttp2",
+      "cpe": "cpe:2.3:a:nghttp2-libs:nghttp2-libs:1.69.0-r0:*:*:*:*:*:*:*",
       "description": "HTTP/2 C client, server and proxy (libraries)",
       "externalReferences": [
         {
@@ -4897,95 +4897,95 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nghttp-libs:nghttp-libs:1.68.0-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nghttp-libs:nghttp-libs:1.69.0-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nghttp-libs:nghttp2-libs:1.68.0-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nghttp-libs:nghttp2-libs:1.69.0-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nghttp-libs:nghttp2_libs:1.68.0-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nghttp-libs:nghttp2_libs:1.69.0-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nghttp-libs:nghttp_libs:1.68.0-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nghttp-libs:nghttp_libs:1.69.0-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nghttp2-libs:nghttp-libs:1.68.0-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nghttp2-libs:nghttp-libs:1.69.0-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nghttp2-libs:nghttp2_libs:1.68.0-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nghttp2-libs:nghttp2_libs:1.69.0-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nghttp2-libs:nghttp_libs:1.68.0-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nghttp2-libs:nghttp_libs:1.69.0-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nghttp2:nghttp-libs:1.68.0-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nghttp2:nghttp-libs:1.69.0-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nghttp2:nghttp2-libs:1.68.0-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nghttp2:nghttp2-libs:1.69.0-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nghttp2:nghttp2_libs:1.68.0-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nghttp2:nghttp2_libs:1.69.0-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nghttp2:nghttp_libs:1.68.0-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nghttp2:nghttp_libs:1.69.0-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nghttp2_libs:nghttp-libs:1.68.0-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nghttp2_libs:nghttp-libs:1.69.0-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nghttp2_libs:nghttp2-libs:1.68.0-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nghttp2_libs:nghttp2-libs:1.69.0-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nghttp2_libs:nghttp2_libs:1.68.0-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nghttp2_libs:nghttp2_libs:1.69.0-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nghttp2_libs:nghttp_libs:1.68.0-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nghttp2_libs:nghttp_libs:1.69.0-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nghttp:nghttp-libs:1.68.0-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nghttp:nghttp-libs:1.69.0-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nghttp:nghttp2-libs:1.68.0-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nghttp:nghttp2-libs:1.69.0-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nghttp:nghttp2_libs:1.68.0-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nghttp:nghttp2_libs:1.69.0-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nghttp:nghttp_libs:1.68.0-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nghttp:nghttp_libs:1.69.0-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nghttp_libs:nghttp-libs:1.68.0-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nghttp_libs:nghttp-libs:1.69.0-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nghttp_libs:nghttp2-libs:1.68.0-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nghttp_libs:nghttp2-libs:1.69.0-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nghttp_libs:nghttp2_libs:1.68.0-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nghttp_libs:nghttp2_libs:1.69.0-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nghttp_libs:nghttp_libs:1.68.0-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nghttp_libs:nghttp_libs:1.69.0-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -4993,7 +4993,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "9892659cc676556ac070a7126cb7f59b7e24627f"
+          "value": "40d265063c14143f5ef8a35c216b9e6392d120a7"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -5005,11 +5005,11 @@
         },
         {
           "name": "syft:metadata:provides:0",
-          "value": "so:libnghttp2.so.14=14.29.2"
+          "value": "so:libnghttp2.so.14=14.29.4"
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1WEtqGwrtWKP1Q7/Xdymw2KixdFs="
+          "value": "Q1a4ZRIn3T+RVd7TDdwXF1en9bkaU="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
@@ -5017,7 +5017,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "62998"
+          "value": "63226"
         },
         {
           "name": "syft:package:foundBy",
@@ -5033,12 +5033,12 @@
         }
       ],
       "publisher": "Francesco Colista <fcolista@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/nghttp2-libs@1.68.0-r0?arch=x86_64&distro=alpine-3.23.3&upstream=nghttp2",
+      "purl": "pkg:apk/alpine/nghttp2-libs@1.69.0-r0?arch=x86_64&distro=alpine-3.23.4&upstream=nghttp2",
       "type": "library",
-      "version": "1.68.0-r0"
+      "version": "1.69.0-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/nghttp3@1.13.1-r0?arch=x86_64&distro=alpine-3.23.3&package-id=bc308d48c8062a52",
+      "bom-ref": "pkg:apk/alpine/nghttp3@1.13.1-r0?arch=x86_64&distro=alpine-3.23.4&package-id=bc308d48c8062a52",
       "cpe": "cpe:2.3:a:nghttp3:nghttp3:1.13.1-r0:*:*:*:*:*:*:*",
       "description": "HTTP/3 library written in C",
       "externalReferences": [
@@ -5122,13 +5122,13 @@
         }
       ],
       "publisher": "Jakub Jirutka <jakub@jirutka.cz>",
-      "purl": "pkg:apk/alpine/nghttp3@1.13.1-r0?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/nghttp3@1.13.1-r0?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
       "version": "1.13.1-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/nginx@1.29.5-r1?arch=x86_64&distro=alpine-3.23.3&package-id=3d359d16b9d46adb",
-      "cpe": "cpe:2.3:a:nginx:nginx:1.29.5-r1:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/nginx@1.29.8-r1?arch=x86_64&distro=alpine-3.23.4&package-id=5ac5cc0a2a79cb7d",
+      "cpe": "cpe:2.3:a:nginx:nginx:1.29.8-r1:*:*:*:*:*:*:*",
       "description": "High performance web server",
       "externalReferences": [
         {
@@ -5161,7 +5161,7 @@
         },
         {
           "name": "syft:metadata:installedSize",
-          "value": "2767969"
+          "value": "2798474"
         },
         {
           "name": "syft:metadata:originPackage",
@@ -5169,19 +5169,19 @@
         },
         {
           "name": "syft:metadata:provides:0",
-          "value": "nginx-r1.29.5"
+          "value": "nginx-r1.29.8"
         },
         {
           "name": "syft:metadata:provides:1",
-          "value": "cmd:nginx-debug=1.29.5-r1"
+          "value": "cmd:nginx-debug=1.29.8-r1"
         },
         {
           "name": "syft:metadata:provides:2",
-          "value": "cmd:nginx=1.29.5-r1"
+          "value": "cmd:nginx=1.29.8-r1"
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q12nMjF9PQ/AeBQ2vdpvy+t1BJ4N0="
+          "value": "Q16ZM1QtUde229v0dMXHJsXEu4XQg="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
@@ -5209,7 +5209,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "1246588"
+          "value": "1260506"
         },
         {
           "name": "syft:package:foundBy",
@@ -5225,13 +5225,13 @@
         }
       ],
       "publisher": "NGINX Packaging <nginx-packaging@f5.com>",
-      "purl": "pkg:apk/alpine/nginx@1.29.5-r1?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/nginx@1.29.8-r1?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
-      "version": "1.29.5-r1"
+      "version": "1.29.8-r1"
     },
     {
-      "bom-ref": "pkg:apk/alpine/nginx-module-geoip@1.29.5-r1?arch=x86_64&distro=alpine-3.23.3&package-id=eaebaf827b7704ad",
-      "cpe": "cpe:2.3:a:nginx-module-geoip:nginx-module-geoip:1.29.5-r1:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/nginx-module-geoip@1.29.8-r1?arch=x86_64&distro=alpine-3.23.4&package-id=01c7c63e9bc8a9e6",
+      "cpe": "cpe:2.3:a:nginx-module-geoip:nginx-module-geoip:1.29.8-r1:*:*:*:*:*:*:*",
       "description": "nginx GeoIP dynamic modules",
       "externalReferences": [
         {
@@ -5260,39 +5260,39 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx-module-geoip:nginx_module_geoip:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx-module-geoip:nginx_module_geoip:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx-module:nginx-module-geoip:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx-module:nginx-module-geoip:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx-module:nginx_module_geoip:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx-module:nginx_module_geoip:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx:nginx-module-geoip:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx:nginx-module-geoip:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx:nginx_module_geoip:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx:nginx_module_geoip:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx_module:nginx-module-geoip:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx_module:nginx-module-geoip:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx_module:nginx_module_geoip:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx_module:nginx_module_geoip:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx_module_geoip:nginx-module-geoip:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx_module_geoip:nginx-module-geoip:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx_module_geoip:nginx_module_geoip:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx_module_geoip:nginx_module_geoip:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -5308,19 +5308,19 @@
         },
         {
           "name": "syft:metadata:provides:0",
-          "value": "nginx-module-geoip-r1.29.5"
+          "value": "nginx-module-geoip-r1.29.8"
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1IkHkxRTLEDlyYvT3eihknGyVYgA="
+          "value": "Q1biJrWD5LVE/+yT3ZftuudMTgp7I="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
-          "value": "nginx~1.29.5"
+          "value": "nginx~1.29.8"
         },
         {
           "name": "syft:metadata:pullDependencies:1",
-          "value": "nginx-r1.29.5"
+          "value": "nginx-r1.29.8"
         },
         {
           "name": "syft:metadata:pullDependencies:2",
@@ -5336,7 +5336,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "10200"
+          "value": "10211"
         },
         {
           "name": "syft:package:foundBy",
@@ -5352,13 +5352,13 @@
         }
       ],
       "publisher": "NGINX Packaging <nginx-packaging@f5.com>",
-      "purl": "pkg:apk/alpine/nginx-module-geoip@1.29.5-r1?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/nginx-module-geoip@1.29.8-r1?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
-      "version": "1.29.5-r1"
+      "version": "1.29.8-r1"
     },
     {
-      "bom-ref": "pkg:apk/alpine/nginx-module-image-filter@1.29.5-r1?arch=x86_64&distro=alpine-3.23.3&package-id=17ebb2b97d718436",
-      "cpe": "cpe:2.3:a:nginx-module-image-filter:nginx-module-image-filter:1.29.5-r1:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/nginx-module-image-filter@1.29.8-r1?arch=x86_64&distro=alpine-3.23.4&package-id=0e0d1490891ad3e1",
+      "cpe": "cpe:2.3:a:nginx-module-image-filter:nginx-module-image-filter:1.29.8-r1:*:*:*:*:*:*:*",
       "description": "nginx image filter dynamic module",
       "externalReferences": [
         {
@@ -5387,55 +5387,55 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx-module-image-filter:nginx_module_image_filter:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx-module-image-filter:nginx_module_image_filter:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx-module-image:nginx-module-image-filter:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx-module-image:nginx-module-image-filter:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx-module-image:nginx_module_image_filter:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx-module-image:nginx_module_image_filter:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx-module:nginx-module-image-filter:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx-module:nginx-module-image-filter:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx-module:nginx_module_image_filter:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx-module:nginx_module_image_filter:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx:nginx-module-image-filter:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx:nginx-module-image-filter:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx:nginx_module_image_filter:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx:nginx_module_image_filter:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx_module:nginx-module-image-filter:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx_module:nginx-module-image-filter:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx_module:nginx_module_image_filter:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx_module:nginx_module_image_filter:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx_module_image:nginx-module-image-filter:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx_module_image:nginx-module-image-filter:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx_module_image:nginx_module_image_filter:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx_module_image:nginx_module_image_filter:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx_module_image_filter:nginx-module-image-filter:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx_module_image_filter:nginx-module-image-filter:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx_module_image_filter:nginx_module_image_filter:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx_module_image_filter:nginx_module_image_filter:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -5451,19 +5451,19 @@
         },
         {
           "name": "syft:metadata:provides:0",
-          "value": "nginx-module-image-filter-r1.29.5"
+          "value": "nginx-module-image-filter-r1.29.8"
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q10nzg8y0IMt44jWqM4JP3eG4R46A="
+          "value": "Q1x13Ve5J1P4bB03WiwrdIaZioGQ8="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
-          "value": "nginx~1.29.5"
+          "value": "nginx~1.29.8"
         },
         {
           "name": "syft:metadata:pullDependencies:1",
-          "value": "nginx-r1.29.5"
+          "value": "nginx-r1.29.8"
         },
         {
           "name": "syft:metadata:pullDependencies:2",
@@ -5479,7 +5479,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "13583"
+          "value": "13586"
         },
         {
           "name": "syft:package:foundBy",
@@ -5495,13 +5495,13 @@
         }
       ],
       "publisher": "NGINX Packaging <nginx-packaging@f5.com>",
-      "purl": "pkg:apk/alpine/nginx-module-image-filter@1.29.5-r1?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/nginx-module-image-filter@1.29.8-r1?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
-      "version": "1.29.5-r1"
+      "version": "1.29.8-r1"
     },
     {
-      "bom-ref": "pkg:apk/alpine/nginx-module-njs@1.29.5.0.9.5-r1?arch=x86_64&distro=alpine-3.23.3&package-id=817a40f196f60271",
-      "cpe": "cpe:2.3:a:nginx-module-njs:nginx-module-njs:1.29.5.0.9.5-r1:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/nginx-module-njs@1.29.8.0.9.6-r1?arch=x86_64&distro=alpine-3.23.4&package-id=9165ebdeaa5e893e",
+      "cpe": "cpe:2.3:a:nginx-module-njs:nginx-module-njs:1.29.8.0.9.6-r1:*:*:*:*:*:*:*",
       "description": "nginx njs dynamic modules",
       "externalReferences": [
         {
@@ -5530,39 +5530,39 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx-module-njs:nginx_module_njs:1.29.5.0.9.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx-module-njs:nginx_module_njs:1.29.8.0.9.6-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx-module:nginx-module-njs:1.29.5.0.9.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx-module:nginx-module-njs:1.29.8.0.9.6-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx-module:nginx_module_njs:1.29.5.0.9.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx-module:nginx_module_njs:1.29.8.0.9.6-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx:nginx-module-njs:1.29.5.0.9.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx:nginx-module-njs:1.29.8.0.9.6-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx:nginx_module_njs:1.29.5.0.9.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx:nginx_module_njs:1.29.8.0.9.6-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx_module:nginx-module-njs:1.29.5.0.9.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx_module:nginx-module-njs:1.29.8.0.9.6-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx_module:nginx_module_njs:1.29.5.0.9.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx_module:nginx_module_njs:1.29.8.0.9.6-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx_module_njs:nginx-module-njs:1.29.5.0.9.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx_module_njs:nginx-module-njs:1.29.8.0.9.6-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx_module_njs:nginx_module_njs:1.29.5.0.9.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx_module_njs:nginx_module_njs:1.29.8.0.9.6-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -5570,7 +5570,7 @@
         },
         {
           "name": "syft:metadata:installedSize",
-          "value": "9565551"
+          "value": "9592144"
         },
         {
           "name": "syft:metadata:originPackage",
@@ -5578,23 +5578,23 @@
         },
         {
           "name": "syft:metadata:provides:0",
-          "value": "nginx-module-njs-r1.29.5"
+          "value": "nginx-module-njs-r1.29.8"
         },
         {
           "name": "syft:metadata:provides:1",
-          "value": "cmd:njs=1.29.5.0.9.5-r1"
+          "value": "cmd:njs=1.29.8.0.9.6-r1"
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1++Nb838sQNQfxSiXqclUuFomTwc="
+          "value": "Q1mhDL1cH7tWHZO3WEd5zI5DdaKtc="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
-          "value": "nginx~1.29.5"
+          "value": "nginx~1.29.8"
         },
         {
           "name": "syft:metadata:pullDependencies:1",
-          "value": "nginx-r1.29.5"
+          "value": "nginx-r1.29.8"
         },
         {
           "name": "syft:metadata:pullDependencies:2",
@@ -5626,7 +5626,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "4213622"
+          "value": "4222232"
         },
         {
           "name": "syft:package:foundBy",
@@ -5642,13 +5642,13 @@
         }
       ],
       "publisher": "NGINX Packaging <nginx-packaging@f5.com>",
-      "purl": "pkg:apk/alpine/nginx-module-njs@1.29.5.0.9.5-r1?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/nginx-module-njs@1.29.8.0.9.6-r1?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
-      "version": "1.29.5.0.9.5-r1"
+      "version": "1.29.8.0.9.6-r1"
     },
     {
-      "bom-ref": "pkg:apk/alpine/nginx-module-xslt@1.29.5-r1?arch=x86_64&distro=alpine-3.23.3&package-id=666e6f54c3bfbf23",
-      "cpe": "cpe:2.3:a:nginx-module-xslt:nginx-module-xslt:1.29.5-r1:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/nginx-module-xslt@1.29.8-r1?arch=x86_64&distro=alpine-3.23.4&package-id=fc5ac9cb4816941d",
+      "cpe": "cpe:2.3:a:nginx-module-xslt:nginx-module-xslt:1.29.8-r1:*:*:*:*:*:*:*",
       "description": "nginx xslt dynamic module",
       "externalReferences": [
         {
@@ -5677,39 +5677,39 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx-module-xslt:nginx_module_xslt:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx-module-xslt:nginx_module_xslt:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx-module:nginx-module-xslt:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx-module:nginx-module-xslt:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx-module:nginx_module_xslt:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx-module:nginx_module_xslt:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx:nginx-module-xslt:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx:nginx-module-xslt:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx:nginx_module_xslt:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx:nginx_module_xslt:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx_module:nginx-module-xslt:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx_module:nginx-module-xslt:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx_module:nginx_module_xslt:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx_module:nginx_module_xslt:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx_module_xslt:nginx-module-xslt:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx_module_xslt:nginx-module-xslt:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nginx_module_xslt:nginx_module_xslt:1.29.5-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nginx_module_xslt:nginx_module_xslt:1.29.8-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -5725,19 +5725,19 @@
         },
         {
           "name": "syft:metadata:provides:0",
-          "value": "nginx-module-xslt-r1.29.5"
+          "value": "nginx-module-xslt-r1.29.8"
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1pBmq/CUxCSLc3Ft4RpgopZS1Lk0="
+          "value": "Q1j4BrUKiS63s++Hrh8RfzEd4s2JI="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
-          "value": "nginx~1.29.5"
+          "value": "nginx~1.29.8"
         },
         {
           "name": "syft:metadata:pullDependencies:1",
-          "value": "nginx-r1.29.5"
+          "value": "nginx-r1.29.8"
         },
         {
           "name": "syft:metadata:pullDependencies:2",
@@ -5761,7 +5761,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "11284"
+          "value": "11285"
         },
         {
           "name": "syft:package:foundBy",
@@ -5777,12 +5777,12 @@
         }
       ],
       "publisher": "NGINX Packaging <nginx-packaging@f5.com>",
-      "purl": "pkg:apk/alpine/nginx-module-xslt@1.29.5-r1?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/nginx-module-xslt@1.29.8-r1?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
-      "version": "1.29.5-r1"
+      "version": "1.29.8-r1"
     },
     {
-      "bom-ref": "pkg:apk/alpine/pcre2@10.47-r0?arch=x86_64&distro=alpine-3.23.3&package-id=7bdf957aba3b7149",
+      "bom-ref": "pkg:apk/alpine/pcre2@10.47-r0?arch=x86_64&distro=alpine-3.23.4&package-id=7bdf957aba3b7149",
       "cpe": "cpe:2.3:a:pcre2:pcre2:10.47-r0:*:*:*:*:*:*:*",
       "description": "Perl-compatible regular expression library",
       "externalReferences": [
@@ -5862,12 +5862,12 @@
         }
       ],
       "publisher": "Jakub Jirutka <jakub@jirutka.cz>",
-      "purl": "pkg:apk/alpine/pcre2@10.47-r0?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/pcre2@10.47-r0?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
       "version": "10.47-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/scanelf@1.3.8-r2?arch=x86_64&distro=alpine-3.23.3&package-id=0d9a599ad23d3b02&upstream=pax-utils",
+      "bom-ref": "pkg:apk/alpine/scanelf@1.3.8-r2?arch=x86_64&distro=alpine-3.23.4&package-id=0d9a599ad23d3b02&upstream=pax-utils",
       "cpe": "cpe:2.3:a:scanelf:scanelf:1.3.8-r2:*:*:*:*:*:*:*",
       "description": "Scan ELF binaries for stuff",
       "externalReferences": [
@@ -5931,12 +5931,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/scanelf@1.3.8-r2?arch=x86_64&distro=alpine-3.23.3&upstream=pax-utils",
+      "purl": "pkg:apk/alpine/scanelf@1.3.8-r2?arch=x86_64&distro=alpine-3.23.4&upstream=pax-utils",
       "type": "library",
       "version": "1.3.8-r2"
     },
     {
-      "bom-ref": "pkg:apk/alpine/ssl_client@1.37.0-r30?arch=x86_64&distro=alpine-3.23.3&package-id=70e62fc46b7f6a24&upstream=busybox",
+      "bom-ref": "pkg:apk/alpine/ssl_client@1.37.0-r30?arch=x86_64&distro=alpine-3.23.4&package-id=70e62fc46b7f6a24&upstream=busybox",
       "cpe": "cpe:2.3:a:ssl-client:ssl-client:1.37.0-r30:*:*:*:*:*:*:*",
       "description": "External ssl_client for busybox wget",
       "externalReferences": [
@@ -6028,12 +6028,12 @@
         }
       ],
       "publisher": "S\u00f6ren Tempel <soeren+alpine@soeren-tempel.net>",
-      "purl": "pkg:apk/alpine/ssl_client@1.37.0-r30?arch=x86_64&distro=alpine-3.23.3&upstream=busybox",
+      "purl": "pkg:apk/alpine/ssl_client@1.37.0-r30?arch=x86_64&distro=alpine-3.23.4&upstream=busybox",
       "type": "library",
       "version": "1.37.0-r30"
     },
     {
-      "bom-ref": "pkg:apk/alpine/tiff@4.7.1-r0?arch=x86_64&distro=alpine-3.23.3&package-id=17485b00a1162c63",
+      "bom-ref": "pkg:apk/alpine/tiff@4.7.1-r0?arch=x86_64&distro=alpine-3.23.4&package-id=17485b00a1162c63",
       "cpe": "cpe:2.3:a:libtiff:libtiff:4.7.1-r0:*:*:*:*:*:*:*",
       "description": "Support for the Tag Image File Format or TIFF",
       "externalReferences": [
@@ -6125,13 +6125,13 @@
         }
       ],
       "publisher": "Michael Mason <ms13sp@gmail.com>",
-      "purl": "pkg:apk/alpine/tiff@4.7.1-r0?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/tiff@4.7.1-r0?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
       "version": "4.7.1-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/tzdata@2026a-r0?arch=x86_64&distro=alpine-3.23.3&package-id=20e2ede3d1b8a77d",
-      "cpe": "cpe:2.3:a:tzdata:tzdata:2026a-r0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/tzdata@2026b-r0?arch=x86_64&distro=alpine-3.23.4&package-id=abcd5e45c05250e0",
+      "cpe": "cpe:2.3:a:tzdata:tzdata:2026b-r0:*:*:*:*:*:*:*",
       "description": "Timezone data",
       "externalReferences": [
         {
@@ -6154,11 +6154,11 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "d24914579b7de16dfe3f55c96b51e47b64e91409"
+          "value": "34152ede16276edfc511056b542a768679e485a9"
         },
         {
           "name": "syft:metadata:installedSize",
-          "value": "446946"
+          "value": "446628"
         },
         {
           "name": "syft:metadata:originPackage",
@@ -6166,11 +6166,11 @@
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1gvbKP4J+MTVy/AzRW+1KBA99UVw="
+          "value": "Q1JiS1nPuBgt+z3hkEPGhnzRs+F3k="
         },
         {
           "name": "syft:metadata:size",
-          "value": "186983"
+          "value": "186856"
         },
         {
           "name": "syft:package:foundBy",
@@ -6186,13 +6186,13 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/tzdata@2026a-r0?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/tzdata@2026b-r0?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
-      "version": "2026a-r0"
+      "version": "2026b-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/xz-libs@5.8.2-r0?arch=x86_64&distro=alpine-3.23.3&package-id=7fb0d98b76eaf824&upstream=xz",
-      "cpe": "cpe:2.3:a:xz-libs:xz-libs:5.8.2-r0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/xz-libs@5.8.3-r0?arch=x86_64&distro=alpine-3.23.4&package-id=874e72fd132e8cac&upstream=xz",
+      "cpe": "cpe:2.3:a:xz-libs:xz-libs:5.8.3-r0:*:*:*:*:*:*:*",
       "description": "Library and CLI tools for XZ and LZMA compressed files (libraries)",
       "externalReferences": [
         {
@@ -6231,23 +6231,23 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:xz-libs:xz_libs:5.8.2-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:xz-libs:xz_libs:5.8.3-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:xz:xz-libs:5.8.2-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:xz:xz-libs:5.8.3-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:xz:xz_libs:5.8.2-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:xz:xz_libs:5.8.3-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:xz_libs:xz-libs:5.8.2-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:xz_libs:xz-libs:5.8.3-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:xz_libs:xz_libs:5.8.2-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:xz_libs:xz_libs:5.8.3-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -6255,7 +6255,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "cc9bc015d3f4556c7205d4700e9c76fe7b718e12"
+          "value": "98143392db0a1030bbb505e5e5a9c06b6c2883e5"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -6267,11 +6267,11 @@
         },
         {
           "name": "syft:metadata:provides:0",
-          "value": "so:liblzma.so.5=5.8.2"
+          "value": "so:liblzma.so.5=5.8.3"
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q10+tIB/dGUKFRtEYyZuzRtQfzxJ8="
+          "value": "Q13fP4scPSVhrmdSO5uu85j5cZWbs="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
@@ -6279,7 +6279,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "117782"
+          "value": "117794"
         },
         {
           "name": "syft:package:foundBy",
@@ -6295,13 +6295,13 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/xz-libs@5.8.2-r0?arch=x86_64&distro=alpine-3.23.3&upstream=xz",
+      "purl": "pkg:apk/alpine/xz-libs@5.8.3-r0?arch=x86_64&distro=alpine-3.23.4&upstream=xz",
       "type": "library",
-      "version": "5.8.2-r0"
+      "version": "5.8.3-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/zlib@1.3.1-r2?arch=x86_64&distro=alpine-3.23.3&package-id=c795dfeb214fce30",
-      "cpe": "cpe:2.3:a:zlib:zlib:1.3.1-r2:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/zlib@1.3.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=dff34ba311b00157",
+      "cpe": "cpe:2.3:a:zlib:zlib:1.3.2-r0:*:*:*:*:*:*:*",
       "description": "A compression/decompression Library",
       "externalReferences": [
         {
@@ -6324,11 +6324,11 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "4c2722e7ecc1c5e3ba882429044a101497121223"
+          "value": "f8c94d2e1d318ab29eb4ac5f00225341c877ed65"
         },
         {
           "name": "syft:metadata:installedSize",
-          "value": "104280"
+          "value": "108376"
         },
         {
           "name": "syft:metadata:originPackage",
@@ -6336,11 +6336,11 @@
         },
         {
           "name": "syft:metadata:provides:0",
-          "value": "so:libz.so.1=1.3.1"
+          "value": "so:libz.so.1=1.3.2"
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1Po6Odt/vtO/SdlitpteS5muid14="
+          "value": "Q1aLuX6lJV53qpdOZUdtZIMq1WKIo="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
@@ -6348,7 +6348,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "54526"
+          "value": "56191"
         },
         {
           "name": "syft:package:foundBy",
@@ -6364,12 +6364,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/zlib@1.3.1-r2?arch=x86_64&distro=alpine-3.23.3",
+      "purl": "pkg:apk/alpine/zlib@1.3.2-r0?arch=x86_64&distro=alpine-3.23.4",
       "type": "library",
-      "version": "1.3.1-r2"
+      "version": "1.3.2-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/zstd-libs@1.5.7-r2?arch=x86_64&distro=alpine-3.23.3&package-id=4dbf173cf72694fb&upstream=zstd",
+      "bom-ref": "pkg:apk/alpine/zstd-libs@1.5.7-r2?arch=x86_64&distro=alpine-3.23.4&package-id=4dbf173cf72694fb&upstream=zstd",
       "cpe": "cpe:2.3:a:zstd-libs:zstd-libs:1.5.7-r2:*:*:*:*:*:*:*",
       "description": "Zstandard - Fast real-time compression algorithm (libraries)",
       "externalReferences": [
@@ -6451,12 +6451,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/zstd-libs@1.5.7-r2?arch=x86_64&distro=alpine-3.23.3&upstream=zstd",
+      "purl": "pkg:apk/alpine/zstd-libs@1.5.7-r2?arch=x86_64&distro=alpine-3.23.4&upstream=zstd",
       "type": "library",
       "version": "1.5.7-r2"
     },
     {
-      "bom-ref": "os:alpine@3.23.3",
+      "bom-ref": "os:alpine@3.23.4",
       "description": "Alpine Linux v3.23",
       "externalReferences": [
         {
@@ -6484,530 +6484,530 @@
         },
         {
           "name": "syft:distro:versionID",
-          "value": "3.23.3"
+          "value": "3.23.4"
         }
       ],
       "swid": {
         "name": "alpine",
         "tagId": "alpine",
-        "version": "3.23.3"
+        "version": "3.23.4"
       },
       "type": "operating-system",
-      "version": "3.23.3"
+      "version": "3.23.4"
     }
   ],
   "dependencies": [
     {
-      "ref": "os:alpine@3.23.3"
+      "ref": "os:alpine@3.23.4"
     },
     {
-      "ref": "pkg:apk/alpine/alpine-baselayout-data@3.7.1-r8?arch=x86_64&distro=alpine-3.23.3&package-id=724f1311e9a7f737&upstream=alpine-baselayout"
+      "ref": "pkg:apk/alpine/alpine-baselayout-data@3.7.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=1c56775a8069ec5f&upstream=alpine-baselayout"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/alpine-baselayout-data@3.7.1-r8?arch=x86_64&distro=alpine-3.23.3&package-id=724f1311e9a7f737&upstream=alpine-baselayout",
-        "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=x86_64&distro=alpine-3.23.3&package-id=3e88c98a595f91bf&upstream=busybox"
+        "pkg:apk/alpine/alpine-baselayout-data@3.7.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=1c56775a8069ec5f&upstream=alpine-baselayout",
+        "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=x86_64&distro=alpine-3.23.4&package-id=3e88c98a595f91bf&upstream=busybox"
       ],
-      "ref": "pkg:apk/alpine/alpine-baselayout@3.7.1-r8?arch=x86_64&distro=alpine-3.23.3&package-id=1aef7aef1b5fd67a"
+      "ref": "pkg:apk/alpine/alpine-baselayout@3.7.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=307598d85e573e0f"
     },
     {
-      "ref": "pkg:apk/alpine/alpine-keys@2.6-r0?arch=x86_64&distro=alpine-3.23.3&package-id=afad29d3ea43d3cb"
+      "ref": "pkg:apk/alpine/alpine-keys@2.6-r0?arch=x86_64&distro=alpine-3.23.4&package-id=afad29d3ea43d3cb"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/alpine-keys@2.6-r0?arch=x86_64&distro=alpine-3.23.3&package-id=afad29d3ea43d3cb"
+        "pkg:apk/alpine/alpine-keys@2.6-r0?arch=x86_64&distro=alpine-3.23.4&package-id=afad29d3ea43d3cb"
       ],
-      "ref": "pkg:apk/alpine/alpine-release@3.23.3-r0?arch=x86_64&distro=alpine-3.23.3&package-id=b1f3d8d1e7f180c0&upstream=alpine-base"
+      "ref": "pkg:apk/alpine/alpine-release@3.23.4-r0?arch=x86_64&distro=alpine-3.23.4&package-id=54eb61870e16b46d&upstream=alpine-base"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/aom-libs@3.13.1-r1?arch=x86_64&distro=alpine-3.23.3&package-id=18205f3a70d11bbc&upstream=aom"
+      "ref": "pkg:apk/alpine/aom-libs@3.13.1-r1?arch=x86_64&distro=alpine-3.23.4&package-id=18205f3a70d11bbc&upstream=aom"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/ca-certificates-bundle@20251003-r0?arch=x86_64&distro=alpine-3.23.3&package-id=5fe540df697bb59a&upstream=ca-certificates",
-        "pkg:apk/alpine/libapk@3.0.3-r1?arch=x86_64&distro=alpine-3.23.3&package-id=184448da49f09753&upstream=apk-tools",
-        "pkg:apk/alpine/libcrypto3@3.5.5-r0?arch=x86_64&distro=alpine-3.23.3&package-id=9c4aeca926f2c87f&upstream=openssl",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6",
-        "pkg:apk/alpine/zlib@1.3.1-r2?arch=x86_64&distro=alpine-3.23.3&package-id=c795dfeb214fce30"
+        "pkg:apk/alpine/ca-certificates-bundle@20260413-r0?arch=x86_64&distro=alpine-3.23.4&package-id=97d3ed0e5d72a8bd&upstream=ca-certificates",
+        "pkg:apk/alpine/libapk@3.0.6-r0?arch=x86_64&distro=alpine-3.23.4&package-id=681babf4296d6ab0&upstream=apk-tools",
+        "pkg:apk/alpine/libcrypto3@3.5.6-r0?arch=x86_64&distro=alpine-3.23.4&package-id=83488dfb37873b67&upstream=openssl",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b",
+        "pkg:apk/alpine/zlib@1.3.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=dff34ba311b00157"
       ],
-      "ref": "pkg:apk/alpine/apk-tools@3.0.3-r1?arch=x86_64&distro=alpine-3.23.3&package-id=d5075db778b6368b"
+      "ref": "pkg:apk/alpine/apk-tools@3.0.6-r0?arch=x86_64&distro=alpine-3.23.4&package-id=c0f1d1dce995c0da"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/brotli-libs@1.2.0-r0?arch=x86_64&distro=alpine-3.23.3&package-id=984a9e5869a7c52d&upstream=brotli"
+      "ref": "pkg:apk/alpine/brotli-libs@1.2.0-r0?arch=x86_64&distro=alpine-3.23.4&package-id=984a9e5869a7c52d&upstream=brotli"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/busybox@1.37.0-r30?arch=x86_64&distro=alpine-3.23.3&package-id=5b8a9495e4efe754"
+        "pkg:apk/alpine/busybox@1.37.0-r30?arch=x86_64&distro=alpine-3.23.4&package-id=5b8a9495e4efe754"
       ],
-      "ref": "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=x86_64&distro=alpine-3.23.3&package-id=3e88c98a595f91bf&upstream=busybox"
+      "ref": "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=x86_64&distro=alpine-3.23.4&package-id=3e88c98a595f91bf&upstream=busybox"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/busybox@1.37.0-r30?arch=x86_64&distro=alpine-3.23.3&package-id=5b8a9495e4efe754"
+      "ref": "pkg:apk/alpine/busybox@1.37.0-r30?arch=x86_64&distro=alpine-3.23.4&package-id=5b8a9495e4efe754"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/c-ares@1.34.6-r0?arch=x86_64&distro=alpine-3.23.3&package-id=9616672525c3d5b0"
+      "ref": "pkg:apk/alpine/c-ares@1.34.6-r0?arch=x86_64&distro=alpine-3.23.4&package-id=9616672525c3d5b0"
     },
     {
-      "ref": "pkg:apk/alpine/ca-certificates-bundle@20251003-r0?arch=x86_64&distro=alpine-3.23.3&package-id=5fe540df697bb59a&upstream=ca-certificates"
+      "ref": "pkg:apk/alpine/ca-certificates-bundle@20260413-r0?arch=x86_64&distro=alpine-3.23.4&package-id=97d3ed0e5d72a8bd&upstream=ca-certificates"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=x86_64&distro=alpine-3.23.3&package-id=3e88c98a595f91bf&upstream=busybox",
-        "pkg:apk/alpine/libcrypto3@3.5.5-r0?arch=x86_64&distro=alpine-3.23.3&package-id=9c4aeca926f2c87f&upstream=openssl",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=x86_64&distro=alpine-3.23.4&package-id=3e88c98a595f91bf&upstream=busybox",
+        "pkg:apk/alpine/libcrypto3@3.5.6-r0?arch=x86_64&distro=alpine-3.23.4&package-id=83488dfb37873b67&upstream=openssl",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/ca-certificates@20251003-r0?arch=x86_64&distro=alpine-3.23.3&package-id=061f1a923edd5da1"
+      "ref": "pkg:apk/alpine/ca-certificates@20260413-r0?arch=x86_64&distro=alpine-3.23.4&package-id=a5d9eec75c31a8ba"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/libcurl@8.17.0-r1?arch=x86_64&distro=alpine-3.23.3&package-id=d77340956fbceca1&upstream=curl",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6",
-        "pkg:apk/alpine/zlib@1.3.1-r2?arch=x86_64&distro=alpine-3.23.3&package-id=c795dfeb214fce30"
+        "pkg:apk/alpine/libcurl@8.17.0-r1?arch=x86_64&distro=alpine-3.23.4&package-id=d77340956fbceca1&upstream=curl",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b",
+        "pkg:apk/alpine/zlib@1.3.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=dff34ba311b00157"
       ],
-      "ref": "pkg:apk/alpine/curl@8.17.0-r1?arch=x86_64&distro=alpine-3.23.3&package-id=faeabac432441b60"
+      "ref": "pkg:apk/alpine/curl@8.17.0-r1?arch=x86_64&distro=alpine-3.23.4&package-id=faeabac432441b60"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=x86_64&distro=alpine-3.23.3&package-id=3e88c98a595f91bf&upstream=busybox",
-        "pkg:apk/alpine/freetype@2.14.1-r0?arch=x86_64&distro=alpine-3.23.3&package-id=c92f514716da320b",
-        "pkg:apk/alpine/libexpat@2.7.4-r0?arch=x86_64&distro=alpine-3.23.3&package-id=b7cb110cbf027d12&upstream=expat",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=x86_64&distro=alpine-3.23.4&package-id=3e88c98a595f91bf&upstream=busybox",
+        "pkg:apk/alpine/freetype@2.14.1-r0?arch=x86_64&distro=alpine-3.23.4&package-id=c92f514716da320b",
+        "pkg:apk/alpine/libexpat@2.7.5-r0?arch=x86_64&distro=alpine-3.23.4&package-id=9dda660b5cb543b5&upstream=expat",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/fontconfig@2.17.1-r0?arch=x86_64&distro=alpine-3.23.3&package-id=f9691b73da6c3b5f"
+      "ref": "pkg:apk/alpine/fontconfig@2.17.1-r0?arch=x86_64&distro=alpine-3.23.4&package-id=f9691b73da6c3b5f"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/brotli-libs@1.2.0-r0?arch=x86_64&distro=alpine-3.23.3&package-id=984a9e5869a7c52d&upstream=brotli",
-        "pkg:apk/alpine/libbz2@1.0.8-r6?arch=x86_64&distro=alpine-3.23.3&package-id=4c31d5412d1a6eee&upstream=bzip2",
-        "pkg:apk/alpine/libpng@1.6.55-r0?arch=x86_64&distro=alpine-3.23.3&package-id=6e7ffc514921dfc8",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6",
-        "pkg:apk/alpine/zlib@1.3.1-r2?arch=x86_64&distro=alpine-3.23.3&package-id=c795dfeb214fce30"
+        "pkg:apk/alpine/brotli-libs@1.2.0-r0?arch=x86_64&distro=alpine-3.23.4&package-id=984a9e5869a7c52d&upstream=brotli",
+        "pkg:apk/alpine/libbz2@1.0.8-r6?arch=x86_64&distro=alpine-3.23.4&package-id=4c31d5412d1a6eee&upstream=bzip2",
+        "pkg:apk/alpine/libpng@1.6.57-r0?arch=x86_64&distro=alpine-3.23.4&package-id=680cca5c7559a6c2",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b",
+        "pkg:apk/alpine/zlib@1.3.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=dff34ba311b00157"
       ],
-      "ref": "pkg:apk/alpine/freetype@2.14.1-r0?arch=x86_64&distro=alpine-3.23.3&package-id=c92f514716da320b"
+      "ref": "pkg:apk/alpine/freetype@2.14.1-r0?arch=x86_64&distro=alpine-3.23.4&package-id=c92f514716da320b"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/geoip@1.6.12-r6?arch=x86_64&distro=alpine-3.23.3&package-id=dd262edd94fba0fb"
+      "ref": "pkg:apk/alpine/geoip@1.6.12-r6?arch=x86_64&distro=alpine-3.23.4&package-id=dd262edd94fba0fb"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/libintl@0.24.1-r1?arch=x86_64&distro=alpine-3.23.3&package-id=d50b2f33e5f98df2&upstream=gettext",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/libintl@0.24.1-r1?arch=x86_64&distro=alpine-3.23.4&package-id=d50b2f33e5f98df2&upstream=gettext",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/gettext-envsubst@0.24.1-r1?arch=x86_64&distro=alpine-3.23.3&package-id=ba6b58fefc46fc30&upstream=gettext"
+      "ref": "pkg:apk/alpine/gettext-envsubst@0.24.1-r1?arch=x86_64&distro=alpine-3.23.4&package-id=ba6b58fefc46fc30&upstream=gettext"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/libcrypto3@3.5.5-r0?arch=x86_64&distro=alpine-3.23.3&package-id=9c4aeca926f2c87f&upstream=openssl",
-        "pkg:apk/alpine/libssl3@3.5.5-r0?arch=x86_64&distro=alpine-3.23.3&package-id=d311aaeff9762e57&upstream=openssl",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6",
-        "pkg:apk/alpine/zlib@1.3.1-r2?arch=x86_64&distro=alpine-3.23.3&package-id=c795dfeb214fce30"
+        "pkg:apk/alpine/libcrypto3@3.5.6-r0?arch=x86_64&distro=alpine-3.23.4&package-id=83488dfb37873b67&upstream=openssl",
+        "pkg:apk/alpine/libssl3@3.5.6-r0?arch=x86_64&distro=alpine-3.23.4&package-id=997e381db1c605c0&upstream=openssl",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b",
+        "pkg:apk/alpine/zlib@1.3.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=dff34ba311b00157"
       ],
-      "ref": "pkg:apk/alpine/libapk@3.0.3-r1?arch=x86_64&distro=alpine-3.23.3&package-id=184448da49f09753&upstream=apk-tools"
+      "ref": "pkg:apk/alpine/libapk@3.0.6-r0?arch=x86_64&distro=alpine-3.23.4&package-id=681babf4296d6ab0&upstream=apk-tools"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/aom-libs@3.13.1-r1?arch=x86_64&distro=alpine-3.23.3&package-id=18205f3a70d11bbc&upstream=aom",
-        "pkg:apk/alpine/libdav1d@1.5.2-r0?arch=x86_64&distro=alpine-3.23.3&package-id=982195c2e58a1162&upstream=dav1d",
-        "pkg:apk/alpine/libyuv@0.0.1887.20251502-r1?arch=x86_64&distro=alpine-3.23.3&package-id=dcf725cb2a6a5ddf",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/aom-libs@3.13.1-r1?arch=x86_64&distro=alpine-3.23.4&package-id=18205f3a70d11bbc&upstream=aom",
+        "pkg:apk/alpine/libdav1d@1.5.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=982195c2e58a1162&upstream=dav1d",
+        "pkg:apk/alpine/libyuv@0.0.1887.20251502-r1?arch=x86_64&distro=alpine-3.23.4&package-id=dcf725cb2a6a5ddf",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libavif@1.3.0-r0?arch=x86_64&distro=alpine-3.23.3&package-id=6f301c80e7774b59"
+      "ref": "pkg:apk/alpine/libavif@1.3.0-r0?arch=x86_64&distro=alpine-3.23.4&package-id=6f301c80e7774b59"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/libmd@1.1.0-r0?arch=x86_64&distro=alpine-3.23.3&package-id=f6216f808327ec86",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/libmd@1.1.0-r0?arch=x86_64&distro=alpine-3.23.4&package-id=f6216f808327ec86",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libbsd@0.12.2-r0?arch=x86_64&distro=alpine-3.23.3&package-id=d383e2ee5ef8d85f"
+      "ref": "pkg:apk/alpine/libbsd@0.12.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=d383e2ee5ef8d85f"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libbz2@1.0.8-r6?arch=x86_64&distro=alpine-3.23.3&package-id=4c31d5412d1a6eee&upstream=bzip2"
+      "ref": "pkg:apk/alpine/libbz2@1.0.8-r6?arch=x86_64&distro=alpine-3.23.4&package-id=4c31d5412d1a6eee&upstream=bzip2"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libcrypto3@3.5.5-r0?arch=x86_64&distro=alpine-3.23.3&package-id=9c4aeca926f2c87f&upstream=openssl"
+      "ref": "pkg:apk/alpine/libcrypto3@3.5.6-r0?arch=x86_64&distro=alpine-3.23.4&package-id=83488dfb37873b67&upstream=openssl"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/brotli-libs@1.2.0-r0?arch=x86_64&distro=alpine-3.23.3&package-id=984a9e5869a7c52d&upstream=brotli",
-        "pkg:apk/alpine/c-ares@1.34.6-r0?arch=x86_64&distro=alpine-3.23.3&package-id=9616672525c3d5b0",
-        "pkg:apk/alpine/ca-certificates-bundle@20251003-r0?arch=x86_64&distro=alpine-3.23.3&package-id=5fe540df697bb59a&upstream=ca-certificates",
-        "pkg:apk/alpine/libcrypto3@3.5.5-r0?arch=x86_64&distro=alpine-3.23.3&package-id=9c4aeca926f2c87f&upstream=openssl",
-        "pkg:apk/alpine/libidn2@2.3.8-r0?arch=x86_64&distro=alpine-3.23.3&package-id=7b863e6ddaa3908e",
-        "pkg:apk/alpine/libpsl@0.21.5-r3?arch=x86_64&distro=alpine-3.23.3&package-id=c496a24c00a9a2a3",
-        "pkg:apk/alpine/libssl3@3.5.5-r0?arch=x86_64&distro=alpine-3.23.3&package-id=d311aaeff9762e57&upstream=openssl",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6",
-        "pkg:apk/alpine/nghttp2-libs@1.68.0-r0?arch=x86_64&distro=alpine-3.23.3&package-id=3078a2e14d34303a&upstream=nghttp2",
-        "pkg:apk/alpine/nghttp3@1.13.1-r0?arch=x86_64&distro=alpine-3.23.3&package-id=bc308d48c8062a52",
-        "pkg:apk/alpine/zlib@1.3.1-r2?arch=x86_64&distro=alpine-3.23.3&package-id=c795dfeb214fce30",
-        "pkg:apk/alpine/zstd-libs@1.5.7-r2?arch=x86_64&distro=alpine-3.23.3&package-id=4dbf173cf72694fb&upstream=zstd"
+        "pkg:apk/alpine/brotli-libs@1.2.0-r0?arch=x86_64&distro=alpine-3.23.4&package-id=984a9e5869a7c52d&upstream=brotli",
+        "pkg:apk/alpine/c-ares@1.34.6-r0?arch=x86_64&distro=alpine-3.23.4&package-id=9616672525c3d5b0",
+        "pkg:apk/alpine/ca-certificates-bundle@20260413-r0?arch=x86_64&distro=alpine-3.23.4&package-id=97d3ed0e5d72a8bd&upstream=ca-certificates",
+        "pkg:apk/alpine/libcrypto3@3.5.6-r0?arch=x86_64&distro=alpine-3.23.4&package-id=83488dfb37873b67&upstream=openssl",
+        "pkg:apk/alpine/libidn2@2.3.8-r0?arch=x86_64&distro=alpine-3.23.4&package-id=7b863e6ddaa3908e",
+        "pkg:apk/alpine/libpsl@0.21.5-r3?arch=x86_64&distro=alpine-3.23.4&package-id=c496a24c00a9a2a3",
+        "pkg:apk/alpine/libssl3@3.5.6-r0?arch=x86_64&distro=alpine-3.23.4&package-id=997e381db1c605c0&upstream=openssl",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b",
+        "pkg:apk/alpine/nghttp2-libs@1.69.0-r0?arch=x86_64&distro=alpine-3.23.4&package-id=8d6f32361002c027&upstream=nghttp2",
+        "pkg:apk/alpine/nghttp3@1.13.1-r0?arch=x86_64&distro=alpine-3.23.4&package-id=bc308d48c8062a52",
+        "pkg:apk/alpine/zlib@1.3.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=dff34ba311b00157",
+        "pkg:apk/alpine/zstd-libs@1.5.7-r2?arch=x86_64&distro=alpine-3.23.4&package-id=4dbf173cf72694fb&upstream=zstd"
       ],
-      "ref": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=x86_64&distro=alpine-3.23.3&package-id=d77340956fbceca1&upstream=curl"
+      "ref": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=x86_64&distro=alpine-3.23.4&package-id=d77340956fbceca1&upstream=curl"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libdav1d@1.5.2-r0?arch=x86_64&distro=alpine-3.23.3&package-id=982195c2e58a1162&upstream=dav1d"
+      "ref": "pkg:apk/alpine/libdav1d@1.5.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=982195c2e58a1162&upstream=dav1d"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/libncursesw@6.5_p20251123-r0?arch=x86_64&distro=alpine-3.23.3&package-id=a03eb9a8494c5da1&upstream=ncurses",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/libncursesw@6.5_p20251123-r0?arch=x86_64&distro=alpine-3.23.4&package-id=a03eb9a8494c5da1&upstream=ncurses",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libedit@20251016.3.1-r0?arch=x86_64&distro=alpine-3.23.3&package-id=6e8818b9df6bb5c8"
+      "ref": "pkg:apk/alpine/libedit@20251016.3.1-r0?arch=x86_64&distro=alpine-3.23.4&package-id=6e8818b9df6bb5c8"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libexpat@2.7.4-r0?arch=x86_64&distro=alpine-3.23.3&package-id=b7cb110cbf027d12&upstream=expat"
+      "ref": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=x86_64&distro=alpine-3.23.4&package-id=9dda660b5cb543b5&upstream=expat"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libgcc@15.2.0-r2?arch=x86_64&distro=alpine-3.23.3&package-id=bfa73c27129dc0da&upstream=gcc"
+      "ref": "pkg:apk/alpine/libgcc@15.2.0-r2?arch=x86_64&distro=alpine-3.23.4&package-id=bfa73c27129dc0da&upstream=gcc"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/fontconfig@2.17.1-r0?arch=x86_64&distro=alpine-3.23.3&package-id=f9691b73da6c3b5f",
-        "pkg:apk/alpine/freetype@2.14.1-r0?arch=x86_64&distro=alpine-3.23.3&package-id=c92f514716da320b",
-        "pkg:apk/alpine/libavif@1.3.0-r0?arch=x86_64&distro=alpine-3.23.3&package-id=6f301c80e7774b59",
-        "pkg:apk/alpine/libjpeg-turbo@3.1.2-r0?arch=x86_64&distro=alpine-3.23.3&package-id=6ec3c606a662cd31",
-        "pkg:apk/alpine/libpng@1.6.55-r0?arch=x86_64&distro=alpine-3.23.3&package-id=6e7ffc514921dfc8",
-        "pkg:apk/alpine/libwebp@1.6.0-r0?arch=x86_64&distro=alpine-3.23.3&package-id=a72b6ba9af7bdc74",
-        "pkg:apk/alpine/libxpm@3.5.17-r0?arch=x86_64&distro=alpine-3.23.3&package-id=ebc42e47689599f5",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6",
-        "pkg:apk/alpine/tiff@4.7.1-r0?arch=x86_64&distro=alpine-3.23.3&package-id=17485b00a1162c63",
-        "pkg:apk/alpine/zlib@1.3.1-r2?arch=x86_64&distro=alpine-3.23.3&package-id=c795dfeb214fce30"
+        "pkg:apk/alpine/fontconfig@2.17.1-r0?arch=x86_64&distro=alpine-3.23.4&package-id=f9691b73da6c3b5f",
+        "pkg:apk/alpine/freetype@2.14.1-r0?arch=x86_64&distro=alpine-3.23.4&package-id=c92f514716da320b",
+        "pkg:apk/alpine/libavif@1.3.0-r0?arch=x86_64&distro=alpine-3.23.4&package-id=6f301c80e7774b59",
+        "pkg:apk/alpine/libjpeg-turbo@3.1.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=6ec3c606a662cd31",
+        "pkg:apk/alpine/libpng@1.6.57-r0?arch=x86_64&distro=alpine-3.23.4&package-id=680cca5c7559a6c2",
+        "pkg:apk/alpine/libwebp@1.6.0-r0?arch=x86_64&distro=alpine-3.23.4&package-id=a72b6ba9af7bdc74",
+        "pkg:apk/alpine/libxpm@3.5.19-r0?arch=x86_64&distro=alpine-3.23.4&package-id=651ec42e57aebdea",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b",
+        "pkg:apk/alpine/tiff@4.7.1-r0?arch=x86_64&distro=alpine-3.23.4&package-id=17485b00a1162c63",
+        "pkg:apk/alpine/zlib@1.3.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=dff34ba311b00157"
       ],
-      "ref": "pkg:apk/alpine/libgd@2.3.3-r10?arch=x86_64&distro=alpine-3.23.3&package-id=1008097e9fb2d8b3&upstream=gd"
+      "ref": "pkg:apk/alpine/libgd@2.3.3-r10?arch=x86_64&distro=alpine-3.23.4&package-id=1008097e9fb2d8b3&upstream=gd"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libice@1.1.2-r0?arch=x86_64&distro=alpine-3.23.3&package-id=7575630dd618dab4"
+      "ref": "pkg:apk/alpine/libice@1.1.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=7575630dd618dab4"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/libunistring@1.4.1-r0?arch=x86_64&distro=alpine-3.23.3&package-id=ecc8c9edc15da9d0",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/libunistring@1.4.1-r0?arch=x86_64&distro=alpine-3.23.4&package-id=ecc8c9edc15da9d0",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libidn2@2.3.8-r0?arch=x86_64&distro=alpine-3.23.3&package-id=7b863e6ddaa3908e"
+      "ref": "pkg:apk/alpine/libidn2@2.3.8-r0?arch=x86_64&distro=alpine-3.23.4&package-id=7b863e6ddaa3908e"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libintl@0.24.1-r1?arch=x86_64&distro=alpine-3.23.3&package-id=d50b2f33e5f98df2&upstream=gettext"
+      "ref": "pkg:apk/alpine/libintl@0.24.1-r1?arch=x86_64&distro=alpine-3.23.4&package-id=d50b2f33e5f98df2&upstream=gettext"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libjpeg-turbo@3.1.2-r0?arch=x86_64&distro=alpine-3.23.3&package-id=6ec3c606a662cd31"
+      "ref": "pkg:apk/alpine/libjpeg-turbo@3.1.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=6ec3c606a662cd31"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libmd@1.1.0-r0?arch=x86_64&distro=alpine-3.23.3&package-id=f6216f808327ec86"
+      "ref": "pkg:apk/alpine/libmd@1.1.0-r0?arch=x86_64&distro=alpine-3.23.4&package-id=f6216f808327ec86"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6",
-        "pkg:apk/alpine/ncurses-terminfo-base@6.5_p20251123-r0?arch=x86_64&distro=alpine-3.23.3&package-id=3774e00a611ea8fe&upstream=ncurses"
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b",
+        "pkg:apk/alpine/ncurses-terminfo-base@6.5_p20251123-r0?arch=x86_64&distro=alpine-3.23.4&package-id=3774e00a611ea8fe&upstream=ncurses"
       ],
-      "ref": "pkg:apk/alpine/libncursesw@6.5_p20251123-r0?arch=x86_64&distro=alpine-3.23.3&package-id=a03eb9a8494c5da1&upstream=ncurses"
+      "ref": "pkg:apk/alpine/libncursesw@6.5_p20251123-r0?arch=x86_64&distro=alpine-3.23.4&package-id=a03eb9a8494c5da1&upstream=ncurses"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6",
-        "pkg:apk/alpine/zlib@1.3.1-r2?arch=x86_64&distro=alpine-3.23.3&package-id=c795dfeb214fce30"
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b",
+        "pkg:apk/alpine/zlib@1.3.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=dff34ba311b00157"
       ],
-      "ref": "pkg:apk/alpine/libpng@1.6.55-r0?arch=x86_64&distro=alpine-3.23.3&package-id=6e7ffc514921dfc8"
+      "ref": "pkg:apk/alpine/libpng@1.6.57-r0?arch=x86_64&distro=alpine-3.23.4&package-id=680cca5c7559a6c2"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/libidn2@2.3.8-r0?arch=x86_64&distro=alpine-3.23.3&package-id=7b863e6ddaa3908e",
-        "pkg:apk/alpine/libunistring@1.4.1-r0?arch=x86_64&distro=alpine-3.23.3&package-id=ecc8c9edc15da9d0",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/libidn2@2.3.8-r0?arch=x86_64&distro=alpine-3.23.4&package-id=7b863e6ddaa3908e",
+        "pkg:apk/alpine/libunistring@1.4.1-r0?arch=x86_64&distro=alpine-3.23.4&package-id=ecc8c9edc15da9d0",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libpsl@0.21.5-r3?arch=x86_64&distro=alpine-3.23.3&package-id=c496a24c00a9a2a3"
+      "ref": "pkg:apk/alpine/libpsl@0.21.5-r3?arch=x86_64&distro=alpine-3.23.4&package-id=c496a24c00a9a2a3"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libsharpyuv@1.6.0-r0?arch=x86_64&distro=alpine-3.23.3&package-id=34710df75239c7c0&upstream=libwebp"
+      "ref": "pkg:apk/alpine/libsharpyuv@1.6.0-r0?arch=x86_64&distro=alpine-3.23.4&package-id=34710df75239c7c0&upstream=libwebp"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/libice@1.1.2-r0?arch=x86_64&distro=alpine-3.23.3&package-id=7575630dd618dab4",
-        "pkg:apk/alpine/libuuid@2.41.2-r0?arch=x86_64&distro=alpine-3.23.3&package-id=20a20633adab7df2&upstream=util-linux",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/libice@1.1.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=7575630dd618dab4",
+        "pkg:apk/alpine/libuuid@2.41.4-r0?arch=x86_64&distro=alpine-3.23.4&package-id=1aaa8bb471775540&upstream=util-linux",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libsm@1.2.6-r0?arch=x86_64&distro=alpine-3.23.3&package-id=2c1f3ebd0dfa73c9"
+      "ref": "pkg:apk/alpine/libsm@1.2.6-r0?arch=x86_64&distro=alpine-3.23.4&package-id=2c1f3ebd0dfa73c9"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/libcrypto3@3.5.5-r0?arch=x86_64&distro=alpine-3.23.3&package-id=9c4aeca926f2c87f&upstream=openssl",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/libcrypto3@3.5.6-r0?arch=x86_64&distro=alpine-3.23.4&package-id=83488dfb37873b67&upstream=openssl",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libssl3@3.5.5-r0?arch=x86_64&distro=alpine-3.23.3&package-id=d311aaeff9762e57&upstream=openssl"
+      "ref": "pkg:apk/alpine/libssl3@3.5.6-r0?arch=x86_64&distro=alpine-3.23.4&package-id=997e381db1c605c0&upstream=openssl"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/libgcc@15.2.0-r2?arch=x86_64&distro=alpine-3.23.3&package-id=bfa73c27129dc0da&upstream=gcc",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/libgcc@15.2.0-r2?arch=x86_64&distro=alpine-3.23.4&package-id=bfa73c27129dc0da&upstream=gcc",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libstdc%2B%2B@15.2.0-r2?arch=x86_64&distro=alpine-3.23.3&package-id=7e5ddced01633c47&upstream=gcc"
+      "ref": "pkg:apk/alpine/libstdc%2B%2B@15.2.0-r2?arch=x86_64&distro=alpine-3.23.4&package-id=7e5ddced01633c47&upstream=gcc"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libunistring@1.4.1-r0?arch=x86_64&distro=alpine-3.23.3&package-id=ecc8c9edc15da9d0"
+      "ref": "pkg:apk/alpine/libunistring@1.4.1-r0?arch=x86_64&distro=alpine-3.23.4&package-id=ecc8c9edc15da9d0"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libuuid@2.41.2-r0?arch=x86_64&distro=alpine-3.23.3&package-id=20a20633adab7df2&upstream=util-linux"
+      "ref": "pkg:apk/alpine/libuuid@2.41.4-r0?arch=x86_64&distro=alpine-3.23.4&package-id=1aaa8bb471775540&upstream=util-linux"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/libsharpyuv@1.6.0-r0?arch=x86_64&distro=alpine-3.23.3&package-id=34710df75239c7c0&upstream=libwebp",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/libsharpyuv@1.6.0-r0?arch=x86_64&distro=alpine-3.23.4&package-id=34710df75239c7c0&upstream=libwebp",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libwebp@1.6.0-r0?arch=x86_64&distro=alpine-3.23.3&package-id=a72b6ba9af7bdc74"
+      "ref": "pkg:apk/alpine/libwebp@1.6.0-r0?arch=x86_64&distro=alpine-3.23.4&package-id=a72b6ba9af7bdc74"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/libxcb@1.17.0-r1?arch=x86_64&distro=alpine-3.23.3&package-id=9305aeb0d7c7a04c",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/libxcb@1.17.0-r1?arch=x86_64&distro=alpine-3.23.4&package-id=9305aeb0d7c7a04c",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libx11@1.8.12-r1?arch=x86_64&distro=alpine-3.23.3&package-id=8fd5afce0494e5d6"
+      "ref": "pkg:apk/alpine/libx11@1.8.12-r1?arch=x86_64&distro=alpine-3.23.4&package-id=8fd5afce0494e5d6"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libxau@1.0.12-r0?arch=x86_64&distro=alpine-3.23.3&package-id=fdfad86ea1f39d01"
+      "ref": "pkg:apk/alpine/libxau@1.0.12-r0?arch=x86_64&distro=alpine-3.23.4&package-id=fdfad86ea1f39d01"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/libxau@1.0.12-r0?arch=x86_64&distro=alpine-3.23.3&package-id=fdfad86ea1f39d01",
-        "pkg:apk/alpine/libxdmcp@1.1.5-r1?arch=x86_64&distro=alpine-3.23.3&package-id=af2bbfc1c3b48eb7",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/libxau@1.0.12-r0?arch=x86_64&distro=alpine-3.23.4&package-id=fdfad86ea1f39d01",
+        "pkg:apk/alpine/libxdmcp@1.1.5-r1?arch=x86_64&distro=alpine-3.23.4&package-id=af2bbfc1c3b48eb7",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libxcb@1.17.0-r1?arch=x86_64&distro=alpine-3.23.3&package-id=9305aeb0d7c7a04c"
+      "ref": "pkg:apk/alpine/libxcb@1.17.0-r1?arch=x86_64&distro=alpine-3.23.4&package-id=9305aeb0d7c7a04c"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/libbsd@0.12.2-r0?arch=x86_64&distro=alpine-3.23.3&package-id=d383e2ee5ef8d85f",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/libbsd@0.12.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=d383e2ee5ef8d85f",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libxdmcp@1.1.5-r1?arch=x86_64&distro=alpine-3.23.3&package-id=af2bbfc1c3b48eb7"
+      "ref": "pkg:apk/alpine/libxdmcp@1.1.5-r1?arch=x86_64&distro=alpine-3.23.4&package-id=af2bbfc1c3b48eb7"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/libx11@1.8.12-r1?arch=x86_64&distro=alpine-3.23.3&package-id=8fd5afce0494e5d6",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/libx11@1.8.12-r1?arch=x86_64&distro=alpine-3.23.4&package-id=8fd5afce0494e5d6",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libxext@1.3.6-r2?arch=x86_64&distro=alpine-3.23.3&package-id=29e4d85e563c0bfc"
+      "ref": "pkg:apk/alpine/libxext@1.3.6-r2?arch=x86_64&distro=alpine-3.23.4&package-id=29e4d85e563c0bfc"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6",
-        "pkg:apk/alpine/xz-libs@5.8.2-r0?arch=x86_64&distro=alpine-3.23.3&package-id=7fb0d98b76eaf824&upstream=xz",
-        "pkg:apk/alpine/zlib@1.3.1-r2?arch=x86_64&distro=alpine-3.23.3&package-id=c795dfeb214fce30"
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b",
+        "pkg:apk/alpine/xz-libs@5.8.3-r0?arch=x86_64&distro=alpine-3.23.4&package-id=874e72fd132e8cac&upstream=xz",
+        "pkg:apk/alpine/zlib@1.3.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=dff34ba311b00157"
       ],
-      "ref": "pkg:apk/alpine/libxml2@2.13.9-r0?arch=x86_64&distro=alpine-3.23.3&package-id=62659e5842bae809"
+      "ref": "pkg:apk/alpine/libxml2@2.13.9-r0?arch=x86_64&distro=alpine-3.23.4&package-id=62659e5842bae809"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/libx11@1.8.12-r1?arch=x86_64&distro=alpine-3.23.3&package-id=8fd5afce0494e5d6",
-        "pkg:apk/alpine/libxext@1.3.6-r2?arch=x86_64&distro=alpine-3.23.3&package-id=29e4d85e563c0bfc",
-        "pkg:apk/alpine/libxt@1.3.1-r0?arch=x86_64&distro=alpine-3.23.3&package-id=ef1a9fd11eca4958",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/libx11@1.8.12-r1?arch=x86_64&distro=alpine-3.23.4&package-id=8fd5afce0494e5d6",
+        "pkg:apk/alpine/libxext@1.3.6-r2?arch=x86_64&distro=alpine-3.23.4&package-id=29e4d85e563c0bfc",
+        "pkg:apk/alpine/libxt@1.3.1-r0?arch=x86_64&distro=alpine-3.23.4&package-id=ef1a9fd11eca4958",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libxpm@3.5.17-r0?arch=x86_64&distro=alpine-3.23.3&package-id=ebc42e47689599f5"
+      "ref": "pkg:apk/alpine/libxpm@3.5.19-r0?arch=x86_64&distro=alpine-3.23.4&package-id=651ec42e57aebdea"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/libxml2@2.13.9-r0?arch=x86_64&distro=alpine-3.23.3&package-id=62659e5842bae809",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/libxml2@2.13.9-r0?arch=x86_64&distro=alpine-3.23.4&package-id=62659e5842bae809",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libxslt@1.1.43-r3?arch=x86_64&distro=alpine-3.23.3&package-id=562c08a6cd7b96ed"
+      "ref": "pkg:apk/alpine/libxslt@1.1.43-r3?arch=x86_64&distro=alpine-3.23.4&package-id=562c08a6cd7b96ed"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/libice@1.1.2-r0?arch=x86_64&distro=alpine-3.23.3&package-id=7575630dd618dab4",
-        "pkg:apk/alpine/libsm@1.2.6-r0?arch=x86_64&distro=alpine-3.23.3&package-id=2c1f3ebd0dfa73c9",
-        "pkg:apk/alpine/libx11@1.8.12-r1?arch=x86_64&distro=alpine-3.23.3&package-id=8fd5afce0494e5d6",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/libice@1.1.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=7575630dd618dab4",
+        "pkg:apk/alpine/libsm@1.2.6-r0?arch=x86_64&distro=alpine-3.23.4&package-id=2c1f3ebd0dfa73c9",
+        "pkg:apk/alpine/libx11@1.8.12-r1?arch=x86_64&distro=alpine-3.23.4&package-id=8fd5afce0494e5d6",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libxt@1.3.1-r0?arch=x86_64&distro=alpine-3.23.3&package-id=ef1a9fd11eca4958"
+      "ref": "pkg:apk/alpine/libxt@1.3.1-r0?arch=x86_64&distro=alpine-3.23.4&package-id=ef1a9fd11eca4958"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/libgcc@15.2.0-r2?arch=x86_64&distro=alpine-3.23.3&package-id=bfa73c27129dc0da&upstream=gcc",
-        "pkg:apk/alpine/libjpeg-turbo@3.1.2-r0?arch=x86_64&distro=alpine-3.23.3&package-id=6ec3c606a662cd31",
-        "pkg:apk/alpine/libstdc%2B%2B@15.2.0-r2?arch=x86_64&distro=alpine-3.23.3&package-id=7e5ddced01633c47&upstream=gcc",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/libgcc@15.2.0-r2?arch=x86_64&distro=alpine-3.23.4&package-id=bfa73c27129dc0da&upstream=gcc",
+        "pkg:apk/alpine/libjpeg-turbo@3.1.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=6ec3c606a662cd31",
+        "pkg:apk/alpine/libstdc%2B%2B@15.2.0-r2?arch=x86_64&distro=alpine-3.23.4&package-id=7e5ddced01633c47&upstream=gcc",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libyuv@0.0.1887.20251502-r1?arch=x86_64&distro=alpine-3.23.3&package-id=dcf725cb2a6a5ddf"
+      "ref": "pkg:apk/alpine/libyuv@0.0.1887.20251502-r1?arch=x86_64&distro=alpine-3.23.4&package-id=dcf725cb2a6a5ddf"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6",
-        "pkg:apk/alpine/scanelf@1.3.8-r2?arch=x86_64&distro=alpine-3.23.3&package-id=0d9a599ad23d3b02&upstream=pax-utils"
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b",
+        "pkg:apk/alpine/scanelf@1.3.8-r2?arch=x86_64&distro=alpine-3.23.4&package-id=0d9a599ad23d3b02&upstream=pax-utils"
       ],
-      "ref": "pkg:apk/alpine/musl-utils@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=d4faebb0d42252e3&upstream=musl"
+      "ref": "pkg:apk/alpine/musl-utils@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=98b8f915867ab553&upstream=musl"
     },
     {
-      "ref": "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+      "ref": "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
     },
     {
-      "ref": "pkg:apk/alpine/ncurses-terminfo-base@6.5_p20251123-r0?arch=x86_64&distro=alpine-3.23.3&package-id=3774e00a611ea8fe&upstream=ncurses"
+      "ref": "pkg:apk/alpine/ncurses-terminfo-base@6.5_p20251123-r0?arch=x86_64&distro=alpine-3.23.4&package-id=3774e00a611ea8fe&upstream=ncurses"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/nghttp2-libs@1.68.0-r0?arch=x86_64&distro=alpine-3.23.3&package-id=3078a2e14d34303a&upstream=nghttp2"
+      "ref": "pkg:apk/alpine/nghttp2-libs@1.69.0-r0?arch=x86_64&distro=alpine-3.23.4&package-id=8d6f32361002c027&upstream=nghttp2"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/nghttp3@1.13.1-r0?arch=x86_64&distro=alpine-3.23.3&package-id=bc308d48c8062a52"
+      "ref": "pkg:apk/alpine/nghttp3@1.13.1-r0?arch=x86_64&distro=alpine-3.23.4&package-id=bc308d48c8062a52"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=x86_64&distro=alpine-3.23.3&package-id=3e88c98a595f91bf&upstream=busybox",
-        "pkg:apk/alpine/geoip@1.6.12-r6?arch=x86_64&distro=alpine-3.23.3&package-id=dd262edd94fba0fb",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6",
-        "pkg:apk/alpine/nginx@1.29.5-r1?arch=x86_64&distro=alpine-3.23.3&package-id=3d359d16b9d46adb"
+        "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=x86_64&distro=alpine-3.23.4&package-id=3e88c98a595f91bf&upstream=busybox",
+        "pkg:apk/alpine/geoip@1.6.12-r6?arch=x86_64&distro=alpine-3.23.4&package-id=dd262edd94fba0fb",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b",
+        "pkg:apk/alpine/nginx@1.29.8-r1?arch=x86_64&distro=alpine-3.23.4&package-id=5ac5cc0a2a79cb7d"
       ],
-      "ref": "pkg:apk/alpine/nginx-module-geoip@1.29.5-r1?arch=x86_64&distro=alpine-3.23.3&package-id=eaebaf827b7704ad"
+      "ref": "pkg:apk/alpine/nginx-module-geoip@1.29.8-r1?arch=x86_64&distro=alpine-3.23.4&package-id=01c7c63e9bc8a9e6"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=x86_64&distro=alpine-3.23.3&package-id=3e88c98a595f91bf&upstream=busybox",
-        "pkg:apk/alpine/libgd@2.3.3-r10?arch=x86_64&distro=alpine-3.23.3&package-id=1008097e9fb2d8b3&upstream=gd",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6",
-        "pkg:apk/alpine/nginx@1.29.5-r1?arch=x86_64&distro=alpine-3.23.3&package-id=3d359d16b9d46adb"
+        "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=x86_64&distro=alpine-3.23.4&package-id=3e88c98a595f91bf&upstream=busybox",
+        "pkg:apk/alpine/libgd@2.3.3-r10?arch=x86_64&distro=alpine-3.23.4&package-id=1008097e9fb2d8b3&upstream=gd",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b",
+        "pkg:apk/alpine/nginx@1.29.8-r1?arch=x86_64&distro=alpine-3.23.4&package-id=5ac5cc0a2a79cb7d"
       ],
-      "ref": "pkg:apk/alpine/nginx-module-image-filter@1.29.5-r1?arch=x86_64&distro=alpine-3.23.3&package-id=17ebb2b97d718436"
+      "ref": "pkg:apk/alpine/nginx-module-image-filter@1.29.8-r1?arch=x86_64&distro=alpine-3.23.4&package-id=0e0d1490891ad3e1"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=x86_64&distro=alpine-3.23.3&package-id=3e88c98a595f91bf&upstream=busybox",
-        "pkg:apk/alpine/libcrypto3@3.5.5-r0?arch=x86_64&distro=alpine-3.23.3&package-id=9c4aeca926f2c87f&upstream=openssl",
-        "pkg:apk/alpine/libedit@20251016.3.1-r0?arch=x86_64&distro=alpine-3.23.3&package-id=6e8818b9df6bb5c8",
-        "pkg:apk/alpine/libxml2@2.13.9-r0?arch=x86_64&distro=alpine-3.23.3&package-id=62659e5842bae809",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6",
-        "pkg:apk/alpine/nginx@1.29.5-r1?arch=x86_64&distro=alpine-3.23.3&package-id=3d359d16b9d46adb",
-        "pkg:apk/alpine/pcre2@10.47-r0?arch=x86_64&distro=alpine-3.23.3&package-id=7bdf957aba3b7149",
-        "pkg:apk/alpine/zlib@1.3.1-r2?arch=x86_64&distro=alpine-3.23.3&package-id=c795dfeb214fce30"
+        "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=x86_64&distro=alpine-3.23.4&package-id=3e88c98a595f91bf&upstream=busybox",
+        "pkg:apk/alpine/libcrypto3@3.5.6-r0?arch=x86_64&distro=alpine-3.23.4&package-id=83488dfb37873b67&upstream=openssl",
+        "pkg:apk/alpine/libedit@20251016.3.1-r0?arch=x86_64&distro=alpine-3.23.4&package-id=6e8818b9df6bb5c8",
+        "pkg:apk/alpine/libxml2@2.13.9-r0?arch=x86_64&distro=alpine-3.23.4&package-id=62659e5842bae809",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b",
+        "pkg:apk/alpine/nginx@1.29.8-r1?arch=x86_64&distro=alpine-3.23.4&package-id=5ac5cc0a2a79cb7d",
+        "pkg:apk/alpine/pcre2@10.47-r0?arch=x86_64&distro=alpine-3.23.4&package-id=7bdf957aba3b7149",
+        "pkg:apk/alpine/zlib@1.3.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=dff34ba311b00157"
       ],
-      "ref": "pkg:apk/alpine/nginx-module-njs@1.29.5.0.9.5-r1?arch=x86_64&distro=alpine-3.23.3&package-id=817a40f196f60271"
+      "ref": "pkg:apk/alpine/nginx-module-njs@1.29.8.0.9.6-r1?arch=x86_64&distro=alpine-3.23.4&package-id=9165ebdeaa5e893e"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=x86_64&distro=alpine-3.23.3&package-id=3e88c98a595f91bf&upstream=busybox",
-        "pkg:apk/alpine/libxml2@2.13.9-r0?arch=x86_64&distro=alpine-3.23.3&package-id=62659e5842bae809",
-        "pkg:apk/alpine/libxslt@1.1.43-r3?arch=x86_64&distro=alpine-3.23.3&package-id=562c08a6cd7b96ed",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6",
-        "pkg:apk/alpine/nginx@1.29.5-r1?arch=x86_64&distro=alpine-3.23.3&package-id=3d359d16b9d46adb"
+        "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=x86_64&distro=alpine-3.23.4&package-id=3e88c98a595f91bf&upstream=busybox",
+        "pkg:apk/alpine/libxml2@2.13.9-r0?arch=x86_64&distro=alpine-3.23.4&package-id=62659e5842bae809",
+        "pkg:apk/alpine/libxslt@1.1.43-r3?arch=x86_64&distro=alpine-3.23.4&package-id=562c08a6cd7b96ed",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b",
+        "pkg:apk/alpine/nginx@1.29.8-r1?arch=x86_64&distro=alpine-3.23.4&package-id=5ac5cc0a2a79cb7d"
       ],
-      "ref": "pkg:apk/alpine/nginx-module-xslt@1.29.5-r1?arch=x86_64&distro=alpine-3.23.3&package-id=666e6f54c3bfbf23"
+      "ref": "pkg:apk/alpine/nginx-module-xslt@1.29.8-r1?arch=x86_64&distro=alpine-3.23.4&package-id=fc5ac9cb4816941d"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=x86_64&distro=alpine-3.23.3&package-id=3e88c98a595f91bf&upstream=busybox",
-        "pkg:apk/alpine/libcrypto3@3.5.5-r0?arch=x86_64&distro=alpine-3.23.3&package-id=9c4aeca926f2c87f&upstream=openssl",
-        "pkg:apk/alpine/libssl3@3.5.5-r0?arch=x86_64&distro=alpine-3.23.3&package-id=d311aaeff9762e57&upstream=openssl",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6",
-        "pkg:apk/alpine/pcre2@10.47-r0?arch=x86_64&distro=alpine-3.23.3&package-id=7bdf957aba3b7149",
-        "pkg:apk/alpine/zlib@1.3.1-r2?arch=x86_64&distro=alpine-3.23.3&package-id=c795dfeb214fce30"
+        "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=x86_64&distro=alpine-3.23.4&package-id=3e88c98a595f91bf&upstream=busybox",
+        "pkg:apk/alpine/libcrypto3@3.5.6-r0?arch=x86_64&distro=alpine-3.23.4&package-id=83488dfb37873b67&upstream=openssl",
+        "pkg:apk/alpine/libssl3@3.5.6-r0?arch=x86_64&distro=alpine-3.23.4&package-id=997e381db1c605c0&upstream=openssl",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b",
+        "pkg:apk/alpine/pcre2@10.47-r0?arch=x86_64&distro=alpine-3.23.4&package-id=7bdf957aba3b7149",
+        "pkg:apk/alpine/zlib@1.3.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=dff34ba311b00157"
       ],
-      "ref": "pkg:apk/alpine/nginx@1.29.5-r1?arch=x86_64&distro=alpine-3.23.3&package-id=3d359d16b9d46adb"
+      "ref": "pkg:apk/alpine/nginx@1.29.8-r1?arch=x86_64&distro=alpine-3.23.4&package-id=5ac5cc0a2a79cb7d"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/pcre2@10.47-r0?arch=x86_64&distro=alpine-3.23.3&package-id=7bdf957aba3b7149"
+      "ref": "pkg:apk/alpine/pcre2@10.47-r0?arch=x86_64&distro=alpine-3.23.4&package-id=7bdf957aba3b7149"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/scanelf@1.3.8-r2?arch=x86_64&distro=alpine-3.23.3&package-id=0d9a599ad23d3b02&upstream=pax-utils"
+      "ref": "pkg:apk/alpine/scanelf@1.3.8-r2?arch=x86_64&distro=alpine-3.23.4&package-id=0d9a599ad23d3b02&upstream=pax-utils"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/libcrypto3@3.5.5-r0?arch=x86_64&distro=alpine-3.23.3&package-id=9c4aeca926f2c87f&upstream=openssl",
-        "pkg:apk/alpine/libssl3@3.5.5-r0?arch=x86_64&distro=alpine-3.23.3&package-id=d311aaeff9762e57&upstream=openssl",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/libcrypto3@3.5.6-r0?arch=x86_64&distro=alpine-3.23.4&package-id=83488dfb37873b67&upstream=openssl",
+        "pkg:apk/alpine/libssl3@3.5.6-r0?arch=x86_64&distro=alpine-3.23.4&package-id=997e381db1c605c0&upstream=openssl",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/ssl_client@1.37.0-r30?arch=x86_64&distro=alpine-3.23.3&package-id=70e62fc46b7f6a24&upstream=busybox"
+      "ref": "pkg:apk/alpine/ssl_client@1.37.0-r30?arch=x86_64&distro=alpine-3.23.4&package-id=70e62fc46b7f6a24&upstream=busybox"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/libjpeg-turbo@3.1.2-r0?arch=x86_64&distro=alpine-3.23.3&package-id=6ec3c606a662cd31",
-        "pkg:apk/alpine/libwebp@1.6.0-r0?arch=x86_64&distro=alpine-3.23.3&package-id=a72b6ba9af7bdc74",
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6",
-        "pkg:apk/alpine/zlib@1.3.1-r2?arch=x86_64&distro=alpine-3.23.3&package-id=c795dfeb214fce30",
-        "pkg:apk/alpine/zstd-libs@1.5.7-r2?arch=x86_64&distro=alpine-3.23.3&package-id=4dbf173cf72694fb&upstream=zstd"
+        "pkg:apk/alpine/libjpeg-turbo@3.1.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=6ec3c606a662cd31",
+        "pkg:apk/alpine/libwebp@1.6.0-r0?arch=x86_64&distro=alpine-3.23.4&package-id=a72b6ba9af7bdc74",
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b",
+        "pkg:apk/alpine/zlib@1.3.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=dff34ba311b00157",
+        "pkg:apk/alpine/zstd-libs@1.5.7-r2?arch=x86_64&distro=alpine-3.23.4&package-id=4dbf173cf72694fb&upstream=zstd"
       ],
-      "ref": "pkg:apk/alpine/tiff@4.7.1-r0?arch=x86_64&distro=alpine-3.23.3&package-id=17485b00a1162c63"
+      "ref": "pkg:apk/alpine/tiff@4.7.1-r0?arch=x86_64&distro=alpine-3.23.4&package-id=17485b00a1162c63"
     },
     {
-      "ref": "pkg:apk/alpine/tzdata@2026a-r0?arch=x86_64&distro=alpine-3.23.3&package-id=20e2ede3d1b8a77d"
+      "ref": "pkg:apk/alpine/tzdata@2026b-r0?arch=x86_64&distro=alpine-3.23.4&package-id=abcd5e45c05250e0"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/xz-libs@5.8.2-r0?arch=x86_64&distro=alpine-3.23.3&package-id=7fb0d98b76eaf824&upstream=xz"
+      "ref": "pkg:apk/alpine/xz-libs@5.8.3-r0?arch=x86_64&distro=alpine-3.23.4&package-id=874e72fd132e8cac&upstream=xz"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/zlib@1.3.1-r2?arch=x86_64&distro=alpine-3.23.3&package-id=c795dfeb214fce30"
+      "ref": "pkg:apk/alpine/zlib@1.3.2-r0?arch=x86_64&distro=alpine-3.23.4&package-id=dff34ba311b00157"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r21?arch=x86_64&distro=alpine-3.23.3&package-id=4eb2e3d3bd4a39b6"
+        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.4&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/zstd-libs@1.5.7-r2?arch=x86_64&distro=alpine-3.23.3&package-id=4dbf173cf72694fb&upstream=zstd"
+      "ref": "pkg:apk/alpine/zstd-libs@1.5.7-r2?arch=x86_64&distro=alpine-3.23.4&package-id=4dbf173cf72694fb&upstream=zstd"
     },
     {
       "ref": "registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/elasticvue"
@@ -7022,7 +7022,7 @@
     "properties": [
       {
         "name": "loom:lock-key",
-        "value": "lic-bf42789944040fb370a6b52f9e9c1a52898c6a23c3b4c1efbd62226286ea8400"
+        "value": "lic-1d75e4fbe8d4eb18486107545b244702b2730a92320be300bda8e7efaa8e6995"
       },
       {
         "name": "syft:image:labels:maintainer",
@@ -7030,7 +7030,7 @@
       },
       {
         "name": "syft:image:labels:org.opencontainers.image.created",
-        "value": "2026-03-09T02:21:01.529Z"
+        "value": "2026-05-11T02:30:43.384Z"
       },
       {
         "name": "syft:image:labels:org.opencontainers.image.description",
@@ -7042,7 +7042,7 @@
       },
       {
         "name": "syft:image:labels:org.opencontainers.image.revision",
-        "value": "61141700fbe3bb03ee7379fd0a5cba5c9c5fc885"
+        "value": "c4edb2fc1a693a7bdae4ab2bbc1c7fe63622290f"
       },
       {
         "name": "syft:image:labels:org.opencontainers.image.source",
@@ -7058,7 +7058,7 @@
       },
       {
         "name": "syft:image:labels:org.opencontainers.image.version",
-        "value": "1.29.5-alpine"
+        "value": "1.29.8-alpine"
       }
     ],
     "tools": {
@@ -7072,7 +7072,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:1ec6779d-2029-5587-a73a-d6f106d8a006",
+  "serialNumber": "urn:uuid:11cc70b7-7e84-503a-8528-a35c1fc95e33",
   "version": 1,
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",

@@ -58,6 +58,9 @@ spec:
           {{- end }}
           volumeMounts:
             - name: rspamd-config
+              mountPath: /etc/rspamd/local.d/options.inc
+              subPath: options.inc
+            - name: rspamd-config
               mountPath: /etc/rspamd/local.d/worker-normal.inc
               subPath: worker-normal.inc
             - name: rspamd-config

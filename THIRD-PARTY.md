@@ -2143,7 +2143,7 @@ The complete source code for Traefik is publicly available at https://github.com
 | ca-certificates | 20250419~deb12u1 | GPL-2.0-only, GPL-2.0-or-later, MPL-2.0 | dpkg-db-cataloger |
 | cachetools | 7.1.8 | MIT | python-installed-package-cataloger |
 | caio | 0.12.4 | Apache-2.0 | python-installed-package-cataloger |
-| cel.dev/expr | v0.25.1 |  | go-module-binary-cataloger |
+| cel.dev/expr | v0.25.2 |  | go-module-binary-cataloger |
 | celery | 5.6.3 | BSD-3-Clause | python-installed-package-cataloger |
 | celery-types | 0.26.0 | Apache-2.0 | python-installed-package-cataloger |
 | certifi | 2026.7.22 | MPL-2.0 | python-installed-package-cataloger |
@@ -2154,16 +2154,16 @@ The complete source code for Traefik is publicly available at https://github.com
 | click-plugins | 1.1.1.2 |  | python-installed-package-cataloger |
 | click-repl | 0.3.0 | MIT | python-installed-package-cataloger |
 | cloud.google.com/go | v0.123.0 |  | go-module-binary-cataloger |
-| cloud.google.com/go/auth | v0.17.0 |  | go-module-binary-cataloger |
+| cloud.google.com/go/auth | v0.20.0 |  | go-module-binary-cataloger |
 | cloud.google.com/go/auth/oauth2adapt | v0.2.8 |  | go-module-binary-cataloger |
 | cloud.google.com/go/compute/metadata | v0.9.0 |  | go-module-binary-cataloger |
-| cloud.google.com/go/iam | v1.5.3 |  | go-module-binary-cataloger |
-| cloud.google.com/go/kms | v1.23.2 |  | go-module-binary-cataloger |
-| cloud.google.com/go/longrunning | v0.7.0 |  | go-module-binary-cataloger |
-| cloud.google.com/go/monitoring | v1.24.3 |  | go-module-binary-cataloger |
-| cloud.google.com/go/pubsub | v1.50.1 |  | go-module-binary-cataloger |
-| cloud.google.com/go/pubsub/v2 | v2.3.0 |  | go-module-binary-cataloger |
-| cloud.google.com/go/storage | v1.59.2 |  | go-module-binary-cataloger |
+| cloud.google.com/go/iam | v1.11.0 |  | go-module-binary-cataloger |
+| cloud.google.com/go/kms | v1.33.0 |  | go-module-binary-cataloger |
+| cloud.google.com/go/longrunning | v1.2.0 |  | go-module-binary-cataloger |
+| cloud.google.com/go/monitoring | v1.29.0 |  | go-module-binary-cataloger |
+| cloud.google.com/go/pubsub | v1.51.0 |  | go-module-binary-cataloger |
+| cloud.google.com/go/pubsub/v2 | v2.6.0 |  | go-module-binary-cataloger |
+| cloud.google.com/go/storage | v1.64.0 |  | go-module-binary-cataloger |
 | cloudpickle | 3.1.2 | BSD-3-Clause | python-installed-package-cataloger |
 | comerr-dev | 2.1-1.47.0-2+b2 | Apache-2.0, Apache-2.0, BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later, ISC, Kazlib, LGPL-2.0-only, Latex2e | dpkg-db-cataloger |
 | common | 0.1.0 | MIT | python-installed-package-cataloger |
@@ -2193,7 +2193,7 @@ The complete source code for Traefik is publicly available at https://github.com
 | fastapi | 0.141.1 | MIT | python-installed-package-cataloger |
 | fastmcp-slim | 4.0.3 | Apache-2.0 | python-installed-package-cataloger |
 | file | 1:5.44-3 | BSD-2-Clause | dpkg-db-cataloger |
-| filippo.io/edwards25519 | v1.1.1 |  | go-module-binary-cataloger |
+| filippo.io/edwards25519 | v1.2.0 |  | go-module-binary-cataloger |
 | findutils | 4.9.0-4 | BSD-3-Clause, FSFAP, FSFULLR, GFDL-1.3-only, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, ISC, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, X11 | dpkg-db-cataloger |
 | fontconfig | 2.14.1-4 | HPND-sell-variant | dpkg-db-cataloger |
 | fontconfig-config | 2.14.1-4 | HPND-sell-variant | dpkg-db-cataloger |
@@ -2212,90 +2212,67 @@ The complete source code for Traefik is publicly available at https://github.com
 | gir1.2-rsvg-2.0 | 2.54.7+dfsg-1~deb12u1 | 0BSD, Apache-2.0, BSD-2-Clause, BSD-3-Clause, CC-BY-3.0, FSFAP, LGPL-2.0-only, LGPL-2.0-or-later, MPL-2.0, OFL-1.1, Unlicense, Zlib | dpkg-db-cataloger |
 | git | 1:2.39.5-0+deb12u3 | Apache-2.0, BSD-3-Clause, GPL-1.0-or-later, GPL-2.0-only, GPL-2.0-or-later, ISC, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, Zlib | dpkg-db-cataloger |
 | git-man | 1:2.39.5-0+deb12u3 | Apache-2.0, BSD-3-Clause, GPL-1.0-or-later, GPL-2.0-only, GPL-2.0-or-later, ISC, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, Zlib | dpkg-db-cataloger |
-| github.com/Azure/azure-sdk-for-go/sdk/azcore | v1.21.0 |  | go-module-binary-cataloger |
-| github.com/Azure/azure-sdk-for-go/sdk/azidentity | v1.13.1 |  | go-module-binary-cataloger |
-| github.com/Azure/azure-sdk-for-go/sdk/internal | v1.11.2 |  | go-module-binary-cataloger |
-| github.com/Azure/azure-sdk-for-go/sdk/storage/azblob | v1.6.4 |  | go-module-binary-cataloger |
-| github.com/Azure/go-autorest/autorest/to | v0.4.1 |  | go-module-binary-cataloger |
-| github.com/Azure/go-ntlmssp | v0.1.0 |  | go-module-binary-cataloger |
-| github.com/AzureAD/microsoft-authentication-library-for-go | v1.6.0 |  | go-module-binary-cataloger |
-| github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp | v1.30.0 |  | go-module-binary-cataloger |
-| github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric | v0.54.0 |  | go-module-binary-cataloger |
-| github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping | v0.54.0 |  | go-module-binary-cataloger |
+| github.com/Azure/azure-sdk-for-go/sdk/azcore | v1.22.0 |  | go-module-binary-cataloger |
+| github.com/Azure/azure-sdk-for-go/sdk/azidentity | v1.14.0 |  | go-module-binary-cataloger |
+| github.com/Azure/azure-sdk-for-go/sdk/internal | v1.12.0 |  | go-module-binary-cataloger |
+| github.com/Azure/azure-sdk-for-go/sdk/storage/azblob | v1.8.0 |  | go-module-binary-cataloger |
+| github.com/Azure/go-ntlmssp | v0.1.1 |  | go-module-binary-cataloger |
+| github.com/AzureAD/microsoft-authentication-library-for-go | v1.7.2 |  | go-module-binary-cataloger |
+| github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp | v1.34.0 |  | go-module-binary-cataloger |
+| github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric | v0.57.0 |  | go-module-binary-cataloger |
+| github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping | v0.57.0 |  | go-module-binary-cataloger |
 | github.com/Jille/raft-grpc-transport | v1.6.1 |  | go-module-binary-cataloger |
 | github.com/Shopify/sarama | v1.38.1 |  | go-module-binary-cataloger |
-| github.com/ThreeDotsLabs/watermill | v1.5.1 |  | go-module-binary-cataloger |
-| github.com/a-h/templ | v0.3.977 |  | go-module-binary-cataloger |
-| github.com/andybalholm/brotli | v1.2.0 |  | go-module-binary-cataloger |
+| github.com/ThreeDotsLabs/watermill | v1.5.2 |  | go-module-binary-cataloger |
+| github.com/a-h/templ | v0.3.1020 |  | go-module-binary-cataloger |
+| github.com/andybalholm/brotli | v1.2.2 |  | go-module-binary-cataloger |
 | github.com/antlr4-go/antlr/v4 | v4.13.1 |  | go-module-binary-cataloger |
-| github.com/apache/arrow-go/v18 | v18.4.1 |  | go-module-binary-cataloger |
-| github.com/apache/cassandra-gocql-driver/v2 | v2.0.0 |  | go-module-binary-cataloger |
-| github.com/apache/iceberg-go | v0.4.0 |  | go-module-binary-cataloger |
-| github.com/apache/thrift | v0.22.0 |  | go-module-binary-cataloger |
+| github.com/apache/arrow-go/v18 | v18.7.0 |  | go-module-binary-cataloger |
+| github.com/apache/cassandra-gocql-driver/v2 | v2.1.2 |  | go-module-binary-cataloger |
+| github.com/apache/iceberg-go | v0.6.0 |  | go-module-binary-cataloger |
+| github.com/apache/thrift | v0.23.1-0.20260429145742-d2acd3c49e58 |  | go-module-binary-cataloger |
 | github.com/arangodb/go-driver | v1.6.9 |  | go-module-binary-cataloger |
 | github.com/arangodb/go-velocypack | v0.0.0-20200318135517-5af53c29c67e |  | go-module-binary-cataloger |
 | github.com/armon/go-metrics | v0.4.1 |  | go-module-binary-cataloger |
 | github.com/aws/aws-sdk-go | v1.55.8 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2 | v1.41.3 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream | v1.7.4 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/config | v1.32.7 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/credentials | v1.19.7 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/feature/ec2/imds | v1.18.17 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/feature/s3/manager | v1.20.12 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/internal/configsources | v1.4.17 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 | v2.7.17 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/internal/ini | v1.8.4 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/internal/v4a | v1.4.16 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding | v1.13.4 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/internal/checksum | v1.9.7 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/internal/presigned-url | v1.13.17 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/internal/s3shared | v1.19.16 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/s3 | v1.95.0 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/signin | v1.0.5 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/sso | v1.30.9 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/ssooidc | v1.35.13 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/sts | v1.41.6 |  | go-module-binary-cataloger |
-| github.com/aws/smithy-go | v1.24.2 |  | go-module-binary-cataloger |
 | github.com/beorn7/perks | v1.0.1 |  | go-module-binary-cataloger |
 | github.com/boltdb/bolt | v1.3.1 |  | go-module-binary-cataloger |
 | github.com/bwmarrin/snowflake | v0.3.0 |  | go-module-binary-cataloger |
 | github.com/cenkalti/backoff/v4 | v4.3.0 |  | go-module-binary-cataloger |
 | github.com/cenkalti/backoff/v5 | v5.0.3 |  | go-module-binary-cataloger |
 | github.com/cespare/xxhash/v2 | v2.3.0 |  | go-module-binary-cataloger |
-| github.com/clipperhouse/stringish | v0.1.1 |  | go-module-binary-cataloger |
-| github.com/clipperhouse/uax29/v2 | v2.3.0 |  | go-module-binary-cataloger |
-| github.com/cncf/xds/go | v0.0.0-20251110193048-8bfbf64dc13e |  | go-module-binary-cataloger |
+| github.com/clipperhouse/uax29/v2 | v2.7.0 |  | go-module-binary-cataloger |
+| github.com/cncf/xds/go | v0.0.0-20260202195803-dba9d589def2 |  | go-module-binary-cataloger |
 | github.com/cockroachdb/apd/v3 | v3.2.1 |  | go-module-binary-cataloger |
-| github.com/cognusion/imaging | v1.0.2 |  | go-module-binary-cataloger |
+| github.com/cognusion/imaging | v1.0.4 |  | go-module-binary-cataloger |
 | github.com/containerd/console | v1.0.5 |  | go-module-binary-cataloger |
 | github.com/coreos/go-semver | v0.3.1 |  | go-module-binary-cataloger |
 | github.com/coreos/go-systemd/v22 | v22.6.0 |  | go-module-binary-cataloger |
 | github.com/creasty/defaults | v1.8.0 |  | go-module-binary-cataloger |
 | github.com/davecgh/go-spew | v1.1.2-0.20180830191138-d8f796af33cc |  | go-module-binary-cataloger |
-| github.com/dgryski/go-rendezvous | v0.0.0-20200823014737-9f7001d12a5f |  | go-module-binary-cataloger |
 | github.com/dustin/go-humanize | v1.0.1 |  | go-module-binary-cataloger |
 | github.com/eapache/go-resiliency | v1.6.0 |  | go-module-binary-cataloger |
 | github.com/eapache/go-xerial-snappy | v0.0.0-20230731223053-c322873962e3 |  | go-module-binary-cataloger |
 | github.com/eapache/queue | v1.1.0 |  | go-module-binary-cataloger |
-| github.com/envoyproxy/go-control-plane/envoy | v1.36.0 |  | go-module-binary-cataloger |
-| github.com/envoyproxy/protoc-gen-validate | v1.2.1 |  | go-module-binary-cataloger |
+| github.com/envoyproxy/go-control-plane/envoy | v1.37.0 |  | go-module-binary-cataloger |
+| github.com/envoyproxy/protoc-gen-validate | v1.3.3 |  | go-module-binary-cataloger |
 | github.com/facebookgo/clock | v0.0.0-20150410010913-600d898af40a |  | go-module-binary-cataloger |
 | github.com/facebookgo/stats | v0.0.0-20151006221625-1b76add642e4 |  | go-module-binary-cataloger |
 | github.com/fatih/color | v1.18.0 |  | go-module-binary-cataloger |
-| github.com/felixge/httpsnoop | v1.0.4 |  | go-module-binary-cataloger |
+| github.com/felixge/httpsnoop | v1.1.0 |  | go-module-binary-cataloger |
 | github.com/fluent/fluent-logger-golang | v1.10.1 |  | go-module-binary-cataloger |
 | github.com/fsnotify/fsnotify | v1.9.0 |  | go-module-binary-cataloger |
-| github.com/getsentry/sentry-go | v0.43.0 |  | go-module-binary-cataloger |
+| github.com/getsentry/sentry-go | v0.44.1 |  | go-module-binary-cataloger |
 | github.com/go-asn1-ber/asn1-ber | v1.5.8-0.20250403174932-29230038a667 |  | go-module-binary-cataloger |
-| github.com/go-jose/go-jose/v4 | v4.1.3 |  | go-module-binary-cataloger |
-| github.com/go-ldap/ldap/v3 | v3.4.12 |  | go-module-binary-cataloger |
+| github.com/go-jose/go-jose/v4 | v4.1.4 |  | go-module-binary-cataloger |
+| github.com/go-ldap/ldap/v3 | v3.4.13 |  | go-module-binary-cataloger |
 | github.com/go-logr/logr | v1.4.3 |  | go-module-binary-cataloger |
 | github.com/go-logr/stdr | v1.2.2 |  | go-module-binary-cataloger |
-| github.com/go-redsync/redsync/v4 | v4.16.0 |  | go-module-binary-cataloger |
-| github.com/go-sql-driver/mysql | v1.9.3 |  | go-module-binary-cataloger |
-| github.com/go-viper/mapstructure/v2 | v2.4.0 |  | go-module-binary-cataloger |
-| github.com/go-zookeeper/zk | v1.0.3 |  | go-module-binary-cataloger |
-| github.com/goccy/go-json | v0.10.5 |  | go-module-binary-cataloger |
+| github.com/go-redsync/redsync/v4 | v4.17.0 |  | go-module-binary-cataloger |
+| github.com/go-sql-driver/mysql | v1.10.0 |  | go-module-binary-cataloger |
+| github.com/go-viper/mapstructure/v2 | v2.5.0 |  | go-module-binary-cataloger |
+| github.com/go-zookeeper/zk | v1.0.4 |  | go-module-binary-cataloger |
+| github.com/goccy/go-json | v0.10.6 |  | go-module-binary-cataloger |
 | github.com/goccy/go-yaml | v1.18.0 |  | go-module-binary-cataloger |
 | github.com/gogo/protobuf | v1.3.2 |  | go-module-binary-cataloger |
 | github.com/golang-jwt/jwt/v5 | v5.3.1 |  | go-module-binary-cataloger |
@@ -2305,15 +2282,13 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/google/flatbuffers/go | v0.0.0-20230108230133-3b8644d32c50 |  | go-module-binary-cataloger |
 | github.com/google/s2a-go | v0.1.9 |  | go-module-binary-cataloger |
 | github.com/google/uuid | v1.6.0 |  | go-module-binary-cataloger |
-| github.com/google/wire | v0.7.0 |  | go-module-binary-cataloger |
-| github.com/googleapis/enterprise-certificate-proxy | v0.3.7 |  | go-module-binary-cataloger |
-| github.com/googleapis/gax-go/v2 | v2.15.0 |  | go-module-binary-cataloger |
-| github.com/gookit/color | v1.5.4 |  | go-module-binary-cataloger |
+| github.com/googleapis/enterprise-certificate-proxy | v0.3.18 |  | go-module-binary-cataloger |
+| github.com/googleapis/gax-go/v2 | v2.23.0 |  | go-module-binary-cataloger |
+| github.com/gookit/color | v1.6.0 |  | go-module-binary-cataloger |
 | github.com/gorilla/mux | v1.8.1 |  | go-module-binary-cataloger |
 | github.com/gorilla/securecookie | v1.1.2 |  | go-module-binary-cataloger |
 | github.com/gorilla/sessions | v1.4.0 |  | go-module-binary-cataloger |
-| github.com/grpc-ecosystem/grpc-gateway/v2 | v2.27.3 |  | go-module-binary-cataloger |
-| github.com/hamba/avro/v2 | v2.30.0 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/grpc-gateway/v2 | v2.28.0 |  | go-module-binary-cataloger |
 | github.com/hashicorp/errwrap | v1.1.0 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-cleanhttp | v0.5.2 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-hclog | v1.6.3 |  | go-module-binary-cataloger |
@@ -2328,13 +2303,14 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/hashicorp/go-sockaddr | v1.0.7 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-uuid | v1.0.3 |  | go-module-binary-cataloger |
 | github.com/hashicorp/golang-lru | v0.6.0 |  | go-module-binary-cataloger |
+| github.com/hashicorp/golang-lru/v2 | v2.0.7 |  | go-module-binary-cataloger |
 | github.com/hashicorp/hcl | v1.0.1-vault-7 |  | go-module-binary-cataloger |
 | github.com/hashicorp/raft | v1.7.3 |  | go-module-binary-cataloger |
 | github.com/hashicorp/raft-boltdb/v2 | v2.3.1 |  | go-module-binary-cataloger |
-| github.com/hashicorp/vault/api | v1.22.0 |  | go-module-binary-cataloger |
+| github.com/hashicorp/vault/api | v1.23.0 |  | go-module-binary-cataloger |
 | github.com/jackc/pgpassfile | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/jackc/pgservicefile | v0.0.0-20240606120523-5a60cdf6a761 |  | go-module-binary-cataloger |
-| github.com/jackc/pgx/v5 | v5.8.0 |  | go-module-binary-cataloger |
+| github.com/jackc/pgx/v5 | v5.10.0 |  | go-module-binary-cataloger |
 | github.com/jackc/puddle/v2 | v2.2.2 |  | go-module-binary-cataloger |
 | github.com/jcmturner/aescts/v2 | v2.0.0 |  | go-module-binary-cataloger |
 | github.com/jcmturner/dnsutils/v2 | v2.0.0 |  | go-module-binary-cataloger |
@@ -2344,141 +2320,135 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/jhump/protoreflect | v1.18.0 |  | go-module-binary-cataloger |
 | github.com/jhump/protoreflect/v2 | v2.0.0-beta.1 |  | go-module-binary-cataloger |
 | github.com/jmespath/go-jmespath | v0.4.0 |  | go-module-binary-cataloger |
-| github.com/json-iterator/go | v1.1.12 |  | go-module-binary-cataloger |
 | github.com/karlseguin/ccache/v2 | v2.0.8 |  | go-module-binary-cataloger |
-| github.com/klauspost/compress | v1.18.4 |  | go-module-binary-cataloger |
-| github.com/klauspost/cpuid/v2 | v2.3.0 |  | go-module-binary-cataloger |
-| github.com/klauspost/reedsolomon | v1.13.0 |  | go-module-binary-cataloger |
+| github.com/klauspost/compress | v1.19.1 |  | go-module-binary-cataloger |
+| github.com/klauspost/cpuid/v2 | v2.4.0 |  | go-module-binary-cataloger |
+| github.com/klauspost/reedsolomon | v1.14.1 |  | go-module-binary-cataloger |
 | github.com/kr/fs | v0.1.0 |  | go-module-binary-cataloger |
 | github.com/kurin/blazer | v0.5.3 |  | go-module-binary-cataloger |
 | github.com/kylelemons/godebug | v1.1.0 |  | go-module-binary-cataloger |
 | github.com/linkedin/goavro/v2 | v2.15.0 |  | go-module-binary-cataloger |
 | github.com/lithammer/fuzzysearch | v1.1.8 |  | go-module-binary-cataloger |
 | github.com/lithammer/shortuuid/v3 | v3.0.7 |  | go-module-binary-cataloger |
-| github.com/mattn/go-colorable | v0.1.14 |  | go-module-binary-cataloger |
-| github.com/mattn/go-isatty | v0.0.20 |  | go-module-binary-cataloger |
-| github.com/mattn/go-runewidth | v0.0.19 |  | go-module-binary-cataloger |
+| github.com/mattn/go-colorable | v0.1.15 |  | go-module-binary-cataloger |
+| github.com/mattn/go-isatty | v0.0.24 |  | go-module-binary-cataloger |
+| github.com/mattn/go-runewidth | v0.0.24 |  | go-module-binary-cataloger |
 | github.com/minio/crc64nvme | v1.1.1 |  | go-module-binary-cataloger |
 | github.com/mitchellh/colorstring | v0.0.0-20190213212951-d06e56a500db |  | go-module-binary-cataloger |
 | github.com/mitchellh/mapstructure | v1.5.1-0.20220423185008-bf980b35cac4 |  | go-module-binary-cataloger |
-| github.com/modern-go/concurrent | v0.0.0-20180306012644-bacd9c7ef1dd |  | go-module-binary-cataloger |
-| github.com/modern-go/reflect2 | v1.0.2 |  | go-module-binary-cataloger |
 | github.com/montanaflynn/stats | v0.7.1 |  | go-module-binary-cataloger |
 | github.com/munnerz/goautoneg | v0.0.0-20191010083416-a7dc8b61c822 |  | go-module-binary-cataloger |
 | github.com/oklog/ulid | v1.3.1 |  | go-module-binary-cataloger |
 | github.com/orcaman/concurrent-map/v2 | v2.0.1 |  | go-module-binary-cataloger |
 | github.com/parquet-go/bitpack | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/parquet-go/jsonlite | v1.0.0 |  | go-module-binary-cataloger |
-| github.com/parquet-go/parquet-go | v0.28.0 |  | go-module-binary-cataloger |
+| github.com/parquet-go/parquet-go | v0.30.1 |  | go-module-binary-cataloger |
 | github.com/pelletier/go-toml/v2 | v2.2.4 |  | go-module-binary-cataloger |
 | github.com/peterh/liner | v1.2.2 |  | go-module-binary-cataloger |
 | github.com/philhofer/fwd | v1.2.0 |  | go-module-binary-cataloger |
-| github.com/pierrec/lz4/v4 | v4.1.25 |  | go-module-binary-cataloger |
+| github.com/pierrec/lz4/v4 | v4.1.28 |  | go-module-binary-cataloger |
 | github.com/pkg/browser | v0.0.0-20240102092130-5ac0b6a4141c |  | go-module-binary-cataloger |
 | github.com/pkg/errors | v0.9.1 |  | go-module-binary-cataloger |
-| github.com/pkg/sftp | v1.13.10 |  | go-module-binary-cataloger |
+| github.com/pkg/sftp | v1.13.11 |  | go-module-binary-cataloger |
+| github.com/planetscale/vtprotobuf | v0.6.1-0.20240319094008-0393e58bdf10 |  | go-module-binary-cataloger |
 | github.com/pmezard/go-difflib | v1.0.1-0.20181226105442-5d4384ee4fb2 |  | go-module-binary-cataloger |
 | github.com/posener/complete | v1.2.3 |  | go-module-binary-cataloger |
 | github.com/pquerna/cachecontrol | v0.2.0 |  | go-module-binary-cataloger |
-| github.com/prometheus/client_golang | v1.23.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_golang | v1.24.1 |  | go-module-binary-cataloger |
 | github.com/prometheus/client_model | v0.6.2 |  | go-module-binary-cataloger |
-| github.com/prometheus/common | v0.67.2 |  | go-module-binary-cataloger |
-| github.com/prometheus/procfs | v0.20.1 |  | go-module-binary-cataloger |
-| github.com/pterm/pterm | v0.12.81 |  | go-module-binary-cataloger |
+| github.com/prometheus/common | v0.70.1 |  | go-module-binary-cataloger |
+| github.com/prometheus/procfs | v0.21.1 |  | go-module-binary-cataloger |
+| github.com/pterm/pterm | v0.12.83 |  | go-module-binary-cataloger |
 | github.com/rcrowley/go-metrics | v0.0.0-20201227073835-cf1acfcdf475 |  | go-module-binary-cataloger |
 | github.com/rdleal/intervalst | v1.5.0 |  | go-module-binary-cataloger |
-| github.com/redis/go-redis/v9 | v9.18.0 |  | go-module-binary-cataloger |
-| github.com/remyoudompheng/bigfft | v0.0.0-20230129092748-24d4a6f8daec |  | go-module-binary-cataloger |
+| github.com/redis/go-redis/v9 | v9.21.0 |  | go-module-binary-cataloger |
 | github.com/rivo/uniseg | v0.4.7 |  | go-module-binary-cataloger |
 | github.com/ryanuber/go-glob | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/sagikazarmark/locafero | v0.11.0 |  | go-module-binary-cataloger |
-| github.com/schollz/progressbar/v3 | v3.19.0 |  | go-module-binary-cataloger |
-| github.com/seaweedfs/go-fuse/v2 | v2.9.1 |  | go-module-binary-cataloger |
+| github.com/schollz/progressbar/v3 | v3.19.1 |  | go-module-binary-cataloger |
+| github.com/seaweedfs/go-fuse/v2 | v2.9.4 |  | go-module-binary-cataloger |
 | github.com/seaweedfs/goexif | v1.0.3 |  | go-module-binary-cataloger |
-| github.com/seaweedfs/raft | v1.1.6 |  | go-module-binary-cataloger |
-| github.com/seaweedfs/seaweedfs | v0.0.0-20260311092924-4a5243886a5c |  | go-module-binary-cataloger |
-| github.com/shirou/gopsutil/v4 | v4.26.2 |  | go-module-binary-cataloger |
-| github.com/sirupsen/logrus | v1.9.4-0.20230606125235-dd1b4c2e81af |  | go-module-binary-cataloger |
+| github.com/seaweedfs/raft | v1.2.0 |  | go-module-binary-cataloger |
+| github.com/seaweedfs/seaweedfs | v0.0.0-20260817071532-f04da8e9ad8d |  | go-module-binary-cataloger |
+| github.com/shirou/gopsutil/v4 | v4.26.6 |  | go-module-binary-cataloger |
+| github.com/sirupsen/logrus | v1.9.4 |  | go-module-binary-cataloger |
 | github.com/sony/gobreaker | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/sourcegraph/conc | v0.3.1-0.20240121214520-5f936abd7ae8 |  | go-module-binary-cataloger |
 | github.com/spf13/afero | v1.15.0 |  | go-module-binary-cataloger |
 | github.com/spf13/cast | v1.10.0 |  | go-module-binary-cataloger |
 | github.com/spf13/pflag | v1.0.10 |  | go-module-binary-cataloger |
 | github.com/spf13/viper | v1.21.0 |  | go-module-binary-cataloger |
-| github.com/spiffe/go-spiffe/v2 | v2.6.0 |  | go-module-binary-cataloger |
-| github.com/stretchr/objx | v0.5.2 |  | go-module-binary-cataloger |
+| github.com/spiffe/go-spiffe/v2 | v2.8.1 |  | go-module-binary-cataloger |
+| github.com/stretchr/objx | v0.5.3 |  | go-module-binary-cataloger |
 | github.com/stretchr/testify | v1.11.1 |  | go-module-binary-cataloger |
 | github.com/subosito/gotenv | v1.6.0 |  | go-module-binary-cataloger |
-| github.com/substrait-io/substrait | v0.69.0 |  | go-module-binary-cataloger |
-| github.com/substrait-io/substrait-go/v4 | v4.4.0 |  | go-module-binary-cataloger |
-| github.com/substrait-io/substrait-protobuf/go | v0.71.0 |  | go-module-binary-cataloger |
+| github.com/substrait-io/substrait | v0.87.0 |  | go-module-binary-cataloger |
+| github.com/substrait-io/substrait-go/v8 | v8.1.1 |  | go-module-binary-cataloger |
+| github.com/substrait-io/substrait-protobuf/go | v0.85.0 |  | go-module-binary-cataloger |
 | github.com/syndtr/goleveldb | v1.0.1-0.20190318030020-c3a204f8e965 |  | go-module-binary-cataloger |
 | github.com/tidwall/gjson | v1.18.0 |  | go-module-binary-cataloger |
 | github.com/tidwall/match | v1.2.0 |  | go-module-binary-cataloger |
 | github.com/tidwall/pretty | v1.2.0 |  | go-module-binary-cataloger |
-| github.com/tinylib/msgp | v1.5.0 |  | go-module-binary-cataloger |
-| github.com/tklauser/go-sysconf | v0.3.16 |  | go-module-binary-cataloger |
-| github.com/tklauser/numcpus | v0.11.0 |  | go-module-binary-cataloger |
+| github.com/tinylib/msgp | v1.6.4 |  | go-module-binary-cataloger |
+| github.com/tklauser/go-sysconf | v0.4.0 |  | go-module-binary-cataloger |
+| github.com/tklauser/numcpus | v0.12.0 |  | go-module-binary-cataloger |
 | github.com/tsuna/gohbase | v0.0.0-20201125011725-348991136365 |  | go-module-binary-cataloger |
+| github.com/twmb/avro | v1.7.2 |  | go-module-binary-cataloger |
 | github.com/twmb/murmur3 | v1.1.8 |  | go-module-binary-cataloger |
 | github.com/twpayne/go-geom | v1.6.1 |  | go-module-binary-cataloger |
 | github.com/tylertreat/BoomFilters | v0.0.0-20210315201527-1a82519a3e43 |  | go-module-binary-cataloger |
 | github.com/valyala/bytebufferpool | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/viant/ptrie | v1.0.1 |  | go-module-binary-cataloger |
-| github.com/xdg-go/pbkdf2 | v1.0.0 |  | go-module-binary-cataloger |
-| github.com/xdg-go/scram | v1.1.2 |  | go-module-binary-cataloger |
+| github.com/xdg-go/scram | v1.2.0 |  | go-module-binary-cataloger |
 | github.com/xdg-go/stringprep | v1.0.4 |  | go-module-binary-cataloger |
 | github.com/xeipuuv/gojsonpointer | v0.0.0-20190905194746-02993c407bfb |  | go-module-binary-cataloger |
 | github.com/xeipuuv/gojsonreference | v0.0.0-20180127040603-bd5ef7bd5415 |  | go-module-binary-cataloger |
 | github.com/xeipuuv/gojsonschema | v1.2.0 |  | go-module-binary-cataloger |
 | github.com/xo/terminfo | v0.0.0-20220910002029-abceb7e1c41e |  | go-module-binary-cataloger |
 | github.com/youmark/pkcs8 | v0.0.0-20240726163527-a2c0da244d78 |  | go-module-binary-cataloger |
-| github.com/zeebo/xxh3 | v1.0.2 |  | go-module-binary-cataloger |
+| github.com/zeebo/xxh3 | v1.1.0 |  | go-module-binary-cataloger |
 | gnupg | 2.2.40-1.1+deb12u2 | BSD-3-Clause, CC0-1.0, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later | dpkg-db-cataloger |
 | gnupg-l10n | 2.2.40-1.1+deb12u2 | BSD-3-Clause, CC0-1.0, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later | dpkg-db-cataloger |
 | gnupg-utils | 2.2.40-1.1+deb12u2 | BSD-3-Clause, CC0-1.0, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later | dpkg-db-cataloger |
 | gnustep-base-common | 1.28.1+really1.28.0-5 | Apache-2.0, GPL-3.0-only, GPL-3.0-or-later, ISC, LGPL-2.1-only, LGPL-2.1-or-later | dpkg-db-cataloger |
 | gnustep-base-runtime | 1.28.1+really1.28.0-5 | Apache-2.0, GPL-3.0-only, GPL-3.0-or-later, ISC, LGPL-2.1-only, LGPL-2.1-or-later | dpkg-db-cataloger |
 | gnustep-common | 2.9.1-2 | GPL-3.0-only, GPL-3.0-or-later | dpkg-db-cataloger |
-| go.etcd.io/bbolt | v1.4.3 |  | go-module-binary-cataloger |
-| go.etcd.io/etcd/api/v3 | v3.6.7 |  | go-module-binary-cataloger |
-| go.etcd.io/etcd/client/pkg/v3 | v3.6.7 |  | go-module-binary-cataloger |
-| go.etcd.io/etcd/client/v3 | v3.6.7 |  | go-module-binary-cataloger |
+| go.etcd.io/bbolt | v1.5.0 |  | go-module-binary-cataloger |
+| go.etcd.io/etcd/api/v3 | v3.6.12 |  | go-module-binary-cataloger |
+| go.etcd.io/etcd/client/pkg/v3 | v3.6.12 |  | go-module-binary-cataloger |
+| go.etcd.io/etcd/client/v3 | v3.6.12 |  | go-module-binary-cataloger |
 | go.mongodb.org/mongo-driver | v1.17.9 |  | go-module-binary-cataloger |
 | go.opencensus.io | v0.24.0 |  | go-module-binary-cataloger |
 | go.opentelemetry.io/auto/sdk | v1.2.1 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/contrib/detectors/gcp | v1.38.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc | v0.63.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp | v0.63.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel | v1.40.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/metric | v1.40.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/sdk | v1.40.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/sdk/metric | v1.40.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/trace | v1.40.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/detectors/gcp | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc | v0.68.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp | v0.69.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/metric | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/sdk | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/sdk/metric | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/trace | v1.44.0 |  | go-module-binary-cataloger |
 | go.uber.org/atomic | v1.11.0 |  | go-module-binary-cataloger |
 | go.uber.org/multierr | v1.11.0 |  | go-module-binary-cataloger |
 | go.uber.org/zap | v1.27.1 |  | go-module-binary-cataloger |
-| go.yaml.in/yaml/v2 | v2.4.3 |  | go-module-binary-cataloger |
 | go.yaml.in/yaml/v3 | v3.0.4 |  | go-module-binary-cataloger |
-| gocloud.dev | v0.45.0 |  | go-module-binary-cataloger |
-| golang.org/x/crypto | v0.48.0 |  | go-module-binary-cataloger |
-| golang.org/x/exp | v0.0.0-20251023183803-a4bb9ffd2546 |  | go-module-binary-cataloger |
-| golang.org/x/image | v0.36.0 |  | go-module-binary-cataloger |
-| golang.org/x/net | v0.49.0 |  | go-module-binary-cataloger |
-| golang.org/x/oauth2 | v0.35.0 |  | go-module-binary-cataloger |
-| golang.org/x/sync | v0.19.0 |  | go-module-binary-cataloger |
-| golang.org/x/sys | v0.42.0 |  | go-module-binary-cataloger |
-| golang.org/x/term | v0.40.0 |  | go-module-binary-cataloger |
-| golang.org/x/text | v0.34.0 |  | go-module-binary-cataloger |
-| golang.org/x/time | v0.14.0 |  | go-module-binary-cataloger |
-| golang.org/x/xerrors | v0.0.0-20240903120638-7835f813f4da |  | go-module-binary-cataloger |
+| golang.org/x/crypto | v0.54.0 |  | go-module-binary-cataloger |
+| golang.org/x/exp | v0.0.0-20260709172345-9ea1abe57597 |  | go-module-binary-cataloger |
+| golang.org/x/image | v0.44.0 |  | go-module-binary-cataloger |
+| golang.org/x/net | v0.57.0 |  | go-module-binary-cataloger |
+| golang.org/x/oauth2 | v0.36.0 |  | go-module-binary-cataloger |
+| golang.org/x/sync | v0.22.0 |  | go-module-binary-cataloger |
+| golang.org/x/sys | v0.47.0 |  | go-module-binary-cataloger |
+| golang.org/x/term | v0.45.0 |  | go-module-binary-cataloger |
+| golang.org/x/text | v0.40.0 |  | go-module-binary-cataloger |
+| golang.org/x/time | v0.15.0 |  | go-module-binary-cataloger |
 | google-auth | 2.58.0 |  | python-installed-package-cataloger |
 | google-genai | 2.33.0 | Apache-2.0 | python-installed-package-cataloger |
-| google.golang.org/api | v0.258.0 |  | go-module-binary-cataloger |
-| google.golang.org/genproto | v0.0.0-20251124214823-79d6a2a48846 |  | go-module-binary-cataloger |
-| google.golang.org/genproto/googleapis/api | v0.0.0-20251124214823-79d6a2a48846 |  | go-module-binary-cataloger |
-| google.golang.org/genproto/googleapis/rpc | v0.0.0-20251213004720-97cd9d5aeac2 |  | go-module-binary-cataloger |
-| google.golang.org/grpc | v1.78.0 |  | go-module-binary-cataloger |
+| google.golang.org/api | v0.289.0 |  | go-module-binary-cataloger |
+| google.golang.org/genproto | v0.0.0-20260519071638-aa98bba5eb94 |  | go-module-binary-cataloger |
+| google.golang.org/genproto/googleapis/api | v0.0.0-20260706201446-f0a921348800 |  | go-module-binary-cataloger |
+| google.golang.org/genproto/googleapis/rpc | v0.0.0-20260715232425-e75dac1f907d |  | go-module-binary-cataloger |
+| google.golang.org/grpc | v1.84.0-dev.0.20260723093437-b6eac429d7b6 |  | go-module-binary-cataloger |
 | google.golang.org/grpc/security/advancedtls | v1.0.0 |  | go-module-binary-cataloger |
 | google.golang.org/protobuf | v1.36.11 |  | go-module-binary-cataloger |
 | googleapis-common-protos | 1.75.3 | Apache-2.0 | python-installed-package-cataloger |
@@ -2575,7 +2545,7 @@ The complete source code for Traefik is publicly available at https://github.com
 | libcrypt1 | 1:4.4.33-2 |  | dpkg-db-cataloger |
 | libctf-nobfd0 | 2.40-2 |  | dpkg-db-cataloger |
 | libctf0 | 2.40-2 |  | dpkg-db-cataloger |
-| libcups2 | 2.4.2-3+deb12u9 | Apache-2.0, BSD-2-Clause, FSFUL, Zlib | dpkg-db-cataloger |
+| libcups2 | 2.4.2-3+deb12u10 | Apache-2.0, BSD-2-Clause, FSFUL, Zlib | dpkg-db-cataloger |
 | libcurl3-gnutls | 7.88.1-10+deb12u15 | BSD-3-Clause, BSD-3-Clause, BSD-4-Clause-UC, FSFULLR, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-or-later, ISC, OLDAP-2.8, X11, curl | dpkg-db-cataloger |
 | libcurl4 | 7.88.1-10+deb12u15 | BSD-3-Clause, BSD-3-Clause, BSD-4-Clause-UC, FSFULLR, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-or-later, ISC, OLDAP-2.8, X11, curl | dpkg-db-cataloger |
 | libcurl4-openssl-dev | 7.88.1-10+deb12u15 | BSD-3-Clause, BSD-3-Clause, BSD-4-Clause-UC, FSFULLR, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-or-later, ISC, OLDAP-2.8, X11, curl | dpkg-db-cataloger |
@@ -2895,8 +2865,6 @@ The complete source code for Traefik is publicly available at https://github.com
 | mercurial-common | 6.3.2-1+deb12u1 | GPL-2.0-only, GPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later | dpkg-db-cataloger |
 | minio | 7.2.20 | Apache-2.0 | python-installed-package-cataloger |
 | modernc.org/b | v1.0.0 |  | go-module-binary-cataloger |
-| modernc.org/mathutil | v1.7.1 |  | go-module-binary-cataloger |
-| modernc.org/strutil | v1.2.1 |  | go-module-binary-cataloger |
 | more-itertools | 11.1.0 | MIT | python-installed-package-cataloger |
 | mount | 2.38.1-5+deb12u3 | BSD-3-Clause, BSD-4-Clause, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT | dpkg-db-cataloger |
 | mysql-common | 5.8+1.1.0 | GPL-2.0-only, GPL-2.0-or-later | dpkg-db-cataloger |
@@ -2986,7 +2954,7 @@ The complete source code for Traefik is publicly available at https://github.com
 | sq | 0.27.0-2+b1 | GPL-2.0-only, GPL-2.0-or-later | dpkg-db-cataloger |
 | sse-starlette | 3.4.11 | BSD-3-Clause | python-installed-package-cataloger |
 | starlette | 1.6.0 | BSD-3-Clause | python-installed-package-cataloger |
-| stdlib | go1.26.1 | BSD-3-Clause | go-module-binary-cataloger |
+| stdlib | go1.26.6 | BSD-3-Clause | go-module-binary-cataloger |
 | subversion | 1.14.2-4+deb12u1 | AFL-3.0, Apache-2.0, BSD-2-Clause, BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later | dpkg-db-cataloger |
 | sysvinit-utils | 3.06-4 | GPL-2.0-only, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-only | dpkg-db-cataloger |
 | tar | 1.34+dfsg-1.2+deb12u1 | GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-3.0-only, LGPL-3.0-or-later | dpkg-db-cataloger |
@@ -3298,76 +3266,76 @@ The complete source code for Traefik is publicly available at https://github.com
 
 | Package | Version | License | Found by |
 | ------- | --------| ------- | -------- |
-| alpine-baselayout | 3.7.2-r0 | GPL-2.0-only | apk-db-cataloger |
-| alpine-baselayout-data | 3.7.2-r0 | GPL-2.0-only | apk-db-cataloger |
+| alpine-baselayout | 3.7.2-r1 | GPL-2.0-only | apk-db-cataloger |
+| alpine-baselayout-data | 3.7.2-r1 | GPL-2.0-only | apk-db-cataloger |
 | alpine-keys | 2.6-r0 | MIT | apk-db-cataloger |
-| alpine-release | 3.23.5-r0 | MIT | apk-db-cataloger |
+| alpine-release | 3.24.4-r0 | MIT | apk-db-cataloger |
 | aom-libs | 3.14.1-r0 | BSD-2-Clause | apk-db-cataloger |
-| apk-tools | 3.0.6-r0 | GPL-2.0-only | apk-db-cataloger |
-| brotli-libs | 1.2.0-r0 | MIT | apk-db-cataloger |
-| busybox | 1.37.0-r30 | GPL-2.0-only | apk-db-cataloger |
-| busybox-binsh | 1.37.0-r30 | GPL-2.0-only | apk-db-cataloger |
-| c-ares | 1.34.6-r0 | MIT | apk-db-cataloger |
-| ca-certificates | 20260611-r0 | MPL-2.0 AND MIT | apk-db-cataloger |
-| ca-certificates-bundle | 20260611-r0 | MPL-2.0 AND MIT | apk-db-cataloger |
-| curl | 8.19.0-r0 | curl | apk-db-cataloger |
-| fontconfig | 2.17.1-r0 | MIT | apk-db-cataloger |
-| freetype | 2.14.1-r0 | FTL OR GPL-2.0-or-later | apk-db-cataloger |
+| apk-tools | 3.0.9-r0 | GPL-2.0-only | apk-db-cataloger |
+| brotli-libs | 1.2.1-r0 | MIT | apk-db-cataloger |
+| busybox | 1.37.0-r31 | GPL-2.0-only | apk-db-cataloger |
+| busybox-binsh | 1.37.0-r31 | GPL-2.0-only | apk-db-cataloger |
+| c-ares | 1.34.9-r0 | MIT | apk-db-cataloger |
+| ca-certificates | 20261020-r0 | MPL-2.0 AND MIT | apk-db-cataloger |
+| ca-certificates-bundle | 20261020-r0 | MPL-2.0 AND MIT | apk-db-cataloger |
+| curl | 8.23.0-r0 | curl | apk-db-cataloger |
+| fontconfig | 2.17.1-r1 | MIT | apk-db-cataloger |
+| freetype | 2.14.3-r0 | FTL OR GPL-2.0-or-later | apk-db-cataloger |
 | geoip | 1.6.12-r6 | LGPL-2.1-or-later | apk-db-cataloger |
-| gettext-envsubst | 0.24.1-r1 | GPL-3.0-or-later AND LGPL-2.1-or-later AND MIT | apk-db-cataloger |
-| libapk | 3.0.6-r0 | GPL-2.0-only | apk-db-cataloger |
-| libavif | 1.3.0-r0 | BSD-2-Clause | apk-db-cataloger |
+| gettext-envsubst | 1.0-r0 | GPL-3.0-or-later AND LGPL-2.1-or-later AND MIT | apk-db-cataloger |
+| libapk | 3.0.9-r0 | GPL-2.0-only | apk-db-cataloger |
+| libavif | 1.4.1-r0 | BSD-2-Clause | apk-db-cataloger |
 | libbsd | 0.12.2-r0 | BSD-3-Clause | apk-db-cataloger |
 | libbz2 | 1.0.8-r6 | bzip2-1.0.6 | apk-db-cataloger |
-| libcrypto3 | 3.5.7-r0 | Apache-2.0 | apk-db-cataloger |
-| libcurl | 8.19.0-r0 | curl | apk-db-cataloger |
-| libdav1d | 1.5.2-r0 | BSD-2-Clause | apk-db-cataloger |
-| libedit | 20251016.3.1-r0 | BSD-3-Clause | apk-db-cataloger |
-| libexpat | 2.8.1-r0 | MIT | apk-db-cataloger |
-| libgcc | 15.2.0-r2 | GPL-2.0-or-later AND LGPL-2.1-or-later | apk-db-cataloger |
+| libcrypto3 | 3.5.9-r1 | Apache-2.0 | apk-db-cataloger |
+| libcurl | 8.23.0-r0 | curl | apk-db-cataloger |
+| libdav1d | 1.5.3-r0 | BSD-2-Clause | apk-db-cataloger |
+| libedit | 20260508.3.1-r1 | BSD-3-Clause | apk-db-cataloger |
+| libexpat | 2.10.0-r0 | MIT | apk-db-cataloger |
+| libgcc | 15.2.0-r5 | GPL-2.0-or-later AND LGPL-2.1-or-later | apk-db-cataloger |
 | libgd | 2.3.3-r10 | GD | apk-db-cataloger |
 | libice | 1.1.2-r0 | X11 | apk-db-cataloger |
 | libidn2 | 2.3.8-r0 | GPL-2.0-or-later OR LGPL-3.0-or-later | apk-db-cataloger |
-| libintl | 0.24.1-r1 | LGPL-2.1-or-later | apk-db-cataloger |
-| libjpeg-turbo | 3.1.2-r0 | BSD-3-Clause AND IJG AND Zlib | apk-db-cataloger |
-| libmd | 1.1.0-r0 | BSD-2-Clause, BSD-3-Clause, Beerware, ISC | apk-db-cataloger |
-| libncursesw | 6.5_p20251123-r0 | X11 | apk-db-cataloger |
-| libpng | 1.6.58-r1 | Libpng | apk-db-cataloger |
+| libintl | 1.0-r0 | LGPL-2.1-or-later | apk-db-cataloger |
+| libjpeg-turbo | 3.1.3-r0 | BSD-3-Clause AND IJG AND Zlib | apk-db-cataloger |
+| libmd | 1.2.0-r0 | BSD-2-Clause, BSD-3-Clause, Beerware, ISC | apk-db-cataloger |
+| libncursesw | 6.6_p20260516-r0 | X11 | apk-db-cataloger |
+| libpng | 1.6.59-r0 | Libpng | apk-db-cataloger |
 | libpsl | 0.21.5-r3 | MIT | apk-db-cataloger |
 | libsharpyuv | 1.6.0-r0 | BSD-3-Clause | apk-db-cataloger |
 | libsm | 1.2.6-r0 | MIT | apk-db-cataloger |
-| libssl3 | 3.5.7-r0 | Apache-2.0 | apk-db-cataloger |
-| libstdc++ | 15.2.0-r2 | GPL-2.0-or-later AND LGPL-2.1-or-later | apk-db-cataloger |
-| libunistring | 1.4.1-r0 | GPL-2.0-or-later OR LGPL-3.0-or-later | apk-db-cataloger |
-| libuuid | 2.41.4-r0 | BSD-3-Clause | apk-db-cataloger |
+| libssl3 | 3.5.9-r1 | Apache-2.0 | apk-db-cataloger |
+| libstdc++ | 15.2.0-r5 | GPL-2.0-or-later AND LGPL-2.1-or-later | apk-db-cataloger |
+| libunistring | 1.4.2-r0 | GPL-2.0-or-later OR LGPL-3.0-or-later | apk-db-cataloger |
+| libuuid | 2.42.3-r1 | BSD-3-Clause | apk-db-cataloger |
 | libwebp | 1.6.0-r0 | BSD-3-Clause | apk-db-cataloger |
-| libx11 | 1.8.12-r1 | X11 | apk-db-cataloger |
+| libx11 | 1.8.14-r0 | X11 | apk-db-cataloger |
 | libxau | 1.0.12-r0 | MIT | apk-db-cataloger |
-| libxcb | 1.17.0-r1 | MIT | apk-db-cataloger |
+| libxcb | 1.17.0-r2 | MIT | apk-db-cataloger |
 | libxdmcp | 1.1.5-r1 | MIT | apk-db-cataloger |
-| libxext | 1.3.6-r2 | MIT | apk-db-cataloger |
-| libxml2 | 2.13.9-r1 | MIT | apk-db-cataloger |
-| libxpm | 3.5.19-r0 | X11 | apk-db-cataloger |
-| libxslt | 1.1.43-r3 | X11 | apk-db-cataloger |
+| libxext | 1.3.7-r0 | MIT | apk-db-cataloger |
+| libxml2 | 2.13.9-r3 | MIT | apk-db-cataloger |
+| libxpm | 3.5.20-r0 | X11 | apk-db-cataloger |
+| libxslt | 1.1.43-r4 | X11 | apk-db-cataloger |
 | libxt | 1.3.1-r0 | MIT | apk-db-cataloger |
-| libyuv | 0.0.1887.20251502-r1 | BSD-3-Clause | apk-db-cataloger |
-| musl | 1.2.5-r23 | MIT | apk-db-cataloger |
-| musl-utils | 1.2.5-r23 | MIT AND BSD-2-Clause AND GPL-2.0-or-later | apk-db-cataloger |
-| ncurses-terminfo-base | 6.5_p20251123-r0 | X11 | apk-db-cataloger |
-| nghttp2-libs | 1.69.0-r0 | MIT | apk-db-cataloger |
-| nginx | 1.30.3-r1 |  | apk-db-cataloger |
-| nginx-module-acme | 1.30.3.0.4.1-r1 |  | apk-db-cataloger |
-| nginx-module-geoip | 1.30.3-r1 |  | apk-db-cataloger |
-| nginx-module-image-filter | 1.30.3-r1 |  | apk-db-cataloger |
-| nginx-module-njs | 1.30.3.0.9.9-r1 |  | apk-db-cataloger |
-| nginx-module-xslt | 1.30.3-r1 |  | apk-db-cataloger |
-| pcre2 | 10.47-r0 | BSD-3-Clause | apk-db-cataloger |
-| scanelf | 1.3.8-r2 | GPL-2.0-only | apk-db-cataloger |
-| ssl_client | 1.37.0-r30 | GPL-2.0-only | apk-db-cataloger |
-| tiff | 4.7.1-r0 | libtiff | apk-db-cataloger |
-| tzdata | 2026b-r0 |  | apk-db-cataloger |
-| xz-libs | 5.8.3-r0 | 0BSD, GPL-2.0-or-later, LGPL-2.1-or-later | apk-db-cataloger |
-| zlib | 1.3.2-r0 | Zlib | apk-db-cataloger |
+| libyuv | 0.0.1928-r0 | BSD-3-Clause | apk-db-cataloger |
+| musl | 1.2.6-r3 | MIT | apk-db-cataloger |
+| musl-utils | 1.2.6-r3 | MIT AND BSD-2-Clause AND GPL-2.0-or-later | apk-db-cataloger |
+| ncurses-terminfo-base | 6.6_p20260516-r0 | X11 | apk-db-cataloger |
+| nghttp2-libs | 1.70.0-r0 | MIT | apk-db-cataloger |
+| nginx | 1.30.8-r1 |  | apk-db-cataloger |
+| nginx-module-acme | 1.30.8.0.4.2-r1 |  | apk-db-cataloger |
+| nginx-module-geoip | 1.30.8-r1 |  | apk-db-cataloger |
+| nginx-module-image-filter | 1.30.8-r1 |  | apk-db-cataloger |
+| nginx-module-njs | 1.30.8.1.0.2-r1 |  | apk-db-cataloger |
+| nginx-module-xslt | 1.30.8-r1 |  | apk-db-cataloger |
+| pcre2 | 10.49-r0 | BSD-3-Clause | apk-db-cataloger |
+| scanelf | 1.3.9-r1 | GPL-2.0-only | apk-db-cataloger |
+| ssl_client | 1.37.0-r31 | GPL-2.0-only | apk-db-cataloger |
+| tiff | 4.7.2-r0 | libtiff | apk-db-cataloger |
+| tzdata | 2026f-r0 |  | apk-db-cataloger |
+| xz-libs | 5.8.4-r0 | 0BSD, GPL-2.0-or-later, LGPL-2.1-or-later | apk-db-cataloger |
+| zlib | 1.3.2-r1 | Zlib | apk-db-cataloger |
 | zstd-libs | 1.5.7-r2 | BSD-3-Clause OR GPL-2.0-or-later | apk-db-cataloger |
 
 ### registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/elasticsearch
@@ -3375,30 +3343,41 @@ The complete source code for Traefik is publicly available at https://github.com
 | Package | Version | License | Found by |
 | ------- | --------| ------- | -------- |
 | HdrHistogram | 2.1.9 |  | java-archive-cataloger |
+| RoaringBitmap | 1.3.0 |  | java-archive-cataloger |
 | SparseBitSet | 1.3 |  | java-archive-cataloger |
 | accessors-smart | 2.5.2 | Apache-2.0 | java-archive-cataloger |
 | accessors-smart | 2.5.2 | Apache-2.0 | java-archive-cataloger |
-| aggregations | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| aggregations | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| accessors-smart | 2.5.2 | Apache-2.0 | java-archive-cataloger |
+| accessors-smart | 2.5.2 | Apache-2.0 | java-archive-cataloger |
+| aggregations | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| aggregations | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| aircompressor | 2.0.3 |  | java-archive-cataloger |
 | alternatives | 1.24-2.el9 | GPL-2.0-only | rpm-db-cataloger |
-| analysis-common | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| analysis-icu | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| analysis-smartcn | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| analysis-stempel | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| analysis-ukrainian | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| analysis-common | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| analysis-icu | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| analysis-smartcn | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| analysis-stempel | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| analysis-ukrainian | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| animal-sniffer-annotations | 1.26 |  | java-archive-cataloger |
 | annotations | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | annotations | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| annotations | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| annotations | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| annotations | 4.1.1.4 |  | java-archive-cataloger |
 | antlr4-runtime | 4.13.1 |  | java-archive-cataloger |
 | antlr4-runtime | 4.13.1 |  | java-archive-cataloger |
 | antlr4-runtime | 4.13.1 |  | java-archive-cataloger |
 | antlr4-runtime | 4.13.1 |  | java-archive-cataloger |
 | antlr4-runtime | 4.13.1 |  | java-archive-cataloger |
+| apache-client | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| apache-client | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | apache-client | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | apache-client | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | apache-mime4j-core | 0.8.13 | Apache-2.0 | java-archive-cataloger |
 | apache-mime4j-dom | 0.8.13 | Apache-2.0 | java-archive-cataloger |
 | api-common | 2.46.1 |  | java-archive-cataloger |
-| apm | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| api-common | 2.46.1 |  | java-archive-cataloger |
+| apm | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
 | apm-agent-cached-lookup-key | 1.55.6 |  | java-archive-cataloger |
 | apm-agent-common | 1.55.6 |  | java-archive-cataloger |
 | apm-agent-common | 1.55.6 |  | java-archive-cataloger |
@@ -3502,11 +3481,18 @@ The complete source code for Traefik is publicly available at https://github.com
 | apm-vertx3-plugin | 1.55.6 |  | java-archive-cataloger |
 | apm-vertx4-plugin | 1.55.6 |  | java-archive-cataloger |
 | arns | 2.31.78 | Apache-2.0 | java-archive-cataloger |
-| arrow | 9.3.8 |  | java-archive-cataloger |
+| arns | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| arns | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| arrow-c-data | 18.3.0 | Apache-2.0 | java-archive-cataloger |
 | arrow-format | 18.3.0 | Apache-2.0 | java-archive-cataloger |
 | arrow-memory-core | 18.3.0 | Apache-2.0 | java-archive-cataloger |
+| arrow-memory-netty | 18.3.0 | Apache-2.0 | java-archive-cataloger |
+| arrow-memory-netty-buffer-patch | 18.3.0 | Apache-2.0 | java-archive-cataloger |
+| arrow-memory-unsafe | 18.3.0 | Apache-2.0 | java-archive-cataloger |
 | arrow-vector | 18.3.0 | Apache-2.0 | java-archive-cataloger |
 | asm | 9.10.1 |  | java-archive-cataloger |
+| asm | 9.9 |  | java-archive-cataloger |
+| asm | 9.9 |  | java-archive-cataloger |
 | asm | 9.9 |  | java-archive-cataloger |
 | asm | 9.9 |  | java-archive-cataloger |
 | asm | 9.9 |  | java-archive-cataloger |
@@ -3523,50 +3509,82 @@ The complete source code for Traefik is publicly available at https://github.com
 | audit-libs | 3.1.5-8.el9 |  | rpm-db-cataloger |
 | auth | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | auth | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| auth | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| auth | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| avro | 1.12.1 | Apache-2.0 | java-archive-cataloger |
+| aws-core | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| aws-core | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | aws-core | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | aws-core | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | aws-json-protocol | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| aws-json-protocol | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| aws-json-protocol | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| aws-query-protocol | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| aws-query-protocol | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | aws-query-protocol | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | aws-xml-protocol | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| aws-xml-protocol | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| aws-xml-protocol | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | azure-core | 1.51.0 |  | java-archive-cataloger |
+| azure-core | 1.51.0 |  | java-archive-cataloger |
+| azure-core | 1.57.1 |  | java-archive-cataloger |
 | azure-core-http-netty | 1.15.3 |  | java-archive-cataloger |
+| azure-core-http-netty | 1.15.3 |  | java-archive-cataloger |
+| azure-core-http-netty | 1.16.3 |  | java-archive-cataloger |
 | azure-identity | 1.13.2 |  | java-archive-cataloger |
+| azure-identity | 1.13.2 |  | java-archive-cataloger |
+| azure-identity | 1.18.2 |  | java-archive-cataloger |
 | azure-json | 1.2.0 |  | java-archive-cataloger |
+| azure-json | 1.2.0 |  | java-archive-cataloger |
+| azure-json | 1.5.1 |  | java-archive-cataloger |
+| azure-storage-blob | 12.27.1 |  | java-archive-cataloger |
 | azure-storage-blob | 12.27.1 |  | java-archive-cataloger |
 | azure-storage-blob-batch | 12.23.1 |  | java-archive-cataloger |
 | azure-storage-common | 12.26.1 |  | java-archive-cataloger |
+| azure-storage-common | 12.26.1 |  | java-archive-cataloger |
+| azure-storage-internal-avro | 12.12.1 |  | java-archive-cataloger |
 | azure-storage-internal-avro | 12.12.1 |  | java-archive-cataloger |
 | azure-xml | 1.1.0 |  | java-archive-cataloger |
+| azure-xml | 1.1.0 |  | java-archive-cataloger |
+| azure-xml | 1.2.1 |  | java-archive-cataloger |
 | basesystem | 11-13.el9 |  | rpm-db-cataloger |
 | bash | 5.1.8-9.el9 |  | rpm-db-cataloger |
-| bc-fips | 1.0.2.6 |  | java-archive-cataloger |
-| bcpg-fips | 1.0.7.1 |  | java-archive-cataloger |
-| bcpkix-jdk18on | 1.84 |  | java-archive-cataloger |
-| bcprov-jdk18on | 1.84 |  | java-archive-cataloger |
-| bcutil-jdk18on | 1.84 |  | java-archive-cataloger |
+| bcpkix-jdk18on | 1.85 | MIT | java-archive-cataloger |
+| bcprov-jdk18on | 1.85 | MIT | java-archive-cataloger |
+| bcutil-jdk18on | 1.85 | MIT | java-archive-cataloger |
 | bedrockruntime | 2.31.78 | Apache-2.0 | java-archive-cataloger |
-| blob-cache | 9.3.8 |  | java-archive-cataloger |
+| blob-cache | 9.5.1 |  | java-archive-cataloger |
 | byte-buddy-dep | 1.18.7-jdk5 |  | java-archive-cataloger |
 | bzip2-libs | 1.0.8-11.el9 |  | rpm-db-cataloger |
 | ca-certificates | 2025.2.80_v9.0.305-91.el9 | MIT AND GPL-2.0-or-later | rpm-db-cataloger |
+| caffeine | 2.9.3 | Apache-2.0 | java-archive-cataloger |
 | checker-qual | 3.42.0 | MIT | java-archive-cataloger |
 | checker-qual | 3.49.0 | MIT | java-archive-cataloger |
 | checksums | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | checksums | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| checksums | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| checksums | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | checksums-spi | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | checksums-spi | 2.31.78 | Apache-2.0 | java-archive-cataloger |
-| cli-launcher | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| checksums-spi | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| checksums-spi | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| cli-launcher | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
 | collate | 77.1 |  | java-archive-cataloger |
 | collate | 77.1 |  | java-archive-cataloger |
+| commons-codec | 1.15 | Apache-2.0 | java-archive-cataloger |
 | commons-codec | 1.15 | Apache-2.0 | java-archive-cataloger |
 | commons-codec | 1.15 | Apache-2.0 | java-archive-cataloger |
 | commons-codec | 1.15 | Apache-2.0 | java-archive-cataloger |
 | commons-codec | 1.15 | Apache-2.0 | java-archive-cataloger |
 | commons-codec | 1.15 | Apache-2.0 | java-archive-cataloger |
 | commons-codec | 1.19.0 | Apache-2.0 | java-archive-cataloger |
+| commons-collections4 | 4.4 | Apache-2.0 | java-archive-cataloger |
 | commons-collections4 | 4.5.0 | Apache-2.0 | java-archive-cataloger |
 | commons-compress | 1.28.0 | Apache-2.0 | java-archive-cataloger |
+| commons-compress | 1.28.0 | Apache-2.0 | java-archive-cataloger |
 | commons-io | 2.20.0 | Apache-2.0 | java-archive-cataloger |
+| commons-io | 2.20.0 | Apache-2.0 | java-archive-cataloger |
+| commons-lang3 | 3.18.0 | Apache-2.0 | java-archive-cataloger |
 | commons-lang3 | 3.18.0 | Apache-2.0 | java-archive-cataloger |
 | commons-lang3 | 3.20.0 | Apache-2.0 | java-archive-cataloger |
 | commons-lang3 | 3.9 | Apache-2.0 | java-archive-cataloger |
@@ -3574,7 +3592,7 @@ The complete source code for Traefik is publicly available at https://github.com
 | commons-logging | 1.2 | Apache-2.0 | java-archive-cataloger |
 | commons-logging | 1.2 | Apache-2.0 | java-archive-cataloger |
 | commons-logging | 1.2 | Apache-2.0 | java-archive-cataloger |
-| commons-math3 | 3.6.1 | Apache-2.0 | java-archive-cataloger |
+| commons-logging | 1.2 | Apache-2.0 | java-archive-cataloger |
 | commons-math3 | 3.6.1 | Apache-2.0 | java-archive-cataloger |
 | commons-math3 | 3.6.1 | Apache-2.0 | java-archive-cataloger |
 | commons-math3 | 3.6.1 | Apache-2.0 | java-archive-cataloger |
@@ -3585,89 +3603,139 @@ The complete source code for Traefik is publicly available at https://github.com
 | concurrentlinkedhashmap-lru | 1.4.2 |  | java-archive-cataloger |
 | content-type | 2.3 | Apache-2.0 | java-archive-cataloger |
 | content-type | 2.3 | Apache-2.0 | java-archive-cataloger |
+| content-type | 2.3 | Apache-2.0 | java-archive-cataloger |
+| content-type | 2.3 | Apache-2.0 | java-archive-cataloger |
 | core | 77.1 |  | java-archive-cataloger |
 | core | 77.1 |  | java-archive-cataloger |
 | coreutils-single | 8.32-41.el9_8 |  | rpm-db-cataloger |
 | cryptacular | 1.2.5 |  | java-archive-cataloger |
 | cryptacular | 1.2.5 |  | java-archive-cataloger |
 | crypto-policies | 20260224-1.gitea0f072.el9_8 | LGPL-2.1-or-later | rpm-db-cataloger |
-| curl-minimal | 7.76.1-40.el9 | MIT | rpm-db-cataloger |
+| curl-minimal | 7.76.1-40.el9_8.5 | MIT | rpm-db-cataloger |
 | currdata | 77.1 |  | java-archive-cataloger |
 | currdata | 77.1 |  | java-archive-cataloger |
-| cuvs-java | 25.12.0 |  | java-archive-cataloger |
+| cuvs-java | 26.02.0 |  | java-archive-cataloger |
 | cyrus-sasl-lib | 2.1.27-22.el9 |  | rpm-db-cataloger |
-| data-streams | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| data-streams | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| dec | 0.1.2 |  | java-archive-cataloger |
 | dejavu-sans-fonts | 2.37-18.el9 |  | rpm-db-cataloger |
 | dnf-data | 4.14.0-34.el9_8 |  | rpm-db-cataloger |
-| dot-prefix-validation | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| dot-prefix-validation | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
 | dsl-json | 1.9.3 |  | java-archive-cataloger |
 | ecs-logging-core | 1.7.0 | Apache-2.0 | java-archive-cataloger |
 | ecs-logging-core | 1.7.0 |  | java-archive-cataloger |
 | elastic-apm-agent-java8 | 1.55.6 | Apache-2.0 | java-archive-cataloger |
 | elastic-apm-agent-premain | 1.55.6 |  | java-archive-cataloger |
-| elasticsearch | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-ansi-console | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-cli | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-core | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-core | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-dissect | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-dissect | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-dissect | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-entitlement | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-entitlement | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-entitlement-agent | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-entitlement-bridge | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-exponential-histogram | 9.3.8 | Apache-2.0 | java-archive-cataloger |
-| elasticsearch-geo | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-geoip-cli | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-gpu-codec | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-grok | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-h3 | 9.3.8 | Apache-2.0 | java-archive-cataloger |
-| elasticsearch-h3 | 9.3.8 | Apache-2.0 | java-archive-cataloger |
-| elasticsearch-log4j | 9.3.8 |  | java-archive-cataloger |
-| elasticsearch-logging | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-lz4 | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-native | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-plugin-analysis-api | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-plugin-api | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-plugin-api | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-plugin-cli | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-plugin-scanner | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-rest-client | 9.3.8 | Apache-2.0 | java-archive-cataloger |
-| elasticsearch-rest-client | 9.3.8 | Apache-2.0 | java-archive-cataloger |
-| elasticsearch-rest-client | 9.3.8 | Apache-2.0 | java-archive-cataloger |
-| elasticsearch-rest-client-sniffer | 9.3.8 | Apache-2.0 | java-archive-cataloger |
-| elasticsearch-scripting-painless-spi | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-security-cli | 9.3.8 |  | java-archive-cataloger |
-| elasticsearch-simdvec | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-sql-cli | 9.3.8 | Apache-2.0, LGPL-2.1-only | java-archive-cataloger |
-| elasticsearch-ssl-config | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-ssl-config | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-ssl-config | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-ssl-config | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-tdigest | 9.3.8 | Apache-2.0 | java-archive-cataloger |
-| elasticsearch-x-content | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| elasticsearch-x-content | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-ansi-console | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-arrow | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-cli | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-cli-terminal | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-cli-terminal | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-core | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-core | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-dissect | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-dissect | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-dissect | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-entitlement | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-entitlement | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-entitlement-agent | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-entitlement-bridge | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-exponential-histogram | 9.5.1 | Apache-2.0 | java-archive-cataloger |
+| elasticsearch-foreign-adapter | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-foreign-library | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-geo | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-geoip-cli | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-gpu-codec | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-grok | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-h3 | 9.5.1 | Apache-2.0 | java-archive-cataloger |
+| elasticsearch-h3 | 9.5.1 | Apache-2.0 | java-archive-cataloger |
+| elasticsearch-ip-location-api | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-log4j | 9.5.1 |  | java-archive-cataloger |
+| elasticsearch-logging | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-lz4 | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-native | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-plugin-analysis-api | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-plugin-api | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-plugin-api | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-plugin-cli | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-plugin-cli-bc | 9.5.1 | AGPL-3.0-only, MIT, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-plugin-scanner | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-rest-client | 9.5.1 | Apache-2.0 | java-archive-cataloger |
+| elasticsearch-rest-client | 9.5.1 | Apache-2.0 | java-archive-cataloger |
+| elasticsearch-rest-client | 9.5.1 | Apache-2.0 | java-archive-cataloger |
+| elasticsearch-rest-client-sniffer | 9.5.1 | Apache-2.0 | java-archive-cataloger |
+| elasticsearch-scripting-painless-spi | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-security-cli | 9.5.1 |  | java-archive-cataloger |
+| elasticsearch-server-launcher-common | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-server-launcher-common | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-simdvec | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-sql-cli | 9.5.1 | Apache-2.0, LGPL-2.1-only | java-archive-cataloger |
+| elasticsearch-ssl-config | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-ssl-config | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-ssl-config | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-ssl-config | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-ssl-config | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-swisshash | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-tdigest | 9.5.1 | Apache-2.0 | java-archive-cataloger |
+| elasticsearch-user-agent-api | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-web-utils | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-web-utils | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-workload-identity-aws | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-workload-identity-spi | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-x-content | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-x-content | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| elasticsearch-x-pack-encryption-spi | 9.5.1 |  | java-archive-cataloger |
 | endpoints-spi | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | endpoints-spi | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| endpoints-spi | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| endpoints-spi | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| error_prone_annotations | 2.10.0 |  | java-archive-cataloger |
+| error_prone_annotations | 2.44.0 |  | java-archive-cataloger |
+| esql-datasource-azure | 9.5.1 |  | java-archive-cataloger |
+| esql-datasource-brotli | 9.5.1 |  | java-archive-cataloger |
+| esql-datasource-bzip2 | 9.5.1 |  | java-archive-cataloger |
+| esql-datasource-compression-libs | 9.5.1 |  | java-archive-cataloger |
+| esql-datasource-csv | 9.5.1 |  | java-archive-cataloger |
+| esql-datasource-gcs | 9.5.1 |  | java-archive-cataloger |
+| esql-datasource-grpc | 9.5.1 |  | java-archive-cataloger |
+| esql-datasource-gzip | 9.5.1 |  | java-archive-cataloger |
+| esql-datasource-http | 9.5.1 |  | java-archive-cataloger |
+| esql-datasource-iceberg | 9.5.1 |  | java-archive-cataloger |
+| esql-datasource-lz4 | 9.5.1 |  | java-archive-cataloger |
+| esql-datasource-ndjson | 9.5.1 |  | java-archive-cataloger |
+| esql-datasource-netty-commons | 9.5.1 |  | java-archive-cataloger |
+| esql-datasource-orc | 9.5.1 |  | java-archive-cataloger |
+| esql-datasource-parquet | 9.5.1 |  | java-archive-cataloger |
+| esql-datasource-parquet-rs | 9.5.1 |  | java-archive-cataloger |
+| esql-datasource-s3 | 9.5.1 |  | java-archive-cataloger |
+| esql-datasource-snappy | 9.5.1 |  | java-archive-cataloger |
+| esql-datasource-zstd | 9.5.1 |  | java-archive-cataloger |
 | eventstream | 1.0.1 |  | java-archive-cataloger |
+| failsafe | 3.3.2 |  | java-archive-cataloger |
 | failureaccess | 1.0.1 | Apache-2.0 | java-archive-cataloger |
 | failureaccess | 1.0.1 | Apache-2.0 | java-archive-cataloger |
 | failureaccess | 1.0.1 | Apache-2.0 | java-archive-cataloger |
 | failureaccess | 1.0.2 | Apache-2.0 | java-archive-cataloger |
+| failureaccess | 1.0.2 | Apache-2.0 | java-archive-cataloger |
+| failureaccess | 1.0.2 | Apache-2.0 | java-archive-cataloger |
+| failureaccess | 1.0.3 |  | java-archive-cataloger |
 | file-libs | 5.39-17.el9 |  | rpm-db-cataloger |
 | filesystem | 3.16-5.el9 |  | rpm-db-cataloger |
 | findutils | 1:4.8.0-7.el9 |  | rpm-db-cataloger |
 | flatbuffers-java | 23.5.26 |  | java-archive-cataloger |
+| flight-core | 18.3.0 | Apache-2.0 | java-archive-cataloger |
 | fontbox | 3.0.5 | Apache-2.0 | java-archive-cataloger |
 | fonts-filesystem | 1:2.0.5-7.el9.1 | MIT | rpm-db-cataloger |
 | gawk | 5.1.0-6.el9 |  | rpm-db-cataloger |
 | gax | 2.63.1 |  | java-archive-cataloger |
+| gax | 2.63.1 |  | java-archive-cataloger |
 | gax-httpjson | 0.105.1 |  | java-archive-cataloger |
+| gax-httpjson | 2.63.1 |  | java-archive-cataloger |
 | gax-httpjson | 2.63.1 |  | java-archive-cataloger |
 | gdbm-libs | 1:1.23-1.el9 |  | rpm-db-cataloger |
 | geoip2 | 4.2.1 |  | java-archive-cataloger |
-| glib2 | 2.68.4-19.el9_8.2 |  | rpm-db-cataloger |
+| glib2 | 2.68.4-19.el9_8.9 |  | rpm-db-cataloger |
 | glibc | 2.34-275.el9_8 | LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.0-or-later AND Unicode-3.0 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception | rpm-db-cataloger |
 | glibc-common | 2.34-275.el9_8 | LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.0-or-later AND Unicode-3.0 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception | rpm-db-cataloger |
 | glibc-minimal-langpack | 2.34-275.el9_8 | LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.0-or-later AND Unicode-3.0 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception | rpm-db-cataloger |
@@ -3677,23 +3745,36 @@ The complete source code for Traefik is publicly available at https://github.com
 | gobject-introspection | 1.68.0-11.el9 |  | rpm-db-cataloger |
 | google-api-client | 2.1.1 | Apache-2.0 | java-archive-cataloger |
 | google-api-client | 2.7.2 | Apache-2.0 | java-archive-cataloger |
+| google-api-client | 2.7.2 | Apache-2.0 | java-archive-cataloger |
 | google-api-services-storage | v1-rev20250224-2.0.0 |  | java-archive-cataloger |
+| google-api-services-storage | v1-rev20250224-2.0.0 |  | java-archive-cataloger |
+| google-api-services-storage-v1-rev20250224 | 2.0.0 |  | java-archive-cataloger |
 | google-api-services-storage-v1-rev20250224 | 2.0.0 |  | java-archive-cataloger |
 | google-auth-library-credentials | 1.11.0 |  | java-archive-cataloger |
 | google-auth-library-credentials | 1.33.1 |  | java-archive-cataloger |
+| google-auth-library-credentials | 1.33.1 |  | java-archive-cataloger |
 | google-auth-library-oauth2-http | 1.11.0 |  | java-archive-cataloger |
 | google-auth-library-oauth2-http | 1.33.1 |  | java-archive-cataloger |
+| google-auth-library-oauth2-http | 1.33.1 |  | java-archive-cataloger |
+| google-cloud-core | 2.53.1 |  | java-archive-cataloger |
 | google-cloud-core | 2.53.1 |  | java-archive-cataloger |
 | google-cloud-core-http | 2.53.1 |  | java-archive-cataloger |
+| google-cloud-core-http | 2.53.1 |  | java-archive-cataloger |
+| google-cloud-storage | 2.50.0 | Apache-2.0 | java-archive-cataloger |
 | google-cloud-storage | 2.50.0 | Apache-2.0 | java-archive-cataloger |
 | google-http-client | 1.42.3 | Apache-2.0 | java-archive-cataloger |
 | google-http-client | 1.46.3 | Apache-2.0 | java-archive-cataloger |
+| google-http-client | 1.46.3 | Apache-2.0 | java-archive-cataloger |
 | google-http-client-appengine | 1.42.3 |  | java-archive-cataloger |
+| google-http-client-appengine | 1.46.3 |  | java-archive-cataloger |
 | google-http-client-appengine | 1.46.3 |  | java-archive-cataloger |
 | google-http-client-gson | 1.42.3 |  | java-archive-cataloger |
 | google-http-client-gson | 1.46.3 |  | java-archive-cataloger |
+| google-http-client-gson | 1.46.3 |  | java-archive-cataloger |
 | google-http-client-jackson2 | 1.42.3 |  | java-archive-cataloger |
 | google-http-client-jackson2 | 1.46.3 |  | java-archive-cataloger |
+| google-http-client-jackson2 | 1.46.3 |  | java-archive-cataloger |
+| google-oauth-client | 1.34.1 | Apache-2.0 | java-archive-cataloger |
 | google-oauth-client | 1.34.1 | Apache-2.0 | java-archive-cataloger |
 | google-oauth-client | 1.34.1 | Apache-2.0 | java-archive-cataloger |
 | gpg-pubkey | 5a6340b3-6229229e |  | rpm-db-cataloger |
@@ -3701,30 +3782,69 @@ The complete source code for Traefik is publicly available at https://github.com
 | gpgme | 1.15.1-6.el9 |  | rpm-db-cataloger |
 | grep | 3.6-5.el9 |  | rpm-db-cataloger |
 | grpc-api | 1.70.0 |  | java-archive-cataloger |
+| grpc-api | 1.70.0 |  | java-archive-cataloger |
+| grpc-api | 1.78.0 |  | java-archive-cataloger |
 | grpc-context | 1.49.2 |  | java-archive-cataloger |
+| grpc-core | 1.78.0 |  | java-archive-cataloger |
+| grpc-netty | 1.78.0 |  | java-archive-cataloger |
+| grpc-protobuf | 1.78.0 |  | java-archive-cataloger |
+| grpc-protobuf-lite | 1.78.0 |  | java-archive-cataloger |
+| grpc-stub | 1.78.0 |  | java-archive-cataloger |
+| grpc-util | 1.78.0 |  | java-archive-cataloger |
 | gson | 2.10 |  | java-archive-cataloger |
 | gson | 2.11.0 |  | java-archive-cataloger |
 | gson | 2.12.1 | Apache-2.0 | java-archive-cataloger |
 | gson | 2.12.1 |  | java-archive-cataloger |
+| gson | 2.12.1 |  | java-archive-cataloger |
+| gson | 2.12.1 | Apache-2.0 | java-archive-cataloger |
+| gson | 2.12.1 |  | java-archive-cataloger |
+| gson | 2.12.1 | Apache-2.0 | java-archive-cataloger |
 | gson | 2.12.1 | Apache-2.0 | java-archive-cataloger |
 | guava | 32.0.1-jre | Apache-2.0 | java-archive-cataloger |
 | guava | 32.0.1-jre | Apache-2.0 | java-archive-cataloger |
 | guava | 32.0.1-jre | Apache-2.0 | java-archive-cataloger |
 | guava | 32.0.1-jre | Apache-2.0 | java-archive-cataloger |
 | guava | 33.4.0-jre | Apache-2.0 | java-archive-cataloger |
-| health-shards-availability | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| guava | 33.4.0-jre | Apache-2.0 | java-archive-cataloger |
+| guava | 33.4.0-jre | Apache-2.0 | java-archive-cataloger |
+| guava | 33.4.8-jre | Apache-2.0 | java-archive-cataloger |
+| hadoop-annotations | 3.4.3 |  | java-archive-cataloger |
+| hadoop-auth | 3.4.3 |  | java-archive-cataloger |
+| hadoop-client | 3.4.3 |  | java-archive-cataloger |
+| hadoop-client-api | 3.4.3 | Apache-2.0, MIT | java-archive-cataloger |
+| hadoop-common | 3.4.3 |  | java-archive-cataloger |
+| hadoop-common | 3.4.3 | Apache-2.0, MIT | java-archive-cataloger |
+| hadoop-hdfs-client | 3.4.3 |  | java-archive-cataloger |
+| hadoop-mapreduce-client-common | 3.4.3 |  | java-archive-cataloger |
+| hadoop-mapreduce-client-core | 3.4.3 |  | java-archive-cataloger |
+| hadoop-mapreduce-client-jobclient | 3.4.3 |  | java-archive-cataloger |
+| hadoop-yarn-api | 3.4.3 |  | java-archive-cataloger |
+| hadoop-yarn-client | 3.4.3 |  | java-archive-cataloger |
+| hadoop-yarn-common | 3.4.3 |  | java-archive-cataloger |
+| health-shards-availability | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| hive-storage-api | 2.8.1 | Apache-2.0 | java-archive-cataloger |
 | hppc | 0.8.1 | Apache-2.0 | java-archive-cataloger |
 | http-auth | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | http-auth | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| http-auth | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| http-auth | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| http-auth-aws | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| http-auth-aws | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | http-auth-aws | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | http-auth-aws | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | http-auth-aws-eventstream | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | http-auth-spi | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | http-auth-spi | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| http-auth-spi | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| http-auth-spi | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| http-client-spi | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| http-client-spi | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | http-client-spi | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | http-client-spi | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | httpasyncclient | 4.1.5 | Apache-2.0 | java-archive-cataloger |
 | httpasyncclient | 4.1.5 | Apache-2.0 | java-archive-cataloger |
+| httpasyncclient | 4.1.5 | Apache-2.0 | java-archive-cataloger |
+| httpclient | 4.5.14 | Apache-2.0 | java-archive-cataloger |
 | httpclient | 4.5.14 | Apache-2.0 | java-archive-cataloger |
 | httpclient | 4.5.14 | Apache-2.0 | java-archive-cataloger |
 | httpclient | 4.5.14 | Apache-2.0 | java-archive-cataloger |
@@ -3732,7 +3852,8 @@ The complete source code for Traefik is publicly available at https://github.com
 | httpclient | 4.5.14 | Apache-2.0 | java-archive-cataloger |
 | httpclient-cache | 4.5.14 | Apache-2.0 | java-archive-cataloger |
 | httpclient-cache | 4.5.14 | Apache-2.0 | java-archive-cataloger |
-| httpclient5 | 5.5 | Apache-2.0 | java-archive-cataloger |
+| httpclient5 | 5.6.1 | Apache-2.0 | java-archive-cataloger |
+| httpcore | 4.4.16 | Apache-2.0 | java-archive-cataloger |
 | httpcore | 4.4.16 | Apache-2.0 | java-archive-cataloger |
 | httpcore | 4.4.16 | Apache-2.0 | java-archive-cataloger |
 | httpcore | 4.4.16 | Apache-2.0 | java-archive-cataloger |
@@ -3740,22 +3861,35 @@ The complete source code for Traefik is publicly available at https://github.com
 | httpcore | 4.4.16 | Apache-2.0 | java-archive-cataloger |
 | httpcore-nio | 4.4.16 | Apache-2.0 | java-archive-cataloger |
 | httpcore-nio | 4.4.16 | Apache-2.0 | java-archive-cataloger |
-| httpcore5 | 5.3.5 | Apache-2.0 | java-archive-cataloger |
-| httpcore5-h2 | 5.3.5 | Apache-2.0 | java-archive-cataloger |
+| httpcore-nio | 4.4.16 | Apache-2.0 | java-archive-cataloger |
+| httpcore5 | 5.4.3 | Apache-2.0 | java-archive-cataloger |
+| httpcore5-h2 | 5.4.3 | Apache-2.0 | java-archive-cataloger |
+| iceberg-api | 1.10.2 | Apache-2.0 | java-archive-cataloger |
+| iceberg-arrow | 1.10.2 | Apache-2.0 | java-archive-cataloger |
+| iceberg-aws | 1.10.2 | Apache-2.0 | java-archive-cataloger |
+| iceberg-common | 1.10.2 | Apache-2.0 | java-archive-cataloger |
+| iceberg-core | 1.10.2 | Apache-2.0 | java-archive-cataloger |
+| iceberg-parquet | 1.10.2 | Apache-2.0 | java-archive-cataloger |
 | icu4j | 77.1 | Unicode-3.0 | java-archive-cataloger |
 | icu4j | 77.1 | Unicode-3.0 | java-archive-cataloger |
 | identity-spi | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | identity-spi | 2.31.78 | Apache-2.0 | java-archive-cataloger |
-| ingest-attachment | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| ingest-common | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| ingest-geoip | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| ingest-otel | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| ingest-user-agent | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| identity-spi | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| identity-spi | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| ingest-attachment | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| ingest-common | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| ingest-ip-location | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| ingest-otel | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| ip-location | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| isorelax | 20090621 |  | java-archive-cataloger |
 | isorelax | 20090621 |  | java-archive-cataloger |
 | jackson-annotations | 2.18.8 | Apache-2.0 | java-archive-cataloger |
 | jackson-annotations | 2.18.8 | Apache-2.0 | java-archive-cataloger |
 | jackson-annotations | 2.18.8 | Apache-2.0 | java-archive-cataloger |
 | jackson-annotations | 2.18.8 | Apache-2.0 | java-archive-cataloger |
+| jackson-annotations | 2.19.2 |  | java-archive-cataloger |
+| jackson-annotations | 2.19.2 |  | java-archive-cataloger |
+| jackson-annotations | 2.21 | Apache-2.0 | java-archive-cataloger |
 | jackson-core | 2.18.8 |  | java-archive-cataloger |
 | jackson-core | 2.18.8 |  | java-archive-cataloger |
 | jackson-core | 2.18.8 |  | java-archive-cataloger |
@@ -3767,37 +3901,56 @@ The complete source code for Traefik is publicly available at https://github.com
 | jackson-core | 2.18.8 | Apache-2.0 | java-archive-cataloger |
 | jackson-core | 2.18.8 | Apache-2.0 | java-archive-cataloger |
 | jackson-core | 2.18.8 | Apache-2.0 | java-archive-cataloger |
-| jackson-core | 2.18.8 | Apache-2.0 | java-archive-cataloger |
+| jackson-core | 2.19.2 |  | java-archive-cataloger |
+| jackson-core | 2.19.2 |  | java-archive-cataloger |
+| jackson-core | 2.21.4 | Apache-2.0 | java-archive-cataloger |
 | jackson-databind | 2.18.8 | Apache-2.0 | java-archive-cataloger |
 | jackson-databind | 2.18.8 | Apache-2.0 | java-archive-cataloger |
 | jackson-databind | 2.18.8 | Apache-2.0 | java-archive-cataloger |
 | jackson-databind | 2.18.8 | Apache-2.0 | java-archive-cataloger |
+| jackson-databind | 2.19.2 |  | java-archive-cataloger |
+| jackson-databind | 2.19.2 |  | java-archive-cataloger |
+| jackson-databind | 2.21.4 | Apache-2.0 | java-archive-cataloger |
 | jackson-dataformat-cbor | 2.18.8 |  | java-archive-cataloger |
 | jackson-dataformat-cbor | 2.18.8 |  | java-archive-cataloger |
 | jackson-dataformat-cbor | 2.18.8 |  | java-archive-cataloger |
 | jackson-dataformat-cbor | 2.18.8 | Apache-2.0 | java-archive-cataloger |
+| jackson-dataformat-csv | 2.21.4 | Apache-2.0 | java-archive-cataloger |
 | jackson-dataformat-smile | 2.18.8 |  | java-archive-cataloger |
 | jackson-dataformat-smile | 2.18.8 |  | java-archive-cataloger |
 | jackson-dataformat-xml | 2.18.8 | Apache-2.0 | java-archive-cataloger |
+| jackson-dataformat-xml | 2.18.8 | Apache-2.0 | java-archive-cataloger |
+| jackson-dataformat-xml | 2.21.4 | Apache-2.0 | java-archive-cataloger |
 | jackson-dataformat-yaml | 2.18.8 |  | java-archive-cataloger |
 | jackson-dataformat-yaml | 2.18.8 |  | java-archive-cataloger |
 | jackson-datatype-jsr310 | 2.18.8 | Apache-2.0 | java-archive-cataloger |
+| jackson-datatype-jsr310 | 2.18.8 | Apache-2.0 | java-archive-cataloger |
+| jackson-datatype-jsr310 | 2.21.4 | Apache-2.0 | java-archive-cataloger |
+| jackson-module-jaxb-annotations | 2.18.8 | Apache-2.0 | java-archive-cataloger |
 | jackson-module-jaxb-annotations | 2.18.8 | Apache-2.0 | java-archive-cataloger |
 | jakarta.activation | 1.2.1 | BSD-3-Clause | java-archive-cataloger |
+| jakarta.activation-api | 1.2.1 | BSD-3-Clause | java-archive-cataloger |
 | jakarta.activation-api | 1.2.1 | BSD-3-Clause | java-archive-cataloger |
 | jakarta.mail | 1.6.8 |  | java-archive-cataloger |
 | jakarta.mail | 1.6.8 |  | java-archive-cataloger |
 | jakarta.xml.bind-api | 2.3.3 | BSD-3-Clause | java-archive-cataloger |
-| jansi | 2.4.0 | Apache-2.0 | java-archive-cataloger |
+| jakarta.xml.bind-api | 2.3.3 | BSD-3-Clause | java-archive-cataloger |
+| jansi | 2.4.3 | Apache-2.0 | java-archive-cataloger |
 | java-support | 8.4.0 |  | java-archive-cataloger |
 | java-support | 8.4.0 |  | java-archive-cataloger |
-| java-version-checker | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| java-version-checker | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| javax.annotation-api | 1.3.2 |  | java-archive-cataloger |
 | jcip-annotations | 1.0 |  | java-archive-cataloger |
+| jcip-annotations | 1.0-1 |  | java-archive-cataloger |
+| jcip-annotations | 1.0-1 |  | java-archive-cataloger |
+| jcip-annotations | 1.0-1 |  | java-archive-cataloger |
 | jcip-annotations | 1.0-1 |  | java-archive-cataloger |
 | jcip-annotations | 1.0-1 |  | java-archive-cataloger |
 | jcip-annotations | 1.0-1 |  | java-archive-cataloger |
 | jcl-over-slf4j | 2.0.17 | Apache-2.0 | java-archive-cataloger |
 | jcodings | 1.0.63 |  | java-archive-cataloger |
+| jctools-core | 4.0.5 |  | java-archive-cataloger |
+| jctools-core | 4.0.5 |  | java-archive-cataloger |
 | jctools-core | 4.0.5 |  | java-archive-cataloger |
 | jctools-core | 4.0.5 |  | java-archive-cataloger |
 | jctools-core | 4.0.5 |  | java-archive-cataloger |
@@ -3810,8 +3963,11 @@ The complete source code for Traefik is publicly available at https://github.com
 | jline-terminal | 3.21.0 |  | java-archive-cataloger |
 | jline-terminal-jna | 3.21.0 |  | java-archive-cataloger |
 | jna | 5.12.1 | Apache-2.0, LGPL-2.1-only | java-archive-cataloger |
+| jna | 5.12.1 | Apache-2.0, LGPL-2.1-only | java-archive-cataloger |
+| jna-platform | 5.12.1 | Apache-2.0, LGPL-2.1-only | java-archive-cataloger |
 | jna-platform | 5.12.1 | Apache-2.0, LGPL-2.1-only | java-archive-cataloger |
 | joda-time | 2.10.10 |  | java-archive-cataloger |
+| joda-time | 2.10.14 |  | java-archive-cataloger |
 | joda-time | 2.10.14 |  | java-archive-cataloger |
 | joni | 2.2.6 |  | java-archive-cataloger |
 | jopt-simple | 5.0.2 |  | java-archive-cataloger |
@@ -3822,23 +3978,33 @@ The complete source code for Traefik is publicly available at https://github.com
 | json-schema-validator | 1.0.48 |  | java-archive-cataloger |
 | json-smart | 2.5.2 | Apache-2.0 | java-archive-cataloger |
 | json-smart | 2.5.2 | Apache-2.0 | java-archive-cataloger |
+| json-smart | 2.5.2 | Apache-2.0 | java-archive-cataloger |
+| json-smart | 2.5.2 | Apache-2.0 | java-archive-cataloger |
+| json-utils | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| json-utils | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | json-utils | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | json-utils | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | jsoup | 1.21.2 |  | java-archive-cataloger |
 | jsr305 | 3.0.2 | Apache-2.0 | java-archive-cataloger |
 | jsr305 | 3.0.2 | Apache-2.0 | java-archive-cataloger |
+| jsr305 | 3.0.2 | Apache-2.0 | java-archive-cataloger |
+| jts-core | 1.20.0 |  | java-archive-cataloger |
 | jts-core | 1.20.0 |  | java-archive-cataloger |
 | jul-ecs-formatter | 1.7.0 |  | java-archive-cataloger |
 | juniversalchardet | 1.0.3 |  | java-archive-cataloger |
-| keystore-cli | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| keystore-cli | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
 | keyutils-libs | 1.6.3-1.el9 |  | rpm-db-cataloger |
-| kibana | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| kibana | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| kms | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| kotlin-stdlib | 2.2.21 |  | java-archive-cataloger |
 | krb5-libs | 1.21.1-10.el9_8 | MIT | rpm-db-cataloger |
-| lang-expression | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| lang-mustache | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| lang-mustache | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| lang-mustache | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| lang-painless | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| lang-expression | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| lang-mustache | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| lang-mustache | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| lang-mustache | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| lang-painless | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| lang-tag | 1.7 | Apache-2.0 | java-archive-cataloger |
+| lang-tag | 1.7 | Apache-2.0 | java-archive-cataloger |
 | lang-tag | 1.7 | Apache-2.0 | java-archive-cataloger |
 | lang-tag | 1.7 | Apache-2.0 | java-archive-cataloger |
 | langdata | 77.1 |  | java-archive-cataloger |
@@ -3846,7 +4012,7 @@ The complete source code for Traefik is publicly available at https://github.com
 | langpacks-core-en | 3.0-16.el9 |  | rpm-db-cataloger |
 | langpacks-core-font-en | 3.0-16.el9 |  | rpm-db-cataloger |
 | langpacks-en | 3.0-16.el9 |  | rpm-db-cataloger |
-| legacy-geo | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| legacy-geo | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
 | libacl | 2.4.0-1.el9_8 |  | rpm-db-cataloger |
 | libarchive | 3.5.3-11.el9_8 |  | rpm-db-cataloger |
 | libassuan | 2.5.5-3.el9 |  | rpm-db-cataloger |
@@ -3855,7 +4021,7 @@ The complete source code for Traefik is publicly available at https://github.com
 | libcap | 2.48-10.el9_8.1 |  | rpm-db-cataloger |
 | libcap-ng | 0.8.2-7.el9 |  | rpm-db-cataloger |
 | libcom_err | 1.46.5-8.el9 | MIT | rpm-db-cataloger |
-| libcurl-minimal | 7.76.1-40.el9 | MIT | rpm-db-cataloger |
+| libcurl-minimal | 7.76.1-40.el9_8.5 | MIT | rpm-db-cataloger |
 | libdnf | 0.69.0-18.el9 |  | rpm-db-cataloger |
 | libevent | 2.1.12-8.el9_4 |  | rpm-db-cataloger |
 | libffi | 3.4.2-8.el9 | MIT | rpm-db-cataloger |
@@ -3867,7 +4033,7 @@ The complete source code for Traefik is publicly available at https://github.com
 | libksba | 1.5.1-7.el9 |  | rpm-db-cataloger |
 | libmodulemd | 2.13.0-2.el9 | MIT | rpm-db-cataloger |
 | libmount | 2.37.4-25.el9 |  | rpm-db-cataloger |
-| libnghttp2 | 1.43.0-6.el9_8.1 | MIT | rpm-db-cataloger |
+| libnghttp2 | 1.43.0-6.el9_8.2 | MIT | rpm-db-cataloger |
 | libnl3 | 3.11.0-1.el9 | LGPL-2.1-only | rpm-db-cataloger |
 | libpcap | 14:1.10.0-4.el9 |  | rpm-db-cataloger |
 | libpeas | 1.30.0-4.el9 |  | rpm-db-cataloger |
@@ -3891,62 +4057,69 @@ The complete source code for Traefik is publicly available at https://github.com
 | libxml2 | 2.9.13-14.el9_8.2 | MIT | rpm-db-cataloger |
 | libyaml | 0.2.5-7.el9 | MIT | rpm-db-cataloger |
 | libzstd | 1.5.5-1.el9 |  | rpm-db-cataloger |
-| log4j-1.2-api | 2.26.0 |  | java-archive-cataloger |
-| log4j-1.2-api | 2.26.0 |  | java-archive-cataloger |
-| log4j-1.2-api | 2.26.0 |  | java-archive-cataloger |
+| listenablefuture | 9999.0-empty-to-avoid-conflict-with-guava |  | java-archive-cataloger |
+| log4j-1.2-api | 2.26.1 |  | java-archive-cataloger |
+| log4j-1.2-api | 2.26.1 |  | java-archive-cataloger |
+| log4j-1.2-api | 2.26.1 |  | java-archive-cataloger |
 | log4j-api | 2.25.4 | Apache-2.0 | java-archive-cataloger |
-| log4j-api | 2.26.0 |  | java-archive-cataloger |
+| log4j-api | 2.26.1 |  | java-archive-cataloger |
 | log4j-core | 2.25.4 | Apache-2.0 | java-archive-cataloger |
-| log4j-core | 2.26.0 | Apache-2.0 | java-archive-cataloger |
+| log4j-core | 2.26.1 | Apache-2.0 | java-archive-cataloger |
 | log4j-ecs-layout | 1.7.0 |  | java-archive-cataloger |
 | log4j-slf4j-impl | 2.25.4 | Apache-2.0 | java-archive-cataloger |
-| log4j-slf4j2-impl | 2.26.0 |  | java-archive-cataloger |
-| log4j-slf4j2-impl | 2.26.0 |  | java-archive-cataloger |
+| log4j-slf4j2-impl | 2.26.1 |  | java-archive-cataloger |
+| log4j-slf4j2-impl | 2.26.1 |  | java-archive-cataloger |
 | log4j2-ecs-layout | 1.7.0 | Apache-2.0 | java-archive-cataloger |
 | log4j2-ecs-layout | 1.7.0 |  | java-archive-cataloger |
 | logback-ecs-encoder | 1.7.0 |  | java-archive-cataloger |
 | lua-libs | 5.4.4-4.el9 | MIT | rpm-db-cataloger |
-| lucene-analysis-common | 10.3.2 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
-| lucene-analysis-icu | 10.3.2 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
-| lucene-analysis-icu | 10.3.2 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
-| lucene-analysis-kuromoji | 10.3.2 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
-| lucene-analysis-morfologik | 10.3.2 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
-| lucene-analysis-smartcn | 10.3.2 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
-| lucene-analysis-stempel | 10.3.2 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
-| lucene-backward-codecs | 10.3.2 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
-| lucene-codecs | 10.3.2 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
-| lucene-core | 10.3.2 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
-| lucene-expressions | 10.3.2 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
-| lucene-facet | 10.3.2 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
-| lucene-grouping | 10.3.2 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
-| lucene-highlighter | 10.3.2 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
-| lucene-join | 10.3.2 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
-| lucene-memory | 10.3.2 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
-| lucene-misc | 10.3.2 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
-| lucene-queries | 10.3.2 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
-| lucene-queryparser | 10.3.2 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
-| lucene-sandbox | 10.3.2 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
-| lucene-spatial-extras | 10.3.2 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
-| lucene-spatial3d | 10.3.2 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
-| lucene-spatial3d | 10.3.2 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
-| lucene-suggest | 10.3.2 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
-| lz4-java | 1.10.1 |  | java-archive-cataloger |
+| lucene-analysis-common | 10.5.0 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
+| lucene-analysis-icu | 10.5.0 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
+| lucene-analysis-icu | 10.5.0 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
+| lucene-analysis-kuromoji | 10.5.0 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
+| lucene-analysis-morfologik | 10.5.0 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
+| lucene-analysis-smartcn | 10.5.0 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
+| lucene-analysis-stempel | 10.5.0 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
+| lucene-backward-codecs | 10.5.0 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
+| lucene-codecs | 10.5.0 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
+| lucene-core | 10.5.0 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
+| lucene-expressions | 10.5.0 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
+| lucene-facet | 10.5.0 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
+| lucene-grouping | 10.5.0 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
+| lucene-highlighter | 10.5.0 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
+| lucene-join | 10.5.0 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
+| lucene-memory | 10.5.0 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
+| lucene-misc | 10.5.0 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
+| lucene-queries | 10.5.0 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
+| lucene-queryparser | 10.5.0 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
+| lucene-sandbox | 10.5.0 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
+| lucene-spatial-extras | 10.5.0 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
+| lucene-spatial3d | 10.5.0 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
+| lucene-spatial3d | 10.5.0 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
+| lucene-suggest | 10.5.0 | Apache-2.0, BSD-2-Clause, BSD-3-Clause, ICU, MIT | java-archive-cataloger |
+| lz4-java | 1.11.1 |  | java-archive-cataloger |
 | lz4-libs | 1.9.3-5.el9 |  | rpm-db-cataloger |
 | mapbox-vector-tile | 3.1.0 |  | java-archive-cataloger |
-| mapper-extras | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| mapper-extras | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| mapper-extras | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| mapper-extras | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
 | maxmind-db | 3.1.1 |  | java-archive-cataloger |
 | metrics-core | 4.1.4 | Apache-2.0 | java-archive-cataloger |
 | metrics-core | 4.1.4 | Apache-2.0 | java-archive-cataloger |
 | metrics-spi | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | metrics-spi | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| metrics-spi | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| metrics-spi | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | microdnf | 3.9.1-3.el9 |  | rpm-db-cataloger |
-| ml-package-loader | 9.3.8 |  | java-archive-cataloger |
+| ml-package-loader | 9.5.1 |  | java-archive-cataloger |
 | morfologik-fsa | 2.1.1 |  | java-archive-cataloger |
 | morfologik-stemming | 2.1.1 |  | java-archive-cataloger |
 | morfologik-ukrainian-search | 3.7.5 |  | java-archive-cataloger |
 | mpfr | 4.1.0-10.el9 |  | rpm-db-cataloger |
 | msal4j | 1.16.2 |  | java-archive-cataloger |
+| msal4j | 1.16.2 |  | java-archive-cataloger |
+| msal4j | 1.19.1 |  | java-archive-cataloger |
+| msal4j-persistence-extension | 1.3.0 |  | java-archive-cataloger |
+| msal4j-persistence-extension | 1.3.0 |  | java-archive-cataloger |
 | msal4j-persistence-extension | 1.3.0 |  | java-archive-cataloger |
 | ncurses-base | 6.2-12.20210508.el9 | MIT | rpm-db-cataloger |
 | ncurses-libs | 6.2-12.20210508.el9 | MIT | rpm-db-cataloger |
@@ -3955,53 +4128,92 @@ The complete source code for Traefik is publicly available at https://github.com
 | netty-buffer | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-buffer | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-buffer | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
+| netty-buffer | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
+| netty-buffer | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
+| netty-buffer | 4.2.4.Final | Apache-2.0 | java-archive-cataloger |
+| netty-codec | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
+| netty-codec | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-codec | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-codec | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-codec | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-codec | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-codec-dns | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-codec-dns | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
+| netty-codec-dns | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
+| netty-codec-http | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
+| netty-codec-http | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-codec-http | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-codec-http | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-codec-http | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-codec-http | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-codec-http2 | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-codec-http2 | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
+| netty-codec-http2 | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
+| netty-codec-http2 | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
+| netty-codec-socks | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
+| netty-codec-socks | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-codec-socks | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-common | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-common | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-common | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-common | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
+| netty-common | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
+| netty-common | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
+| netty-handler | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
+| netty-handler | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-handler | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-handler | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-handler | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-handler | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-handler-proxy | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
+| netty-handler-proxy | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
+| netty-handler-proxy | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
+| netty-handler-proxy | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
+| netty-nio-client | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| netty-nio-client | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | netty-nio-client | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | netty-resolver | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-resolver | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-resolver | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-resolver | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
+| netty-resolver | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
+| netty-resolver | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-resolver-dns | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-resolver-dns | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
+| netty-resolver-dns | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
+| netty-tcnative-boringssl-static | 2.0.70.Final | Apache-2.0 | java-archive-cataloger |
+| netty-tcnative-classes | 2.0.70.Final | Apache-2.0 | java-archive-cataloger |
+| netty-transport | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
+| netty-transport | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-transport | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-transport | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-transport | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-transport | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-transport-classes-epoll | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
+| netty-transport-classes-epoll | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-transport-native-unix-common | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-transport-native-unix-common | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-transport-native-unix-common | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
 | netty-transport-native-unix-common | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
+| netty-transport-native-unix-common | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
+| netty-transport-native-unix-common | 4.1.135.Final | Apache-2.0 | java-archive-cataloger |
+| nimbus-jose-jwt | 10.0.2 | Apache-2.0 | java-archive-cataloger |
+| nimbus-jose-jwt | 10.0.2 | Apache-2.0 | java-archive-cataloger |
 | nimbus-jose-jwt | 10.0.2 | Apache-2.0 | java-archive-cataloger |
 | nimbus-jose-jwt | 10.0.2 | Apache-2.0 | java-archive-cataloger |
 | nmap-ncat | 3:7.92-5.el9 |  | rpm-db-cataloger |
 | npth | 1.6-8.el9 |  | rpm-db-cataloger |
 | oauth2-oidc-sdk | 11.22.2 |  | java-archive-cataloger |
 | oauth2-oidc-sdk | 11.22.2 |  | java-archive-cataloger |
+| oauth2-oidc-sdk | 11.22.2 |  | java-archive-cataloger |
+| oauth2-oidc-sdk | 11.22.2 |  | java-archive-cataloger |
 | ojalgo | 51.2.0 | MIT | java-archive-cataloger |
+| okhttp-jvm | 5.3.2 |  | java-archive-cataloger |
+| okio-jvm | 3.17.0 |  | java-archive-cataloger |
 | opencensus-api | 0.31.1 |  | java-archive-cataloger |
 | opencensus-api | 0.31.1 |  | java-archive-cataloger |
+| opencensus-api | 0.31.1 |  | java-archive-cataloger |
+| opencensus-contrib-http-util | 0.31.1 |  | java-archive-cataloger |
 | opencensus-contrib-http-util | 0.31.1 |  | java-archive-cataloger |
 | opencensus-contrib-http-util | 0.31.1 |  | java-archive-cataloger |
 | openldap | 2.6.8-4.el9 | OLDAP-2.8 | rpm-db-cataloger |
@@ -4038,22 +4250,61 @@ The complete source code for Traefik is publicly available at https://github.com
 | openssl-fips-provider | 3.0.7-11.el9_8 |  | rpm-db-cataloger |
 | openssl-fips-provider-so | 3.0.7-11.el9_8 |  | rpm-db-cataloger |
 | openssl-libs | 1:3.5.5-6.el9_8 | Apache-2.0 | rpm-db-cataloger |
-| opentelemetry-api | 1.47.0 |  | java-archive-cataloger |
 | opentelemetry-api | 1.62.0 |  | java-archive-cataloger |
+| opentelemetry-api | 1.62.0 |  | java-archive-cataloger |
+| opentelemetry-api | 1.62.0 |  | java-archive-cataloger |
+| opentelemetry-api-incubator | 1.60.1-alpha |  | java-archive-cataloger |
 | opentelemetry-common | 1.62.0 |  | java-archive-cataloger |
-| opentelemetry-context | 1.47.0 |  | java-archive-cataloger |
+| opentelemetry-common | 1.62.0 |  | java-archive-cataloger |
+| opentelemetry-common | 1.62.0 |  | java-archive-cataloger |
 | opentelemetry-context | 1.62.0 |  | java-archive-cataloger |
-| opentelemetry-semconv | 1.21.0-alpha |  | java-archive-cataloger |
+| opentelemetry-context | 1.62.0 |  | java-archive-cataloger |
+| opentelemetry-context | 1.62.0 |  | java-archive-cataloger |
+| opentelemetry-disk-buffering | 1.57.0-alpha |  | java-archive-cataloger |
+| opentelemetry-exporter-common | 1.62.0 |  | java-archive-cataloger |
+| opentelemetry-exporter-otlp | 1.62.0 |  | java-archive-cataloger |
+| opentelemetry-exporter-otlp-common | 1.62.0 |  | java-archive-cataloger |
+| opentelemetry-exporter-sender-okhttp | 1.62.0 |  | java-archive-cataloger |
+| opentelemetry-instrumentation-api | 2.26.1 |  | java-archive-cataloger |
+| opentelemetry-instrumentation-api-incubator | 2.26.1-alpha |  | java-archive-cataloger |
+| opentelemetry-log4j-appender | 2.17-2.26.1-alpha |  | java-archive-cataloger |
+| opentelemetry-log4j-context-data | 2.17-autoconfigure-2.26.1-alpha |  | java-archive-cataloger |
+| opentelemetry-runtime-telemetry | 2.26.1-alpha |  | java-archive-cataloger |
+| opentelemetry-sdk | 1.62.0 |  | java-archive-cataloger |
+| opentelemetry-sdk-common | 1.62.0 |  | java-archive-cataloger |
+| opentelemetry-sdk-extension-autoconfigure-spi | 1.62.0 |  | java-archive-cataloger |
+| opentelemetry-sdk-logs | 1.62.0 |  | java-archive-cataloger |
+| opentelemetry-sdk-metrics | 1.62.0 |  | java-archive-cataloger |
+| opentelemetry-sdk-trace | 1.62.0 |  | java-archive-cataloger |
+| opentelemetry-semconv | 1.40.0 |  | java-archive-cataloger |
+| orc-core | 2.3.0 | Apache-2.0 | java-archive-cataloger |
+| orc-format | 1.1.1 | Apache-2.0 | java-archive-cataloger |
+| orc-shims | 2.3.0 | Apache-2.0 | java-archive-cataloger |
 | owasp-java-html-sanitizer | 20211018.2 | Apache-2.0 | java-archive-cataloger |
 | p11-kit | 0.26.4-1.el9_8 | BSD-3-Clause | rpm-db-cataloger |
 | p11-kit-trust | 0.26.4-1.el9_8 | BSD-3-Clause | rpm-db-cataloger |
-| parent-join | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| parent-join | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| parquet-column | 1.17.0 |  | java-archive-cataloger |
+| parquet-column | 1.17.0 |  | java-archive-cataloger |
+| parquet-common | 1.17.0 |  | java-archive-cataloger |
+| parquet-common | 1.17.0 |  | java-archive-cataloger |
+| parquet-encoding | 1.17.0 |  | java-archive-cataloger |
+| parquet-encoding | 1.17.0 |  | java-archive-cataloger |
+| parquet-format-structures | 1.17.0 |  | java-archive-cataloger |
+| parquet-format-structures | 1.17.0 |  | java-archive-cataloger |
+| parquet-hadoop | 1.17.0 |  | java-archive-cataloger |
+| parquet-hadoop | 1.17.0 |  | java-archive-cataloger |
+| parquet-hadoop-bundle | 1.17.0 | Apache-2.0, MIT | java-archive-cataloger |
+| parquet-hadoop-bundle | 1.17.0 | Apache-2.0, MIT | java-archive-cataloger |
+| parquet-jackson | 1.17.0 |  | java-archive-cataloger |
+| parquet-jackson | 1.17.0 |  | java-archive-cataloger |
 | pcre | 8.44-4.el9 |  | rpm-db-cataloger |
 | pcre2 | 10.40-6.el9 |  | rpm-db-cataloger |
 | pcre2-syntax | 10.40-6.el9 |  | rpm-db-cataloger |
 | pdfbox | 3.0.5 | Apache-2.0 | java-archive-cataloger |
 | pdfbox-io | 3.0.5 | Apache-2.0 | java-archive-cataloger |
-| percolator | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| percolator | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| perfmark-api | 0.27.0 |  | java-archive-cataloger |
 | poi | 5.4.1 | Apache-2.0, MIT | java-archive-cataloger |
 | poi-ooxml | 5.4.1 | Apache-2.0, MIT | java-archive-cataloger |
 | poi-ooxml-lite | 5.4.1 | Apache-2.0, MIT | java-archive-cataloger |
@@ -4062,27 +4313,50 @@ The complete source code for Traefik is publicly available at https://github.com
 | procps-ng | 3.3.17-14.el9 |  | rpm-db-cataloger |
 | profiles | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | profiles | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| profiles | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| profiles | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| proto-google-cloud-storage-v2 | 2.50.0 |  | java-archive-cataloger |
 | proto-google-cloud-storage-v2 | 2.50.0 |  | java-archive-cataloger |
 | proto-google-common-protos | 2.54.1 | Apache-2.0 | java-archive-cataloger |
+| proto-google-common-protos | 2.54.1 | Apache-2.0 | java-archive-cataloger |
+| proto-google-common-protos | 2.63.1 | Apache-2.0 | java-archive-cataloger |
+| proto-google-iam-v1 | 1.49.1 | Apache-2.0 | java-archive-cataloger |
 | proto-google-iam-v1 | 1.49.1 | Apache-2.0 | java-archive-cataloger |
 | proto-google-iam-v1 | 1.6.2 | Apache-2.0 | java-archive-cataloger |
 | protobuf-java | 3.25.5 | BSD-3-Clause | java-archive-cataloger |
 | protobuf-java | 3.25.5 | BSD-3-Clause | java-archive-cataloger |
 | protobuf-java | 3.25.5 | BSD-3-Clause | java-archive-cataloger |
+| protobuf-java | 3.25.5 | BSD-3-Clause | java-archive-cataloger |
+| protobuf-java | 3.25.8 | BSD-3-Clause | java-archive-cataloger |
+| protobuf-java | 4.30.2 | BSD-3-Clause | java-archive-cataloger |
+| protobuf-java | 4.32.0 | BSD-3-Clause | java-archive-cataloger |
 | protobuf-java | 4.32.0 | BSD-3-Clause | java-archive-cataloger |
 | protobuf-java-util | 3.25.5 | BSD-3-Clause | java-archive-cataloger |
 | protobuf-java-util | 3.25.5 | BSD-3-Clause | java-archive-cataloger |
+| protobuf-java-util | 3.25.5 | BSD-3-Clause | java-archive-cataloger |
+| protobuf-java-util | 4.30.2 | BSD-3-Clause | java-archive-cataloger |
 | protocol-core | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | protocol-core | 2.31.78 | Apache-2.0 | java-archive-cataloger |
-| rank-eval | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| rank-rrf | 9.3.8 |  | java-archive-cataloger |
-| rank-vectors | 9.3.8 |  | java-archive-cataloger |
+| protocol-core | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| protocol-core | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| rank-eval | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| rank-rrf | 9.5.1 |  | java-archive-cataloger |
+| rank-vectors | 9.5.1 |  | java-archive-cataloger |
+| reactive-streams | 1.0.4 |  | java-archive-cataloger |
+| reactive-streams | 1.0.4 |  | java-archive-cataloger |
+| reactive-streams | 1.0.4 |  | java-archive-cataloger |
 | reactive-streams | 1.0.4 |  | java-archive-cataloger |
 | reactive-streams | 1.0.4 |  | java-archive-cataloger |
 | reactive-streams | 1.0.4 |  | java-archive-cataloger |
 | reactive-streams-tck | 1.0.4 |  | java-archive-cataloger |
 | reactor-core | 3.4.38 |  | java-archive-cataloger |
+| reactor-core | 3.4.38 |  | java-archive-cataloger |
+| reactor-core | 3.7.5 |  | java-archive-cataloger |
 | reactor-netty-core | 1.0.45 |  | java-archive-cataloger |
+| reactor-netty-core | 1.0.45 |  | java-archive-cataloger |
+| reactor-netty-core | 1.0.45 |  | java-archive-cataloger |
+| reactor-netty-http | 1.0.45 |  | java-archive-cataloger |
+| reactor-netty-http | 1.0.45 |  | java-archive-cataloger |
 | reactor-netty-http | 1.0.45 |  | java-archive-cataloger |
 | readline | 8.1-4.el9 |  | rpm-db-cataloger |
 | redhat-release | 9.8-1.0.el9 |  | rpm-db-cataloger |
@@ -4090,56 +4364,79 @@ The complete source code for Traefik is publicly available at https://github.com
 | regiondata | 77.1 |  | java-archive-cataloger |
 | regions | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | regions | 2.31.78 | Apache-2.0 | java-archive-cataloger |
-| reindex | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| reindex | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| reindex-management | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| repository-azure | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| repository-gcs | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| repository-s3 | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| repository-url | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| rest-root | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| regions | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| regions | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| reindex | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| reindex | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| reindex-management | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| repository-azure | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| repository-gcs | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| repository-s3 | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| repository-url | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| rest-root | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
 | retries | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | retries | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| retries | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| retries | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| retries-spi | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| retries-spi | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | retries-spi | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | retries-spi | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | rootfiles | 8.1-35.el9 |  | rpm-db-cataloger |
 | rpm | 4.16.1.3-40.el9 |  | rpm-db-cataloger |
 | rpm-libs | 4.16.1.3-40.el9 |  | rpm-db-cataloger |
-| runtime-fields-common | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| runtime-fields-common | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
 | s2-geometry-library-java | 1.0.1 |  | java-archive-cataloger |
+| s3 | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| s3 | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | s3 | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | sagemakerruntime | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | sdk-core | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | sdk-core | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| sdk-core | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| sdk-core | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| secure-settings | 9.5.1 |  | java-archive-cataloger |
 | sed | 4.8-10.el9 |  | rpm-db-cataloger |
-| server-cli | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| server-cli | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| server-launcher | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
 | setup | 2.13.7-10.el9 |  | rpm-db-cataloger |
 | shadow-utils | 2:4.9-16.el9 |  | rpm-db-cataloger |
 | siv-mode | 1.5.2 |  | java-archive-cataloger |
+| siv-mode | 1.5.2 |  | java-archive-cataloger |
 | slf4j-api | 1.7.36 |  | java-archive-cataloger |
 | slf4j-api | 2.0.17 |  | java-archive-cataloger |
-| slf4j-api | 2.0.17 |  | java-archive-cataloger |
-| slf4j-api | 2.0.17 |  | java-archive-cataloger |
-| slf4j-api | 2.0.17 |  | java-archive-cataloger |
-| slf4j-api | 2.0.17 |  | java-archive-cataloger |
+| slf4j-api | 2.0.18 |  | java-archive-cataloger |
+| slf4j-api | 2.0.18 |  | java-archive-cataloger |
+| slf4j-api | 2.0.18 |  | java-archive-cataloger |
+| slf4j-api | 2.0.18 |  | java-archive-cataloger |
 | slf4j-nop | 2.0.17 |  | java-archive-cataloger |
-| slf4j-nop | 2.0.17 |  | java-archive-cataloger |
-| slf4j-nop | 2.0.17 |  | java-archive-cataloger |
-| slf4j-nop | 2.0.17 |  | java-archive-cataloger |
+| slf4j-nop | 2.0.18 |  | java-archive-cataloger |
+| slf4j-nop | 2.0.18 |  | java-archive-cataloger |
+| slf4j-nop | 2.0.18 |  | java-archive-cataloger |
 | snakeyaml | 2.0 |  | java-archive-cataloger |
 | snakeyaml | 2.0 |  | java-archive-cataloger |
-| spatial | 9.3.8 |  | java-archive-cataloger |
+| snappy-java | 1.1.10.8 | Apache-2.0 | java-archive-cataloger |
+| spatial | 9.5.1 |  | java-archive-cataloger |
 | spatial4j | 0.7 | Apache-2.0 | java-archive-cataloger |
-| sql-action | 9.3.8 |  | java-archive-cataloger |
-| sql-proto | 9.3.8 |  | java-archive-cataloger |
+| sql-action | 9.5.1 |  | java-archive-cataloger |
+| sql-proto | 9.5.1 |  | java-archive-cataloger |
 | sqlite-libs | 3.34.1-10.el9_8 |  | rpm-db-cataloger |
+| stax2-api | 4.2.1 |  | java-archive-cataloger |
 | stax2-api | 4.2.2 |  | java-archive-cataloger |
-| streams | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| stax2-api | 4.2.2 |  | java-archive-cataloger |
+| stax2-api | 4.2.2 |  | java-archive-cataloger |
+| streams | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| sts | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| sts | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | sts | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | super-csv | 2.4.0 | Apache-2.0 | java-archive-cataloger |
 | systemd-libs | 252-67.el9_8.4 |  | rpm-db-cataloger |
 | third-party-jackson-core | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | third-party-jackson-core | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| third-party-jackson-core | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| third-party-jackson-core | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| threeten-extra | 1.8.0 |  | java-archive-cataloger |
+| threetenbp | 1.7.0 |  | java-archive-cataloger |
 | threetenbp | 1.7.0 |  | java-archive-cataloger |
 | tika-core | 3.2.3 | Apache-2.0 | java-archive-cataloger |
 | tika-langdetect-tika | 3.2.3 | Apache-2.0 | java-archive-cataloger |
@@ -4152,90 +4449,105 @@ The complete source code for Traefik is publicly available at https://github.com
 | tika-parser-xml-module | 3.2.3 | Apache-2.0 | java-archive-cataloger |
 | tika-parser-xmp-commons | 3.2.3 | Apache-2.0 | java-archive-cataloger |
 | tika-parser-zip-commons | 3.2.3 | Apache-2.0 | java-archive-cataloger |
-| transform | 9.3.8 |  | java-archive-cataloger |
+| transform | 9.5.1 |  | java-archive-cataloger |
 | translit | 77.1 |  | java-archive-cataloger |
 | translit | 77.1 |  | java-archive-cataloger |
-| transport-netty4 | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| transport-netty4 | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
-| transport-netty4 | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| transport-netty4 | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| transport-netty4 | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| transport-netty4 | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
 | tzdata | 2026c-1.el9_8 |  | rpm-db-cataloger |
 | unboundid-ldapsdk | 7.0.3 | GPL-2.0-only, LGPL-2.1-only | java-archive-cataloger |
 | unzip | 6.0-60.el9 |  | rpm-db-cataloger |
+| url-connection-client | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| url-connection-client | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| user-agent | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
 | utils | 2.31.78 | Apache-2.0 | java-archive-cataloger |
 | utils | 2.31.78 | Apache-2.0 | java-archive-cataloger |
-| vector-tile | 9.3.8 |  | java-archive-cataloger |
+| utils | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| utils | 2.31.78 | Apache-2.0 | java-archive-cataloger |
+| vector-tile | 9.5.1 |  | java-archive-cataloger |
 | weak-lock-free | 0.18 |  | java-archive-cataloger |
-| windows-service-cli | 9.3.8 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| windows-service-cli | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| wire-runtime-jvm | 6.4.0 |  | java-archive-cataloger |
+| woodstox-core | 5.4.0 | Apache-2.0 | java-archive-cataloger |
 | woodstox-core | 6.7.0 | Apache-2.0 | java-archive-cataloger |
-| x-pack-aggregate-metric | 9.3.8 |  | java-archive-cataloger |
-| x-pack-analytics | 9.3.8 |  | java-archive-cataloger |
-| x-pack-analytics | 9.3.8 |  | java-archive-cataloger |
-| x-pack-apm-data | 9.3.8 |  | java-archive-cataloger |
-| x-pack-async | 9.3.8 |  | java-archive-cataloger |
-| x-pack-async-search | 9.3.8 |  | java-archive-cataloger |
-| x-pack-autoscaling | 9.3.8 |  | java-archive-cataloger |
-| x-pack-ccr | 9.3.8 |  | java-archive-cataloger |
-| x-pack-constant-keyword | 9.3.8 |  | java-archive-cataloger |
-| x-pack-core | 9.3.8 |  | java-archive-cataloger |
-| x-pack-counted-keyword | 9.3.8 |  | java-archive-cataloger |
-| x-pack-deprecation | 9.3.8 |  | java-archive-cataloger |
-| x-pack-diskbbq | 9.3.8 |  | java-archive-cataloger |
-| x-pack-downsample | 9.3.8 |  | java-archive-cataloger |
-| x-pack-enrich | 9.3.8 |  | java-archive-cataloger |
-| x-pack-ent-search | 9.3.8 |  | java-archive-cataloger |
-| x-pack-eql | 9.3.8 |  | java-archive-cataloger |
-| x-pack-esql | 9.3.8 |  | java-archive-cataloger |
-| x-pack-esql-compute | 9.3.8 |  | java-archive-cataloger |
-| x-pack-esql-compute-ann | 9.3.8 |  | java-archive-cataloger |
-| x-pack-esql-core | 9.3.8 |  | java-archive-cataloger |
-| x-pack-exponential-histogram | 9.3.8 |  | java-archive-cataloger |
-| x-pack-fleet | 9.3.8 |  | java-archive-cataloger |
-| x-pack-frozen-indices | 9.3.8 |  | java-archive-cataloger |
-| x-pack-geoip-enterprise-downloader | 9.3.8 |  | java-archive-cataloger |
-| x-pack-gpu | 9.3.8 |  | java-archive-cataloger |
-| x-pack-graph | 9.3.8 |  | java-archive-cataloger |
-| x-pack-identity-provider | 9.3.8 |  | java-archive-cataloger |
-| x-pack-ilm | 9.3.8 |  | java-archive-cataloger |
-| x-pack-inference | 9.3.8 |  | java-archive-cataloger |
-| x-pack-kql | 9.3.8 |  | java-archive-cataloger |
-| x-pack-kql | 9.3.8 |  | java-archive-cataloger |
-| x-pack-logsdb | 9.3.8 |  | java-archive-cataloger |
-| x-pack-logstash | 9.3.8 |  | java-archive-cataloger |
-| x-pack-mapper-version | 9.3.8 |  | java-archive-cataloger |
-| x-pack-mapper-version | 9.3.8 |  | java-archive-cataloger |
-| x-pack-mapper-version | 9.3.8 |  | java-archive-cataloger |
-| x-pack-migrate | 9.3.8 |  | java-archive-cataloger |
-| x-pack-ml | 9.3.8 |  | java-archive-cataloger |
-| x-pack-monitoring | 9.3.8 |  | java-archive-cataloger |
-| x-pack-old-lucene-versions | 9.3.8 |  | java-archive-cataloger |
-| x-pack-otel-data | 9.3.8 |  | java-archive-cataloger |
-| x-pack-profiling | 9.3.8 |  | java-archive-cataloger |
-| x-pack-ql | 9.3.8 |  | java-archive-cataloger |
-| x-pack-redact | 9.3.8 |  | java-archive-cataloger |
-| x-pack-repositories-metering-api | 9.3.8 |  | java-archive-cataloger |
-| x-pack-rollup | 9.3.8 |  | java-archive-cataloger |
-| x-pack-searchable-snapshots | 9.3.8 |  | java-archive-cataloger |
-| x-pack-searchbusinessrules | 9.3.8 |  | java-archive-cataloger |
-| x-pack-security | 9.3.8 |  | java-archive-cataloger |
-| x-pack-shutdown | 9.3.8 |  | java-archive-cataloger |
-| x-pack-slm | 9.3.8 |  | java-archive-cataloger |
-| x-pack-snapshot-based-recoveries | 9.3.8 |  | java-archive-cataloger |
-| x-pack-snapshot-repo-test-kit | 9.3.8 |  | java-archive-cataloger |
-| x-pack-sql | 9.3.8 |  | java-archive-cataloger |
-| x-pack-stack | 9.3.8 |  | java-archive-cataloger |
-| x-pack-template-resources | 9.3.8 |  | java-archive-cataloger |
-| x-pack-text-structure | 9.3.8 |  | java-archive-cataloger |
-| x-pack-unsigned-long | 9.3.8 |  | java-archive-cataloger |
-| x-pack-voting-only-node | 9.3.8 |  | java-archive-cataloger |
-| x-pack-watcher | 9.3.8 |  | java-archive-cataloger |
-| x-pack-wildcard | 9.3.8 |  | java-archive-cataloger |
-| x-pack-write-load-forecaster | 9.3.8 |  | java-archive-cataloger |
+| woodstox-core | 6.7.0 | Apache-2.0 | java-archive-cataloger |
+| workload-identity | 9.5.1 | AGPL-3.0-only, SSPL-1.0 | java-archive-cataloger |
+| x-pack-aggregate-metric | 9.5.1 |  | java-archive-cataloger |
+| x-pack-analytics | 9.5.1 |  | java-archive-cataloger |
+| x-pack-apm-data | 9.5.1 |  | java-archive-cataloger |
+| x-pack-async | 9.5.1 |  | java-archive-cataloger |
+| x-pack-async-search | 9.5.1 |  | java-archive-cataloger |
+| x-pack-autoscaling | 9.5.1 |  | java-archive-cataloger |
+| x-pack-ccr | 9.5.1 |  | java-archive-cataloger |
+| x-pack-constant-keyword | 9.5.1 |  | java-archive-cataloger |
+| x-pack-core | 9.5.1 |  | java-archive-cataloger |
+| x-pack-counted-keyword | 9.5.1 |  | java-archive-cataloger |
+| x-pack-deprecation | 9.5.1 |  | java-archive-cataloger |
+| x-pack-diskbbq | 9.5.1 |  | java-archive-cataloger |
+| x-pack-dlm-frozen-transition | 9.5.1 |  | java-archive-cataloger |
+| x-pack-downsample | 9.5.1 |  | java-archive-cataloger |
+| x-pack-encryption | 9.5.1 |  | java-archive-cataloger |
+| x-pack-enrich | 9.5.1 |  | java-archive-cataloger |
+| x-pack-ent-search | 9.5.1 |  | java-archive-cataloger |
+| x-pack-eql | 9.5.1 |  | java-archive-cataloger |
+| x-pack-esql | 9.5.1 |  | java-archive-cataloger |
+| x-pack-esql-compute | 9.5.1 |  | java-archive-cataloger |
+| x-pack-esql-compute-ann | 9.5.1 |  | java-archive-cataloger |
+| x-pack-esql-core | 9.5.1 |  | java-archive-cataloger |
+| x-pack-esql-function-math | 9.5.1 |  | java-archive-cataloger |
+| x-pack-fleet | 9.5.1 |  | java-archive-cataloger |
+| x-pack-frozen-indices | 9.5.1 |  | java-archive-cataloger |
+| x-pack-geoip-enterprise-downloader | 9.5.1 |  | java-archive-cataloger |
+| x-pack-gpu | 9.5.1 |  | java-archive-cataloger |
+| x-pack-graph | 9.5.1 |  | java-archive-cataloger |
+| x-pack-identity-provider | 9.5.1 |  | java-archive-cataloger |
+| x-pack-ilm | 9.5.1 |  | java-archive-cataloger |
+| x-pack-inference | 9.5.1 |  | java-archive-cataloger |
+| x-pack-kibana | 9.5.1 |  | java-archive-cataloger |
+| x-pack-kql | 9.5.1 |  | java-archive-cataloger |
+| x-pack-kql | 9.5.1 |  | java-archive-cataloger |
+| x-pack-logsdb | 9.5.1 |  | java-archive-cataloger |
+| x-pack-logstash | 9.5.1 |  | java-archive-cataloger |
+| x-pack-mapper-version | 9.5.1 |  | java-archive-cataloger |
+| x-pack-mapper-version | 9.5.1 |  | java-archive-cataloger |
+| x-pack-mapper-version | 9.5.1 |  | java-archive-cataloger |
+| x-pack-migrate | 9.5.1 |  | java-archive-cataloger |
+| x-pack-ml | 9.5.1 |  | java-archive-cataloger |
+| x-pack-monitoring | 9.5.1 |  | java-archive-cataloger |
+| x-pack-old-lucene-versions | 9.5.1 |  | java-archive-cataloger |
+| x-pack-otel-data | 9.5.1 |  | java-archive-cataloger |
+| x-pack-profiling | 9.5.1 |  | java-archive-cataloger |
+| x-pack-prometheus | 9.5.1 |  | java-archive-cataloger |
+| x-pack-ql | 9.5.1 |  | java-archive-cataloger |
+| x-pack-redact | 9.5.1 |  | java-archive-cataloger |
+| x-pack-repositories-metering-api | 9.5.1 |  | java-archive-cataloger |
+| x-pack-rollup | 9.5.1 |  | java-archive-cataloger |
+| x-pack-searchable-snapshots | 9.5.1 |  | java-archive-cataloger |
+| x-pack-searchbusinessrules | 9.5.1 |  | java-archive-cataloger |
+| x-pack-security | 9.5.1 |  | java-archive-cataloger |
+| x-pack-shutdown | 9.5.1 |  | java-archive-cataloger |
+| x-pack-slm | 9.5.1 |  | java-archive-cataloger |
+| x-pack-snapshot-based-recoveries | 9.5.1 |  | java-archive-cataloger |
+| x-pack-snapshot-repo-test-kit | 9.5.1 |  | java-archive-cataloger |
+| x-pack-sql | 9.5.1 |  | java-archive-cataloger |
+| x-pack-stack | 9.5.1 |  | java-archive-cataloger |
+| x-pack-template-resources | 9.5.1 |  | java-archive-cataloger |
+| x-pack-text-structure | 9.5.1 |  | java-archive-cataloger |
+| x-pack-unsigned-long | 9.5.1 |  | java-archive-cataloger |
+| x-pack-voting-only-node | 9.5.1 |  | java-archive-cataloger |
+| x-pack-watcher | 9.5.1 |  | java-archive-cataloger |
+| x-pack-wildcard | 9.5.1 |  | java-archive-cataloger |
+| x-pack-write-load-forecaster | 9.5.1 |  | java-archive-cataloger |
 | xmlbeans | 5.3.0 | Apache-2.0, W3C-19980720 | java-archive-cataloger |
 | xmlsec | 2.3.4 | Apache-2.0 | java-archive-cataloger |
 | xmlsec | 2.3.4 | Apache-2.0 | java-archive-cataloger |
 | xsdlib | 2022.7 |  | java-archive-cataloger |
+| xsdlib | 2022.7 |  | java-archive-cataloger |
 | xz | 1.10 | 0BSD | java-archive-cataloger |
 | xz-libs | 5.2.5-8.el9_0 |  | rpm-db-cataloger |
+| zero-allocation-hashing | 0.27ea0 |  | java-archive-cataloger |
+| zero-allocation-hashing | 0.27ea0 |  | java-archive-cataloger |
 | zip | 3.0-35.el9 |  | rpm-db-cataloger |
 | zlib | 1.2.11-40.el9 |  | rpm-db-cataloger |
 
@@ -5155,108 +5467,109 @@ The complete source code for Traefik is publicly available at https://github.com
 | ------- | --------| ------- | -------- |
 | adduser | 3.134 | GPL-2.0-only, GPL-2.0-or-later | dpkg-db-cataloger |
 | apt | 2.6.1 | BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later | dpkg-db-cataloger |
-| base-files | 12.4+deb12u5 |  | dpkg-db-cataloger |
+| base-files | 12.4+deb12u13 |  | dpkg-db-cataloger |
 | base-passwd | 3.6.1 | GPL-2.0-only | dpkg-db-cataloger |
-| bash | 5.2.15-2+b2 | BSD-4-Clause-UC, GFDL-1.3-only, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, Latex2e | dpkg-db-cataloger |
+| bash | 5.2.15-2+b10 | BSD-4-Clause-UC, GFDL-1.3-only, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, Latex2e | dpkg-db-cataloger |
 | binutils-common | 2.40-2 |  | dpkg-db-cataloger |
-| bsdutils | 1:2.38.1-5+b1 | BSD-3-Clause, BSD-4-Clause, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT | dpkg-db-cataloger |
-| ca-certificates | 20230311 | GPL-2.0-only, GPL-2.0-or-later, MPL-2.0 | dpkg-db-cataloger |
+| bsdutils | 1:2.38.1-5+deb12u3 | BSD-3-Clause, BSD-4-Clause, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT | dpkg-db-cataloger |
+| ca-certificates | 20230311+deb12u1 | GPL-2.0-only, GPL-2.0-or-later, MPL-2.0 | dpkg-db-cataloger |
 | coreutils | 9.1-1 | BSD-4-Clause-UC, FSFULLR, GFDL-1.3-only, GPL-3.0-only, GPL-3.0-or-later, ISC | dpkg-db-cataloger |
 | dash | 0.5.12-2 | BSD-3-Clause, BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later | dpkg-db-cataloger |
 | debconf | 1.5.82 | BSD-2-Clause | dpkg-db-cataloger |
-| debian-archive-keyring | 2023.3+deb12u1 |  | dpkg-db-cataloger |
+| debian-archive-keyring | 2023.3+deb12u2 |  | dpkg-db-cataloger |
 | debianutils | 5.7-0.5~deb12u1 | GPL-2.0-only, GPL-2.0-or-later, SMAIL-GPL | dpkg-db-cataloger |
 | diffutils | 1:3.8-4 | FSFAP, FSFULLR, GFDL-1.3-only, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, X11 | dpkg-db-cataloger |
 | dpkg | 1.21.22 | BSD-2-Clause, GPL-2.0-only, GPL-2.0-or-later | dpkg-db-cataloger |
-| e2fsprogs | 1.47.0-2 | Apache-2.0, Apache-2.0, BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later, ISC, Kazlib, LGPL-2.0-only, Latex2e | dpkg-db-cataloger |
+| e2fsprogs | 1.47.0-2+b2 | Apache-2.0, Apache-2.0, BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later, ISC, Kazlib, LGPL-2.0-only, Latex2e | dpkg-db-cataloger |
 | findutils | 4.9.0-4 | BSD-3-Clause, FSFAP, FSFULLR, GFDL-1.3-only, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, ISC, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, X11 | dpkg-db-cataloger |
-| gcc-12-base | 12.2.0-14 |  | dpkg-db-cataloger |
-| gpgv | 2.2.40-1.1 | BSD-3-Clause, CC0-1.0, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later | dpkg-db-cataloger |
+| gcc-12-base | 12.2.0-14+deb12u1 |  | dpkg-db-cataloger |
+| gpgv | 2.2.40-1.1+deb12u2 | BSD-3-Clause, CC0-1.0, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later | dpkg-db-cataloger |
 | grep | 3.8-5 | GPL-3.0-only, GPL-3.0-or-later | dpkg-db-cataloger |
 | gzip | 1.12-1 | GPL-3.0-only, GPL-3.0-or-later | dpkg-db-cataloger |
 | hostname | 3.23+nmu1 | GPL-2.0-only | dpkg-db-cataloger |
-| init-system-helpers | 1.65.2 | BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later | dpkg-db-cataloger |
+| init-system-helpers | 1.65.2+deb12u1 | BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later | dpkg-db-cataloger |
 | libacl1 | 2.3.1-3 | GPL-2.0-only, GPL-2.0-or-later, LGPL-2.0-or-later, LGPL-2.1-only | dpkg-db-cataloger |
 | libapt-pkg6.0 | 2.6.1 | BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later | dpkg-db-cataloger |
+| libarchive13 | 3.6.2-1+deb12u3 | Apache-2.0, BSD-2-Clause, CC0-1.0 | dpkg-db-cataloger |
 | libattr1 | 1:2.5.1-4 | GPL-2.0-only, GPL-2.0-or-later, LGPL-2.0-or-later, LGPL-2.1-only | dpkg-db-cataloger |
 | libaudit-common | 1:3.0.9-1 | GPL-1.0-only, GPL-2.0-only, LGPL-2.1-only | dpkg-db-cataloger |
 | libaudit1 | 1:3.0.9-1 | GPL-1.0-only, GPL-2.0-only, LGPL-2.1-only | dpkg-db-cataloger |
 | libbinutils | 2.40-2 |  | dpkg-db-cataloger |
-| libblkid1 | 2.38.1-5+b1 | BSD-3-Clause, BSD-4-Clause, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT | dpkg-db-cataloger |
+| libblkid1 | 2.38.1-5+deb12u3 | BSD-3-Clause, BSD-4-Clause, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT | dpkg-db-cataloger |
 | libbz2-1.0 | 1.0.8-5+b1 | GPL-2.0-only | dpkg-db-cataloger |
-| libc-bin | 2.36-9+deb12u4 |  | dpkg-db-cataloger |
-| libc6 | 2.36-9+deb12u4 |  | dpkg-db-cataloger |
+| libc-bin | 2.36-9+deb12u13 |  | dpkg-db-cataloger |
+| libc6 | 2.36-9+deb12u13 |  | dpkg-db-cataloger |
 | libcap-ng0 | 0.8.3-1+b3 | GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, LGPL-2.1-only, LGPL-2.1-or-later | dpkg-db-cataloger |
-| libcap2 | 1:2.66-4 | BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later | dpkg-db-cataloger |
-| libcom-err2 | 1.47.0-2 | Apache-2.0, Apache-2.0, BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later, ISC, Kazlib, LGPL-2.0-only, Latex2e | dpkg-db-cataloger |
+| libcap2 | 1:2.66-4+deb12u2+b2 | BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later | dpkg-db-cataloger |
+| libcom-err2 | 1.47.0-2+b2 | Apache-2.0, Apache-2.0, BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later, ISC, Kazlib, LGPL-2.0-only, Latex2e | dpkg-db-cataloger |
 | libcrypt1 | 1:4.4.33-2 |  | dpkg-db-cataloger |
 | libdb5.3 | 5.3.28+dfsg2-1 | BSD-3-Clause, GPL-3.0-only, MS-PL, Sleepycat, X11, Zlib | dpkg-db-cataloger |
 | libdebconfclient0 | 0.270 | BSD-2-Clause, BSD-2-Clause, GPL-2.0-only, GPL-2.0-or-later | dpkg-db-cataloger |
-| libext2fs2 | 1.47.0-2 | Apache-2.0, Apache-2.0, BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later, ISC, Kazlib, LGPL-2.0-only, Latex2e | dpkg-db-cataloger |
+| libext2fs2 | 1.47.0-2+b2 | Apache-2.0, Apache-2.0, BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later, ISC, Kazlib, LGPL-2.0-only, Latex2e | dpkg-db-cataloger |
 | libfasttext0 | 0.9.2+ds-1+b1 | GPL-2.0-only, GPL-2.0-or-later | dpkg-db-cataloger |
 | libffi8 | 3.4.4-1 | GPL-2.0-or-later, GPL-3.0-or-later, MPL-1.1, X11 | dpkg-db-cataloger |
-| libgcc-s1 | 12.2.0-14 |  | dpkg-db-cataloger |
+| libgcc-s1 | 12.2.0-14+deb12u1 |  | dpkg-db-cataloger |
 | libgcrypt20 | 1.10.1-3 |  | dpkg-db-cataloger |
-| libglib2.0-0 | 2.74.6-2 | AFL-2.0, Apache-2.0, CC-BY-SA-3.0, CC0-1.0, FSFULLR, GPL-2.0-only, GPL-2.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, Unicode-DFS-2016, bzip2-1.0.6 | dpkg-db-cataloger |
-| libglib2.0-data | 2.74.6-2 | AFL-2.0, Apache-2.0, CC-BY-SA-3.0, CC0-1.0, FSFULLR, GPL-2.0-only, GPL-2.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, Unicode-DFS-2016, bzip2-1.0.6 | dpkg-db-cataloger |
+| libglib2.0-0 | 2.74.6-2+deb12u8 | AFL-2.0, Apache-2.0, CC-BY-SA-3.0, CC0-1.0, FSFULLR, GPL-2.0-only, GPL-2.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, Unicode-DFS-2016, bzip2-1.0.6 | dpkg-db-cataloger |
+| libglib2.0-data | 2.74.6-2+deb12u8 | AFL-2.0, Apache-2.0, CC-BY-SA-3.0, CC0-1.0, FSFULLR, GPL-2.0-only, GPL-2.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, Unicode-DFS-2016, bzip2-1.0.6 | dpkg-db-cataloger |
 | libgmp10 | 2:6.2.1+dfsg1-1.1 | GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-3.0-only, LGPL-3.0-or-later | dpkg-db-cataloger |
-| libgnutls30 | 3.7.9-2+deb12u2 |  | dpkg-db-cataloger |
+| libgnutls30 | 3.7.9-2+deb12u6 |  | dpkg-db-cataloger |
 | libgpg-error0 | 1.46-1 | BSD-3-Clause, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later | dpkg-db-cataloger |
 | libhogweed6 | 3.8.1-2 | GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-3.0-or-later | dpkg-db-cataloger |
 | libhyperscan5 | 5.4.0-2 | BSD-2-Clause, BSL-1.0, GPL-2.0-only, GPL-2.0-or-later | dpkg-db-cataloger |
-| libicu72 | 72.1-3 | GPL-3.0-only, MIT | dpkg-db-cataloger |
+| libicu72 | 72.1-3+deb12u1 | GPL-3.0-only, MIT | dpkg-db-cataloger |
 | libidn2-0 | 2.3.3-1+b1 | GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-3.0-only, LGPL-3.0-or-later | dpkg-db-cataloger |
 | liblz4-1 | 1.9.4-1 | BSD-2-Clause, GPL-2.0-only, GPL-2.0-or-later | dpkg-db-cataloger |
-| liblzma5 | 5.4.1-0.2 | GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, LGPL-2.0-only, LGPL-2.1-only, LGPL-2.1-or-later | dpkg-db-cataloger |
+| liblzma5 | 5.4.1-1 | GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, LGPL-2.0-only, LGPL-2.1-only, LGPL-2.1-or-later | dpkg-db-cataloger |
 | libmd0 | 1.0.4-2 | BSD-2-Clause, BSD-2-Clause, BSD-3-Clause, Beerware, ISC | dpkg-db-cataloger |
-| libmount1 | 2.38.1-5+b1 | BSD-3-Clause, BSD-4-Clause, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT | dpkg-db-cataloger |
+| libmount1 | 2.38.1-5+deb12u3 | BSD-3-Clause, BSD-4-Clause, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT | dpkg-db-cataloger |
 | libnettle8 | 3.8.1-2 | GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-3.0-or-later | dpkg-db-cataloger |
 | libp11-kit0 | 0.24.1-2 | Apache-2.0, BSD-3-Clause, ISC, LGPL-2.1-only, LGPL-2.1-or-later | dpkg-db-cataloger |
-| libpam-modules | 1.5.2-6+deb12u1 | BSD-3-Clause, Beerware, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later | dpkg-db-cataloger |
-| libpam-modules-bin | 1.5.2-6+deb12u1 | BSD-3-Clause, Beerware, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later | dpkg-db-cataloger |
-| libpam-runtime | 1.5.2-6+deb12u1 | BSD-3-Clause, Beerware, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later | dpkg-db-cataloger |
-| libpam0g | 1.5.2-6+deb12u1 | BSD-3-Clause, Beerware, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later | dpkg-db-cataloger |
+| libpam-modules | 1.5.2-6+deb12u2 | BSD-3-Clause, Beerware, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later | dpkg-db-cataloger |
+| libpam-modules-bin | 1.5.2-6+deb12u2 | BSD-3-Clause, Beerware, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later | dpkg-db-cataloger |
+| libpam-runtime | 1.5.2-6+deb12u2 | BSD-3-Clause, Beerware, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later | dpkg-db-cataloger |
+| libpam0g | 1.5.2-6+deb12u2 | BSD-3-Clause, Beerware, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later | dpkg-db-cataloger |
 | libpcre2-8-0 | 10.42-1 | BSD-2-Clause, BSD-3-Clause, X11 | dpkg-db-cataloger |
-| libseccomp2 | 2.5.4-1+b3 | LGPL-2.1-only | dpkg-db-cataloger |
+| libseccomp2 | 2.5.4-1+deb12u1 | LGPL-2.1-only | dpkg-db-cataloger |
 | libselinux1 | 3.4-1+b6 |  | dpkg-db-cataloger |
 | libsemanage-common | 3.4-1 |  | dpkg-db-cataloger |
 | libsemanage2 | 3.4-1+b5 |  | dpkg-db-cataloger |
 | libsepol2 | 3.4-2.1 | GPL-2.0-only, GPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, Zlib | dpkg-db-cataloger |
-| libsmartcols1 | 2.38.1-5+b1 | BSD-3-Clause, BSD-4-Clause, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT | dpkg-db-cataloger |
-| libsodium23 | 1.0.18-1 | BSD-2-Clause, CC0-1.0, GPL-2.0-only, GPL-2.0-or-later, ISC, MIT | dpkg-db-cataloger |
-| libsqlite3-0 | 3.40.1-2 | GPL-2.0-only, GPL-2.0-or-later | dpkg-db-cataloger |
-| libss2 | 1.47.0-2 | Apache-2.0, Apache-2.0, BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later, ISC, Kazlib, LGPL-2.0-only, Latex2e | dpkg-db-cataloger |
-| libssl3 | 3.0.11-1~deb12u2 | Apache-2.0, GPL-1.0-only, GPL-1.0-or-later | dpkg-db-cataloger |
-| libstdc++6 | 12.2.0-14 |  | dpkg-db-cataloger |
-| libsystemd0 | 252.22-1~deb12u1 | CC0-1.0, GPL-2.0-only, GPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later | dpkg-db-cataloger |
-| libtasn1-6 | 4.19.0-2 |  | dpkg-db-cataloger |
+| libsmartcols1 | 2.38.1-5+deb12u3 | BSD-3-Clause, BSD-4-Clause, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT | dpkg-db-cataloger |
+| libsodium23 | 1.0.18-1+deb12u1 | BSD-2-Clause, CC0-1.0, GPL-2.0-only, GPL-2.0-or-later, ISC, MIT | dpkg-db-cataloger |
+| libsqlite3-0 | 3.40.1-2+deb12u2 | GPL-2.0-only, GPL-2.0-or-later | dpkg-db-cataloger |
+| libss2 | 1.47.0-2+b2 | Apache-2.0, Apache-2.0, BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later, ISC, Kazlib, LGPL-2.0-only, Latex2e | dpkg-db-cataloger |
+| libssl3 | 3.0.18-1~deb12u2 | Apache-2.0, GPL-1.0-only, GPL-1.0-or-later | dpkg-db-cataloger |
+| libstdc++6 | 12.2.0-14+deb12u1 |  | dpkg-db-cataloger |
+| libsystemd0 | 252.39-1~deb12u1 | CC0-1.0, GPL-2.0-only, GPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later | dpkg-db-cataloger |
+| libtasn1-6 | 4.19.0-2+deb12u1 |  | dpkg-db-cataloger |
 | libtinfo6 | 6.4-4 | BSD-3-Clause, X11 | dpkg-db-cataloger |
-| libudev1 | 252.22-1~deb12u1 | CC0-1.0, GPL-2.0-only, GPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later | dpkg-db-cataloger |
+| libudev1 | 252.39-1~deb12u1 | CC0-1.0, GPL-2.0-only, GPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later | dpkg-db-cataloger |
 | libunistring2 | 1.0-2 | GFDL-1.2-only, GFDL-1.2-or-later, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT | dpkg-db-cataloger |
-| libuuid1 | 2.38.1-5+b1 | BSD-3-Clause, BSD-4-Clause, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT | dpkg-db-cataloger |
-| libxml2 | 2.9.14+dfsg-1.3~deb12u1 | ISC | dpkg-db-cataloger |
+| libuuid1 | 2.38.1-5+deb12u3 | BSD-3-Clause, BSD-4-Clause, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT | dpkg-db-cataloger |
+| libxml2 | 2.9.14+dfsg-1.3~deb12u5 | ISC | dpkg-db-cataloger |
 | libxxhash0 | 0.8.1-1 | BSD-2-Clause, GPL-2.0-only | dpkg-db-cataloger |
 | libzstd1 | 1.5.4+dfsg2-5 | BSD-3-Clause, GPL-2.0-only, Zlib | dpkg-db-cataloger |
-| login | 1:4.13+dfsg1-1+b1 | BSD-3-Clause, GPL-1.0-only, GPL-2.0-only, GPL-2.0-or-later | dpkg-db-cataloger |
-| logsave | 1.47.0-2 | Apache-2.0, Apache-2.0, BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later, ISC, Kazlib, LGPL-2.0-only, Latex2e | dpkg-db-cataloger |
+| login | 1:4.13+dfsg1-1+deb12u2 | BSD-3-Clause, GPL-1.0-only, GPL-2.0-only, GPL-2.0-or-later | dpkg-db-cataloger |
+| logsave | 1.47.0-2+b2 | Apache-2.0, Apache-2.0, BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later, ISC, Kazlib, LGPL-2.0-only, Latex2e | dpkg-db-cataloger |
 | lsb-base | 11.6 | BSD-3-Clause, GPL-2.0-only | dpkg-db-cataloger |
 | mawk | 1.3.4.20200120-3.1 | CC-BY-3.0, GPL-2.0-only, X11 | dpkg-db-cataloger |
-| mount | 2.38.1-5+b1 | BSD-3-Clause, BSD-4-Clause, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT | dpkg-db-cataloger |
+| mount | 2.38.1-5+deb12u3 | BSD-3-Clause, BSD-4-Clause, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT | dpkg-db-cataloger |
 | ncurses-base | 6.4-4 | BSD-3-Clause, X11 | dpkg-db-cataloger |
 | ncurses-bin | 6.4-4 | BSD-3-Clause, X11 | dpkg-db-cataloger |
-| openssl | 3.0.11-1~deb12u2 | Apache-2.0, GPL-1.0-only, GPL-1.0-or-later | dpkg-db-cataloger |
-| passwd | 1:4.13+dfsg1-1+b1 | BSD-3-Clause, GPL-1.0-only, GPL-2.0-only, GPL-2.0-or-later | dpkg-db-cataloger |
-| perl-base | 5.36.0-7+deb12u1 | Artistic-2.0, Artistic-dist, BSD-3-Clause, GPL-1.0-only, GPL-1.0-or-later, GPL-2.0-only, GPL-2.0-or-later, LGPL-2.1-only, Zlib | dpkg-db-cataloger |
-| rspamd | 3.8.4 | Apache-2.0, BSD-1-Clause, BSD-2-Clause, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT, MPL-2.0 | dpkg-db-cataloger |
-| rspamd-dbg | 3.8.4 | Apache-2.0, BSD-1-Clause, BSD-2-Clause, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT, MPL-2.0 | dpkg-db-cataloger |
+| openssl | 3.0.18-1~deb12u2 | Apache-2.0, GPL-1.0-only, GPL-1.0-or-later | dpkg-db-cataloger |
+| passwd | 1:4.13+dfsg1-1+deb12u2 | BSD-3-Clause, GPL-1.0-only, GPL-2.0-only, GPL-2.0-or-later | dpkg-db-cataloger |
+| perl-base | 5.36.0-7+deb12u3 | Artistic-2.0, Artistic-dist, BSD-3-Clause, GPL-1.0-only, GPL-1.0-or-later, GPL-2.0-only, GPL-2.0-or-later, LGPL-2.1-only, Zlib | dpkg-db-cataloger |
+| rspamd | 3.14.3 | Apache-2.0, BSD-1-Clause, BSD-2-Clause, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT, MPL-2.0 | dpkg-db-cataloger |
+| rspamd-dbg | 3.14.3 | Apache-2.0, BSD-1-Clause, BSD-2-Clause, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT, MPL-2.0 | dpkg-db-cataloger |
 | sed | 4.9-1 | BSD-4-Clause-UC, BSL-1.0, GFDL-1.3-only, GPL-3.0-only, GPL-3.0-or-later, ISC, X11 | dpkg-db-cataloger |
 | shared-mime-info | 2.2-1 |  | dpkg-db-cataloger |
 | sysvinit-utils | 3.06-4 | GPL-2.0-only, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-only | dpkg-db-cataloger |
 | tar | 1.34+dfsg-1.2+deb12u1 | GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-3.0-only, LGPL-3.0-or-later | dpkg-db-cataloger |
-| tzdata | 2024a-0+deb12u1 |  | dpkg-db-cataloger |
+| tzdata | 2025b-0+deb12u2 |  | dpkg-db-cataloger |
 | usr-is-merged | 37~deb12u1 | GPL-2.0-only, GPL-2.0-or-later | dpkg-db-cataloger |
-| util-linux | 2.38.1-5+b1 | BSD-3-Clause, BSD-4-Clause, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT | dpkg-db-cataloger |
-| util-linux-extra | 2.38.1-5+b1 | BSD-3-Clause, BSD-4-Clause, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT | dpkg-db-cataloger |
+| util-linux | 2.38.1-5+deb12u3 | BSD-3-Clause, BSD-4-Clause, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT | dpkg-db-cataloger |
+| util-linux-extra | 2.38.1-5+deb12u3 | BSD-3-Clause, BSD-4-Clause, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-2.0-only, LGPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MIT | dpkg-db-cataloger |
 | xdg-user-dirs | 0.18-1 |  | dpkg-db-cataloger |
 | zlib1g | 1:1.2.13.dfsg-1 | Zlib | dpkg-db-cataloger |
 
@@ -5264,25 +5577,25 @@ The complete source code for Traefik is publicly available at https://github.com
 
 | Package | Version | License | Found by |
 | ------- | --------| ------- | -------- |
-| busybox | 1.37.0 |  | binary-classifier-cataloger |
-| cloud.google.com/go/auth | v0.18.2 |  | go-module-binary-cataloger |
-| cloud.google.com/go/auth | v0.18.2 |  | go-module-binary-cataloger |
+| busybox | 1.38.0 |  | binary-classifier-cataloger |
+| cloud.google.com/go/auth | v0.20.0 |  | go-module-binary-cataloger |
+| cloud.google.com/go/auth | v0.20.0 |  | go-module-binary-cataloger |
 | cloud.google.com/go/auth/oauth2adapt | v0.2.8 |  | go-module-binary-cataloger |
 | cloud.google.com/go/auth/oauth2adapt | v0.2.8 |  | go-module-binary-cataloger |
 | cloud.google.com/go/compute/metadata | v0.9.0 |  | go-module-binary-cataloger |
 | cloud.google.com/go/compute/metadata | v0.9.0 |  | go-module-binary-cataloger |
-| github.com/Azure/azure-sdk-for-go/sdk/azcore | v1.21.0 |  | go-module-binary-cataloger |
-| github.com/Azure/azure-sdk-for-go/sdk/azcore | v1.21.0 |  | go-module-binary-cataloger |
-| github.com/Azure/azure-sdk-for-go/sdk/azidentity | v1.13.1 |  | go-module-binary-cataloger |
-| github.com/Azure/azure-sdk-for-go/sdk/azidentity | v1.13.1 |  | go-module-binary-cataloger |
-| github.com/Azure/azure-sdk-for-go/sdk/internal | v1.11.2 |  | go-module-binary-cataloger |
-| github.com/Azure/azure-sdk-for-go/sdk/internal | v1.11.2 |  | go-module-binary-cataloger |
+| github.com/Azure/azure-sdk-for-go/sdk/azcore | v1.22.0 |  | go-module-binary-cataloger |
+| github.com/Azure/azure-sdk-for-go/sdk/azcore | v1.22.0 |  | go-module-binary-cataloger |
+| github.com/Azure/azure-sdk-for-go/sdk/azidentity | v1.14.0 |  | go-module-binary-cataloger |
+| github.com/Azure/azure-sdk-for-go/sdk/azidentity | v1.14.0 |  | go-module-binary-cataloger |
+| github.com/Azure/azure-sdk-for-go/sdk/internal | v1.12.0 |  | go-module-binary-cataloger |
+| github.com/Azure/azure-sdk-for-go/sdk/internal | v1.12.0 |  | go-module-binary-cataloger |
 | github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v5 | v5.7.0 |  | go-module-binary-cataloger |
 | github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v5 | v5.7.0 |  | go-module-binary-cataloger |
 | github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v4 | v4.3.0 |  | go-module-binary-cataloger |
 | github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v4 | v4.3.0 |  | go-module-binary-cataloger |
-| github.com/AzureAD/microsoft-authentication-library-for-go | v1.6.0 |  | go-module-binary-cataloger |
-| github.com/AzureAD/microsoft-authentication-library-for-go | v1.6.0 |  | go-module-binary-cataloger |
+| github.com/AzureAD/microsoft-authentication-library-for-go | v1.7.2 |  | go-module-binary-cataloger |
+| github.com/AzureAD/microsoft-authentication-library-for-go | v1.7.2 |  | go-module-binary-cataloger |
 | github.com/Code-Hex/go-generics-cache | v1.5.1 |  | go-module-binary-cataloger |
 | github.com/Code-Hex/go-generics-cache | v1.5.1 |  | go-module-binary-cataloger |
 | github.com/KimMachineGun/automemlimit | v0.7.5 |  | go-module-binary-cataloger |
@@ -5292,141 +5605,141 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/alecthomas/units | v0.0.0-20240927000941-0f3dac36c52b |  | go-module-binary-cataloger |
 | github.com/armon/go-metrics | v0.4.1 |  | go-module-binary-cataloger |
 | github.com/armon/go-metrics | v0.4.1 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2 | v1.41.4 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2 | v1.41.4 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/config | v1.32.12 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/config | v1.32.12 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/credentials | v1.19.12 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/credentials | v1.19.12 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/feature/ec2/imds | v1.18.20 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/feature/ec2/imds | v1.18.20 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/internal/configsources | v1.4.20 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/internal/configsources | v1.4.20 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 | v2.7.20 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 | v2.7.20 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/internal/ini | v1.8.6 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/internal/ini | v1.8.6 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/ec2 | v1.296.0 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/ec2 | v1.296.0 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/ecs | v1.74.0 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/ecs | v1.74.0 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/elasticache | v1.51.12 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/elasticache | v1.51.12 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding | v1.13.7 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding | v1.13.7 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/internal/presigned-url | v1.13.20 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/internal/presigned-url | v1.13.20 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/kafka | v1.49.1 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/kafka | v1.49.1 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/lightsail | v1.51.0 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/lightsail | v1.51.0 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/rds | v1.117.0 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/rds | v1.117.0 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/signin | v1.0.8 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/signin | v1.0.8 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/sso | v1.30.13 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/sso | v1.30.13 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/ssooidc | v1.35.17 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/ssooidc | v1.35.17 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/sts | v1.41.9 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/sts | v1.41.9 |  | go-module-binary-cataloger |
-| github.com/aws/smithy-go | v1.24.2 |  | go-module-binary-cataloger |
-| github.com/aws/smithy-go | v1.24.2 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go | v1.55.8 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go | v1.55.8 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2 | v1.43.0 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2 | v1.43.0 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/config | v1.32.31 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/config | v1.32.31 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/credentials | v1.19.30 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/credentials | v1.19.30 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/feature/ec2/imds | v1.18.31 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/feature/ec2/imds | v1.18.31 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/internal/configsources | v1.4.31 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/internal/configsources | v1.4.31 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 | v2.7.31 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 | v2.7.31 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/internal/v4a | v1.4.32 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/internal/v4a | v1.4.32 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/ec2 | v1.317.0 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/ec2 | v1.317.0 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/ecs | v1.89.0 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/ecs | v1.89.0 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/elasticache | v1.56.0 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/elasticache | v1.56.0 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding | v1.13.13 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding | v1.13.13 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/internal/presigned-url | v1.13.31 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/internal/presigned-url | v1.13.31 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/kafka | v1.56.0 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/kafka | v1.56.0 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/lightsail | v1.58.0 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/lightsail | v1.58.0 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/rds | v1.123.0 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/rds | v1.123.0 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/signin | v1.5.0 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/signin | v1.5.0 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/sso | v1.33.0 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/sso | v1.33.0 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/ssooidc | v1.38.0 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/ssooidc | v1.38.0 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/sts | v1.45.0 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/sts | v1.45.0 |  | go-module-binary-cataloger |
+| github.com/aws/smithy-go | v1.27.4 |  | go-module-binary-cataloger |
+| github.com/aws/smithy-go | v1.27.4 |  | go-module-binary-cataloger |
 | github.com/bahlo/generic-list-go | v0.2.0 |  | go-module-binary-cataloger |
-| github.com/basgys/goxml2json | v1.1.1-0.20231018121955-e66ee54ceaad |  | go-module-binary-cataloger |
 | github.com/bboreham/go-loser | v0.0.0-20230920113527-fcc2c21820a3 |  | go-module-binary-cataloger |
 | github.com/bboreham/go-loser | v0.0.0-20230920113527-fcc2c21820a3 |  | go-module-binary-cataloger |
 | github.com/beorn7/perks | v1.0.1 |  | go-module-binary-cataloger |
 | github.com/beorn7/perks | v1.0.1 |  | go-module-binary-cataloger |
-| github.com/buger/jsonparser | v1.1.1 |  | go-module-binary-cataloger |
+| github.com/buger/jsonparser | v1.1.2 |  | go-module-binary-cataloger |
+| github.com/cenkalti/backoff/v5 | v5.0.3 |  | go-module-binary-cataloger |
 | github.com/cenkalti/backoff/v5 | v5.0.3 |  | go-module-binary-cataloger |
 | github.com/cespare/xxhash/v2 | v2.3.0 |  | go-module-binary-cataloger |
 | github.com/cespare/xxhash/v2 | v2.3.0 |  | go-module-binary-cataloger |
-| github.com/cncf/xds/go | v0.0.0-20251210132809-ee656c7534f5 |  | go-module-binary-cataloger |
-| github.com/cncf/xds/go | v0.0.0-20251210132809-ee656c7534f5 |  | go-module-binary-cataloger |
+| github.com/cncf/xds/go | v0.0.0-20260202195803-dba9d589def2 |  | go-module-binary-cataloger |
+| github.com/cncf/xds/go | v0.0.0-20260202195803-dba9d589def2 |  | go-module-binary-cataloger |
 | github.com/containerd/errdefs | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/containerd/errdefs | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/containerd/errdefs/pkg | v0.3.0 |  | go-module-binary-cataloger |
 | github.com/containerd/errdefs/pkg | v0.3.0 |  | go-module-binary-cataloger |
-| github.com/coreos/go-systemd/v22 | v22.6.0 |  | go-module-binary-cataloger |
-| github.com/coreos/go-systemd/v22 | v22.6.0 |  | go-module-binary-cataloger |
+| github.com/coreos/go-systemd/v22 | v22.7.0 |  | go-module-binary-cataloger |
+| github.com/coreos/go-systemd/v22 | v22.7.0 |  | go-module-binary-cataloger |
 | github.com/davecgh/go-spew | v1.1.2-0.20180830191138-d8f796af33cc |  | go-module-binary-cataloger |
 | github.com/davecgh/go-spew | v1.1.2-0.20180830191138-d8f796af33cc |  | go-module-binary-cataloger |
 | github.com/dennwc/varint | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/dennwc/varint | v1.0.0 |  | go-module-binary-cataloger |
-| github.com/digitalocean/godo | v1.178.0 |  | go-module-binary-cataloger |
-| github.com/digitalocean/godo | v1.178.0 |  | go-module-binary-cataloger |
+| github.com/digitalocean/godo | v1.201.0 |  | go-module-binary-cataloger |
+| github.com/digitalocean/godo | v1.201.0 |  | go-module-binary-cataloger |
 | github.com/distribution/reference | v0.6.0 |  | go-module-binary-cataloger |
 | github.com/distribution/reference | v0.6.0 |  | go-module-binary-cataloger |
-| github.com/docker/docker | v28.5.2+incompatible |  | go-module-binary-cataloger |
-| github.com/docker/docker | v28.5.2+incompatible |  | go-module-binary-cataloger |
-| github.com/docker/go-connections | v0.6.0 |  | go-module-binary-cataloger |
-| github.com/docker/go-connections | v0.6.0 |  | go-module-binary-cataloger |
+| github.com/docker/go-connections | v0.7.0 |  | go-module-binary-cataloger |
+| github.com/docker/go-connections | v0.7.0 |  | go-module-binary-cataloger |
 | github.com/docker/go-units | v0.5.0 |  | go-module-binary-cataloger |
 | github.com/docker/go-units | v0.5.0 |  | go-module-binary-cataloger |
-| github.com/edsrzf/mmap-go | v1.2.0 |  | go-module-binary-cataloger |
-| github.com/edsrzf/mmap-go | v1.2.0 |  | go-module-binary-cataloger |
-| github.com/emicklei/go-restful/v3 | v3.12.2 |  | go-module-binary-cataloger |
-| github.com/emicklei/go-restful/v3 | v3.12.2 |  | go-module-binary-cataloger |
+| github.com/edsrzf/mmap-go | v1.2.1-0.20241212181136-fad1cd13edbd |  | go-module-binary-cataloger |
+| github.com/edsrzf/mmap-go | v1.2.1-0.20241212181136-fad1cd13edbd |  | go-module-binary-cataloger |
+| github.com/emicklei/go-restful/v3 | v3.13.0 |  | go-module-binary-cataloger |
+| github.com/emicklei/go-restful/v3 | v3.13.0 |  | go-module-binary-cataloger |
 | github.com/envoyproxy/go-control-plane/envoy | v1.37.0 |  | go-module-binary-cataloger |
 | github.com/envoyproxy/go-control-plane/envoy | v1.37.0 |  | go-module-binary-cataloger |
 | github.com/envoyproxy/protoc-gen-validate | v1.3.3 |  | go-module-binary-cataloger |
 | github.com/envoyproxy/protoc-gen-validate | v1.3.3 |  | go-module-binary-cataloger |
 | github.com/facette/natsort | v0.0.0-20181210072756-2cd4dd1e2dcb |  | go-module-binary-cataloger |
 | github.com/facette/natsort | v0.0.0-20181210072756-2cd4dd1e2dcb |  | go-module-binary-cataloger |
-| github.com/fatih/color | v1.18.0 |  | go-module-binary-cataloger |
-| github.com/fatih/color | v1.18.0 |  | go-module-binary-cataloger |
+| github.com/fatih/color | v1.19.0 |  | go-module-binary-cataloger |
+| github.com/fatih/color | v1.19.0 |  | go-module-binary-cataloger |
 | github.com/felixge/fgprof | v0.9.5 |  | go-module-binary-cataloger |
-| github.com/felixge/httpsnoop | v1.0.4 |  | go-module-binary-cataloger |
-| github.com/felixge/httpsnoop | v1.0.4 |  | go-module-binary-cataloger |
-| github.com/fsnotify/fsnotify | v1.9.0 |  | go-module-binary-cataloger |
-| github.com/fsnotify/fsnotify | v1.9.0 |  | go-module-binary-cataloger |
+| github.com/felixge/httpsnoop | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/felixge/httpsnoop | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/fsnotify/fsnotify | v1.10.1 |  | go-module-binary-cataloger |
+| github.com/fsnotify/fsnotify | v1.10.1 |  | go-module-binary-cataloger |
 | github.com/fxamacker/cbor/v2 | v2.9.0 |  | go-module-binary-cataloger |
 | github.com/fxamacker/cbor/v2 | v2.9.0 |  | go-module-binary-cataloger |
 | github.com/go-logr/logr | v1.4.3 |  | go-module-binary-cataloger |
 | github.com/go-logr/logr | v1.4.3 |  | go-module-binary-cataloger |
 | github.com/go-logr/stdr | v1.2.2 |  | go-module-binary-cataloger |
 | github.com/go-logr/stdr | v1.2.2 |  | go-module-binary-cataloger |
-| github.com/go-openapi/analysis | v0.24.2 |  | go-module-binary-cataloger |
-| github.com/go-openapi/analysis | v0.24.2 |  | go-module-binary-cataloger |
-| github.com/go-openapi/errors | v0.22.7 |  | go-module-binary-cataloger |
-| github.com/go-openapi/errors | v0.22.7 |  | go-module-binary-cataloger |
-| github.com/go-openapi/jsonpointer | v0.22.5 |  | go-module-binary-cataloger |
-| github.com/go-openapi/jsonpointer | v0.22.5 |  | go-module-binary-cataloger |
-| github.com/go-openapi/jsonreference | v0.21.4 |  | go-module-binary-cataloger |
-| github.com/go-openapi/jsonreference | v0.21.4 |  | go-module-binary-cataloger |
-| github.com/go-openapi/loads | v0.23.2 |  | go-module-binary-cataloger |
-| github.com/go-openapi/loads | v0.23.2 |  | go-module-binary-cataloger |
-| github.com/go-openapi/spec | v0.22.3 |  | go-module-binary-cataloger |
-| github.com/go-openapi/spec | v0.22.3 |  | go-module-binary-cataloger |
-| github.com/go-openapi/strfmt | v0.26.1 |  | go-module-binary-cataloger |
-| github.com/go-openapi/strfmt | v0.26.1 |  | go-module-binary-cataloger |
-| github.com/go-openapi/swag | v0.25.4 |  | go-module-binary-cataloger |
-| github.com/go-openapi/swag | v0.25.4 |  | go-module-binary-cataloger |
-| github.com/go-openapi/swag/cmdutils | v0.25.4 |  | go-module-binary-cataloger |
-| github.com/go-openapi/swag/cmdutils | v0.25.4 |  | go-module-binary-cataloger |
-| github.com/go-openapi/swag/conv | v0.25.4 |  | go-module-binary-cataloger |
-| github.com/go-openapi/swag/conv | v0.25.4 |  | go-module-binary-cataloger |
-| github.com/go-openapi/swag/fileutils | v0.25.4 |  | go-module-binary-cataloger |
-| github.com/go-openapi/swag/fileutils | v0.25.4 |  | go-module-binary-cataloger |
-| github.com/go-openapi/swag/jsonname | v0.25.5 |  | go-module-binary-cataloger |
-| github.com/go-openapi/swag/jsonname | v0.25.5 |  | go-module-binary-cataloger |
-| github.com/go-openapi/swag/jsonutils | v0.25.4 |  | go-module-binary-cataloger |
-| github.com/go-openapi/swag/jsonutils | v0.25.4 |  | go-module-binary-cataloger |
-| github.com/go-openapi/swag/loading | v0.25.4 |  | go-module-binary-cataloger |
-| github.com/go-openapi/swag/loading | v0.25.4 |  | go-module-binary-cataloger |
-| github.com/go-openapi/swag/mangling | v0.25.4 |  | go-module-binary-cataloger |
-| github.com/go-openapi/swag/mangling | v0.25.4 |  | go-module-binary-cataloger |
-| github.com/go-openapi/swag/netutils | v0.25.4 |  | go-module-binary-cataloger |
-| github.com/go-openapi/swag/netutils | v0.25.4 |  | go-module-binary-cataloger |
-| github.com/go-openapi/swag/stringutils | v0.25.4 |  | go-module-binary-cataloger |
-| github.com/go-openapi/swag/stringutils | v0.25.4 |  | go-module-binary-cataloger |
-| github.com/go-openapi/swag/typeutils | v0.25.4 |  | go-module-binary-cataloger |
-| github.com/go-openapi/swag/typeutils | v0.25.4 |  | go-module-binary-cataloger |
-| github.com/go-openapi/swag/yamlutils | v0.25.4 |  | go-module-binary-cataloger |
-| github.com/go-openapi/swag/yamlutils | v0.25.4 |  | go-module-binary-cataloger |
-| github.com/go-openapi/validate | v0.25.1 |  | go-module-binary-cataloger |
-| github.com/go-openapi/validate | v0.25.1 |  | go-module-binary-cataloger |
+| github.com/go-openapi/analysis | v0.25.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/analysis | v0.25.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/errors | v0.22.8 |  | go-module-binary-cataloger |
+| github.com/go-openapi/errors | v0.22.8 |  | go-module-binary-cataloger |
+| github.com/go-openapi/jsonpointer | v0.23.2 |  | go-module-binary-cataloger |
+| github.com/go-openapi/jsonpointer | v0.23.2 |  | go-module-binary-cataloger |
+| github.com/go-openapi/jsonreference | v0.21.5 |  | go-module-binary-cataloger |
+| github.com/go-openapi/jsonreference | v0.21.5 |  | go-module-binary-cataloger |
+| github.com/go-openapi/loads | v0.23.3 |  | go-module-binary-cataloger |
+| github.com/go-openapi/loads | v0.23.3 |  | go-module-binary-cataloger |
+| github.com/go-openapi/spec | v0.22.4 |  | go-module-binary-cataloger |
+| github.com/go-openapi/spec | v0.22.4 |  | go-module-binary-cataloger |
+| github.com/go-openapi/strfmt | v0.27.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/strfmt | v0.27.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag | v0.26.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag | v0.26.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/cmdutils | v0.26.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/cmdutils | v0.26.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/conv | v0.26.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/conv | v0.26.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/fileutils | v0.26.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/fileutils | v0.26.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/jsonname | v0.26.1 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/jsonname | v0.26.1 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/jsonutils | v0.26.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/jsonutils | v0.26.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/loading | v0.26.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/loading | v0.26.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/mangling | v0.26.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/mangling | v0.26.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/netutils | v0.26.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/netutils | v0.26.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/stringutils | v0.26.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/stringutils | v0.26.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/typeutils | v0.26.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/typeutils | v0.26.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/yamlutils | v0.26.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/yamlutils | v0.26.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/validate | v0.25.2 |  | go-module-binary-cataloger |
+| github.com/go-openapi/validate | v0.25.2 |  | go-module-binary-cataloger |
 | github.com/go-resty/resty/v2 | v2.17.2 |  | go-module-binary-cataloger |
 | github.com/go-resty/resty/v2 | v2.17.2 |  | go-module-binary-cataloger |
 | github.com/go-viper/mapstructure/v2 | v2.5.0 |  | go-module-binary-cataloger |
@@ -5434,6 +5747,8 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/go-zookeeper/zk | v1.0.4 |  | go-module-binary-cataloger |
 | github.com/go-zookeeper/zk | v1.0.4 |  | go-module-binary-cataloger |
 | github.com/gobwas/glob | v0.2.3 |  | go-module-binary-cataloger |
+| github.com/gofrs/flock | v0.13.0 |  | go-module-binary-cataloger |
+| github.com/gofrs/flock | v0.13.0 |  | go-module-binary-cataloger |
 | github.com/gogo/protobuf | v1.3.2 |  | go-module-binary-cataloger |
 | github.com/gogo/protobuf | v1.3.2 |  | go-module-binary-cataloger |
 | github.com/golang-jwt/jwt/v5 | v5.3.1 |  | go-module-binary-cataloger |
@@ -5446,25 +5761,25 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/google/go-cmp | v0.7.0 |  | go-module-binary-cataloger |
 | github.com/google/go-querystring | v1.2.0 |  | go-module-binary-cataloger |
 | github.com/google/go-querystring | v1.2.0 |  | go-module-binary-cataloger |
-| github.com/google/pprof | v0.0.0-20260302011040-a15ffb7f9dcc |  | go-module-binary-cataloger |
-| github.com/google/pprof | v0.0.0-20260302011040-a15ffb7f9dcc |  | go-module-binary-cataloger |
+| github.com/google/pprof | v0.0.0-20260709232956-b9395ee17fa0 |  | go-module-binary-cataloger |
+| github.com/google/pprof | v0.0.0-20260709232956-b9395ee17fa0 |  | go-module-binary-cataloger |
 | github.com/google/s2a-go | v0.1.9 |  | go-module-binary-cataloger |
 | github.com/google/s2a-go | v0.1.9 |  | go-module-binary-cataloger |
 | github.com/google/uuid | v1.6.0 |  | go-module-binary-cataloger |
 | github.com/google/uuid | v1.6.0 |  | go-module-binary-cataloger |
-| github.com/googleapis/enterprise-certificate-proxy | v0.3.14 |  | go-module-binary-cataloger |
-| github.com/googleapis/enterprise-certificate-proxy | v0.3.14 |  | go-module-binary-cataloger |
-| github.com/googleapis/gax-go/v2 | v2.18.0 |  | go-module-binary-cataloger |
-| github.com/googleapis/gax-go/v2 | v2.18.0 |  | go-module-binary-cataloger |
-| github.com/gophercloud/gophercloud/v2 | v2.11.1 |  | go-module-binary-cataloger |
-| github.com/gophercloud/gophercloud/v2 | v2.11.1 |  | go-module-binary-cataloger |
+| github.com/googleapis/enterprise-certificate-proxy | v0.3.18 |  | go-module-binary-cataloger |
+| github.com/googleapis/enterprise-certificate-proxy | v0.3.18 |  | go-module-binary-cataloger |
+| github.com/googleapis/gax-go/v2 | v2.23.0 |  | go-module-binary-cataloger |
+| github.com/googleapis/gax-go/v2 | v2.23.0 |  | go-module-binary-cataloger |
+| github.com/gophercloud/gophercloud/v2 | v2.13.0 |  | go-module-binary-cataloger |
+| github.com/gophercloud/gophercloud/v2 | v2.13.0 |  | go-module-binary-cataloger |
 | github.com/gorilla/websocket | v1.5.4-0.20250319132907-e064f32e3674 |  | go-module-binary-cataloger |
 | github.com/gorilla/websocket | v1.5.4-0.20250319132907-e064f32e3674 |  | go-module-binary-cataloger |
 | github.com/grafana/regexp | v0.0.0-20250905093917-f7b3be9d1853 |  | go-module-binary-cataloger |
 | github.com/grafana/regexp | v0.0.0-20250905093917-f7b3be9d1853 |  | go-module-binary-cataloger |
-| github.com/grpc-ecosystem/grpc-gateway/v2 | v2.28.0 |  | go-module-binary-cataloger |
-| github.com/hashicorp/consul/api | v1.32.1 |  | go-module-binary-cataloger |
-| github.com/hashicorp/consul/api | v1.32.1 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/grpc-gateway/v2 | v2.29.0 |  | go-module-binary-cataloger |
+| github.com/hashicorp/consul/api | v1.33.7 |  | go-module-binary-cataloger |
+| github.com/hashicorp/consul/api | v1.33.7 |  | go-module-binary-cataloger |
 | github.com/hashicorp/cronexpr | v1.1.3 |  | go-module-binary-cataloger |
 | github.com/hashicorp/cronexpr | v1.1.3 |  | go-module-binary-cataloger |
 | github.com/hashicorp/errwrap | v1.1.0 |  | go-module-binary-cataloger |
@@ -5475,55 +5790,61 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/hashicorp/go-hclog | v1.6.3 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-immutable-radix | v1.3.1 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-immutable-radix | v1.3.1 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-metrics | v0.6.0 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-metrics | v0.6.0 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-multierror | v1.1.1 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-multierror | v1.1.1 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-retryablehttp | v0.7.8 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-retryablehttp | v0.7.8 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-rootcerts | v1.0.2 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-rootcerts | v1.0.2 |  | go-module-binary-cataloger |
-| github.com/hashicorp/go-version | v1.8.0 |  | go-module-binary-cataloger |
-| github.com/hashicorp/golang-lru | v0.6.0 |  | go-module-binary-cataloger |
-| github.com/hashicorp/golang-lru | v0.6.0 |  | go-module-binary-cataloger |
-| github.com/hashicorp/nomad/api | v0.0.0-20260324203407-b27b0c2e019a |  | go-module-binary-cataloger |
-| github.com/hashicorp/nomad/api | v0.0.0-20260324203407-b27b0c2e019a |  | go-module-binary-cataloger |
-| github.com/hashicorp/serf | v0.10.1 |  | go-module-binary-cataloger |
-| github.com/hashicorp/serf | v0.10.1 |  | go-module-binary-cataloger |
-| github.com/hetznercloud/hcloud-go/v2 | v2.36.0 |  | go-module-binary-cataloger |
-| github.com/hetznercloud/hcloud-go/v2 | v2.36.0 |  | go-module-binary-cataloger |
-| github.com/ionos-cloud/sdk-go/v6 | v6.3.6 |  | go-module-binary-cataloger |
-| github.com/ionos-cloud/sdk-go/v6 | v6.3.6 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-version | v1.9.0 |  | go-module-binary-cataloger |
+| github.com/hashicorp/golang-lru | v1.0.2 |  | go-module-binary-cataloger |
+| github.com/hashicorp/golang-lru | v1.0.2 |  | go-module-binary-cataloger |
+| github.com/hashicorp/nomad/api | v0.0.0-20260724112153-37c73b2918bd |  | go-module-binary-cataloger |
+| github.com/hashicorp/nomad/api | v0.0.0-20260724112153-37c73b2918bd |  | go-module-binary-cataloger |
+| github.com/hashicorp/serf | v0.10.4 |  | go-module-binary-cataloger |
+| github.com/hashicorp/serf | v0.10.4 |  | go-module-binary-cataloger |
+| github.com/hetznercloud/hcloud-go/v2 | v2.47.0 |  | go-module-binary-cataloger |
+| github.com/hetznercloud/hcloud-go/v2 | v2.47.0 |  | go-module-binary-cataloger |
+| github.com/ionos-cloud/sdk-go/v6 | v6.3.11 |  | go-module-binary-cataloger |
+| github.com/ionos-cloud/sdk-go/v6 | v6.3.11 |  | go-module-binary-cataloger |
+| github.com/jmespath/go-jmespath | v0.4.0 |  | go-module-binary-cataloger |
+| github.com/jmespath/go-jmespath | v0.4.0 |  | go-module-binary-cataloger |
 | github.com/jpillora/backoff | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/jpillora/backoff | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/json-iterator/go | v1.1.12 |  | go-module-binary-cataloger |
 | github.com/json-iterator/go | v1.1.12 |  | go-module-binary-cataloger |
 | github.com/julienschmidt/httprouter | v1.3.0 |  | go-module-binary-cataloger |
-| github.com/klauspost/compress | v1.18.5 |  | go-module-binary-cataloger |
-| github.com/klauspost/compress | v1.18.5 |  | go-module-binary-cataloger |
+| github.com/klauspost/compress | v1.19.1 |  | go-module-binary-cataloger |
+| github.com/klauspost/compress | v1.19.1 |  | go-module-binary-cataloger |
 | github.com/knadh/koanf/maps | v0.1.2 |  | go-module-binary-cataloger |
 | github.com/knadh/koanf/providers/confmap | v1.0.0 |  | go-module-binary-cataloger |
-| github.com/knadh/koanf/v2 | v2.3.3 |  | go-module-binary-cataloger |
+| github.com/knadh/koanf/v2 | v2.3.5 |  | go-module-binary-cataloger |
 | github.com/kolo/xmlrpc | v0.0.0-20220921171641-a4b6fa1dd06b |  | go-module-binary-cataloger |
 | github.com/kolo/xmlrpc | v0.0.0-20220921171641-a4b6fa1dd06b |  | go-module-binary-cataloger |
 | github.com/kylelemons/godebug | v1.1.0 |  | go-module-binary-cataloger |
 | github.com/kylelemons/godebug | v1.1.0 |  | go-module-binary-cataloger |
-| github.com/linode/linodego | v1.66.0 |  | go-module-binary-cataloger |
-| github.com/linode/linodego | v1.66.0 |  | go-module-binary-cataloger |
-| github.com/mattn/go-colorable | v0.1.14 |  | go-module-binary-cataloger |
-| github.com/mattn/go-colorable | v0.1.14 |  | go-module-binary-cataloger |
-| github.com/mattn/go-isatty | v0.0.20 |  | go-module-binary-cataloger |
-| github.com/mattn/go-isatty | v0.0.20 |  | go-module-binary-cataloger |
-| github.com/mdlayher/socket | v0.4.1 |  | go-module-binary-cataloger |
-| github.com/mdlayher/socket | v0.4.1 |  | go-module-binary-cataloger |
-| github.com/mdlayher/vsock | v1.2.1 |  | go-module-binary-cataloger |
-| github.com/mdlayher/vsock | v1.2.1 |  | go-module-binary-cataloger |
+| github.com/linode/linodego | v1.69.1 |  | go-module-binary-cataloger |
+| github.com/linode/linodego | v1.69.1 |  | go-module-binary-cataloger |
+| github.com/mattn/go-colorable | v0.1.15 |  | go-module-binary-cataloger |
+| github.com/mattn/go-colorable | v0.1.15 |  | go-module-binary-cataloger |
+| github.com/mattn/go-isatty | v0.0.23 |  | go-module-binary-cataloger |
+| github.com/mattn/go-isatty | v0.0.23 |  | go-module-binary-cataloger |
+| github.com/mdlayher/socket | v0.6.0 |  | go-module-binary-cataloger |
+| github.com/mdlayher/socket | v0.6.0 |  | go-module-binary-cataloger |
+| github.com/mdlayher/vsock | v1.3.0 |  | go-module-binary-cataloger |
+| github.com/mdlayher/vsock | v1.3.0 |  | go-module-binary-cataloger |
 | github.com/miekg/dns | v1.1.72 |  | go-module-binary-cataloger |
 | github.com/miekg/dns | v1.1.72 |  | go-module-binary-cataloger |
 | github.com/mitchellh/copystructure | v1.2.0 |  | go-module-binary-cataloger |
-| github.com/mitchellh/mapstructure | v1.5.0 |  | go-module-binary-cataloger |
-| github.com/mitchellh/mapstructure | v1.5.0 |  | go-module-binary-cataloger |
 | github.com/mitchellh/reflectwalk | v1.0.2 |  | go-module-binary-cataloger |
 | github.com/moby/docker-image-spec | v1.3.1 |  | go-module-binary-cataloger |
 | github.com/moby/docker-image-spec | v1.3.1 |  | go-module-binary-cataloger |
+| github.com/moby/moby/api | v1.55.0 |  | go-module-binary-cataloger |
+| github.com/moby/moby/api | v1.55.0 |  | go-module-binary-cataloger |
+| github.com/moby/moby/client | v0.5.0 |  | go-module-binary-cataloger |
+| github.com/moby/moby/client | v0.5.0 |  | go-module-binary-cataloger |
 | github.com/modern-go/concurrent | v0.0.0-20180306012644-bacd9c7ef1dd |  | go-module-binary-cataloger |
 | github.com/modern-go/concurrent | v0.0.0-20180306012644-bacd9c7ef1dd |  | go-module-binary-cataloger |
 | github.com/modern-go/reflect2 | v1.0.3-0.20250322232337-35a7c28c31ee |  | go-module-binary-cataloger |
@@ -5534,137 +5855,141 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/mwitkow/go-conntrack | v0.0.0-20190716064945-2f068394615f |  | go-module-binary-cataloger |
 | github.com/nsf/jsondiff | v0.0.0-20260207060731-8e8d90c4c0ac |  | go-module-binary-cataloger |
 | github.com/oklog/run | v1.2.0 |  | go-module-binary-cataloger |
-| github.com/oklog/ulid/v2 | v2.1.1 |  | go-module-binary-cataloger |
-| github.com/oklog/ulid/v2 | v2.1.1 |  | go-module-binary-cataloger |
-| github.com/open-telemetry/opentelemetry-collector-contrib/internal/exp/metrics | v0.148.0 |  | go-module-binary-cataloger |
-| github.com/open-telemetry/opentelemetry-collector-contrib/pkg/pdatautil | v0.148.0 |  | go-module-binary-cataloger |
-| github.com/open-telemetry/opentelemetry-collector-contrib/processor/deltatocumulativeprocessor | v0.148.0 |  | go-module-binary-cataloger |
+| github.com/oklog/ulid/v2 | v2.1.2 |  | go-module-binary-cataloger |
+| github.com/oklog/ulid/v2 | v2.1.2 |  | go-module-binary-cataloger |
+| github.com/open-telemetry/opentelemetry-collector-contrib/internal/exp/metrics | v0.157.0 |  | go-module-binary-cataloger |
+| github.com/open-telemetry/opentelemetry-collector-contrib/pkg/pdatautil | v0.157.0 |  | go-module-binary-cataloger |
+| github.com/open-telemetry/opentelemetry-collector-contrib/processor/deltatocumulativeprocessor | v0.157.0 |  | go-module-binary-cataloger |
 | github.com/opencontainers/go-digest | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/opencontainers/go-digest | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/opencontainers/image-spec | v1.1.1 |  | go-module-binary-cataloger |
 | github.com/opencontainers/image-spec | v1.1.1 |  | go-module-binary-cataloger |
+| github.com/oracle/oci-go-sdk/v65 | v65.121.1 |  | go-module-binary-cataloger |
+| github.com/oracle/oci-go-sdk/v65 | v65.121.1 |  | go-module-binary-cataloger |
+| github.com/outscale/osc-sdk-go/v2 | v2.34.0 |  | go-module-binary-cataloger |
+| github.com/outscale/osc-sdk-go/v2 | v2.34.0 |  | go-module-binary-cataloger |
 | github.com/ovh/go-ovh | v1.9.0 |  | go-module-binary-cataloger |
 | github.com/ovh/go-ovh | v1.9.0 |  | go-module-binary-cataloger |
-| github.com/pb33f/jsonpath | v0.8.1 |  | go-module-binary-cataloger |
-| github.com/pb33f/libopenapi | v0.34.3 |  | go-module-binary-cataloger |
-| github.com/pb33f/libopenapi-validator | v0.13.3 |  | go-module-binary-cataloger |
-| github.com/pb33f/ordered-map/v2 | v2.3.0 |  | go-module-binary-cataloger |
+| github.com/pb33f/jsonpath | v0.8.2 |  | go-module-binary-cataloger |
+| github.com/pb33f/libopenapi | v0.38.7 |  | go-module-binary-cataloger |
+| github.com/pb33f/ordered-map/v2 | v2.3.1 |  | go-module-binary-cataloger |
 | github.com/pbnjay/memory | v0.0.0-20210728143218-7b4eea64cf58 |  | go-module-binary-cataloger |
 | github.com/pkg/browser | v0.0.0-20240102092130-5ac0b6a4141c |  | go-module-binary-cataloger |
 | github.com/pkg/browser | v0.0.0-20240102092130-5ac0b6a4141c |  | go-module-binary-cataloger |
-| github.com/pkg/errors | v0.9.1 |  | go-module-binary-cataloger |
-| github.com/pkg/errors | v0.9.1 |  | go-module-binary-cataloger |
 | github.com/pmezard/go-difflib | v1.0.1-0.20181226105442-5d4384ee4fb2 |  | go-module-binary-cataloger |
 | github.com/pmezard/go-difflib | v1.0.1-0.20181226105442-5d4384ee4fb2 |  | go-module-binary-cataloger |
-| github.com/prometheus/alertmanager | v0.31.1 |  | go-module-binary-cataloger |
-| github.com/prometheus/alertmanager | v0.31.1 |  | go-module-binary-cataloger |
-| github.com/prometheus/client_golang | v1.23.2 |  | go-module-binary-cataloger |
-| github.com/prometheus/client_golang | v1.23.2 |  | go-module-binary-cataloger |
-| github.com/prometheus/client_golang/exp | v0.0.0-20260325093428-d8591d0db856 |  | go-module-binary-cataloger |
-| github.com/prometheus/client_golang/exp | v0.0.0-20260325093428-d8591d0db856 |  | go-module-binary-cataloger |
+| github.com/prometheus/alertmanager | v0.33.1 |  | go-module-binary-cataloger |
+| github.com/prometheus/alertmanager | v0.33.1 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_golang | v1.24.1 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_golang | v1.24.1 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_golang/exp | v0.0.0-20260724065723-ecdb8254ba61 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_golang/exp | v0.0.0-20260724065723-ecdb8254ba61 |  | go-module-binary-cataloger |
 | github.com/prometheus/client_model | v0.6.2 |  | go-module-binary-cataloger |
 | github.com/prometheus/client_model | v0.6.2 |  | go-module-binary-cataloger |
-| github.com/prometheus/common | v0.67.5 |  | go-module-binary-cataloger |
-| github.com/prometheus/common | v0.67.5 |  | go-module-binary-cataloger |
+| github.com/prometheus/common | v0.70.1 |  | go-module-binary-cataloger |
+| github.com/prometheus/common | v0.70.1 |  | go-module-binary-cataloger |
 | github.com/prometheus/common/assets | v0.2.0 |  | go-module-binary-cataloger |
-| github.com/prometheus/exporter-toolkit | v0.15.1 |  | go-module-binary-cataloger |
-| github.com/prometheus/exporter-toolkit | v0.15.1 |  | go-module-binary-cataloger |
+| github.com/prometheus/exporter-toolkit | v0.17.1 |  | go-module-binary-cataloger |
+| github.com/prometheus/exporter-toolkit | v0.17.1 |  | go-module-binary-cataloger |
 | github.com/prometheus/otlptranslator | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/prometheus/otlptranslator | v1.0.0 |  | go-module-binary-cataloger |
-| github.com/prometheus/procfs | v0.16.1 |  | go-module-binary-cataloger |
-| github.com/prometheus/procfs | v0.16.1 |  | go-module-binary-cataloger |
-| github.com/prometheus/prometheus | v0.0.0-20260427144041-eb173f5256d4+dirty |  | go-module-binary-cataloger |
-| github.com/prometheus/prometheus | v0.0.0-20260427144041-eb173f5256d4+dirty |  | go-module-binary-cataloger |
+| github.com/prometheus/procfs | v0.21.1 |  | go-module-binary-cataloger |
+| github.com/prometheus/procfs | v0.21.1 |  | go-module-binary-cataloger |
+| github.com/prometheus/prometheus | v0.0.0-20260817133844-d7598b714141+dirty |  | go-module-binary-cataloger |
+| github.com/prometheus/prometheus | v0.0.0-20260817133844-d7598b714141+dirty |  | go-module-binary-cataloger |
 | github.com/prometheus/sigv4 | v0.4.1 |  | go-module-binary-cataloger |
 | github.com/prometheus/sigv4 | v0.4.1 |  | go-module-binary-cataloger |
-| github.com/puzpuzpuz/xsync/v4 | v4.4.0 |  | go-module-binary-cataloger |
-| github.com/santhosh-tekuri/jsonschema/v6 | v6.0.2 |  | go-module-binary-cataloger |
+| github.com/puzpuzpuz/xsync/v4 | v4.5.0 |  | go-module-binary-cataloger |
 | github.com/scaleway/scaleway-sdk-go | v1.0.0-beta.36 |  | go-module-binary-cataloger |
 | github.com/scaleway/scaleway-sdk-go | v1.0.0-beta.36 |  | go-module-binary-cataloger |
+| github.com/sony/gobreaker/v2 | v2.4.0 |  | go-module-binary-cataloger |
+| github.com/sony/gobreaker/v2 | v2.4.0 |  | go-module-binary-cataloger |
 | github.com/spf13/pflag | v1.0.10 |  | go-module-binary-cataloger |
 | github.com/spf13/pflag | v1.0.10 |  | go-module-binary-cataloger |
-| github.com/stackitcloud/stackit-sdk-go/core | v0.23.0 |  | go-module-binary-cataloger |
-| github.com/stackitcloud/stackit-sdk-go/core | v0.23.0 |  | go-module-binary-cataloger |
+| github.com/stackitcloud/stackit-sdk-go/core | v0.26.0 |  | go-module-binary-cataloger |
+| github.com/stackitcloud/stackit-sdk-go/core | v0.26.0 |  | go-module-binary-cataloger |
 | github.com/stretchr/testify | v1.11.1 |  | go-module-binary-cataloger |
 | github.com/stretchr/testify | v1.11.1 |  | go-module-binary-cataloger |
-| github.com/vultr/govultr/v3 | v3.28.1 |  | go-module-binary-cataloger |
-| github.com/vultr/govultr/v3 | v3.28.1 |  | go-module-binary-cataloger |
+| github.com/vultr/govultr/v3 | v3.32.0 |  | go-module-binary-cataloger |
+| github.com/vultr/govultr/v3 | v3.32.0 |  | go-module-binary-cataloger |
 | github.com/x448/float16 | v0.8.4 |  | go-module-binary-cataloger |
 | github.com/x448/float16 | v0.8.4 |  | go-module-binary-cataloger |
 | github.com/xhit/go-str2duration/v2 | v2.1.0 |  | go-module-binary-cataloger |
 | github.com/xhit/go-str2duration/v2 | v2.1.0 |  | go-module-binary-cataloger |
+| github.com/youmark/pkcs8 | v0.0.0-20240726163527-a2c0da244d78 |  | go-module-binary-cataloger |
+| github.com/youmark/pkcs8 | v0.0.0-20240726163527-a2c0da244d78 |  | go-module-binary-cataloger |
 | go.opentelemetry.io/auto/sdk | v1.2.1 |  | go-module-binary-cataloger |
 | go.opentelemetry.io/auto/sdk | v1.2.1 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/collector/component | v1.54.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/collector/confmap | v1.54.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/collector/confmap/xconfmap | v0.148.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/collector/consumer | v1.54.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/collector/featuregate | v1.54.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/collector/internal/componentalias | v0.148.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/collector/pdata | v1.54.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/collector/pipeline | v1.54.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/collector/processor | v1.54.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace | v0.67.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace | v0.67.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp | v0.67.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp | v0.67.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel | v1.42.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel | v1.42.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/exporters/otlp/otlptrace | v1.42.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc | v1.42.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp | v1.42.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/metric | v1.42.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/metric | v1.42.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/sdk | v1.42.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/trace | v1.42.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/trace | v1.42.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/proto/otlp | v1.9.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/collector/component | v1.63.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/collector/confmap | v1.63.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/collector/confmap/xconfmap | v0.157.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/collector/consumer | v1.63.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/collector/featuregate | v1.63.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/collector/internal/componentalias | v0.157.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/collector/pdata | v1.63.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/collector/pipeline | v1.63.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/collector/processor | v1.63.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace | v0.69.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace | v0.69.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp | v0.69.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp | v0.69.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/metric | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/metric | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/sdk | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/trace | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/trace | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/proto/otlp | v1.10.0 |  | go-module-binary-cataloger |
 | go.uber.org/atomic | v1.11.0 |  | go-module-binary-cataloger |
 | go.uber.org/atomic | v1.11.0 |  | go-module-binary-cataloger |
 | go.uber.org/automaxprocs | v1.6.0 |  | go-module-binary-cataloger |
 | go.uber.org/goleak | v1.3.0 |  | go-module-binary-cataloger |
 | go.uber.org/goleak | v1.3.0 |  | go-module-binary-cataloger |
 | go.uber.org/multierr | v1.11.0 |  | go-module-binary-cataloger |
-| go.uber.org/zap | v1.27.1 |  | go-module-binary-cataloger |
+| go.uber.org/zap | v1.28.0 |  | go-module-binary-cataloger |
 | go.yaml.in/yaml/v2 | v2.4.4 |  | go-module-binary-cataloger |
 | go.yaml.in/yaml/v2 | v2.4.4 |  | go-module-binary-cataloger |
-| go.yaml.in/yaml/v3 | v3.0.4 |  | go-module-binary-cataloger |
-| go.yaml.in/yaml/v3 | v3.0.4 |  | go-module-binary-cataloger |
-| go.yaml.in/yaml/v4 | v4.0.0-rc.4 |  | go-module-binary-cataloger |
-| golang.org/x/crypto | v0.49.0 |  | go-module-binary-cataloger |
-| golang.org/x/crypto | v0.49.0 |  | go-module-binary-cataloger |
-| golang.org/x/exp | v0.0.0-20260218203240-3dfff04db8fa |  | go-module-binary-cataloger |
-| golang.org/x/exp | v0.0.0-20260218203240-3dfff04db8fa |  | go-module-binary-cataloger |
-| golang.org/x/net | v0.52.0 |  | go-module-binary-cataloger |
-| golang.org/x/net | v0.52.0 |  | go-module-binary-cataloger |
+| go.yaml.in/yaml/v3 | v3.0.5 |  | go-module-binary-cataloger |
+| go.yaml.in/yaml/v3 | v3.0.5 |  | go-module-binary-cataloger |
+| go.yaml.in/yaml/v4 | v4.0.0-rc.6 |  | go-module-binary-cataloger |
+| golang.org/x/crypto | v0.54.0 |  | go-module-binary-cataloger |
+| golang.org/x/crypto | v0.54.0 |  | go-module-binary-cataloger |
+| golang.org/x/exp | v0.0.0-20260709172345-9ea1abe57597 |  | go-module-binary-cataloger |
+| golang.org/x/exp | v0.0.0-20260709172345-9ea1abe57597 |  | go-module-binary-cataloger |
+| golang.org/x/net | v0.57.0 |  | go-module-binary-cataloger |
+| golang.org/x/net | v0.57.0 |  | go-module-binary-cataloger |
 | golang.org/x/oauth2 | v0.36.0 |  | go-module-binary-cataloger |
 | golang.org/x/oauth2 | v0.36.0 |  | go-module-binary-cataloger |
-| golang.org/x/sync | v0.20.0 |  | go-module-binary-cataloger |
-| golang.org/x/sync | v0.20.0 |  | go-module-binary-cataloger |
-| golang.org/x/sys | v0.42.0 |  | go-module-binary-cataloger |
-| golang.org/x/sys | v0.42.0 |  | go-module-binary-cataloger |
-| golang.org/x/term | v0.41.0 |  | go-module-binary-cataloger |
-| golang.org/x/term | v0.41.0 |  | go-module-binary-cataloger |
-| golang.org/x/text | v0.35.0 |  | go-module-binary-cataloger |
-| golang.org/x/text | v0.35.0 |  | go-module-binary-cataloger |
+| golang.org/x/sync | v0.22.0 |  | go-module-binary-cataloger |
+| golang.org/x/sync | v0.22.0 |  | go-module-binary-cataloger |
+| golang.org/x/sys | v0.47.0 |  | go-module-binary-cataloger |
+| golang.org/x/sys | v0.47.0 |  | go-module-binary-cataloger |
+| golang.org/x/term | v0.45.0 |  | go-module-binary-cataloger |
+| golang.org/x/term | v0.45.0 |  | go-module-binary-cataloger |
+| golang.org/x/text | v0.40.0 |  | go-module-binary-cataloger |
+| golang.org/x/text | v0.40.0 |  | go-module-binary-cataloger |
 | golang.org/x/time | v0.15.0 |  | go-module-binary-cataloger |
 | golang.org/x/time | v0.15.0 |  | go-module-binary-cataloger |
-| google.golang.org/api | v0.272.0 |  | go-module-binary-cataloger |
-| google.golang.org/api | v0.272.0 |  | go-module-binary-cataloger |
-| google.golang.org/genproto/googleapis/api | v0.0.0-20260319201613-d00831a3d3e7 |  | go-module-binary-cataloger |
-| google.golang.org/genproto/googleapis/api | v0.0.0-20260319201613-d00831a3d3e7 |  | go-module-binary-cataloger |
-| google.golang.org/genproto/googleapis/rpc | v0.0.0-20260311181403-84a4fc48630c |  | go-module-binary-cataloger |
-| google.golang.org/genproto/googleapis/rpc | v0.0.0-20260311181403-84a4fc48630c |  | go-module-binary-cataloger |
-| google.golang.org/grpc | v1.79.3 |  | go-module-binary-cataloger |
-| google.golang.org/grpc | v1.79.3 |  | go-module-binary-cataloger |
-| google.golang.org/protobuf | v1.36.11 |  | go-module-binary-cataloger |
-| google.golang.org/protobuf | v1.36.11 |  | go-module-binary-cataloger |
+| google.golang.org/api | v0.290.0 |  | go-module-binary-cataloger |
+| google.golang.org/api | v0.290.0 |  | go-module-binary-cataloger |
+| google.golang.org/genproto/googleapis/api | v0.0.0-20260724162435-b2f20204f0df |  | go-module-binary-cataloger |
+| google.golang.org/genproto/googleapis/api | v0.0.0-20260724162435-b2f20204f0df |  | go-module-binary-cataloger |
+| google.golang.org/genproto/googleapis/rpc | v0.0.0-20260720155508-bb71a54f79dc |  | go-module-binary-cataloger |
+| google.golang.org/genproto/googleapis/rpc | v0.0.0-20260720155508-bb71a54f79dc |  | go-module-binary-cataloger |
+| google.golang.org/grpc | v1.82.1 |  | go-module-binary-cataloger |
+| google.golang.org/grpc | v1.82.1 |  | go-module-binary-cataloger |
+| google.golang.org/protobuf | v1.36.12-0.20260120151049-f2248ac996af |  | go-module-binary-cataloger |
+| google.golang.org/protobuf | v1.36.12-0.20260120151049-f2248ac996af |  | go-module-binary-cataloger |
 | gopkg.in/evanphx/json-patch.v4 | v4.13.0 |  | go-module-binary-cataloger |
 | gopkg.in/evanphx/json-patch.v4 | v4.13.0 |  | go-module-binary-cataloger |
 | gopkg.in/inf.v0 | v0.9.1 |  | go-module-binary-cataloger |
 | gopkg.in/inf.v0 | v0.9.1 |  | go-module-binary-cataloger |
-| gopkg.in/ini.v1 | v1.67.1 |  | go-module-binary-cataloger |
-| gopkg.in/ini.v1 | v1.67.1 |  | go-module-binary-cataloger |
+| gopkg.in/ini.v1 | v1.67.2 |  | go-module-binary-cataloger |
+| gopkg.in/ini.v1 | v1.67.2 |  | go-module-binary-cataloger |
 | gopkg.in/yaml.v2 | v2.4.0 |  | go-module-binary-cataloger |
 | gopkg.in/yaml.v2 | v2.4.0 |  | go-module-binary-cataloger |
 | gopkg.in/yaml.v3 | v3.0.1 |  | go-module-binary-cataloger |
@@ -5678,87 +6003,88 @@ The complete source code for Traefik is publicly available at https://github.com
 | k8s.io/klog | v1.0.0 |  | go-module-binary-cataloger |
 | k8s.io/klog/v2 | v2.140.0 |  | go-module-binary-cataloger |
 | k8s.io/klog/v2 | v2.140.0 |  | go-module-binary-cataloger |
-| k8s.io/kube-openapi | v0.0.0-20250910181357-589584f1c912 |  | go-module-binary-cataloger |
-| k8s.io/kube-openapi | v0.0.0-20250910181357-589584f1c912 |  | go-module-binary-cataloger |
-| k8s.io/utils | v0.0.0-20251002143259-bc988d571ff4 |  | go-module-binary-cataloger |
-| k8s.io/utils | v0.0.0-20251002143259-bc988d571ff4 |  | go-module-binary-cataloger |
+| k8s.io/kube-openapi | v0.0.0-20260317180543-43fb72c5454a |  | go-module-binary-cataloger |
+| k8s.io/kube-openapi | v0.0.0-20260317180543-43fb72c5454a |  | go-module-binary-cataloger |
+| k8s.io/utils | v0.0.0-20260210185600-b8788abfbbc2 |  | go-module-binary-cataloger |
+| k8s.io/utils | v0.0.0-20260210185600-b8788abfbbc2 |  | go-module-binary-cataloger |
 | sigs.k8s.io/json | v0.0.0-20250730193827-2d320260d730 |  | go-module-binary-cataloger |
 | sigs.k8s.io/json | v0.0.0-20250730193827-2d320260d730 |  | go-module-binary-cataloger |
 | sigs.k8s.io/randfill | v1.0.0 |  | go-module-binary-cataloger |
 | sigs.k8s.io/randfill | v1.0.0 |  | go-module-binary-cataloger |
-| sigs.k8s.io/structured-merge-diff/v6 | v6.3.0 |  | go-module-binary-cataloger |
-| sigs.k8s.io/structured-merge-diff/v6 | v6.3.0 |  | go-module-binary-cataloger |
+| sigs.k8s.io/structured-merge-diff/v6 | v6.3.3 |  | go-module-binary-cataloger |
+| sigs.k8s.io/structured-merge-diff/v6 | v6.3.3 |  | go-module-binary-cataloger |
 | sigs.k8s.io/yaml | v1.6.0 |  | go-module-binary-cataloger |
 | sigs.k8s.io/yaml | v1.6.0 |  | go-module-binary-cataloger |
-| stdlib | go1.26.2 | BSD-3-Clause | go-module-binary-cataloger |
-| stdlib | go1.26.2 | BSD-3-Clause | go-module-binary-cataloger |
+| stdlib | go1.26.6 | BSD-3-Clause | go-module-binary-cataloger |
+| stdlib | go1.26.6 | BSD-3-Clause | go-module-binary-cataloger |
 
 ### registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/grafana
 
 | Package | Version | License | Found by |
 | ------- | --------| ------- | -------- |
-| @grafana-plugins/grafana-azure-monitor-datasource | 13.1.6 |  | javascript-package-cataloger |
-| @grafana-plugins/grafana-postgresql-datasource | 13.1.6 |  | javascript-package-cataloger |
-| @grafana-plugins/grafana-pyroscope-datasource | 13.1.6 |  | javascript-package-cataloger |
-| @grafana-plugins/grafana-testdata-datasource | 13.1.6 |  | javascript-package-cataloger |
-| @grafana-plugins/graphite | 13.1.6 |  | javascript-package-cataloger |
-| @grafana-plugins/influxdb | 13.1.6 |  | javascript-package-cataloger |
-| @grafana-plugins/jaeger | 13.1.6 |  | javascript-package-cataloger |
-| @grafana-plugins/loki | 13.1.6 |  | javascript-package-cataloger |
-| @grafana-plugins/mssql | 13.1.6 |  | javascript-package-cataloger |
-| @grafana-plugins/mysql | 13.1.6 |  | javascript-package-cataloger |
-| @grafana-plugins/opentsdb | 13.1.6 |  | javascript-package-cataloger |
-| @grafana-plugins/parca | 13.1.6 |  | javascript-package-cataloger |
-| @grafana-plugins/stackdriver | 13.1.6 |  | javascript-package-cataloger |
-| @grafana-plugins/tempo | 13.1.6 |  | javascript-package-cataloger |
+| @grafana-plugins/grafana-azure-monitor-datasource | 13.2.0 |  | javascript-package-cataloger |
+| @grafana-plugins/grafana-cloudwatch-datasource | 13.2.0 |  | javascript-package-cataloger |
+| @grafana-plugins/grafana-testdata-datasource | 13.2.0 |  | javascript-package-cataloger |
+| @grafana-plugins/graphite | 13.2.0 |  | javascript-package-cataloger |
 | alpine-baselayout | 3.7.2-r1 | GPL-2.0-only | apk-db-cataloger |
 | alpine-baselayout-data | 3.7.2-r1 | GPL-2.0-only | apk-db-cataloger |
 | alpine-keys | 2.6-r0 | MIT | apk-db-cataloger |
-| alpine-release | 3.24.2-r0 | MIT | apk-db-cataloger |
-| apk-tools | 3.0.8-r0 | GPL-2.0-only | apk-db-cataloger |
+| alpine-release | 3.24.1-r0 | MIT | apk-db-cataloger |
+| apk-tools | 3.0.6-r0 | GPL-2.0-only | apk-db-cataloger |
 | bash | 5.3.9-r1 | GPL-3.0-or-later | apk-db-cataloger |
 | brotli-libs | 1.2.0-r1 | MIT | apk-db-cataloger |
-| bubblewrap | 0.12.0-r0 | LGPL-2.1-or-later | apk-db-cataloger |
-| buf.build/gen/go/parca-dev/parca/connectrpc/go | v1.18.1-20250703125925-3f0fcf4bff96.1 |  | go-module-binary-cataloger |
-| buf.build/gen/go/parca-dev/parca/protocolbuffers/go | v1.36.2-20250703125925-3f0fcf4bff96.1 |  | go-module-binary-cataloger |
+| bubblewrap | 0.11.2-r0 | LGPL-2.0-or-later | apk-db-cataloger |
 | busybox | 1.37.0-r31 | GPL-2.0-only | apk-db-cataloger |
 | busybox-binsh | 1.37.0-r31 | GPL-2.0-only | apk-db-cataloger |
 | c-ares | 1.34.8-r0 | MIT | apk-db-cataloger |
-| ca-certificates | 20260909-r0 | MPL-2.0 AND MIT | apk-db-cataloger |
-| ca-certificates-bundle | 20260909-r0 | MPL-2.0 AND MIT | apk-db-cataloger |
-| cel.dev/expr | v0.25.2 |  | go-module-binary-cataloger |
+| ca-certificates | 20260611-r0 | MPL-2.0 AND MIT | apk-db-cataloger |
+| ca-certificates-bundle | 20260611-r0 | MPL-2.0 AND MIT | apk-db-cataloger |
+| cel.dev/expr | v0.25.1 |  | go-module-binary-cataloger |
 | cloud.google.com/go | v0.123.0 |  | go-module-binary-cataloger |
 | cloud.google.com/go/aiplatform | v1.125.0 |  | go-module-binary-cataloger |
+| cloud.google.com/go/auth | v0.16.1 |  | go-module-binary-cataloger |
 | cloud.google.com/go/auth | v0.20.0 |  | go-module-binary-cataloger |
 | cloud.google.com/go/auth/oauth2adapt | v0.2.8 |  | go-module-binary-cataloger |
+| cloud.google.com/go/auth/oauth2adapt | v0.2.8 |  | go-module-binary-cataloger |
 | cloud.google.com/go/compute/metadata | v0.9.0 |  | go-module-binary-cataloger |
-| cloud.google.com/go/iam | v1.7.0 |  | go-module-binary-cataloger |
-| cloud.google.com/go/longrunning | v0.9.0 |  | go-module-binary-cataloger |
-| cloud.google.com/go/monitoring | v1.24.3 |  | go-module-binary-cataloger |
-| cloud.google.com/go/storage | v1.62.3 |  | go-module-binary-cataloger |
+| cloud.google.com/go/compute/metadata | v0.9.0 |  | go-module-binary-cataloger |
+| cloud.google.com/go/discoveryengine | v1.32.0 |  | go-module-binary-cataloger |
+| cloud.google.com/go/iam | v1.11.0 |  | go-module-binary-cataloger |
+| cloud.google.com/go/longrunning | v1.2.0 |  | go-module-binary-cataloger |
+| cloud.google.com/go/monitoring | v1.29.0 |  | go-module-binary-cataloger |
+| cloud.google.com/go/storage | v1.63.0 |  | go-module-binary-cataloger |
 | connectrpc.com/connect | v1.19.2 |  | go-module-binary-cataloger |
-| curl | 8.22.0-r0 | curl | apk-db-cataloger |
+| curl | 8.21.0-r0 | curl | apk-db-cataloger |
+| dario.cat/mergo | v1.0.2 |  | go-module-binary-cataloger |
 | dario.cat/mergo | v1.0.2 |  | go-module-binary-cataloger |
 | filippo.io/age | v1.3.1 |  | go-module-binary-cataloger |
 | filippo.io/edwards25519 | v1.2.0 |  | go-module-binary-cataloger |
+| filippo.io/edwards25519 | v1.2.0 |  | go-module-binary-cataloger |
 | filippo.io/hpke | v0.4.0 |  | go-module-binary-cataloger |
+| github.com/Azure/azure-sdk-for-go/sdk/azcore | v1.21.1 |  | go-module-binary-cataloger |
 | github.com/Azure/azure-sdk-for-go/sdk/azcore | v1.22.0 |  | go-module-binary-cataloger |
 | github.com/Azure/azure-sdk-for-go/sdk/azidentity | v1.13.1 |  | go-module-binary-cataloger |
+| github.com/Azure/azure-sdk-for-go/sdk/azidentity | v1.14.0 |  | go-module-binary-cataloger |
+| github.com/Azure/azure-sdk-for-go/sdk/internal | v1.12.0 |  | go-module-binary-cataloger |
 | github.com/Azure/azure-sdk-for-go/sdk/internal | v1.12.0 |  | go-module-binary-cataloger |
 | github.com/Azure/azure-sdk-for-go/sdk/storage/azblob | v1.6.4 |  | go-module-binary-cataloger |
 | github.com/Azure/go-autorest/autorest/to | v0.4.1 |  | go-module-binary-cataloger |
 | github.com/Azure/go-ntlmssp | v0.1.1 |  | go-module-binary-cataloger |
 | github.com/AzureAD/microsoft-authentication-library-for-go | v1.6.0 |  | go-module-binary-cataloger |
+| github.com/AzureAD/microsoft-authentication-library-for-go | v1.7.2 |  | go-module-binary-cataloger |
 | github.com/BurntSushi/toml | v1.6.0 |  | go-module-binary-cataloger |
 | github.com/FZambia/eagle | v0.2.0 |  | go-module-binary-cataloger |
-| github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp | v1.33.0 |  | go-module-binary-cataloger |
-| github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric | v0.55.0 |  | go-module-binary-cataloger |
-| github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping | v0.55.0 |  | go-module-binary-cataloger |
+| github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp | v1.32.0 |  | go-module-binary-cataloger |
+| github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric | v0.57.0 |  | go-module-binary-cataloger |
+| github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping | v0.57.0 |  | go-module-binary-cataloger |
 | github.com/IBM/pgxpoolprometheus | v1.1.3 |  | go-module-binary-cataloger |
 | github.com/Machiel/slugify | v1.0.1 |  | go-module-binary-cataloger |
 | github.com/Masterminds/goutils | v1.1.1 |  | go-module-binary-cataloger |
+| github.com/Masterminds/goutils | v1.1.1 |  | go-module-binary-cataloger |
 | github.com/Masterminds/semver | v1.5.0 |  | go-module-binary-cataloger |
 | github.com/Masterminds/semver/v3 | v3.5.0 |  | go-module-binary-cataloger |
+| github.com/Masterminds/semver/v3 | v3.5.0 |  | go-module-binary-cataloger |
+| github.com/Masterminds/sprig/v3 | v3.3.0 |  | go-module-binary-cataloger |
 | github.com/Masterminds/sprig/v3 | v3.3.0 |  | go-module-binary-cataloger |
 | github.com/Masterminds/squirrel | v1.5.4 |  | go-module-binary-cataloger |
 | github.com/NYTimes/gziphandler | v1.1.1 |  | go-module-binary-cataloger |
@@ -5767,78 +6093,107 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/ProtonMail/go-crypto | v1.4.1 |  | go-module-binary-cataloger |
 | github.com/RoaringBitmap/roaring/v2 | v2.14.5 |  | go-module-binary-cataloger |
 | github.com/VividCortex/mysqlerr | v1.0.0 |  | go-module-binary-cataloger |
+| github.com/VividCortex/mysqlerr | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/Yiling-J/theine-go | v0.6.2 |  | go-module-binary-cataloger |
 | github.com/agext/levenshtein | v1.2.3 |  | go-module-binary-cataloger |
 | github.com/alecthomas/units | v0.0.0-20240927000941-0f3dac36c52b |  | go-module-binary-cataloger |
-| github.com/andybalholm/brotli | v1.2.2 |  | go-module-binary-cataloger |
+| github.com/alecthomas/units | v0.0.0-20240927000941-0f3dac36c52b |  | go-module-binary-cataloger |
+| github.com/andybalholm/brotli | v1.2.0 |  | go-module-binary-cataloger |
+| github.com/andybalholm/brotli | v1.2.0 |  | go-module-binary-cataloger |
+| github.com/andybalholm/brotli | v1.2.1 |  | go-module-binary-cataloger |
+| github.com/andybalholm/brotli | v1.2.1 |  | go-module-binary-cataloger |
+| github.com/antithesishq/antithesis-sdk-go | v0.7.0-default-no-op |  | go-module-binary-cataloger |
 | github.com/antlr4-go/antlr/v4 | v4.13.1 |  | go-module-binary-cataloger |
+| github.com/apache/arrow-go/v18 | v18.5.1 |  | go-module-binary-cataloger |
+| github.com/apache/arrow-go/v18 | v18.5.2 |  | go-module-binary-cataloger |
+| github.com/apache/arrow-go/v18 | v18.5.2 |  | go-module-binary-cataloger |
+| github.com/apache/arrow-go/v18 | v18.5.2 |  | go-module-binary-cataloger |
+| github.com/apache/arrow-go/v18 | v18.5.2 |  | go-module-binary-cataloger |
 | github.com/apache/arrow-go/v18 | v18.6.0 |  | go-module-binary-cataloger |
-| github.com/apache/arrow-go/v18 | v18.7.0 |  | go-module-binary-cataloger |
-| github.com/apache/arrow-go/v18 | v18.7.0 |  | go-module-binary-cataloger |
-| github.com/apache/arrow-go/v18 | v18.7.0 |  | go-module-binary-cataloger |
-| github.com/apache/thrift | v0.24.0 |  | go-module-binary-cataloger |
+| github.com/apache/arrow-go/v18 | v18.6.0 |  | go-module-binary-cataloger |
+| github.com/apache/arrow-go/v18 | v18.6.0 |  | go-module-binary-cataloger |
+| github.com/apache/arrow-go/v18 | v18.6.0 |  | go-module-binary-cataloger |
+| github.com/apache/arrow-go/v18 | v18.6.0 |  | go-module-binary-cataloger |
+| github.com/apache/arrow-go/v18 | v18.6.0 |  | go-module-binary-cataloger |
+| github.com/apache/arrow-go/v18 | v18.6.0 |  | go-module-binary-cataloger |
+| github.com/apache/arrow-go/v18 | v18.6.0 |  | go-module-binary-cataloger |
+| github.com/apache/arrow-go/v18 | v18.6.0 |  | go-module-binary-cataloger |
+| github.com/apache/arrow-go/v18 | v18.6.0 |  | go-module-binary-cataloger |
+| github.com/apache/thrift | v0.23.1-0.20260429145742-d2acd3c49e58 |  | go-module-binary-cataloger |
 | github.com/apapsch/go-jsonmerge/v2 | v2.0.0 |  | go-module-binary-cataloger |
 | github.com/apparentlymart/go-textseg/v15 | v15.0.0 |  | go-module-binary-cataloger |
+| github.com/armon/go-metrics | v0.4.1 |  | go-module-binary-cataloger |
 | github.com/armon/go-metrics | v0.4.1 |  | go-module-binary-cataloger |
 | github.com/armon/go-radix | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/at-wat/mqtt-go | v0.19.6 |  | go-module-binary-cataloger |
 | github.com/aws/aws-sdk-go | v1.55.8 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2 | v1.41.9 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2 | v1.46.0 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2 | v1.46.0 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2 | v1.41.1 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2 | v1.41.1 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2 | v1.42.1 |  | go-module-binary-cataloger |
 | github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream | v1.7.10 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/config | v1.32.18 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/config | v1.33.3 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/config | v1.33.3 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/credentials | v1.19.17 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/credentials | v1.20.3 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/credentials | v1.20.3 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/feature/ec2/imds | v1.18.23 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/feature/ec2/imds | v1.19.2 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/feature/ec2/imds | v1.19.2 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/config | v1.32.29 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/config | v1.32.7 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/config | v1.32.7 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/credentials | v1.19.28 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/credentials | v1.19.7 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/credentials | v1.19.7 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/feature/ec2/imds | v1.18.17 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/feature/ec2/imds | v1.18.17 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/feature/ec2/imds | v1.18.30 |  | go-module-binary-cataloger |
 | github.com/aws/aws-sdk-go-v2/feature/s3/manager | v1.20.12 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/internal/configsources | v1.4.25 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/internal/configsources | v1.5.2 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/internal/configsources | v1.5.2 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 | v2.7.25 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 | v2.8.2 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 | v2.8.2 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/internal/v4a | v1.4.24 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/internal/v4a | v1.5.2 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/internal/v4a | v1.5.2 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/internal/configsources | v1.4.17 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/internal/configsources | v1.4.17 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/internal/configsources | v1.4.30 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 | v2.7.17 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 | v2.7.17 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 | v2.7.30 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/internal/ini | v1.8.4 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/internal/ini | v1.8.4 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/internal/v4a | v1.4.31 |  | go-module-binary-cataloger |
 | github.com/aws/aws-sdk-go-v2/service/bedrockruntime | v1.50.5 |  | go-module-binary-cataloger |
 | github.com/aws/aws-sdk-go-v2/service/cloudwatch | v1.45.3 |  | go-module-binary-cataloger |
 | github.com/aws/aws-sdk-go-v2/service/cloudwatchlogs | v1.73.0 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/ec2 | v1.304.0 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding | v1.13.19 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding | v1.13.19 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding | v1.13.9 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/ec2 | v1.307.0 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding | v1.13.13 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding | v1.13.4 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding | v1.13.4 |  | go-module-binary-cataloger |
 | github.com/aws/aws-sdk-go-v2/service/internal/checksum | v1.9.15 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/internal/presigned-url | v1.13.23 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/internal/presigned-url | v1.14.2 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/internal/presigned-url | v1.14.2 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/internal/presigned-url | v1.13.17 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/internal/presigned-url | v1.13.17 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/internal/presigned-url | v1.13.30 |  | go-module-binary-cataloger |
 | github.com/aws/aws-sdk-go-v2/service/internal/s3shared | v1.19.23 |  | go-module-binary-cataloger |
 | github.com/aws/aws-sdk-go-v2/service/oam | v1.18.3 |  | go-module-binary-cataloger |
 | github.com/aws/aws-sdk-go-v2/service/resourcegroupstaggingapi | v1.26.6 |  | go-module-binary-cataloger |
 | github.com/aws/aws-sdk-go-v2/service/s3 | v1.101.0 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/signin | v1.0.11 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/signin | v1.9.0 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/signin | v1.9.0 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/sso | v1.30.17 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/sso | v1.37.0 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/sso | v1.37.0 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/ssooidc | v1.36.0 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/ssooidc | v1.42.0 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/ssooidc | v1.42.0 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/sts | v1.42.1 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/sts | v1.49.0 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/sts | v1.49.0 |  | go-module-binary-cataloger |
-| github.com/aws/smithy-go | v1.26.0 |  | go-module-binary-cataloger |
-| github.com/aws/smithy-go | v1.28.1 |  | go-module-binary-cataloger |
-| github.com/aws/smithy-go | v1.28.1 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/signin | v1.0.5 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/signin | v1.0.5 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/signin | v1.4.0 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/sso | v1.30.9 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/sso | v1.30.9 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/sso | v1.32.0 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/ssooidc | v1.35.13 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/ssooidc | v1.35.13 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/ssooidc | v1.37.0 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/sts | v1.41.6 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/sts | v1.41.6 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/sts | v1.44.0 |  | go-module-binary-cataloger |
+| github.com/aws/smithy-go | v1.24.0 |  | go-module-binary-cataloger |
+| github.com/aws/smithy-go | v1.24.0 |  | go-module-binary-cataloger |
+| github.com/aws/smithy-go | v1.27.3 |  | go-module-binary-cataloger |
 | github.com/bahlo/generic-list-go | v0.2.0 |  | go-module-binary-cataloger |
 | github.com/barkimedes/go-deepcopy | v0.0.0-20220514131651-17c30cfc62df |  | go-module-binary-cataloger |
 | github.com/benbjohnson/clock | v1.3.5 |  | go-module-binary-cataloger |
+| github.com/beorn7/perks | v1.0.1 |  | go-module-binary-cataloger |
+| github.com/beorn7/perks | v1.0.1 |  | go-module-binary-cataloger |
+| github.com/beorn7/perks | v1.0.1 |  | go-module-binary-cataloger |
+| github.com/beorn7/perks | v1.0.1 |  | go-module-binary-cataloger |
+| github.com/beorn7/perks | v1.0.1 |  | go-module-binary-cataloger |
+| github.com/beorn7/perks | v1.0.1 |  | go-module-binary-cataloger |
+| github.com/beorn7/perks | v1.0.1 |  | go-module-binary-cataloger |
+| github.com/beorn7/perks | v1.0.1 |  | go-module-binary-cataloger |
+| github.com/beorn7/perks | v1.0.1 |  | go-module-binary-cataloger |
+| github.com/beorn7/perks | v1.0.1 |  | go-module-binary-cataloger |
+| github.com/beorn7/perks | v1.0.1 |  | go-module-binary-cataloger |
 | github.com/beorn7/perks | v1.0.1 |  | go-module-binary-cataloger |
 | github.com/beorn7/perks | v1.0.1 |  | go-module-binary-cataloger |
 | github.com/beorn7/perks | v1.0.1 |  | go-module-binary-cataloger |
@@ -5865,10 +6220,21 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/blevesearch/zapx/v16 | v16.3.4 |  | go-module-binary-cataloger |
 | github.com/bradfitz/gomemcache | v0.0.0-20250403215159-8d39553ac7cf |  | go-module-binary-cataloger |
 | github.com/bufbuild/protocompile | v0.14.1 |  | go-module-binary-cataloger |
-| github.com/buger/jsonparser | v1.1.2 |  | go-module-binary-cataloger |
+| github.com/buger/jsonparser | v1.2.0 |  | go-module-binary-cataloger |
 | github.com/bwmarrin/snowflake | v0.3.0 |  | go-module-binary-cataloger |
 | github.com/c2h5oh/datasize | v0.0.0-20231215233829-aa82cc1e6500 |  | go-module-binary-cataloger |
 | github.com/cenkalti/backoff/v4 | v4.3.0 |  | go-module-binary-cataloger |
+| github.com/cenkalti/backoff/v5 | v5.0.3 |  | go-module-binary-cataloger |
+| github.com/cenkalti/backoff/v5 | v5.0.3 |  | go-module-binary-cataloger |
+| github.com/cenkalti/backoff/v5 | v5.0.3 |  | go-module-binary-cataloger |
+| github.com/cenkalti/backoff/v5 | v5.0.3 |  | go-module-binary-cataloger |
+| github.com/cenkalti/backoff/v5 | v5.0.3 |  | go-module-binary-cataloger |
+| github.com/cenkalti/backoff/v5 | v5.0.3 |  | go-module-binary-cataloger |
+| github.com/cenkalti/backoff/v5 | v5.0.3 |  | go-module-binary-cataloger |
+| github.com/cenkalti/backoff/v5 | v5.0.3 |  | go-module-binary-cataloger |
+| github.com/cenkalti/backoff/v5 | v5.0.3 |  | go-module-binary-cataloger |
+| github.com/cenkalti/backoff/v5 | v5.0.3 |  | go-module-binary-cataloger |
+| github.com/cenkalti/backoff/v5 | v5.0.3 |  | go-module-binary-cataloger |
 | github.com/cenkalti/backoff/v5 | v5.0.3 |  | go-module-binary-cataloger |
 | github.com/cenkalti/backoff/v5 | v5.0.3 |  | go-module-binary-cataloger |
 | github.com/cenkalti/backoff/v5 | v5.0.3 |  | go-module-binary-cataloger |
@@ -5879,15 +6245,60 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/cespare/xxhash/v2 | v2.3.0 |  | go-module-binary-cataloger |
 | github.com/cespare/xxhash/v2 | v2.3.0 |  | go-module-binary-cataloger |
 | github.com/cespare/xxhash/v2 | v2.3.0 |  | go-module-binary-cataloger |
+| github.com/cespare/xxhash/v2 | v2.3.0 |  | go-module-binary-cataloger |
+| github.com/cespare/xxhash/v2 | v2.3.0 |  | go-module-binary-cataloger |
+| github.com/cespare/xxhash/v2 | v2.3.0 |  | go-module-binary-cataloger |
+| github.com/cespare/xxhash/v2 | v2.3.0 |  | go-module-binary-cataloger |
+| github.com/cespare/xxhash/v2 | v2.3.0 |  | go-module-binary-cataloger |
+| github.com/cespare/xxhash/v2 | v2.3.0 |  | go-module-binary-cataloger |
+| github.com/cespare/xxhash/v2 | v2.3.0 |  | go-module-binary-cataloger |
+| github.com/cespare/xxhash/v2 | v2.3.0 |  | go-module-binary-cataloger |
+| github.com/cespare/xxhash/v2 | v2.3.0 |  | go-module-binary-cataloger |
+| github.com/cespare/xxhash/v2 | v2.3.0 |  | go-module-binary-cataloger |
+| github.com/cespare/xxhash/v2 | v2.3.0 |  | go-module-binary-cataloger |
+| github.com/cheekybits/genny | v1.0.0 |  | go-module-binary-cataloger |
+| github.com/cheekybits/genny | v1.0.0 |  | go-module-binary-cataloger |
+| github.com/cheekybits/genny | v1.0.0 |  | go-module-binary-cataloger |
+| github.com/cheekybits/genny | v1.0.0 |  | go-module-binary-cataloger |
+| github.com/cheekybits/genny | v1.0.0 |  | go-module-binary-cataloger |
+| github.com/cheekybits/genny | v1.0.0 |  | go-module-binary-cataloger |
+| github.com/cheekybits/genny | v1.0.0 |  | go-module-binary-cataloger |
+| github.com/cheekybits/genny | v1.0.0 |  | go-module-binary-cataloger |
+| github.com/cheekybits/genny | v1.0.0 |  | go-module-binary-cataloger |
+| github.com/cheekybits/genny | v1.0.0 |  | go-module-binary-cataloger |
+| github.com/cheekybits/genny | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/cheekybits/genny | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/cheekybits/genny | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/cheekybits/genny | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/cheekybits/genny | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/chromedp/cdproto | v0.0.0-20250803210736-d308e07a266d |  | go-module-binary-cataloger |
+| github.com/clipperhouse/displaywidth | v0.10.0 |  | go-module-binary-cataloger |
+| github.com/clipperhouse/displaywidth | v0.10.0 |  | go-module-binary-cataloger |
+| github.com/clipperhouse/displaywidth | v0.10.0 |  | go-module-binary-cataloger |
+| github.com/clipperhouse/displaywidth | v0.10.0 |  | go-module-binary-cataloger |
+| github.com/clipperhouse/displaywidth | v0.10.0 |  | go-module-binary-cataloger |
+| github.com/clipperhouse/displaywidth | v0.10.0 |  | go-module-binary-cataloger |
+| github.com/clipperhouse/displaywidth | v0.10.0 |  | go-module-binary-cataloger |
+| github.com/clipperhouse/displaywidth | v0.10.0 |  | go-module-binary-cataloger |
+| github.com/clipperhouse/displaywidth | v0.10.0 |  | go-module-binary-cataloger |
+| github.com/clipperhouse/displaywidth | v0.10.0 |  | go-module-binary-cataloger |
 | github.com/clipperhouse/displaywidth | v0.11.0 |  | go-module-binary-cataloger |
 | github.com/clipperhouse/displaywidth | v0.11.0 |  | go-module-binary-cataloger |
 | github.com/clipperhouse/displaywidth | v0.11.0 |  | go-module-binary-cataloger |
 | github.com/clipperhouse/displaywidth | v0.11.0 |  | go-module-binary-cataloger |
+| github.com/clipperhouse/displaywidth | v0.6.2 |  | go-module-binary-cataloger |
+| github.com/clipperhouse/stringish | v0.1.1 |  | go-module-binary-cataloger |
+| github.com/clipperhouse/uax29/v2 | v2.3.0 |  | go-module-binary-cataloger |
+| github.com/clipperhouse/uax29/v2 | v2.6.0 |  | go-module-binary-cataloger |
+| github.com/clipperhouse/uax29/v2 | v2.6.0 |  | go-module-binary-cataloger |
+| github.com/clipperhouse/uax29/v2 | v2.6.0 |  | go-module-binary-cataloger |
+| github.com/clipperhouse/uax29/v2 | v2.6.0 |  | go-module-binary-cataloger |
+| github.com/clipperhouse/uax29/v2 | v2.7.0 |  | go-module-binary-cataloger |
+| github.com/clipperhouse/uax29/v2 | v2.7.0 |  | go-module-binary-cataloger |
+| github.com/clipperhouse/uax29/v2 | v2.7.0 |  | go-module-binary-cataloger |
+| github.com/clipperhouse/uax29/v2 | v2.7.0 |  | go-module-binary-cataloger |
+| github.com/clipperhouse/uax29/v2 | v2.7.0 |  | go-module-binary-cataloger |
+| github.com/clipperhouse/uax29/v2 | v2.7.0 |  | go-module-binary-cataloger |
 | github.com/clipperhouse/uax29/v2 | v2.7.0 |  | go-module-binary-cataloger |
 | github.com/clipperhouse/uax29/v2 | v2.7.0 |  | go-module-binary-cataloger |
 | github.com/clipperhouse/uax29/v2 | v2.7.0 |  | go-module-binary-cataloger |
@@ -5895,39 +6306,68 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/cloudflare/circl | v1.6.3 |  | go-module-binary-cataloger |
 | github.com/cncf/xds/go | v0.0.0-20260202195803-dba9d589def2 |  | go-module-binary-cataloger |
 | github.com/cockroachdb/apd/v2 | v2.0.2 |  | go-module-binary-cataloger |
-| github.com/containerd/errdefs | v1.0.0 |  | go-module-binary-cataloger |
-| github.com/containerd/errdefs/pkg | v0.3.0 |  | go-module-binary-cataloger |
 | github.com/coreos/go-semver | v0.3.1 |  | go-module-binary-cataloger |
+| github.com/coreos/go-semver | v0.3.1 |  | go-module-binary-cataloger |
+| github.com/coreos/go-systemd/v22 | v22.7.0 |  | go-module-binary-cataloger |
 | github.com/coreos/go-systemd/v22 | v22.7.0 |  | go-module-binary-cataloger |
 | github.com/cpuguy83/go-md2man/v2 | v2.0.7 |  | go-module-binary-cataloger |
 | github.com/davecgh/go-spew | v1.1.2-0.20180830191138-d8f796af33cc |  | go-module-binary-cataloger |
+| github.com/davecgh/go-spew | v1.1.2-0.20180830191138-d8f796af33cc |  | go-module-binary-cataloger |
+| github.com/davecgh/go-spew | v1.1.2-0.20180830191138-d8f796af33cc |  | go-module-binary-cataloger |
+| github.com/davecgh/go-spew | v1.1.2-0.20180830191138-d8f796af33cc |  | go-module-binary-cataloger |
+| github.com/davecgh/go-spew | v1.1.2-0.20180830191138-d8f796af33cc |  | go-module-binary-cataloger |
 | github.com/dennwc/varint | v1.0.0 |  | go-module-binary-cataloger |
-| github.com/dgraph-io/badger/v4 | v4.9.1 |  | go-module-binary-cataloger |
+| github.com/dennwc/varint | v1.0.0 |  | go-module-binary-cataloger |
+| github.com/dennwc/varint | v1.0.0 |  | go-module-binary-cataloger |
+| github.com/dennwc/varint | v1.0.0 |  | go-module-binary-cataloger |
+| github.com/dgraph-io/badger/v4 | v4.9.4 |  | go-module-binary-cataloger |
 | github.com/dgraph-io/ristretto/v2 | v2.2.0 |  | go-module-binary-cataloger |
 | github.com/diegoholiveira/jsonlogic/v3 | v3.7.4 |  | go-module-binary-cataloger |
-| github.com/distribution/reference | v0.6.0 |  | go-module-binary-cataloger |
 | github.com/dlmiddlecote/sqlstats | v1.0.2 |  | go-module-binary-cataloger |
-| github.com/docker/go-connections | v0.7.0 |  | go-module-binary-cataloger |
 | github.com/docker/go-units | v0.5.0 |  | go-module-binary-cataloger |
 | github.com/dolthub/flatbuffers/v23 | v23.3.3-dh.2 |  | go-module-binary-cataloger |
 | github.com/dolthub/jsonpath | v0.0.2-0.20240227200619-19675ab05c71 |  | go-module-binary-cataloger |
 | github.com/dolthub/maphash | v0.1.0 |  | go-module-binary-cataloger |
 | github.com/dustin/go-humanize | v1.0.1 |  | go-module-binary-cataloger |
+| github.com/dustin/go-humanize | v1.0.1 |  | go-module-binary-cataloger |
+| github.com/dustin/go-humanize | v1.0.1 |  | go-module-binary-cataloger |
 | github.com/edsrzf/mmap-go | v1.2.1-0.20241212181136-fad1cd13edbd |  | go-module-binary-cataloger |
-| github.com/elazarl/goproxy | v1.8.3 |  | go-module-binary-cataloger |
+| github.com/edsrzf/mmap-go | v1.2.1-0.20241212181136-fad1cd13edbd |  | go-module-binary-cataloger |
+| github.com/elazarl/goproxy | v1.8.4 |  | go-module-binary-cataloger |
+| github.com/emicklei/go-restful/v3 | v3.11.0 |  | go-module-binary-cataloger |
+| github.com/emicklei/go-restful/v3 | v3.11.0 |  | go-module-binary-cataloger |
+| github.com/emicklei/go-restful/v3 | v3.13.0 |  | go-module-binary-cataloger |
+| github.com/emicklei/go-restful/v3 | v3.13.0 |  | go-module-binary-cataloger |
 | github.com/emicklei/go-restful/v3 | v3.13.0 |  | go-module-binary-cataloger |
 | github.com/emirpasic/gods | v1.18.1 |  | go-module-binary-cataloger |
 | github.com/envoyproxy/go-control-plane/envoy | v1.37.0 |  | go-module-binary-cataloger |
 | github.com/envoyproxy/protoc-gen-validate | v1.3.3 |  | go-module-binary-cataloger |
 | github.com/facette/natsort | v0.0.0-20181210072756-2cd4dd1e2dcb |  | go-module-binary-cataloger |
+| github.com/facette/natsort | v0.0.0-20181210072756-2cd4dd1e2dcb |  | go-module-binary-cataloger |
+| github.com/fatih/color | v1.18.0 |  | go-module-binary-cataloger |
+| github.com/fatih/color | v1.18.0 |  | go-module-binary-cataloger |
+| github.com/fatih/color | v1.18.0 |  | go-module-binary-cataloger |
+| github.com/fatih/color | v1.18.0 |  | go-module-binary-cataloger |
+| github.com/fatih/color | v1.18.0 |  | go-module-binary-cataloger |
+| github.com/fatih/color | v1.18.0 |  | go-module-binary-cataloger |
+| github.com/fatih/color | v1.18.0 |  | go-module-binary-cataloger |
+| github.com/fatih/color | v1.18.0 |  | go-module-binary-cataloger |
+| github.com/fatih/color | v1.18.0 |  | go-module-binary-cataloger |
+| github.com/fatih/color | v1.18.0 |  | go-module-binary-cataloger |
+| github.com/fatih/color | v1.18.0 |  | go-module-binary-cataloger |
 | github.com/fatih/color | v1.19.0 |  | go-module-binary-cataloger |
 | github.com/fatih/color | v1.19.0 |  | go-module-binary-cataloger |
 | github.com/fatih/color | v1.19.0 |  | go-module-binary-cataloger |
 | github.com/fatih/color | v1.19.0 |  | go-module-binary-cataloger |
+| github.com/felixge/httpsnoop | v1.0.4 |  | go-module-binary-cataloger |
+| github.com/felixge/httpsnoop | v1.0.4 |  | go-module-binary-cataloger |
 | github.com/felixge/httpsnoop | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/fsnotify/fsnotify | v1.10.1 |  | go-module-binary-cataloger |
 | github.com/fsnotify/fsnotify | v1.10.1 |  | go-module-binary-cataloger |
 | github.com/fullstorydev/grpchan | v1.1.2 |  | go-module-binary-cataloger |
 | github.com/fxamacker/cbor/v2 | v2.9.0 |  | go-module-binary-cataloger |
+| github.com/fxamacker/cbor/v2 | v2.9.0 |  | go-module-binary-cataloger |
+| github.com/fxamacker/cbor/v2 | v2.9.2 |  | go-module-binary-cataloger |
 | github.com/gammazero/deque | v0.2.1 |  | go-module-binary-cataloger |
 | github.com/gchaincl/sqlhooks | v1.3.0 |  | go-module-binary-cataloger |
 | github.com/getkin/kin-openapi | v0.144.0 |  | go-module-binary-cataloger |
@@ -5935,40 +6375,103 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/go-jose/go-jose/v4 | v4.1.4 |  | go-module-binary-cataloger |
 | github.com/go-json-experiment/json | v0.0.0-20260214004413-d219187c3433 |  | go-module-binary-cataloger |
 | github.com/go-kit/log | v0.2.1 |  | go-module-binary-cataloger |
+| github.com/go-kit/log | v0.2.1 |  | go-module-binary-cataloger |
 | github.com/go-ldap/ldap/v3 | v3.4.4 |  | go-module-binary-cataloger |
 | github.com/go-logfmt/logfmt | v0.6.1 |  | go-module-binary-cataloger |
-| github.com/go-logr/logr | v1.4.4 |  | go-module-binary-cataloger |
-| github.com/go-logr/logr | v1.4.4 |  | go-module-binary-cataloger |
-| github.com/go-logr/logr | v1.4.4 |  | go-module-binary-cataloger |
-| github.com/go-logr/logr | v1.4.4 |  | go-module-binary-cataloger |
+| github.com/go-logfmt/logfmt | v0.6.1 |  | go-module-binary-cataloger |
+| github.com/go-logfmt/logfmt | v0.6.1 |  | go-module-binary-cataloger |
+| github.com/go-logr/logr | v1.4.3 |  | go-module-binary-cataloger |
+| github.com/go-logr/logr | v1.4.3 |  | go-module-binary-cataloger |
+| github.com/go-logr/logr | v1.4.3 |  | go-module-binary-cataloger |
+| github.com/go-logr/logr | v1.4.3 |  | go-module-binary-cataloger |
+| github.com/go-logr/logr | v1.4.3 |  | go-module-binary-cataloger |
+| github.com/go-logr/logr | v1.4.3 |  | go-module-binary-cataloger |
+| github.com/go-logr/logr | v1.4.3 |  | go-module-binary-cataloger |
+| github.com/go-logr/logr | v1.4.3 |  | go-module-binary-cataloger |
+| github.com/go-logr/logr | v1.4.3 |  | go-module-binary-cataloger |
+| github.com/go-logr/logr | v1.4.3 |  | go-module-binary-cataloger |
+| github.com/go-logr/logr | v1.4.3 |  | go-module-binary-cataloger |
+| github.com/go-logr/logr | v1.4.3 |  | go-module-binary-cataloger |
+| github.com/go-logr/logr | v1.4.3 |  | go-module-binary-cataloger |
+| github.com/go-logr/logr | v1.4.3 |  | go-module-binary-cataloger |
+| github.com/go-logr/logr | v1.4.3 |  | go-module-binary-cataloger |
+| github.com/go-logr/stdr | v1.2.2 |  | go-module-binary-cataloger |
+| github.com/go-logr/stdr | v1.2.2 |  | go-module-binary-cataloger |
+| github.com/go-logr/stdr | v1.2.2 |  | go-module-binary-cataloger |
+| github.com/go-logr/stdr | v1.2.2 |  | go-module-binary-cataloger |
+| github.com/go-logr/stdr | v1.2.2 |  | go-module-binary-cataloger |
+| github.com/go-logr/stdr | v1.2.2 |  | go-module-binary-cataloger |
+| github.com/go-logr/stdr | v1.2.2 |  | go-module-binary-cataloger |
+| github.com/go-logr/stdr | v1.2.2 |  | go-module-binary-cataloger |
+| github.com/go-logr/stdr | v1.2.2 |  | go-module-binary-cataloger |
+| github.com/go-logr/stdr | v1.2.2 |  | go-module-binary-cataloger |
+| github.com/go-logr/stdr | v1.2.2 |  | go-module-binary-cataloger |
 | github.com/go-logr/stdr | v1.2.2 |  | go-module-binary-cataloger |
 | github.com/go-logr/stdr | v1.2.2 |  | go-module-binary-cataloger |
 | github.com/go-logr/stdr | v1.2.2 |  | go-module-binary-cataloger |
 | github.com/go-logr/stdr | v1.2.2 |  | go-module-binary-cataloger |
 | github.com/go-openapi/analysis | v0.25.2 |  | go-module-binary-cataloger |
 | github.com/go-openapi/errors | v0.22.8 |  | go-module-binary-cataloger |
+| github.com/go-openapi/jsonpointer | v0.22.5 |  | go-module-binary-cataloger |
+| github.com/go-openapi/jsonpointer | v0.22.5 |  | go-module-binary-cataloger |
 | github.com/go-openapi/jsonpointer | v0.23.1 |  | go-module-binary-cataloger |
+| github.com/go-openapi/jsonpointer | v0.24.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/jsonpointer | v1.0.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/jsonreference | v0.21.5 |  | go-module-binary-cataloger |
+| github.com/go-openapi/jsonreference | v0.21.5 |  | go-module-binary-cataloger |
 | github.com/go-openapi/jsonreference | v0.21.6 |  | go-module-binary-cataloger |
+| github.com/go-openapi/jsonreference | v0.21.6 |  | go-module-binary-cataloger |
+| github.com/go-openapi/jsonreference | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/go-openapi/loads | v0.24.0 |  | go-module-binary-cataloger |
-| github.com/go-openapi/runtime | v0.29.5 |  | go-module-binary-cataloger |
-| github.com/go-openapi/spec | v0.22.5 |  | go-module-binary-cataloger |
-| github.com/go-openapi/strfmt | v0.26.3 |  | go-module-binary-cataloger |
+| github.com/go-openapi/runtime | v0.32.4 |  | go-module-binary-cataloger |
+| github.com/go-openapi/runtime/server-middleware | v0.30.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/spec | v0.22.6 |  | go-module-binary-cataloger |
+| github.com/go-openapi/strfmt | v0.26.4 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag | v0.23.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag | v0.23.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag | v0.25.5 |  | go-module-binary-cataloger |
 | github.com/go-openapi/swag | v0.26.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag | v0.27.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/cmdutils | v0.25.5 |  | go-module-binary-cataloger |
 | github.com/go-openapi/swag/cmdutils | v0.26.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/cmdutils | v0.27.0 |  | go-module-binary-cataloger |
 | github.com/go-openapi/swag/conv | v0.26.1 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/conv | v0.26.1 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/conv | v0.27.0 |  | go-module-binary-cataloger |
 | github.com/go-openapi/swag/fileutils | v0.26.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/fileutils | v0.26.1 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/fileutils | v0.27.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/jsonname | v0.25.5 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/jsonname | v0.25.5 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/jsonname | v0.26.1 |  | go-module-binary-cataloger |
 | github.com/go-openapi/swag/jsonname | v0.26.1 |  | go-module-binary-cataloger |
 | github.com/go-openapi/swag/jsonutils | v0.26.1 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/jsonutils | v0.26.1 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/jsonutils | v0.27.0 |  | go-module-binary-cataloger |
 | github.com/go-openapi/swag/loading | v0.26.1 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/loading | v0.26.1 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/loading | v0.27.0 |  | go-module-binary-cataloger |
 | github.com/go-openapi/swag/mangling | v0.26.1 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/mangling | v0.26.1 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/mangling | v0.27.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/netutils | v0.25.5 |  | go-module-binary-cataloger |
 | github.com/go-openapi/swag/netutils | v0.26.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/netutils | v0.27.0 |  | go-module-binary-cataloger |
 | github.com/go-openapi/swag/stringutils | v0.26.1 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/stringutils | v0.26.1 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/stringutils | v0.27.0 |  | go-module-binary-cataloger |
 | github.com/go-openapi/swag/typeutils | v0.26.1 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/typeutils | v0.26.1 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/typeutils | v0.27.0 |  | go-module-binary-cataloger |
 | github.com/go-openapi/swag/yamlutils | v0.26.1 |  | go-module-binary-cataloger |
-| github.com/go-openapi/validate | v0.25.2 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/yamlutils | v0.26.1 |  | go-module-binary-cataloger |
+| github.com/go-openapi/swag/yamlutils | v0.27.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/validate | v0.26.0 |  | go-module-binary-cataloger |
 | github.com/go-sourcemap/sourcemap | v2.1.4+incompatible |  | go-module-binary-cataloger |
 | github.com/go-sql-driver/mysql | v1.10.0 |  | go-module-binary-cataloger |
+| github.com/go-sql-driver/mysql | v1.10.0 |  | go-module-binary-cataloger |
 | github.com/go-stack/stack | v1.8.1 |  | go-module-binary-cataloger |
+| github.com/go-viper/mapstructure/v2 | v2.5.0 |  | go-module-binary-cataloger |
 | github.com/go-viper/mapstructure/v2 | v2.5.0 |  | go-module-binary-cataloger |
 | github.com/gobwas/glob | v0.2.3 |  | go-module-binary-cataloger |
 | github.com/goccy/go-json | v0.10.6 |  | go-module-binary-cataloger |
@@ -5980,12 +6483,37 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/gogo/googleapis | v1.4.1 |  | go-module-binary-cataloger |
 | github.com/gogo/googleapis | v1.4.1 |  | go-module-binary-cataloger |
 | github.com/gogo/googleapis | v1.4.1 |  | go-module-binary-cataloger |
+| github.com/gogo/googleapis | v1.4.1 |  | go-module-binary-cataloger |
+| github.com/gogo/googleapis | v1.4.1 |  | go-module-binary-cataloger |
+| github.com/gogo/googleapis | v1.4.1 |  | go-module-binary-cataloger |
+| github.com/gogo/googleapis | v1.4.1 |  | go-module-binary-cataloger |
+| github.com/gogo/googleapis | v1.4.1 |  | go-module-binary-cataloger |
+| github.com/gogo/googleapis | v1.4.1 |  | go-module-binary-cataloger |
+| github.com/gogo/googleapis | v1.4.1 |  | go-module-binary-cataloger |
+| github.com/gogo/googleapis | v1.4.1 |  | go-module-binary-cataloger |
+| github.com/gogo/googleapis | v1.4.1 |  | go-module-binary-cataloger |
+| github.com/gogo/googleapis | v1.4.1 |  | go-module-binary-cataloger |
+| github.com/gogo/googleapis | v1.4.1 |  | go-module-binary-cataloger |
+| github.com/gogo/protobuf | v1.3.2 |  | go-module-binary-cataloger |
+| github.com/gogo/protobuf | v1.3.2 |  | go-module-binary-cataloger |
+| github.com/gogo/protobuf | v1.3.2 |  | go-module-binary-cataloger |
+| github.com/gogo/protobuf | v1.3.2 |  | go-module-binary-cataloger |
+| github.com/gogo/protobuf | v1.3.2 |  | go-module-binary-cataloger |
+| github.com/gogo/protobuf | v1.3.2 |  | go-module-binary-cataloger |
+| github.com/gogo/protobuf | v1.3.2 |  | go-module-binary-cataloger |
+| github.com/gogo/protobuf | v1.3.2 |  | go-module-binary-cataloger |
+| github.com/gogo/protobuf | v1.3.2 |  | go-module-binary-cataloger |
+| github.com/gogo/protobuf | v1.3.2 |  | go-module-binary-cataloger |
+| github.com/gogo/protobuf | v1.3.2 |  | go-module-binary-cataloger |
 | github.com/gogo/protobuf | v1.3.2 |  | go-module-binary-cataloger |
 | github.com/gogo/protobuf | v1.3.2 |  | go-module-binary-cataloger |
 | github.com/gogo/protobuf | v1.3.2 |  | go-module-binary-cataloger |
 | github.com/gogo/protobuf | v1.3.2 |  | go-module-binary-cataloger |
 | github.com/gogo/status | v1.1.1 |  | go-module-binary-cataloger |
+| github.com/gogo/status | v1.1.1 |  | go-module-binary-cataloger |
 | github.com/golang-jwt/jwt/v4 | v4.5.2 |  | go-module-binary-cataloger |
+| github.com/golang-jwt/jwt/v5 | v5.3.1 |  | go-module-binary-cataloger |
+| github.com/golang-jwt/jwt/v5 | v5.3.1 |  | go-module-binary-cataloger |
 | github.com/golang-jwt/jwt/v5 | v5.3.1 |  | go-module-binary-cataloger |
 | github.com/golang-sql/civil | v0.0.0-20220223132316-b832511892a9 |  | go-module-binary-cataloger |
 | github.com/golang-sql/sqlexp | v0.1.0 |  | go-module-binary-cataloger |
@@ -5994,15 +6522,55 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/golang/protobuf | v1.5.4 |  | go-module-binary-cataloger |
 | github.com/golang/protobuf | v1.5.4 |  | go-module-binary-cataloger |
 | github.com/golang/protobuf | v1.5.4 |  | go-module-binary-cataloger |
+| github.com/golang/protobuf | v1.5.4 |  | go-module-binary-cataloger |
+| github.com/golang/protobuf | v1.5.4 |  | go-module-binary-cataloger |
+| github.com/golang/protobuf | v1.5.4 |  | go-module-binary-cataloger |
+| github.com/golang/protobuf | v1.5.4 |  | go-module-binary-cataloger |
+| github.com/golang/protobuf | v1.5.4 |  | go-module-binary-cataloger |
+| github.com/golang/protobuf | v1.5.4 |  | go-module-binary-cataloger |
+| github.com/golang/protobuf | v1.5.4 |  | go-module-binary-cataloger |
+| github.com/golang/protobuf | v1.5.4 |  | go-module-binary-cataloger |
+| github.com/golang/protobuf | v1.5.4 |  | go-module-binary-cataloger |
+| github.com/golang/protobuf | v1.5.4 |  | go-module-binary-cataloger |
+| github.com/golang/protobuf | v1.5.4 |  | go-module-binary-cataloger |
+| github.com/golang/snappy | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/golang/snappy | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/google/btree | v1.1.3 |  | go-module-binary-cataloger |
-| github.com/google/cel-go | v0.31.0 |  | go-module-binary-cataloger |
+| github.com/google/btree | v1.1.3 |  | go-module-binary-cataloger |
+| github.com/google/cel-go | v0.29.0 |  | go-module-binary-cataloger |
+| github.com/google/flatbuffers | v25.12.19+incompatible |  | go-module-binary-cataloger |
+| github.com/google/flatbuffers | v25.12.19+incompatible |  | go-module-binary-cataloger |
+| github.com/google/flatbuffers | v25.12.19+incompatible |  | go-module-binary-cataloger |
+| github.com/google/flatbuffers | v25.12.19+incompatible |  | go-module-binary-cataloger |
+| github.com/google/flatbuffers | v25.12.19+incompatible |  | go-module-binary-cataloger |
+| github.com/google/flatbuffers | v25.12.19+incompatible |  | go-module-binary-cataloger |
+| github.com/google/flatbuffers | v25.12.19+incompatible |  | go-module-binary-cataloger |
+| github.com/google/flatbuffers | v25.12.19+incompatible |  | go-module-binary-cataloger |
+| github.com/google/flatbuffers | v25.12.19+incompatible |  | go-module-binary-cataloger |
+| github.com/google/flatbuffers | v25.12.19+incompatible |  | go-module-binary-cataloger |
+| github.com/google/flatbuffers | v25.12.19+incompatible |  | go-module-binary-cataloger |
 | github.com/google/flatbuffers | v25.12.19+incompatible |  | go-module-binary-cataloger |
 | github.com/google/flatbuffers | v25.12.19+incompatible |  | go-module-binary-cataloger |
 | github.com/google/flatbuffers | v25.12.19+incompatible |  | go-module-binary-cataloger |
 | github.com/google/flatbuffers | v25.12.19+incompatible |  | go-module-binary-cataloger |
 | github.com/google/gnostic | v0.7.1 |  | go-module-binary-cataloger |
+| github.com/google/gnostic-models | v0.7.0 |  | go-module-binary-cataloger |
+| github.com/google/gnostic-models | v0.7.0 |  | go-module-binary-cataloger |
+| github.com/google/gnostic-models | v0.7.0 |  | go-module-binary-cataloger |
 | github.com/google/gnostic-models | v0.7.1 |  | go-module-binary-cataloger |
+| github.com/google/gnostic-models | v0.7.1 |  | go-module-binary-cataloger |
+| github.com/google/gnostic-models | v0.7.1 |  | go-module-binary-cataloger |
+| github.com/google/go-cmp | v0.7.0 |  | go-module-binary-cataloger |
+| github.com/google/go-cmp | v0.7.0 |  | go-module-binary-cataloger |
+| github.com/google/go-cmp | v0.7.0 |  | go-module-binary-cataloger |
+| github.com/google/go-cmp | v0.7.0 |  | go-module-binary-cataloger |
+| github.com/google/go-cmp | v0.7.0 |  | go-module-binary-cataloger |
+| github.com/google/go-cmp | v0.7.0 |  | go-module-binary-cataloger |
+| github.com/google/go-cmp | v0.7.0 |  | go-module-binary-cataloger |
+| github.com/google/go-cmp | v0.7.0 |  | go-module-binary-cataloger |
+| github.com/google/go-cmp | v0.7.0 |  | go-module-binary-cataloger |
+| github.com/google/go-cmp | v0.7.0 |  | go-module-binary-cataloger |
+| github.com/google/go-cmp | v0.7.0 |  | go-module-binary-cataloger |
 | github.com/google/go-cmp | v0.7.0 |  | go-module-binary-cataloger |
 | github.com/google/go-cmp | v0.7.0 |  | go-module-binary-cataloger |
 | github.com/google/go-cmp | v0.7.0 |  | go-module-binary-cataloger |
@@ -6010,44 +6578,89 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/google/go-github/v82 | v82.0.0 |  | go-module-binary-cataloger |
 | github.com/google/go-querystring | v1.2.0 |  | go-module-binary-cataloger |
 | github.com/google/s2a-go | v0.1.9 |  | go-module-binary-cataloger |
+| github.com/google/s2a-go | v0.1.9 |  | go-module-binary-cataloger |
+| github.com/google/uuid | v1.6.0 |  | go-module-binary-cataloger |
+| github.com/google/uuid | v1.6.0 |  | go-module-binary-cataloger |
+| github.com/google/uuid | v1.6.0 |  | go-module-binary-cataloger |
+| github.com/google/uuid | v1.6.0 |  | go-module-binary-cataloger |
+| github.com/google/uuid | v1.6.0 |  | go-module-binary-cataloger |
+| github.com/google/uuid | v1.6.0 |  | go-module-binary-cataloger |
+| github.com/google/uuid | v1.6.0 |  | go-module-binary-cataloger |
+| github.com/google/uuid | v1.6.0 |  | go-module-binary-cataloger |
+| github.com/google/uuid | v1.6.0 |  | go-module-binary-cataloger |
+| github.com/google/uuid | v1.6.0 |  | go-module-binary-cataloger |
+| github.com/google/uuid | v1.6.0 |  | go-module-binary-cataloger |
 | github.com/google/uuid | v1.6.0 |  | go-module-binary-cataloger |
 | github.com/google/uuid | v1.6.0 |  | go-module-binary-cataloger |
 | github.com/google/uuid | v1.6.0 |  | go-module-binary-cataloger |
 | github.com/google/uuid | v1.6.0 |  | go-module-binary-cataloger |
 | github.com/google/wire | v0.7.0 |  | go-module-binary-cataloger |
-| github.com/googleapis/enterprise-certificate-proxy | v0.3.16 |  | go-module-binary-cataloger |
-| github.com/googleapis/gax-go/v2 | v2.22.0 |  | go-module-binary-cataloger |
+| github.com/googleapis/enterprise-certificate-proxy | v0.3.17 |  | go-module-binary-cataloger |
+| github.com/googleapis/enterprise-certificate-proxy | v0.3.6 |  | go-module-binary-cataloger |
+| github.com/googleapis/gax-go/v2 | v2.14.1 |  | go-module-binary-cataloger |
+| github.com/googleapis/gax-go/v2 | v2.23.0 |  | go-module-binary-cataloger |
+| github.com/gorilla/mux | v1.8.1 |  | go-module-binary-cataloger |
+| github.com/gorilla/mux | v1.8.1 |  | go-module-binary-cataloger |
 | github.com/gorilla/mux | v1.8.1 |  | go-module-binary-cataloger |
 | github.com/gorilla/websocket | v1.5.4-0.20250319132907-e064f32e3674 |  | go-module-binary-cataloger |
-| github.com/grafana/alerting | v0.0.0-20260616104851-587c401ed754 |  | go-module-binary-cataloger |
-| github.com/grafana/authlib | v0.0.0-20260603144019-18cfcbc9496a |  | go-module-binary-cataloger |
-| github.com/grafana/authlib/types | v0.0.0-20260603144019-18cfcbc9496a |  | go-module-binary-cataloger |
+| github.com/gorilla/websocket | v1.5.4-0.20250319132907-e064f32e3674 |  | go-module-binary-cataloger |
+| github.com/grafana/alerting | v0.0.0-20260805100035-e1a167a201a8 |  | go-module-binary-cataloger |
+| github.com/grafana/alerting/apps/historian | v0.0.0-20260729133334-340f1168af6c |  | go-module-binary-cataloger |
+| github.com/grafana/authlib | v0.0.0-20260715184607-1dffa9543b9f |  | go-module-binary-cataloger |
+| github.com/grafana/authlib/types | v0.0.0-20260621220415-f6aaf60e82b2 |  | go-module-binary-cataloger |
 | github.com/grafana/cue | v0.0.0-20230926092038-971951014e3f |  | go-module-binary-cataloger |
 | github.com/grafana/dataplane/sdata | v0.0.9 |  | go-module-binary-cataloger |
 | github.com/grafana/dataplane/sdata | v0.0.9 |  | go-module-binary-cataloger |
 | github.com/grafana/dataplane/sdata | v0.0.9 |  | go-module-binary-cataloger |
+| github.com/grafana/dskit | v0.0.0-20260423105331-de42b217b3c1 |  | go-module-binary-cataloger |
+| github.com/grafana/dskit | v0.0.0-20260427162712-0457a92dacc3 |  | go-module-binary-cataloger |
+| github.com/grafana/dskit | v0.0.0-20260427162712-0457a92dacc3 |  | go-module-binary-cataloger |
 | github.com/grafana/dskit | v0.0.0-20260427162712-0457a92dacc3 |  | go-module-binary-cataloger |
 | github.com/grafana/go-mysql-server | v0.20.2-grafana-4 |  | go-module-binary-cataloger |
 | github.com/grafana/gomemcache | v0.0.0-20251127154401-74f93547077b |  | go-module-binary-cataloger |
 | github.com/grafana/grafana | UNKNOWN |  | go-module-binary-cataloger |
-| github.com/grafana/grafana-app-sdk | v0.56.2 |  | go-module-binary-cataloger |
-| github.com/grafana/grafana-app-sdk/logging | v0.56.2 |  | go-module-binary-cataloger |
-| github.com/grafana/grafana-aws-sdk | v1.4.4 |  | go-module-binary-cataloger |
-| github.com/grafana/grafana-aws-sdk | v1.5.3 |  | go-module-binary-cataloger |
-| github.com/grafana/grafana-aws-sdk | v1.5.3 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-app-sdk | v0.56.6 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-app-sdk/logging | v0.56.4 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-aws-sdk | v1.4.3 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-aws-sdk | v1.4.3 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-aws-sdk | v1.5.1 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-azure-sdk-go/v2 | v2.4.1 |  | go-module-binary-cataloger |
 | github.com/grafana/grafana-azure-sdk-go/v2 | v2.4.1 |  | go-module-binary-cataloger |
 | github.com/grafana/grafana-cloud-migration-snapshot | v1.11.0 |  | go-module-binary-cataloger |
-| github.com/grafana/grafana-elasticsearch-datasource | v0.0.0-20260916215022-8176419bd033 |  | go-module-binary-cataloger |
-| github.com/grafana/grafana-elasticsearch-datasource | v0.0.0-20260916215022-8176419bd033 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-cloudmonitoring-datasource | v0.0.0-20260630131036-6ec8e4a7e3a4 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-elasticsearch-datasource | v0.0.0-20260730210458-344dbb84588b |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-elasticsearch-datasource | v0.0.0-20260730210458-344dbb84588b |  | go-module-binary-cataloger |
 | github.com/grafana/grafana-google-sdk-go | v0.4.2 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-google-sdk-go | v0.4.2 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-influxdb-datasource | v0.0.0-20260731143945-1dee60520b78 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-jaeger-datasource | v0.0.0-20260713140246-090b71aa985f |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-loki-datasource | v0.0.0-20260730000803-6c17d1bd832f |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-mssql-datasource | v0.0.0-20260813191607-6e357395f519 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-mysql-datasource | v0.0.0-20260804183056-12216d73db14 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-opentsdb-datasource | v0.0.0-20260513092509-4af8bd142e0e |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-plugin-sdk-go | v0.290.1 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-plugin-sdk-go | v0.291.0 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-plugin-sdk-go | v0.292.0 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-plugin-sdk-go | v0.292.0 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-plugin-sdk-go | v0.292.0 |  | go-module-binary-cataloger |
 | github.com/grafana/grafana-plugin-sdk-go | v0.292.1 |  | go-module-binary-cataloger |
-| github.com/grafana/grafana-plugin-sdk-go | v0.296.4 |  | go-module-binary-cataloger |
-| github.com/grafana/grafana-plugin-sdk-go | v0.296.4 |  | go-module-binary-cataloger |
-| github.com/grafana/grafana-plugin-sdk-go | v0.296.4 |  | go-module-binary-cataloger |
-| github.com/grafana/grafana-prometheus-datasource/pkg/promlib | v0.0.11 |  | go-module-binary-cataloger |
-| github.com/grafana/grafana-zipkin-datasource | v0.0.0-20260910140454-0b1e568901d0 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-plugin-sdk-go | v0.292.1 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-plugin-sdk-go | v0.292.1 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-plugin-sdk-go | v0.292.1 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-plugin-sdk-go | v0.292.1 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-plugin-sdk-go | v0.292.1 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-plugin-sdk-go | v0.292.2 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-plugin-sdk-go | v0.293.0 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-plugin-sdk-go | v0.294.0 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-plugin-sdk-go | v0.296.2 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-postgresql-datasource | v0.0.0-20260713134928-dfaf814c8ee7 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-prometheus-datasource | v0.0.0-20260730143119-2e10053dd7d9 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-prometheus-datasource/pkg/promlib | UNKNOWN |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-prometheus-datasource/pkg/promlib | v0.0.14 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-pyroscope-datasource | v0.0.0-20260709152056-f5366bd5e7c3 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-tempo-datasource | v0.0.0-20260708104031-95f2697d6410 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana-zipkin-datasource | v0.0.0-20260813190447-0dec2cc60c80 |  | go-module-binary-cataloger |
 | github.com/grafana/grafana/apps/advisor | UNKNOWN |  | go-module-binary-cataloger |
-| github.com/grafana/grafana/apps/alerting/historian | UNKNOWN |  | go-module-binary-cataloger |
 | github.com/grafana/grafana/apps/alerting/notifications | UNKNOWN |  | go-module-binary-cataloger |
 | github.com/grafana/grafana/apps/alerting/rules | UNKNOWN |  | go-module-binary-cataloger |
 | github.com/grafana/grafana/apps/annotation | UNKNOWN |  | go-module-binary-cataloger |
@@ -6065,11 +6678,13 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/grafana/grafana/apps/preferences | UNKNOWN |  | go-module-binary-cataloger |
 | github.com/grafana/grafana/apps/provisioning | UNKNOWN |  | go-module-binary-cataloger |
 | github.com/grafana/grafana/apps/quotas | UNKNOWN |  | go-module-binary-cataloger |
-| github.com/grafana/grafana/apps/scope | UNKNOWN |  | go-module-binary-cataloger |
+| github.com/grafana/grafana/apps/scope | v0.0.0-20260427171703-d4f46decefcb |  | go-module-binary-cataloger |
+| github.com/grafana/grafana/apps/scope | v0.0.0-20260427171703-d4f46decefcb |  | go-module-binary-cataloger |
 | github.com/grafana/grafana/apps/secret | UNKNOWN |  | go-module-binary-cataloger |
 | github.com/grafana/grafana/apps/shorturl | UNKNOWN |  | go-module-binary-cataloger |
-| github.com/grafana/grafana/pkg/aggregator | UNKNOWN |  | go-module-binary-cataloger |
 | github.com/grafana/grafana/pkg/apimachinery | UNKNOWN |  | go-module-binary-cataloger |
+| github.com/grafana/grafana/pkg/apimachinery | v0.0.0-20260118065639-60cb766a97d6 |  | go-module-binary-cataloger |
+| github.com/grafana/grafana/pkg/apimachinery | v0.0.0-20260118065639-60cb766a97d6 |  | go-module-binary-cataloger |
 | github.com/grafana/grafana/pkg/apiserver | UNKNOWN |  | go-module-binary-cataloger |
 | github.com/grafana/grafana/pkg/infra/features | UNKNOWN |  | go-module-binary-cataloger |
 | github.com/grafana/grafana/pkg/plugins | UNKNOWN |  | go-module-binary-cataloger |
@@ -6077,13 +6692,26 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/grafana/grafana/pkg/storage/unified/resourcepb | UNKNOWN |  | go-module-binary-cataloger |
 | github.com/grafana/grafana/pkg/util/sqlite | UNKNOWN |  | go-module-binary-cataloger |
 | github.com/grafana/jsonparser | v0.0.0-20241004153430-023329977675 |  | go-module-binary-cataloger |
+| github.com/grafana/loki/pkg/push | v0.0.0-20250630054201-94c0ba7b0952 |  | go-module-binary-cataloger |
 | github.com/grafana/loki/pkg/push | v0.0.0-20250823105456-332df2b20000 |  | go-module-binary-cataloger |
-| github.com/grafana/loki/v3 | v3.7.2 |  | go-module-binary-cataloger |
+| github.com/grafana/loki/v3 | v3.7.3 |  | go-module-binary-cataloger |
 | github.com/grafana/macropro | v1.0.2 |  | go-module-binary-cataloger |
 | github.com/grafana/macropro | v1.0.2 |  | go-module-binary-cataloger |
 | github.com/grafana/memberlist | v0.3.1-0.20251126142931-6f9f62ab6f86 |  | go-module-binary-cataloger |
-| github.com/grafana/nanogit | v0.18.1 |  | go-module-binary-cataloger |
+| github.com/grafana/memberlist | v0.3.1-0.20251126142931-6f9f62ab6f86 |  | go-module-binary-cataloger |
+| github.com/grafana/nanogit | v1.4.0 |  | go-module-binary-cataloger |
 | github.com/grafana/otel-profiling-go | v0.5.1 |  | go-module-binary-cataloger |
+| github.com/grafana/otel-profiling-go | v0.5.1 |  | go-module-binary-cataloger |
+| github.com/grafana/otel-profiling-go | v0.5.1 |  | go-module-binary-cataloger |
+| github.com/grafana/otel-profiling-go | v0.5.1 |  | go-module-binary-cataloger |
+| github.com/grafana/otel-profiling-go | v0.5.1 |  | go-module-binary-cataloger |
+| github.com/grafana/otel-profiling-go | v0.5.1 |  | go-module-binary-cataloger |
+| github.com/grafana/otel-profiling-go | v0.5.1 |  | go-module-binary-cataloger |
+| github.com/grafana/otel-profiling-go | v0.5.1 |  | go-module-binary-cataloger |
+| github.com/grafana/otel-profiling-go | v0.5.1 |  | go-module-binary-cataloger |
+| github.com/grafana/otel-profiling-go | v0.5.1 |  | go-module-binary-cataloger |
+| github.com/grafana/otel-profiling-go | v0.5.1 |  | go-module-binary-cataloger |
+| github.com/grafana/otel-profiling-go | v0.6.0 |  | go-module-binary-cataloger |
 | github.com/grafana/otel-profiling-go | v0.6.0 |  | go-module-binary-cataloger |
 | github.com/grafana/otel-profiling-go | v0.6.0 |  | go-module-binary-cataloger |
 | github.com/grafana/otel-profiling-go | v0.6.0 |  | go-module-binary-cataloger |
@@ -6091,71 +6719,196 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/grafana/pyroscope-go/godeltaprof | v0.1.12 |  | go-module-binary-cataloger |
 | github.com/grafana/pyroscope-go/godeltaprof | v0.1.12 |  | go-module-binary-cataloger |
 | github.com/grafana/pyroscope-go/godeltaprof | v0.1.12 |  | go-module-binary-cataloger |
+| github.com/grafana/pyroscope-go/godeltaprof | v0.1.12 |  | go-module-binary-cataloger |
 | github.com/grafana/pyroscope-go/godeltaprof | v0.1.9 |  | go-module-binary-cataloger |
-| github.com/grafana/pyroscope/api | v1.3.0 |  | go-module-binary-cataloger |
+| github.com/grafana/pyroscope-go/godeltaprof | v0.1.9 |  | go-module-binary-cataloger |
+| github.com/grafana/pyroscope-go/godeltaprof | v0.1.9 |  | go-module-binary-cataloger |
+| github.com/grafana/pyroscope-go/godeltaprof | v0.1.9 |  | go-module-binary-cataloger |
+| github.com/grafana/pyroscope-go/godeltaprof | v0.1.9 |  | go-module-binary-cataloger |
+| github.com/grafana/pyroscope-go/godeltaprof | v0.1.9 |  | go-module-binary-cataloger |
+| github.com/grafana/pyroscope-go/godeltaprof | v0.1.9 |  | go-module-binary-cataloger |
+| github.com/grafana/pyroscope-go/godeltaprof | v0.1.9 |  | go-module-binary-cataloger |
+| github.com/grafana/pyroscope-go/godeltaprof | v0.1.9 |  | go-module-binary-cataloger |
+| github.com/grafana/pyroscope-go/godeltaprof | v0.1.9 |  | go-module-binary-cataloger |
+| github.com/grafana/pyroscope-go/godeltaprof | v0.1.9 |  | go-module-binary-cataloger |
+| github.com/grafana/pyroscope/api | v1.5.0 |  | go-module-binary-cataloger |
 | github.com/grafana/regexp | v0.0.0-20250905093917-f7b3be9d1853 |  | go-module-binary-cataloger |
+| github.com/grafana/regexp | v0.0.0-20250905093917-f7b3be9d1853 |  | go-module-binary-cataloger |
+| github.com/grafana/regexp | v0.0.0-20250905093917-f7b3be9d1853 |  | go-module-binary-cataloger |
+| github.com/grafana/regexp | v0.0.0-20250905093917-f7b3be9d1853 |  | go-module-binary-cataloger |
+| github.com/grafana/schemads | v0.0.8 |  | go-module-binary-cataloger |
+| github.com/grafana/schemads | v0.0.8 |  | go-module-binary-cataloger |
 | github.com/grafana/schemads | v0.2.2 |  | go-module-binary-cataloger |
-| github.com/grafana/sqlds/v5 | v5.1.1 |  | go-module-binary-cataloger |
-| github.com/grafana/sqlds/v5 | v5.3.1 |  | go-module-binary-cataloger |
-| github.com/grafana/sqlds/v5 | v5.3.1 |  | go-module-binary-cataloger |
-| github.com/grafana/tempo | v1.5.1-0.20260427112133-525d1bab07e0 |  | go-module-binary-cataloger |
+| github.com/grafana/schemads | v0.2.3 |  | go-module-binary-cataloger |
+| github.com/grafana/schemads | v0.2.3 |  | go-module-binary-cataloger |
+| github.com/grafana/sqlds/v5 | v5.0.4 |  | go-module-binary-cataloger |
+| github.com/grafana/sqlds/v5 | v5.0.4 |  | go-module-binary-cataloger |
+| github.com/grafana/sqlds/v5 | v5.3.0 |  | go-module-binary-cataloger |
+| github.com/grafana/tempo | v1.5.1-0.20250529124718-87c2dc380cec |  | go-module-binary-cataloger |
 | github.com/grafana/vitess | v0.0.0-grafana-2 |  | go-module-binary-cataloger |
 | github.com/grpc-ecosystem/go-grpc-middleware | v1.4.0 |  | go-module-binary-cataloger |
 | github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus | v1.1.0 |  | go-module-binary-cataloger |
 | github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus | v1.1.0 |  | go-module-binary-cataloger |
 | github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus | v1.1.0 |  | go-module-binary-cataloger |
 | github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus | v1.1.0 |  | go-module-binary-cataloger |
 | github.com/grpc-ecosystem/go-grpc-middleware/v2 | v2.3.3 |  | go-module-binary-cataloger |
-| github.com/grpc-ecosystem/go-grpc-middleware/v2 | v2.3.4 |  | go-module-binary-cataloger |
-| github.com/grpc-ecosystem/go-grpc-middleware/v2 | v2.3.4 |  | go-module-binary-cataloger |
-| github.com/grpc-ecosystem/go-grpc-middleware/v2 | v2.3.4 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/go-grpc-middleware/v2 | v2.3.3 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/go-grpc-middleware/v2 | v2.3.3 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/go-grpc-middleware/v2 | v2.3.3 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/go-grpc-middleware/v2 | v2.3.3 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/go-grpc-middleware/v2 | v2.3.3 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/go-grpc-middleware/v2 | v2.3.3 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/go-grpc-middleware/v2 | v2.3.3 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/go-grpc-middleware/v2 | v2.3.3 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/go-grpc-middleware/v2 | v2.3.3 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/go-grpc-middleware/v2 | v2.3.3 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/go-grpc-middleware/v2 | v2.3.3 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/go-grpc-middleware/v2 | v2.3.3 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/go-grpc-middleware/v2 | v2.3.3 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/go-grpc-middleware/v2 | v2.3.3 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/grpc-gateway/v2 | v2.27.7 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/grpc-gateway/v2 | v2.28.0 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/grpc-gateway/v2 | v2.28.0 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/grpc-gateway/v2 | v2.28.0 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/grpc-gateway/v2 | v2.28.0 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/grpc-gateway/v2 | v2.28.0 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/grpc-gateway/v2 | v2.28.0 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/grpc-gateway/v2 | v2.28.0 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/grpc-gateway/v2 | v2.28.0 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/grpc-gateway/v2 | v2.28.0 |  | go-module-binary-cataloger |
 | github.com/grpc-ecosystem/grpc-gateway/v2 | v2.29.0 |  | go-module-binary-cataloger |
-| github.com/grpc-ecosystem/grpc-gateway/v2 | v2.30.0 |  | go-module-binary-cataloger |
-| github.com/grpc-ecosystem/grpc-gateway/v2 | v2.30.0 |  | go-module-binary-cataloger |
-| github.com/grpc-ecosystem/grpc-gateway/v2 | v2.30.0 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/grpc-gateway/v2 | v2.29.0 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/grpc-gateway/v2 | v2.29.0 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/grpc-gateway/v2 | v2.29.0 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/grpc-gateway/v2 | v2.29.0 |  | go-module-binary-cataloger |
 | github.com/hashicorp/consul/api | v1.33.7 |  | go-module-binary-cataloger |
+| github.com/hashicorp/consul/api | v1.34.4 |  | go-module-binary-cataloger |
 | github.com/hashicorp/errwrap | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/hashicorp/errwrap | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-cleanhttp | v0.5.2 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-cleanhttp | v0.5.2 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-hclog | v1.6.3 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-hclog | v1.6.3 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-hclog | v1.6.3 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-hclog | v1.6.3 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-hclog | v1.6.3 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-hclog | v1.6.3 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-hclog | v1.6.3 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-hclog | v1.6.3 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-hclog | v1.6.3 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-hclog | v1.6.3 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-hclog | v1.6.3 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-hclog | v1.6.3 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-hclog | v1.6.3 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-hclog | v1.6.3 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-hclog | v1.6.3 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-immutable-radix | v1.3.1 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-immutable-radix | v1.3.1 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-metrics | v0.5.4 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-metrics | v0.6.0 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-msgpack/v2 | v2.1.5 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-msgpack/v2 | v2.1.5 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-multierror | v1.1.1 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-multierror | v1.1.1 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-plugin | v1.7.0 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-plugin | v1.7.0 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-plugin | v1.7.0 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-plugin | v1.7.0 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-plugin | v1.7.0 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-plugin | v1.7.0 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-plugin | v1.7.0 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-plugin | v1.7.0 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-plugin | v1.7.0 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-plugin | v1.7.0 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-plugin | v1.7.0 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-plugin | v1.8.0 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-plugin | v1.8.0 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-plugin | v1.8.0 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-plugin | v1.8.0 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-rootcerts | v1.0.2 |  | go-module-binary-cataloger |
-| github.com/hashicorp/go-secure-stdlib/plugincontainer | v0.5.0 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-rootcerts | v1.0.2 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-sockaddr | v1.0.7 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-sockaddr | v1.0.7 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-uuid | v1.0.3 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-version | v1.9.0 |  | go-module-binary-cataloger |
+| github.com/hashicorp/go-version | v1.9.0 |  | go-module-binary-cataloger |
 | github.com/hashicorp/golang-lru | v1.0.2 |  | go-module-binary-cataloger |
+| github.com/hashicorp/golang-lru | v1.0.2 |  | go-module-binary-cataloger |
+| github.com/hashicorp/golang-lru/v2 | v2.0.7 |  | go-module-binary-cataloger |
 | github.com/hashicorp/golang-lru/v2 | v2.0.7 |  | go-module-binary-cataloger |
 | github.com/hashicorp/hcl/v2 | v2.24.0 |  | go-module-binary-cataloger |
 | github.com/hashicorp/serf | v0.10.2 |  | go-module-binary-cataloger |
+| github.com/hashicorp/serf | v0.10.4 |  | go-module-binary-cataloger |
+| github.com/hashicorp/yamux | v0.1.2 |  | go-module-binary-cataloger |
+| github.com/hashicorp/yamux | v0.1.2 |  | go-module-binary-cataloger |
+| github.com/hashicorp/yamux | v0.1.2 |  | go-module-binary-cataloger |
+| github.com/hashicorp/yamux | v0.1.2 |  | go-module-binary-cataloger |
+| github.com/hashicorp/yamux | v0.1.2 |  | go-module-binary-cataloger |
+| github.com/hashicorp/yamux | v0.1.2 |  | go-module-binary-cataloger |
+| github.com/hashicorp/yamux | v0.1.2 |  | go-module-binary-cataloger |
+| github.com/hashicorp/yamux | v0.1.2 |  | go-module-binary-cataloger |
+| github.com/hashicorp/yamux | v0.1.2 |  | go-module-binary-cataloger |
+| github.com/hashicorp/yamux | v0.1.2 |  | go-module-binary-cataloger |
+| github.com/hashicorp/yamux | v0.1.2 |  | go-module-binary-cataloger |
 | github.com/hashicorp/yamux | v0.1.2 |  | go-module-binary-cataloger |
 | github.com/hashicorp/yamux | v0.1.2 |  | go-module-binary-cataloger |
 | github.com/hashicorp/yamux | v0.1.2 |  | go-module-binary-cataloger |
 | github.com/hashicorp/yamux | v0.1.2 |  | go-module-binary-cataloger |
 | github.com/huandu/go-clone | v1.7.3 |  | go-module-binary-cataloger |
+| github.com/huandu/go-clone | v1.7.3 |  | go-module-binary-cataloger |
+| github.com/huandu/go-clone | v1.7.3 |  | go-module-binary-cataloger |
+| github.com/huandu/go-clone | v1.7.3 |  | go-module-binary-cataloger |
+| github.com/huandu/go-clone | v1.7.3 |  | go-module-binary-cataloger |
+| github.com/huandu/go-sqlbuilder | v1.39.1 |  | go-module-binary-cataloger |
+| github.com/huandu/go-sqlbuilder | v1.39.1 |  | go-module-binary-cataloger |
 | github.com/huandu/go-sqlbuilder | v1.40.2 |  | go-module-binary-cataloger |
+| github.com/huandu/go-sqlbuilder | v1.40.2 |  | go-module-binary-cataloger |
+| github.com/huandu/go-sqlbuilder | v1.42.1 |  | go-module-binary-cataloger |
+| github.com/huandu/xstrings | v1.4.0 |  | go-module-binary-cataloger |
+| github.com/huandu/xstrings | v1.4.0 |  | go-module-binary-cataloger |
+| github.com/huandu/xstrings | v1.4.0 |  | go-module-binary-cataloger |
+| github.com/huandu/xstrings | v1.5.0 |  | go-module-binary-cataloger |
+| github.com/huandu/xstrings | v1.5.0 |  | go-module-binary-cataloger |
 | github.com/huandu/xstrings | v1.5.0 |  | go-module-binary-cataloger |
 | github.com/influxdata/influxdb-client-go/v2 | v2.14.0 |  | go-module-binary-cataloger |
 | github.com/influxdata/influxql | v1.4.1 |  | go-module-binary-cataloger |
+| github.com/influxdata/line-protocol | v0.0.0-20200327222509-2487e7298839 |  | go-module-binary-cataloger |
 | github.com/influxdata/line-protocol | v0.0.0-20210922203350-b1ad95c89adf |  | go-module-binary-cataloger |
 | github.com/invopop/jsonschema | v0.14.0 |  | go-module-binary-cataloger |
 | github.com/jackc/pgpassfile | v1.0.0 |  | go-module-binary-cataloger |
+| github.com/jackc/pgpassfile | v1.0.0 |  | go-module-binary-cataloger |
+| github.com/jackc/pgservicefile | v0.0.0-20240606120523-5a60cdf6a761 |  | go-module-binary-cataloger |
 | github.com/jackc/pgservicefile | v0.0.0-20240606120523-5a60cdf6a761 |  | go-module-binary-cataloger |
 | github.com/jackc/pgx/v5 | v5.10.0 |  | go-module-binary-cataloger |
+| github.com/jackc/pgx/v5 | v5.10.0 |  | go-module-binary-cataloger |
 | github.com/jackc/puddle/v2 | v2.2.2 |  | go-module-binary-cataloger |
-| github.com/jaegertracing/jaeger-idl | v0.11.4 |  | go-module-binary-cataloger |
-| github.com/jaegertracing/jaeger-idl | v0.11.4 |  | go-module-binary-cataloger |
-| github.com/jaegertracing/jaeger-idl | v0.11.4 |  | go-module-binary-cataloger |
+| github.com/jackc/puddle/v2 | v2.2.2 |  | go-module-binary-cataloger |
 | github.com/jaegertracing/jaeger-idl | v0.6.0 |  | go-module-binary-cataloger |
+| github.com/jaegertracing/jaeger-idl | v0.6.0 |  | go-module-binary-cataloger |
+| github.com/jaegertracing/jaeger-idl | v0.6.0 |  | go-module-binary-cataloger |
+| github.com/jaegertracing/jaeger-idl | v0.6.0 |  | go-module-binary-cataloger |
+| github.com/jaegertracing/jaeger-idl | v0.6.0 |  | go-module-binary-cataloger |
+| github.com/jaegertracing/jaeger-idl | v0.6.0 |  | go-module-binary-cataloger |
+| github.com/jaegertracing/jaeger-idl | v0.6.0 |  | go-module-binary-cataloger |
+| github.com/jaegertracing/jaeger-idl | v0.6.0 |  | go-module-binary-cataloger |
+| github.com/jaegertracing/jaeger-idl | v0.6.0 |  | go-module-binary-cataloger |
+| github.com/jaegertracing/jaeger-idl | v0.6.0 |  | go-module-binary-cataloger |
+| github.com/jaegertracing/jaeger-idl | v0.6.0 |  | go-module-binary-cataloger |
+| github.com/jaegertracing/jaeger-idl | v0.9.0 |  | go-module-binary-cataloger |
+| github.com/jaegertracing/jaeger-idl | v0.9.0 |  | go-module-binary-cataloger |
+| github.com/jaegertracing/jaeger-idl | v0.9.0 |  | go-module-binary-cataloger |
+| github.com/jaegertracing/jaeger-idl | v0.9.0 |  | go-module-binary-cataloger |
 | github.com/jcmturner/aescts/v2 | v2.0.0 |  | go-module-binary-cataloger |
 | github.com/jcmturner/dnsutils/v2 | v2.0.0 |  | go-module-binary-cataloger |
 | github.com/jcmturner/gofork | v1.7.6 |  | go-module-binary-cataloger |
@@ -6168,61 +6921,156 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/jmespath/go-jmespath | v0.4.0 |  | go-module-binary-cataloger |
 | github.com/jmoiron/sqlx | v1.4.0 |  | go-module-binary-cataloger |
 | github.com/josharian/intern | v1.0.0 |  | go-module-binary-cataloger |
-| github.com/joshlf/go-acl | v0.0.0-20200411065538-eae00ae38531 |  | go-module-binary-cataloger |
+| github.com/josharian/intern | v1.0.0 |  | go-module-binary-cataloger |
+| github.com/josharian/intern | v1.0.0 |  | go-module-binary-cataloger |
+| github.com/jpillora/backoff | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/jpillora/backoff | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/json-iterator/go | v1.1.12 |  | go-module-binary-cataloger |
 | github.com/json-iterator/go | v1.1.12 |  | go-module-binary-cataloger |
 | github.com/json-iterator/go | v1.1.12 |  | go-module-binary-cataloger |
 | github.com/json-iterator/go | v1.1.12 |  | go-module-binary-cataloger |
+| github.com/json-iterator/go | v1.1.12 |  | go-module-binary-cataloger |
+| github.com/json-iterator/go | v1.1.12 |  | go-module-binary-cataloger |
+| github.com/json-iterator/go | v1.1.12 |  | go-module-binary-cataloger |
+| github.com/json-iterator/go | v1.1.12 |  | go-module-binary-cataloger |
+| github.com/json-iterator/go | v1.1.12 |  | go-module-binary-cataloger |
+| github.com/json-iterator/go | v1.1.12 |  | go-module-binary-cataloger |
+| github.com/json-iterator/go | v1.1.12 |  | go-module-binary-cataloger |
+| github.com/json-iterator/go | v1.1.12 |  | go-module-binary-cataloger |
+| github.com/json-iterator/go | v1.1.12 |  | go-module-binary-cataloger |
+| github.com/json-iterator/go | v1.1.12 |  | go-module-binary-cataloger |
+| github.com/json-iterator/go | v1.1.12 |  | go-module-binary-cataloger |
+| github.com/jszwedko/go-datemath | v0.1.1-0.20230526204004-640a500621d6 |  | go-module-binary-cataloger |
+| github.com/jszwedko/go-datemath | v0.1.1-0.20230526204004-640a500621d6 |  | go-module-binary-cataloger |
+| github.com/jszwedko/go-datemath | v0.1.1-0.20230526204004-640a500621d6 |  | go-module-binary-cataloger |
+| github.com/jszwedko/go-datemath | v0.1.1-0.20230526204004-640a500621d6 |  | go-module-binary-cataloger |
+| github.com/jszwedko/go-datemath | v0.1.1-0.20230526204004-640a500621d6 |  | go-module-binary-cataloger |
+| github.com/jszwedko/go-datemath | v0.1.1-0.20230526204004-640a500621d6 |  | go-module-binary-cataloger |
+| github.com/jszwedko/go-datemath | v0.1.1-0.20230526204004-640a500621d6 |  | go-module-binary-cataloger |
+| github.com/jszwedko/go-datemath | v0.1.1-0.20230526204004-640a500621d6 |  | go-module-binary-cataloger |
 | github.com/jszwedko/go-datemath | v0.1.1-0.20230526204004-640a500621d6 |  | go-module-binary-cataloger |
 | github.com/jszwedko/go-datemath | v0.1.1-0.20260113213115-7f666eef0523 |  | go-module-binary-cataloger |
 | github.com/jszwedko/go-datemath | v0.1.1-0.20260113213115-7f666eef0523 |  | go-module-binary-cataloger |
-| github.com/klauspost/compress | v1.19.1 |  | go-module-binary-cataloger |
-| github.com/klauspost/compress | v1.20.0 |  | go-module-binary-cataloger |
-| github.com/klauspost/compress | v1.20.0 |  | go-module-binary-cataloger |
-| github.com/klauspost/compress | v1.20.0 |  | go-module-binary-cataloger |
+| github.com/klauspost/compress | v1.18.2 |  | go-module-binary-cataloger |
+| github.com/klauspost/compress | v1.18.4 |  | go-module-binary-cataloger |
+| github.com/klauspost/compress | v1.18.4 |  | go-module-binary-cataloger |
+| github.com/klauspost/compress | v1.18.5 |  | go-module-binary-cataloger |
+| github.com/klauspost/compress | v1.18.5 |  | go-module-binary-cataloger |
+| github.com/klauspost/compress | v1.18.6 |  | go-module-binary-cataloger |
+| github.com/klauspost/compress | v1.18.7 |  | go-module-binary-cataloger |
+| github.com/klauspost/compress | v1.18.7 |  | go-module-binary-cataloger |
+| github.com/klauspost/compress | v1.18.7 |  | go-module-binary-cataloger |
+| github.com/klauspost/compress | v1.18.7 |  | go-module-binary-cataloger |
+| github.com/klauspost/compress | v1.18.7 |  | go-module-binary-cataloger |
+| github.com/klauspost/compress | v1.19.0 |  | go-module-binary-cataloger |
+| github.com/klauspost/compress | v1.19.0 |  | go-module-binary-cataloger |
+| github.com/klauspost/compress | v1.19.0 |  | go-module-binary-cataloger |
+| github.com/klauspost/compress | v1.19.0 |  | go-module-binary-cataloger |
+| github.com/klauspost/cpuid/v2 | v2.3.0 |  | go-module-binary-cataloger |
+| github.com/klauspost/cpuid/v2 | v2.3.0 |  | go-module-binary-cataloger |
+| github.com/klauspost/cpuid/v2 | v2.3.0 |  | go-module-binary-cataloger |
+| github.com/klauspost/cpuid/v2 | v2.3.0 |  | go-module-binary-cataloger |
+| github.com/klauspost/cpuid/v2 | v2.3.0 |  | go-module-binary-cataloger |
+| github.com/klauspost/cpuid/v2 | v2.3.0 |  | go-module-binary-cataloger |
+| github.com/klauspost/cpuid/v2 | v2.3.0 |  | go-module-binary-cataloger |
+| github.com/klauspost/cpuid/v2 | v2.3.0 |  | go-module-binary-cataloger |
+| github.com/klauspost/cpuid/v2 | v2.3.0 |  | go-module-binary-cataloger |
+| github.com/klauspost/cpuid/v2 | v2.3.0 |  | go-module-binary-cataloger |
 | github.com/klauspost/cpuid/v2 | v2.3.0 |  | go-module-binary-cataloger |
 | github.com/klauspost/cpuid/v2 | v2.4.0 |  | go-module-binary-cataloger |
 | github.com/klauspost/cpuid/v2 | v2.4.0 |  | go-module-binary-cataloger |
 | github.com/klauspost/cpuid/v2 | v2.4.0 |  | go-module-binary-cataloger |
+| github.com/klauspost/cpuid/v2 | v2.4.0 |  | go-module-binary-cataloger |
 | github.com/klauspost/pgzip | v1.2.6 |  | go-module-binary-cataloger |
+| github.com/kylelemons/godebug | v1.1.0 |  | go-module-binary-cataloger |
 | github.com/kylelemons/godebug | v1.1.0 |  | go-module-binary-cataloger |
 | github.com/lann/builder | v0.0.0-20180802200727-47ae307949d0 |  | go-module-binary-cataloger |
 | github.com/lann/ps | v0.0.0-20150810152359-62de8c46ede0 |  | go-module-binary-cataloger |
 | github.com/lestrrat-go/strftime | v1.0.4 |  | go-module-binary-cataloger |
 | github.com/lib/pq | v1.12.3 |  | go-module-binary-cataloger |
 | github.com/m3db/prometheus_remote_client_golang | v0.4.4 |  | go-module-binary-cataloger |
-| github.com/mailru/easyjson | v0.9.1 |  | go-module-binary-cataloger |
-| github.com/mattbaird/jsonpatch | v0.0.0-20240118010651-0ba75a80ca38 |  | go-module-binary-cataloger |
+| github.com/mailru/easyjson | v0.7.7 |  | go-module-binary-cataloger |
+| github.com/mailru/easyjson | v0.7.7 |  | go-module-binary-cataloger |
+| github.com/mailru/easyjson | v0.9.2 |  | go-module-binary-cataloger |
+| github.com/mattetti/filebuffer | v1.0.1 |  | go-module-binary-cataloger |
+| github.com/mattetti/filebuffer | v1.0.1 |  | go-module-binary-cataloger |
+| github.com/mattetti/filebuffer | v1.0.1 |  | go-module-binary-cataloger |
+| github.com/mattetti/filebuffer | v1.0.1 |  | go-module-binary-cataloger |
+| github.com/mattetti/filebuffer | v1.0.1 |  | go-module-binary-cataloger |
+| github.com/mattetti/filebuffer | v1.0.1 |  | go-module-binary-cataloger |
+| github.com/mattetti/filebuffer | v1.0.1 |  | go-module-binary-cataloger |
+| github.com/mattetti/filebuffer | v1.0.1 |  | go-module-binary-cataloger |
+| github.com/mattetti/filebuffer | v1.0.1 |  | go-module-binary-cataloger |
+| github.com/mattetti/filebuffer | v1.0.1 |  | go-module-binary-cataloger |
+| github.com/mattetti/filebuffer | v1.0.1 |  | go-module-binary-cataloger |
 | github.com/mattetti/filebuffer | v1.0.1 |  | go-module-binary-cataloger |
 | github.com/mattetti/filebuffer | v1.0.1 |  | go-module-binary-cataloger |
 | github.com/mattetti/filebuffer | v1.0.1 |  | go-module-binary-cataloger |
 | github.com/mattetti/filebuffer | v1.0.1 |  | go-module-binary-cataloger |
 | github.com/mattn/go-colorable | v0.1.14 |  | go-module-binary-cataloger |
+| github.com/mattn/go-colorable | v0.1.14 |  | go-module-binary-cataloger |
+| github.com/mattn/go-colorable | v0.1.14 |  | go-module-binary-cataloger |
+| github.com/mattn/go-colorable | v0.1.14 |  | go-module-binary-cataloger |
+| github.com/mattn/go-colorable | v0.1.14 |  | go-module-binary-cataloger |
+| github.com/mattn/go-colorable | v0.1.14 |  | go-module-binary-cataloger |
+| github.com/mattn/go-colorable | v0.1.14 |  | go-module-binary-cataloger |
+| github.com/mattn/go-colorable | v0.1.14 |  | go-module-binary-cataloger |
+| github.com/mattn/go-colorable | v0.1.14 |  | go-module-binary-cataloger |
+| github.com/mattn/go-colorable | v0.1.14 |  | go-module-binary-cataloger |
+| github.com/mattn/go-colorable | v0.1.14 |  | go-module-binary-cataloger |
 | github.com/mattn/go-colorable | v0.1.15 |  | go-module-binary-cataloger |
 | github.com/mattn/go-colorable | v0.1.15 |  | go-module-binary-cataloger |
 | github.com/mattn/go-colorable | v0.1.15 |  | go-module-binary-cataloger |
+| github.com/mattn/go-colorable | v0.1.15 |  | go-module-binary-cataloger |
+| github.com/mattn/go-isatty | v0.0.20 |  | go-module-binary-cataloger |
+| github.com/mattn/go-isatty | v0.0.20 |  | go-module-binary-cataloger |
+| github.com/mattn/go-isatty | v0.0.20 |  | go-module-binary-cataloger |
+| github.com/mattn/go-isatty | v0.0.20 |  | go-module-binary-cataloger |
+| github.com/mattn/go-isatty | v0.0.20 |  | go-module-binary-cataloger |
+| github.com/mattn/go-isatty | v0.0.20 |  | go-module-binary-cataloger |
+| github.com/mattn/go-isatty | v0.0.20 |  | go-module-binary-cataloger |
+| github.com/mattn/go-isatty | v0.0.20 |  | go-module-binary-cataloger |
+| github.com/mattn/go-isatty | v0.0.20 |  | go-module-binary-cataloger |
+| github.com/mattn/go-isatty | v0.0.20 |  | go-module-binary-cataloger |
+| github.com/mattn/go-isatty | v0.0.20 |  | go-module-binary-cataloger |
+| github.com/mattn/go-isatty | v0.0.22 |  | go-module-binary-cataloger |
+| github.com/mattn/go-isatty | v0.0.22 |  | go-module-binary-cataloger |
+| github.com/mattn/go-isatty | v0.0.22 |  | go-module-binary-cataloger |
 | github.com/mattn/go-isatty | v0.0.23 |  | go-module-binary-cataloger |
-| github.com/mattn/go-isatty | v0.0.24 |  | go-module-binary-cataloger |
-| github.com/mattn/go-isatty | v0.0.24 |  | go-module-binary-cataloger |
-| github.com/mattn/go-isatty | v0.0.24 |  | go-module-binary-cataloger |
+| github.com/mattn/go-runewidth | v0.0.19 |  | go-module-binary-cataloger |
+| github.com/mattn/go-runewidth | v0.0.19 |  | go-module-binary-cataloger |
+| github.com/mattn/go-runewidth | v0.0.19 |  | go-module-binary-cataloger |
+| github.com/mattn/go-runewidth | v0.0.19 |  | go-module-binary-cataloger |
+| github.com/mattn/go-runewidth | v0.0.19 |  | go-module-binary-cataloger |
 | github.com/mattn/go-runewidth | v0.0.20 |  | go-module-binary-cataloger |
-| github.com/mattn/go-runewidth | v0.0.29 |  | go-module-binary-cataloger |
-| github.com/mattn/go-runewidth | v0.0.29 |  | go-module-binary-cataloger |
-| github.com/mattn/go-runewidth | v0.0.29 |  | go-module-binary-cataloger |
+| github.com/mattn/go-runewidth | v0.0.20 |  | go-module-binary-cataloger |
+| github.com/mattn/go-runewidth | v0.0.20 |  | go-module-binary-cataloger |
+| github.com/mattn/go-runewidth | v0.0.20 |  | go-module-binary-cataloger |
+| github.com/mattn/go-runewidth | v0.0.20 |  | go-module-binary-cataloger |
+| github.com/mattn/go-runewidth | v0.0.20 |  | go-module-binary-cataloger |
+| github.com/mattn/go-runewidth | v0.0.24 |  | go-module-binary-cataloger |
+| github.com/mattn/go-runewidth | v0.0.24 |  | go-module-binary-cataloger |
+| github.com/mattn/go-runewidth | v0.0.24 |  | go-module-binary-cataloger |
+| github.com/mattn/go-runewidth | v0.0.24 |  | go-module-binary-cataloger |
 | github.com/matttproud/golang_protobuf_extensions | v1.0.4 |  | go-module-binary-cataloger |
 | github.com/maypok86/otter | v1.2.4 |  | go-module-binary-cataloger |
 | github.com/mdlayher/socket | v0.5.1 |  | go-module-binary-cataloger |
+| github.com/mdlayher/socket | v0.6.1 |  | go-module-binary-cataloger |
 | github.com/mdlayher/vsock | v1.2.1 |  | go-module-binary-cataloger |
+| github.com/mdlayher/vsock | v1.3.0 |  | go-module-binary-cataloger |
 | github.com/mfridman/interpolate | v0.0.2 |  | go-module-binary-cataloger |
 | github.com/microsoft/go-mssqldb | v1.10.0 |  | go-module-binary-cataloger |
 | github.com/miekg/dns | v1.1.72 |  | go-module-binary-cataloger |
+| github.com/miekg/dns | v1.1.72 |  | go-module-binary-cataloger |
+| github.com/minio/highwayhash | v1.0.4 |  | go-module-binary-cataloger |
+| github.com/mitchellh/copystructure | v1.2.0 |  | go-module-binary-cataloger |
 | github.com/mitchellh/copystructure | v1.2.0 |  | go-module-binary-cataloger |
 | github.com/mitchellh/go-homedir | v1.1.0 |  | go-module-binary-cataloger |
 | github.com/mitchellh/go-homedir | v1.1.0 |  | go-module-binary-cataloger |
 | github.com/mitchellh/go-homedir | v1.1.0 |  | go-module-binary-cataloger |
 | github.com/mitchellh/go-wordwrap | v1.0.1 |  | go-module-binary-cataloger |
 | github.com/mitchellh/mapstructure | v1.5.1-0.20231216201459-8508981c8b6c |  | go-module-binary-cataloger |
+| github.com/mitchellh/reflectwalk | v1.0.2 |  | go-module-binary-cataloger |
 | github.com/mitchellh/reflectwalk | v1.0.2 |  | go-module-binary-cataloger |
 | github.com/mithrandie/csvq | v1.18.1 |  | go-module-binary-cataloger |
 | github.com/mithrandie/csvq | v1.18.1 |  | go-module-binary-cataloger |
@@ -6239,9 +7087,17 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/mithrandie/ternary | v1.1.1 |  | go-module-binary-cataloger |
 | github.com/mithrandie/ternary | v1.1.1 |  | go-module-binary-cataloger |
 | github.com/mithrandie/ternary | v1.1.1 |  | go-module-binary-cataloger |
-| github.com/moby/docker-image-spec | v1.3.1 |  | go-module-binary-cataloger |
-| github.com/moby/moby/api | v1.55.0 |  | go-module-binary-cataloger |
-| github.com/moby/moby/client | v0.5.0 |  | go-module-binary-cataloger |
+| github.com/modern-go/concurrent | v0.0.0-20180306012644-bacd9c7ef1dd |  | go-module-binary-cataloger |
+| github.com/modern-go/concurrent | v0.0.0-20180306012644-bacd9c7ef1dd |  | go-module-binary-cataloger |
+| github.com/modern-go/concurrent | v0.0.0-20180306012644-bacd9c7ef1dd |  | go-module-binary-cataloger |
+| github.com/modern-go/concurrent | v0.0.0-20180306012644-bacd9c7ef1dd |  | go-module-binary-cataloger |
+| github.com/modern-go/concurrent | v0.0.0-20180306012644-bacd9c7ef1dd |  | go-module-binary-cataloger |
+| github.com/modern-go/concurrent | v0.0.0-20180306012644-bacd9c7ef1dd |  | go-module-binary-cataloger |
+| github.com/modern-go/concurrent | v0.0.0-20180306012644-bacd9c7ef1dd |  | go-module-binary-cataloger |
+| github.com/modern-go/concurrent | v0.0.0-20180306012644-bacd9c7ef1dd |  | go-module-binary-cataloger |
+| github.com/modern-go/concurrent | v0.0.0-20180306012644-bacd9c7ef1dd |  | go-module-binary-cataloger |
+| github.com/modern-go/concurrent | v0.0.0-20180306012644-bacd9c7ef1dd |  | go-module-binary-cataloger |
+| github.com/modern-go/concurrent | v0.0.0-20180306012644-bacd9c7ef1dd |  | go-module-binary-cataloger |
 | github.com/modern-go/concurrent | v0.0.0-20180306012644-bacd9c7ef1dd |  | go-module-binary-cataloger |
 | github.com/modern-go/concurrent | v0.0.0-20180306012644-bacd9c7ef1dd |  | go-module-binary-cataloger |
 | github.com/modern-go/concurrent | v0.0.0-20180306012644-bacd9c7ef1dd |  | go-module-binary-cataloger |
@@ -6249,6 +7105,17 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/modern-go/reflect2 | v1.0.2 |  | go-module-binary-cataloger |
 | github.com/modern-go/reflect2 | v1.0.2 |  | go-module-binary-cataloger |
 | github.com/modern-go/reflect2 | v1.0.2 |  | go-module-binary-cataloger |
+| github.com/modern-go/reflect2 | v1.0.2 |  | go-module-binary-cataloger |
+| github.com/modern-go/reflect2 | v1.0.2 |  | go-module-binary-cataloger |
+| github.com/modern-go/reflect2 | v1.0.2 |  | go-module-binary-cataloger |
+| github.com/modern-go/reflect2 | v1.0.2 |  | go-module-binary-cataloger |
+| github.com/modern-go/reflect2 | v1.0.2 |  | go-module-binary-cataloger |
+| github.com/modern-go/reflect2 | v1.0.2 |  | go-module-binary-cataloger |
+| github.com/modern-go/reflect2 | v1.0.2 |  | go-module-binary-cataloger |
+| github.com/modern-go/reflect2 | v1.0.3-0.20250322232337-35a7c28c31ee |  | go-module-binary-cataloger |
+| github.com/modern-go/reflect2 | v1.0.3-0.20250322232337-35a7c28c31ee |  | go-module-binary-cataloger |
+| github.com/modern-go/reflect2 | v1.0.3-0.20250322232337-35a7c28c31ee |  | go-module-binary-cataloger |
+| github.com/modern-go/reflect2 | v1.0.3-0.20250322232337-35a7c28c31ee |  | go-module-binary-cataloger |
 | github.com/modern-go/reflect2 | v1.0.3-0.20250322232337-35a7c28c31ee |  | go-module-binary-cataloger |
 | github.com/mpvl/unique | v0.0.0-20150818121801-cbe035fff7de |  | go-module-binary-cataloger |
 | github.com/mschoch/smat | v0.2.0 |  | go-module-binary-cataloger |
@@ -6256,50 +7123,130 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/munnerz/goautoneg | v0.0.0-20191010083416-a7dc8b61c822 |  | go-module-binary-cataloger |
 | github.com/munnerz/goautoneg | v0.0.0-20191010083416-a7dc8b61c822 |  | go-module-binary-cataloger |
 | github.com/munnerz/goautoneg | v0.0.0-20191010083416-a7dc8b61c822 |  | go-module-binary-cataloger |
+| github.com/munnerz/goautoneg | v0.0.0-20191010083416-a7dc8b61c822 |  | go-module-binary-cataloger |
+| github.com/munnerz/goautoneg | v0.0.0-20191010083416-a7dc8b61c822 |  | go-module-binary-cataloger |
+| github.com/munnerz/goautoneg | v0.0.0-20191010083416-a7dc8b61c822 |  | go-module-binary-cataloger |
+| github.com/munnerz/goautoneg | v0.0.0-20191010083416-a7dc8b61c822 |  | go-module-binary-cataloger |
+| github.com/munnerz/goautoneg | v0.0.0-20191010083416-a7dc8b61c822 |  | go-module-binary-cataloger |
+| github.com/munnerz/goautoneg | v0.0.0-20191010083416-a7dc8b61c822 |  | go-module-binary-cataloger |
+| github.com/munnerz/goautoneg | v0.0.0-20191010083416-a7dc8b61c822 |  | go-module-binary-cataloger |
+| github.com/munnerz/goautoneg | v0.0.0-20191010083416-a7dc8b61c822 |  | go-module-binary-cataloger |
+| github.com/munnerz/goautoneg | v0.0.0-20191010083416-a7dc8b61c822 |  | go-module-binary-cataloger |
+| github.com/munnerz/goautoneg | v0.0.0-20191010083416-a7dc8b61c822 |  | go-module-binary-cataloger |
+| github.com/munnerz/goautoneg | v0.0.0-20191010083416-a7dc8b61c822 |  | go-module-binary-cataloger |
+| github.com/mwitkow/go-conntrack | v0.0.0-20190716064945-2f068394615f |  | go-module-binary-cataloger |
 | github.com/mwitkow/go-conntrack | v0.0.0-20190716064945-2f068394615f |  | go-module-binary-cataloger |
 | github.com/natefinch/wrap | v0.2.0 |  | go-module-binary-cataloger |
+| github.com/nats-io/jwt/v2 | v2.8.2 |  | go-module-binary-cataloger |
+| github.com/nats-io/nats-server/v2 | v2.14.3 |  | go-module-binary-cataloger |
+| github.com/nats-io/nats.go | v1.52.0 |  | go-module-binary-cataloger |
+| github.com/nats-io/nkeys | v0.4.16 |  | go-module-binary-cataloger |
+| github.com/nats-io/nuid | v1.0.1 |  | go-module-binary-cataloger |
 | github.com/nikunjy/rules | v1.5.0 |  | go-module-binary-cataloger |
 | github.com/oapi-codegen/runtime | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/oasdiff/yaml | v0.1.1 |  | go-module-binary-cataloger |
 | github.com/oasdiff/yaml3 | v0.0.14 |  | go-module-binary-cataloger |
+| github.com/oklog/run | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/oklog/run | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/oklog/run | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/oklog/run | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/oklog/run | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/oklog/run | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/oklog/run | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/oklog/run | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/oklog/run | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/oklog/run | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/oklog/run | v1.2.0 |  | go-module-binary-cataloger |
 | github.com/oklog/run | v1.2.0 |  | go-module-binary-cataloger |
 | github.com/oklog/run | v1.2.0 |  | go-module-binary-cataloger |
 | github.com/oklog/run | v1.2.0 |  | go-module-binary-cataloger |
 | github.com/oklog/run | v1.2.0 |  | go-module-binary-cataloger |
 | github.com/oklog/ulid | v1.3.1 |  | go-module-binary-cataloger |
-| github.com/oklog/ulid/v2 | v2.1.2 |  | go-module-binary-cataloger |
+| github.com/oklog/ulid/v2 | v2.1.1 |  | go-module-binary-cataloger |
 | github.com/olekukonko/cat | v0.0.0-20250911104152-50322a0618f6 |  | go-module-binary-cataloger |
 | github.com/olekukonko/cat | v0.0.0-20250911104152-50322a0618f6 |  | go-module-binary-cataloger |
 | github.com/olekukonko/cat | v0.0.0-20250911104152-50322a0618f6 |  | go-module-binary-cataloger |
 | github.com/olekukonko/cat | v0.0.0-20250911104152-50322a0618f6 |  | go-module-binary-cataloger |
+| github.com/olekukonko/cat | v0.0.0-20250911104152-50322a0618f6 |  | go-module-binary-cataloger |
+| github.com/olekukonko/cat | v0.0.0-20250911104152-50322a0618f6 |  | go-module-binary-cataloger |
+| github.com/olekukonko/cat | v0.0.0-20250911104152-50322a0618f6 |  | go-module-binary-cataloger |
+| github.com/olekukonko/cat | v0.0.0-20250911104152-50322a0618f6 |  | go-module-binary-cataloger |
+| github.com/olekukonko/cat | v0.0.0-20250911104152-50322a0618f6 |  | go-module-binary-cataloger |
+| github.com/olekukonko/cat | v0.0.0-20250911104152-50322a0618f6 |  | go-module-binary-cataloger |
+| github.com/olekukonko/cat | v0.0.0-20250911104152-50322a0618f6 |  | go-module-binary-cataloger |
+| github.com/olekukonko/cat | v0.0.0-20250911104152-50322a0618f6 |  | go-module-binary-cataloger |
+| github.com/olekukonko/cat | v0.0.0-20250911104152-50322a0618f6 |  | go-module-binary-cataloger |
+| github.com/olekukonko/cat | v0.0.0-20250911104152-50322a0618f6 |  | go-module-binary-cataloger |
+| github.com/olekukonko/cat | v0.0.0-20250911104152-50322a0618f6 |  | go-module-binary-cataloger |
+| github.com/olekukonko/errors | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/olekukonko/errors | v1.2.0 |  | go-module-binary-cataloger |
+| github.com/olekukonko/errors | v1.2.0 |  | go-module-binary-cataloger |
+| github.com/olekukonko/errors | v1.2.0 |  | go-module-binary-cataloger |
+| github.com/olekukonko/errors | v1.2.0 |  | go-module-binary-cataloger |
+| github.com/olekukonko/errors | v1.2.0 |  | go-module-binary-cataloger |
+| github.com/olekukonko/errors | v1.2.0 |  | go-module-binary-cataloger |
+| github.com/olekukonko/errors | v1.2.0 |  | go-module-binary-cataloger |
+| github.com/olekukonko/errors | v1.2.0 |  | go-module-binary-cataloger |
+| github.com/olekukonko/errors | v1.2.0 |  | go-module-binary-cataloger |
 | github.com/olekukonko/errors | v1.2.0 |  | go-module-binary-cataloger |
 | github.com/olekukonko/errors | v1.3.0 |  | go-module-binary-cataloger |
 | github.com/olekukonko/errors | v1.3.0 |  | go-module-binary-cataloger |
 | github.com/olekukonko/errors | v1.3.0 |  | go-module-binary-cataloger |
+| github.com/olekukonko/errors | v1.3.0 |  | go-module-binary-cataloger |
+| github.com/olekukonko/ll | v0.1.4-0.20260115111900-9e59c2286df0 |  | go-module-binary-cataloger |
+| github.com/olekukonko/ll | v0.1.6 |  | go-module-binary-cataloger |
+| github.com/olekukonko/ll | v0.1.6 |  | go-module-binary-cataloger |
+| github.com/olekukonko/ll | v0.1.6 |  | go-module-binary-cataloger |
+| github.com/olekukonko/ll | v0.1.6 |  | go-module-binary-cataloger |
+| github.com/olekukonko/ll | v0.1.6 |  | go-module-binary-cataloger |
+| github.com/olekukonko/ll | v0.1.6 |  | go-module-binary-cataloger |
+| github.com/olekukonko/ll | v0.1.6 |  | go-module-binary-cataloger |
+| github.com/olekukonko/ll | v0.1.6 |  | go-module-binary-cataloger |
+| github.com/olekukonko/ll | v0.1.6 |  | go-module-binary-cataloger |
 | github.com/olekukonko/ll | v0.1.6 |  | go-module-binary-cataloger |
 | github.com/olekukonko/ll | v0.1.8 |  | go-module-binary-cataloger |
 | github.com/olekukonko/ll | v0.1.8 |  | go-module-binary-cataloger |
 | github.com/olekukonko/ll | v0.1.8 |  | go-module-binary-cataloger |
+| github.com/olekukonko/ll | v0.1.8 |  | go-module-binary-cataloger |
+| github.com/olekukonko/tablewriter | v1.1.3 |  | go-module-binary-cataloger |
+| github.com/olekukonko/tablewriter | v1.1.4 |  | go-module-binary-cataloger |
+| github.com/olekukonko/tablewriter | v1.1.4 |  | go-module-binary-cataloger |
+| github.com/olekukonko/tablewriter | v1.1.4 |  | go-module-binary-cataloger |
+| github.com/olekukonko/tablewriter | v1.1.4 |  | go-module-binary-cataloger |
+| github.com/olekukonko/tablewriter | v1.1.4 |  | go-module-binary-cataloger |
+| github.com/olekukonko/tablewriter | v1.1.4 |  | go-module-binary-cataloger |
+| github.com/olekukonko/tablewriter | v1.1.4 |  | go-module-binary-cataloger |
+| github.com/olekukonko/tablewriter | v1.1.4 |  | go-module-binary-cataloger |
+| github.com/olekukonko/tablewriter | v1.1.4 |  | go-module-binary-cataloger |
+| github.com/olekukonko/tablewriter | v1.1.4 |  | go-module-binary-cataloger |
 | github.com/olekukonko/tablewriter | v1.1.4 |  | go-module-binary-cataloger |
 | github.com/olekukonko/tablewriter | v1.1.4 |  | go-module-binary-cataloger |
 | github.com/olekukonko/tablewriter | v1.1.4 |  | go-module-binary-cataloger |
 | github.com/olekukonko/tablewriter | v1.1.4 |  | go-module-binary-cataloger |
 | github.com/open-feature/go-sdk | v1.17.2 |  | go-module-binary-cataloger |
-| github.com/open-feature/go-sdk | v1.18.0 |  | go-module-binary-cataloger |
-| github.com/open-feature/go-sdk | v1.18.0 |  | go-module-binary-cataloger |
-| github.com/open-feature/go-sdk-contrib/providers/ofrep | v0.1.7 |  | go-module-binary-cataloger |
-| github.com/open-feature/go-sdk-contrib/providers/ofrep | v0.1.7 |  | go-module-binary-cataloger |
 | github.com/open-feature/go-sdk-contrib/providers/ofrep | v0.1.7 |  | go-module-binary-cataloger |
 | github.com/openai/openai-go/v3 | v3.16.0 |  | go-module-binary-cataloger |
-| github.com/opencontainers/go-digest | v1.0.0 |  | go-module-binary-cataloger |
-| github.com/opencontainers/image-spec | v1.1.1 |  | go-module-binary-cataloger |
 | github.com/openfga/api/proto | v0.0.0-20260319214821-f153694bfc20 |  | go-module-binary-cataloger |
-| github.com/openfga/language/pkg/go | v0.3.2-0.20260730144454-83fedf8a4e70 |  | go-module-binary-cataloger |
-| github.com/openfga/openfga | v1.18.3 |  | go-module-binary-cataloger |
+| github.com/openfga/language/pkg/go | v0.2.1 |  | go-module-binary-cataloger |
+| github.com/openfga/openfga | v1.18.1 |  | go-module-binary-cataloger |
 | github.com/opentracing-contrib/go-grpc | v0.1.2 |  | go-module-binary-cataloger |
+| github.com/opentracing-contrib/go-grpc | v0.1.4 |  | go-module-binary-cataloger |
+| github.com/opentracing-contrib/go-stdlib | v1.1.1 |  | go-module-binary-cataloger |
 | github.com/opentracing-contrib/go-stdlib | v1.1.1 |  | go-module-binary-cataloger |
 | github.com/opentracing/opentracing-go | v1.2.1-0.20220228012449-10b1cf09e00b |  | go-module-binary-cataloger |
+| github.com/opentracing/opentracing-go | v1.2.1-0.20220228012449-10b1cf09e00b |  | go-module-binary-cataloger |
 | github.com/openzipkin/zipkin-go | v0.4.3 |  | go-module-binary-cataloger |
+| github.com/patrickmn/go-cache | v2.1.0+incompatible |  | go-module-binary-cataloger |
+| github.com/patrickmn/go-cache | v2.1.0+incompatible |  | go-module-binary-cataloger |
+| github.com/patrickmn/go-cache | v2.1.0+incompatible |  | go-module-binary-cataloger |
+| github.com/patrickmn/go-cache | v2.1.0+incompatible |  | go-module-binary-cataloger |
+| github.com/patrickmn/go-cache | v2.1.0+incompatible |  | go-module-binary-cataloger |
+| github.com/patrickmn/go-cache | v2.1.0+incompatible |  | go-module-binary-cataloger |
+| github.com/patrickmn/go-cache | v2.1.0+incompatible |  | go-module-binary-cataloger |
+| github.com/patrickmn/go-cache | v2.1.0+incompatible |  | go-module-binary-cataloger |
+| github.com/patrickmn/go-cache | v2.1.0+incompatible |  | go-module-binary-cataloger |
+| github.com/patrickmn/go-cache | v2.1.0+incompatible |  | go-module-binary-cataloger |
+| github.com/patrickmn/go-cache | v2.1.0+incompatible |  | go-module-binary-cataloger |
 | github.com/patrickmn/go-cache | v2.1.0+incompatible |  | go-module-binary-cataloger |
 | github.com/patrickmn/go-cache | v2.1.0+incompatible |  | go-module-binary-cataloger |
 | github.com/patrickmn/go-cache | v2.1.0+incompatible |  | go-module-binary-cataloger |
@@ -6307,42 +7254,110 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/pb33f/ordered-map/v2 | v2.3.1 |  | go-module-binary-cataloger |
 | github.com/pelletier/go-toml/v2 | v2.2.4 |  | go-module-binary-cataloger |
 | github.com/pgvector/pgvector-go | v0.3.0 |  | go-module-binary-cataloger |
+| github.com/pierrec/lz4/v4 | v4.1.23 |  | go-module-binary-cataloger |
+| github.com/pierrec/lz4/v4 | v4.1.25 |  | go-module-binary-cataloger |
+| github.com/pierrec/lz4/v4 | v4.1.25 |  | go-module-binary-cataloger |
+| github.com/pierrec/lz4/v4 | v4.1.25 |  | go-module-binary-cataloger |
+| github.com/pierrec/lz4/v4 | v4.1.25 |  | go-module-binary-cataloger |
+| github.com/pierrec/lz4/v4 | v4.1.26 |  | go-module-binary-cataloger |
+| github.com/pierrec/lz4/v4 | v4.1.26 |  | go-module-binary-cataloger |
+| github.com/pierrec/lz4/v4 | v4.1.26 |  | go-module-binary-cataloger |
+| github.com/pierrec/lz4/v4 | v4.1.26 |  | go-module-binary-cataloger |
+| github.com/pierrec/lz4/v4 | v4.1.26 |  | go-module-binary-cataloger |
+| github.com/pierrec/lz4/v4 | v4.1.26 |  | go-module-binary-cataloger |
 | github.com/pierrec/lz4/v4 | v4.1.27 |  | go-module-binary-cataloger |
-| github.com/pierrec/lz4/v4 | v4.1.29 |  | go-module-binary-cataloger |
-| github.com/pierrec/lz4/v4 | v4.1.29 |  | go-module-binary-cataloger |
-| github.com/pierrec/lz4/v4 | v4.1.29 |  | go-module-binary-cataloger |
-| github.com/pires/go-proxyproto | v0.11.0 |  | go-module-binary-cataloger |
+| github.com/pierrec/lz4/v4 | v4.1.27 |  | go-module-binary-cataloger |
+| github.com/pierrec/lz4/v4 | v4.1.27 |  | go-module-binary-cataloger |
+| github.com/pierrec/lz4/v4 | v4.1.27 |  | go-module-binary-cataloger |
+| github.com/pires/go-proxyproto | v0.15.0 |  | go-module-binary-cataloger |
+| github.com/pkg/browser | v0.0.0-20240102092130-5ac0b6a4141c |  | go-module-binary-cataloger |
 | github.com/pkg/browser | v0.0.0-20240102092130-5ac0b6a4141c |  | go-module-binary-cataloger |
 | github.com/pkg/errors | v0.9.1 |  | go-module-binary-cataloger |
+| github.com/pkg/errors | v0.9.1 |  | go-module-binary-cataloger |
+| github.com/planetscale/vtprotobuf | v0.6.1-0.20250313105119-ba97887b0a25 |  | go-module-binary-cataloger |
 | github.com/planetscale/vtprotobuf | v0.6.1-0.20250313105119-ba97887b0a25 |  | go-module-binary-cataloger |
 | github.com/pmezard/go-difflib | v1.0.1-0.20181226105442-5d4384ee4fb2 |  | go-module-binary-cataloger |
-| github.com/pressly/goose/v3 | v3.27.3 |  | go-module-binary-cataloger |
-| github.com/prometheus/client_golang | v1.24.0 |  | go-module-binary-cataloger |
-| github.com/prometheus/client_golang | v1.24.1 |  | go-module-binary-cataloger |
-| github.com/prometheus/client_golang | v1.24.1 |  | go-module-binary-cataloger |
-| github.com/prometheus/client_golang | v1.24.1 |  | go-module-binary-cataloger |
-| github.com/prometheus/client_golang/exp | v0.0.0-20260518105423-c9d5bc4c50a9 |  | go-module-binary-cataloger |
+| github.com/pmezard/go-difflib | v1.0.1-0.20181226105442-5d4384ee4fb2 |  | go-module-binary-cataloger |
+| github.com/pmezard/go-difflib | v1.0.1-0.20181226105442-5d4384ee4fb2 |  | go-module-binary-cataloger |
+| github.com/pmezard/go-difflib | v1.0.1-0.20181226105442-5d4384ee4fb2 |  | go-module-binary-cataloger |
+| github.com/pmezard/go-difflib | v1.0.1-0.20181226105442-5d4384ee4fb2 |  | go-module-binary-cataloger |
+| github.com/pressly/goose/v3 | v3.27.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_golang | v1.23.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_golang | v1.23.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_golang | v1.23.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_golang | v1.23.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_golang | v1.23.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_golang | v1.23.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_golang | v1.23.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_golang | v1.23.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_golang | v1.23.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_golang | v1.23.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_golang | v1.23.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_golang | v1.23.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_golang | v1.23.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_golang | v1.23.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_golang | v1.23.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_golang/exp | v0.0.0-20260602051030-3537b20ac86b |  | go-module-binary-cataloger |
 | github.com/prometheus/client_model | v0.6.2 |  | go-module-binary-cataloger |
-| github.com/prometheus/client_model | v0.6.3 |  | go-module-binary-cataloger |
-| github.com/prometheus/client_model | v0.6.3 |  | go-module-binary-cataloger |
-| github.com/prometheus/client_model | v0.6.3 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_model | v0.6.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_model | v0.6.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_model | v0.6.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_model | v0.6.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_model | v0.6.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_model | v0.6.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_model | v0.6.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_model | v0.6.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_model | v0.6.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_model | v0.6.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_model | v0.6.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_model | v0.6.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_model | v0.6.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_model | v0.6.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/common | v0.67.5 |  | go-module-binary-cataloger |
+| github.com/prometheus/common | v0.67.5 |  | go-module-binary-cataloger |
+| github.com/prometheus/common | v0.67.5 |  | go-module-binary-cataloger |
+| github.com/prometheus/common | v0.67.5 |  | go-module-binary-cataloger |
+| github.com/prometheus/common | v0.67.5 |  | go-module-binary-cataloger |
+| github.com/prometheus/common | v0.67.5 |  | go-module-binary-cataloger |
+| github.com/prometheus/common | v0.67.5 |  | go-module-binary-cataloger |
+| github.com/prometheus/common | v0.67.5 |  | go-module-binary-cataloger |
+| github.com/prometheus/common | v0.67.5 |  | go-module-binary-cataloger |
+| github.com/prometheus/common | v0.67.5 |  | go-module-binary-cataloger |
+| github.com/prometheus/common | v0.67.5 |  | go-module-binary-cataloger |
+| github.com/prometheus/common | v0.68.1 |  | go-module-binary-cataloger |
 | github.com/prometheus/common | v0.70.0 |  | go-module-binary-cataloger |
-| github.com/prometheus/common | v0.71.0 |  | go-module-binary-cataloger |
-| github.com/prometheus/common | v0.71.0 |  | go-module-binary-cataloger |
-| github.com/prometheus/common | v0.71.0 |  | go-module-binary-cataloger |
+| github.com/prometheus/common | v0.70.0 |  | go-module-binary-cataloger |
+| github.com/prometheus/common | v0.70.0 |  | go-module-binary-cataloger |
 | github.com/prometheus/common/sigv4 | v0.1.0 |  | go-module-binary-cataloger |
 | github.com/prometheus/exporter-toolkit | v0.16.0 |  | go-module-binary-cataloger |
+| github.com/prometheus/exporter-toolkit | v0.17.1 |  | go-module-binary-cataloger |
 | github.com/prometheus/otlptranslator | v1.0.0 |  | go-module-binary-cataloger |
+| github.com/prometheus/otlptranslator | v1.0.0 |  | go-module-binary-cataloger |
+| github.com/prometheus/procfs | v0.16.1 |  | go-module-binary-cataloger |
+| github.com/prometheus/procfs | v0.16.1 |  | go-module-binary-cataloger |
+| github.com/prometheus/procfs | v0.16.1 |  | go-module-binary-cataloger |
+| github.com/prometheus/procfs | v0.16.1 |  | go-module-binary-cataloger |
+| github.com/prometheus/procfs | v0.16.1 |  | go-module-binary-cataloger |
+| github.com/prometheus/procfs | v0.16.1 |  | go-module-binary-cataloger |
+| github.com/prometheus/procfs | v0.16.1 |  | go-module-binary-cataloger |
+| github.com/prometheus/procfs | v0.16.1 |  | go-module-binary-cataloger |
+| github.com/prometheus/procfs | v0.16.1 |  | go-module-binary-cataloger |
+| github.com/prometheus/procfs | v0.16.1 |  | go-module-binary-cataloger |
+| github.com/prometheus/procfs | v0.20.1 |  | go-module-binary-cataloger |
+| github.com/prometheus/procfs | v0.20.1 |  | go-module-binary-cataloger |
 | github.com/prometheus/procfs | v0.21.1 |  | go-module-binary-cataloger |
-| github.com/prometheus/procfs | v0.22.0 |  | go-module-binary-cataloger |
-| github.com/prometheus/procfs | v0.22.0 |  | go-module-binary-cataloger |
-| github.com/prometheus/procfs | v0.22.0 |  | go-module-binary-cataloger |
+| github.com/prometheus/procfs | v0.21.1 |  | go-module-binary-cataloger |
+| github.com/prometheus/procfs | v0.21.1 |  | go-module-binary-cataloger |
 | github.com/prometheus/prometheus | v0.312.0 |  | go-module-binary-cataloger |
+| github.com/prometheus/prometheus | v0.312.0 |  | go-module-binary-cataloger |
+| github.com/prometheus/prometheus | v0.313.0 |  | go-module-binary-cataloger |
+| github.com/prometheus/prometheus | v0.313.1 |  | go-module-binary-cataloger |
 | github.com/prometheus/sigv4 | v0.4.1 |  | go-module-binary-cataloger |
 | github.com/puzpuzpuz/xsync/v2 | v2.5.1 |  | go-module-binary-cataloger |
 | github.com/puzpuzpuz/xsync/v4 | v4.5.0 |  | go-module-binary-cataloger |
 | github.com/quagmt/udecimal | v1.9.0 |  | go-module-binary-cataloger |
 | github.com/redis/go-redis/v9 | v9.19.0 |  | go-module-binary-cataloger |
+| github.com/redis/go-redis/v9 | v9.21.0 |  | go-module-binary-cataloger |
 | github.com/redis/rueidis | v1.0.72 |  | go-module-binary-cataloger |
 | github.com/remyoudompheng/bigfft | v0.0.0-20230129092748-24d4a6f8daec |  | go-module-binary-cataloger |
 | github.com/rs/cors | v1.11.1 |  | go-module-binary-cataloger |
@@ -6350,11 +7365,14 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/sagikazarmark/locafero | v0.11.0 |  | go-module-binary-cataloger |
 | github.com/santhosh-tekuri/jsonschema/v6 | v6.0.2 |  | go-module-binary-cataloger |
 | github.com/sean-/seed | v0.0.0-20170313163322-e2103e2c3529 |  | go-module-binary-cataloger |
+| github.com/sean-/seed | v0.0.0-20170313163322-e2103e2c3529 |  | go-module-binary-cataloger |
 | github.com/segmentio/asm | v1.2.1 |  | go-module-binary-cataloger |
 | github.com/segmentio/encoding | v0.5.3 |  | go-module-binary-cataloger |
 | github.com/sercand/kuberesolver/v6 | v6.0.1 |  | go-module-binary-cataloger |
-| github.com/sethvargo/go-retry | v0.4.0 |  | go-module-binary-cataloger |
+| github.com/sethvargo/go-retry | v0.3.0 |  | go-module-binary-cataloger |
 | github.com/shadowspore/fossil-delta | v0.0.0-20241213113458-1d797d70cbe3 |  | go-module-binary-cataloger |
+| github.com/shopspring/decimal | v1.4.0 |  | go-module-binary-cataloger |
+| github.com/shopspring/decimal | v1.4.0 |  | go-module-binary-cataloger |
 | github.com/shopspring/decimal | v1.4.0 |  | go-module-binary-cataloger |
 | github.com/shurcooL/httpfs | v0.0.0-20230704072500-f1e31cf0ba5c |  | go-module-binary-cataloger |
 | github.com/shurcooL/vfsgen | v0.0.0-20230704071429-0000e147ea92 |  | go-module-binary-cataloger |
@@ -6364,16 +7382,21 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/sourcegraph/conc | v0.3.1-0.20240121214520-5f936abd7ae8 |  | go-module-binary-cataloger |
 | github.com/spf13/afero | v1.15.0 |  | go-module-binary-cataloger |
 | github.com/spf13/cast | v1.10.0 |  | go-module-binary-cataloger |
+| github.com/spf13/cast | v1.10.0 |  | go-module-binary-cataloger |
 | github.com/spf13/cobra | v1.10.2 |  | go-module-binary-cataloger |
 | github.com/spf13/pflag | v1.0.10 |  | go-module-binary-cataloger |
 | github.com/spf13/viper | v1.21.0 |  | go-module-binary-cataloger |
-| github.com/spiffe/go-spiffe/v2 | v2.7.0 |  | go-module-binary-cataloger |
+| github.com/spiffe/go-spiffe/v2 | v2.6.0 |  | go-module-binary-cataloger |
+| github.com/stretchr/objx | v0.5.2 |  | go-module-binary-cataloger |
+| github.com/stretchr/objx | v0.5.2 |  | go-module-binary-cataloger |
 | github.com/stretchr/objx | v0.5.3 |  | go-module-binary-cataloger |
 | github.com/stretchr/objx | v0.5.3 |  | go-module-binary-cataloger |
 | github.com/stretchr/objx | v0.5.3 |  | go-module-binary-cataloger |
 | github.com/stretchr/testify | v1.11.1 |  | go-module-binary-cataloger |
-| github.com/stretchr/testify | v1.12.1 |  | go-module-binary-cataloger |
-| github.com/stretchr/testify | v1.12.1 |  | go-module-binary-cataloger |
+| github.com/stretchr/testify | v1.11.1 |  | go-module-binary-cataloger |
+| github.com/stretchr/testify | v1.11.1 |  | go-module-binary-cataloger |
+| github.com/stretchr/testify | v1.11.1 |  | go-module-binary-cataloger |
+| github.com/stretchr/testify | v1.11.1 |  | go-module-binary-cataloger |
 | github.com/subosito/gotenv | v1.6.0 |  | go-module-binary-cataloger |
 | github.com/thomaspoignant/go-feature-flag | v1.42.0 |  | go-module-binary-cataloger |
 | github.com/tidwall/gjson | v1.19.0 |  | go-module-binary-cataloger |
@@ -6381,150 +7404,442 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/tidwall/pretty | v1.2.1 |  | go-module-binary-cataloger |
 | github.com/tidwall/sjson | v1.2.5 |  | go-module-binary-cataloger |
 | github.com/tjhop/slog-gokit | v0.2.0 |  | go-module-binary-cataloger |
+| github.com/tjhop/slog-gokit | v0.2.0 |  | go-module-binary-cataloger |
 | github.com/ua-parser/uap-go | v0.0.0-20251207011819-db9adb27a0b8 |  | go-module-binary-cataloger |
 | github.com/uber/jaeger-client-go | v2.30.0+incompatible |  | go-module-binary-cataloger |
+| github.com/uber/jaeger-client-go | v2.30.0+incompatible |  | go-module-binary-cataloger |
+| github.com/uber/jaeger-lib | v2.4.1+incompatible |  | go-module-binary-cataloger |
 | github.com/uber/jaeger-lib | v2.4.1+incompatible |  | go-module-binary-cataloger |
 | github.com/urfave/cli/v2 | v2.27.7 |  | go-module-binary-cataloger |
 | github.com/valyala/bytebufferpool | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/wk8/go-ordered-map | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/x448/float16 | v0.8.4 |  | go-module-binary-cataloger |
+| github.com/x448/float16 | v0.8.4 |  | go-module-binary-cataloger |
+| github.com/x448/float16 | v0.8.4 |  | go-module-binary-cataloger |
 | github.com/xlab/treeprint | v1.2.0 |  | go-module-binary-cataloger |
 | github.com/xrash/smetrics | v0.0.0-20240521201337-686a1a2994c1 |  | go-module-binary-cataloger |
 | github.com/youmark/pkcs8 | v0.0.0-20240726163527-a2c0da244d78 |  | go-module-binary-cataloger |
 | github.com/zclconf/go-cty | v1.16.3 |  | go-module-binary-cataloger |
+| github.com/zeebo/xxh3 | v1.0.2 |  | go-module-binary-cataloger |
+| github.com/zeebo/xxh3 | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/zeebo/xxh3 | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/zeebo/xxh3 | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/zeebo/xxh3 | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/zeebo/xxh3 | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/zeebo/xxh3 | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/zeebo/xxh3 | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/zeebo/xxh3 | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/zeebo/xxh3 | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/zeebo/xxh3 | v1.1.0 |  | go-module-binary-cataloger |
 | github.com/zeebo/xxh3 | v1.1.0 |  | go-module-binary-cataloger |
 | github.com/zeebo/xxh3 | v1.1.0 |  | go-module-binary-cataloger |
 | github.com/zeebo/xxh3 | v1.1.0 |  | go-module-binary-cataloger |
 | github.com/zeebo/xxh3 | v1.1.0 |  | go-module-binary-cataloger |
 | go.etcd.io/bbolt | v1.4.3 |  | go-module-binary-cataloger |
 | go.etcd.io/etcd/api/v3 | v3.6.9 |  | go-module-binary-cataloger |
-| go.etcd.io/etcd/client/pkg/v3 | v3.6.14 |  | go-module-binary-cataloger |
+| go.etcd.io/etcd/api/v3 | v3.6.9 |  | go-module-binary-cataloger |
+| go.etcd.io/etcd/client/pkg/v3 | v3.6.9 |  | go-module-binary-cataloger |
+| go.etcd.io/etcd/client/pkg/v3 | v3.6.9 |  | go-module-binary-cataloger |
+| go.etcd.io/etcd/client/v3 | v3.6.9 |  | go-module-binary-cataloger |
 | go.etcd.io/etcd/client/v3 | v3.6.9 |  | go-module-binary-cataloger |
 | go.opentelemetry.io/auto/sdk | v1.2.1 |  | go-module-binary-cataloger |
 | go.opentelemetry.io/auto/sdk | v1.2.1 |  | go-module-binary-cataloger |
 | go.opentelemetry.io/auto/sdk | v1.2.1 |  | go-module-binary-cataloger |
 | go.opentelemetry.io/auto/sdk | v1.2.1 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/collector/featuregate | v1.59.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/collector/pdata | v1.59.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/auto/sdk | v1.2.1 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/auto/sdk | v1.2.1 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/auto/sdk | v1.2.1 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/auto/sdk | v1.2.1 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/auto/sdk | v1.2.1 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/auto/sdk | v1.2.1 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/auto/sdk | v1.2.1 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/auto/sdk | v1.2.1 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/auto/sdk | v1.2.1 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/auto/sdk | v1.2.1 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/auto/sdk | v1.2.1 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/collector/featuregate | v1.60.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/collector/featuregate | v1.60.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/collector/pdata | v1.60.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/collector/pdata | v1.60.0 |  | go-module-binary-cataloger |
 | go.opentelemetry.io/contrib/bridges/prometheus | v0.68.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/contrib/detectors/gcp | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/bridges/prometheus | v0.69.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/detectors/gcp | v1.43.0 |  | go-module-binary-cataloger |
 | go.opentelemetry.io/contrib/exporters/autoexport | v0.68.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/exporters/autoexport | v0.69.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc | v0.65.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc | v0.67.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc | v0.67.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc | v0.67.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc | v0.67.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc | v0.68.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc | v0.68.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc | v0.68.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc | v0.68.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc | v0.68.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc | v0.68.0 |  | go-module-binary-cataloger |
 | go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc | v0.69.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc | v0.71.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc | v0.71.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc | v0.71.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc | v0.69.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc | v0.69.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc | v0.69.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace | v0.65.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace | v0.67.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace | v0.67.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace | v0.67.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace | v0.67.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace | v0.68.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace | v0.68.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace | v0.68.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace | v0.68.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace | v0.68.0 |  | go-module-binary-cataloger |
 | go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace | v0.69.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace | v0.71.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace | v0.71.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace | v0.71.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace | v0.69.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace | v0.69.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace | v0.69.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace | v0.69.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp | v0.67.0 |  | go-module-binary-cataloger |
 | go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp | v0.69.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp | v0.69.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/propagators/jaeger | v1.40.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/propagators/jaeger | v1.42.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/propagators/jaeger | v1.42.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/propagators/jaeger | v1.42.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/propagators/jaeger | v1.42.0 |  | go-module-binary-cataloger |
 | go.opentelemetry.io/contrib/propagators/jaeger | v1.43.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/contrib/propagators/jaeger | v1.46.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/contrib/propagators/jaeger | v1.46.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/contrib/propagators/jaeger | v1.46.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/propagators/jaeger | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/propagators/jaeger | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/propagators/jaeger | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/propagators/jaeger | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/propagators/jaeger | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/propagators/jaeger | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/propagators/jaeger | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/propagators/jaeger | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/propagators/jaeger | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/samplers/jaegerremote | v0.34.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/samplers/jaegerremote | v0.36.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/samplers/jaegerremote | v0.36.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/samplers/jaegerremote | v0.36.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/samplers/jaegerremote | v0.36.0 |  | go-module-binary-cataloger |
 | go.opentelemetry.io/contrib/samplers/jaegerremote | v0.37.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/contrib/samplers/jaegerremote | v0.37.3 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/contrib/samplers/jaegerremote | v0.37.3 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/contrib/samplers/jaegerremote | v0.37.3 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel | v1.45.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel | v1.46.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel | v1.46.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel | v1.46.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/samplers/jaegerremote | v0.37.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/samplers/jaegerremote | v0.37.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/samplers/jaegerremote | v0.37.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/samplers/jaegerremote | v0.37.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/samplers/jaegerremote | v0.37.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/samplers/jaegerremote | v0.37.1 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/samplers/jaegerremote | v0.37.1 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/samplers/jaegerremote | v0.37.1 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/samplers/jaegerremote | v0.37.1 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel | v1.40.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel | v1.44.0 |  | go-module-binary-cataloger |
 | go.opentelemetry.io/otel/exporters/jaeger | v1.17.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc | v0.21.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp | v0.21.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/jaeger | v1.17.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc | v0.19.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc | v0.20.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp | v0.19.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp | v0.20.0 |  | go-module-binary-cataloger |
 | go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc | v1.44.0 |  | go-module-binary-cataloger |
 | go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace | v1.40.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace | v1.42.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace | v1.43.0 |  | go-module-binary-cataloger |
 | go.opentelemetry.io/otel/exporters/otlp/otlptrace | v1.44.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/exporters/otlp/otlptrace | v1.46.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/exporters/otlp/otlptrace | v1.46.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/exporters/otlp/otlptrace | v1.46.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc | v1.40.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc | v1.42.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc | v1.43.0 |  | go-module-binary-cataloger |
 | go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc | v1.44.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc | v1.46.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc | v1.46.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc | v1.46.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp | v1.44.0 |  | go-module-binary-cataloger |
 | go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp | v1.44.0 |  | go-module-binary-cataloger |
 | go.opentelemetry.io/otel/exporters/prometheus | v0.65.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/exporters/stdout/stdoutlog | v0.21.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/exporters/stdout/stdoutmetric | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/prometheus | v0.66.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/stdout/stdoutlog | v0.19.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/stdout/stdoutlog | v0.20.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/stdout/stdoutmetric | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/stdout/stdoutmetric | v1.44.0 |  | go-module-binary-cataloger |
 | go.opentelemetry.io/otel/exporters/stdout/stdouttrace | v1.43.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/log | v0.21.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/metric | v1.45.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/metric | v1.46.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/metric | v1.46.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/metric | v1.46.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/sdk | v1.45.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/sdk | v1.46.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/sdk | v1.46.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/sdk | v1.46.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/sdk/log | v0.21.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/sdk/metric | v1.45.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/trace | v1.45.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/trace | v1.46.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/trace | v1.46.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/trace | v1.46.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/stdout/stdouttrace | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/log | v0.19.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/log | v0.20.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/metric | v1.40.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/metric | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/metric | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/metric | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/metric | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/metric | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/metric | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/metric | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/metric | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/metric | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/metric | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/metric | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/metric | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/metric | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/metric | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/sdk | v1.40.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/sdk | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/sdk | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/sdk | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/sdk | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/sdk | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/sdk | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/sdk | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/sdk | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/sdk | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/sdk | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/sdk | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/sdk | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/sdk | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/sdk | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/sdk/log | v0.19.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/sdk/log | v0.20.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/sdk/metric | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/sdk/metric | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/trace | v1.40.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/trace | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/trace | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/trace | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/trace | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/trace | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/trace | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/trace | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/trace | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/trace | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/trace | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/trace | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/trace | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/trace | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/trace | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/proto/otlp | v1.10.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/proto/otlp | v1.10.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/proto/otlp | v1.10.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/proto/otlp | v1.10.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/proto/otlp | v1.10.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/proto/otlp | v1.10.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/proto/otlp | v1.10.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/proto/otlp | v1.10.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/proto/otlp | v1.10.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/proto/otlp | v1.10.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/proto/otlp | v1.10.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/proto/otlp | v1.10.0 |  | go-module-binary-cataloger |
 | go.opentelemetry.io/proto/otlp | v1.11.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/proto/otlp | v1.11.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/proto/otlp | v1.11.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/proto/otlp | v1.11.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/proto/otlp | v1.9.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/proto/otlp | v1.9.0 |  | go-module-binary-cataloger |
+| go.uber.org/atomic | v1.11.0 |  | go-module-binary-cataloger |
+| go.uber.org/atomic | v1.11.0 |  | go-module-binary-cataloger |
+| go.uber.org/atomic | v1.11.0 |  | go-module-binary-cataloger |
+| go.uber.org/atomic | v1.11.0 |  | go-module-binary-cataloger |
 | go.uber.org/atomic | v1.11.0 |  | go-module-binary-cataloger |
 | go.uber.org/mock | v0.6.0 |  | go-module-binary-cataloger |
 | go.uber.org/multierr | v1.11.0 |  | go-module-binary-cataloger |
+| go.uber.org/multierr | v1.11.0 |  | go-module-binary-cataloger |
+| go.uber.org/multierr | v1.11.0 |  | go-module-binary-cataloger |
 | go.uber.org/zap | v1.28.0 |  | go-module-binary-cataloger |
+| go.uber.org/zap | v1.28.0 |  | go-module-binary-cataloger |
+| go.yaml.in/yaml/v2 | v2.4.3 |  | go-module-binary-cataloger |
+| go.yaml.in/yaml/v2 | v2.4.3 |  | go-module-binary-cataloger |
+| go.yaml.in/yaml/v2 | v2.4.3 |  | go-module-binary-cataloger |
+| go.yaml.in/yaml/v2 | v2.4.3 |  | go-module-binary-cataloger |
+| go.yaml.in/yaml/v2 | v2.4.3 |  | go-module-binary-cataloger |
+| go.yaml.in/yaml/v2 | v2.4.3 |  | go-module-binary-cataloger |
+| go.yaml.in/yaml/v2 | v2.4.3 |  | go-module-binary-cataloger |
+| go.yaml.in/yaml/v2 | v2.4.3 |  | go-module-binary-cataloger |
+| go.yaml.in/yaml/v2 | v2.4.3 |  | go-module-binary-cataloger |
+| go.yaml.in/yaml/v2 | v2.4.3 |  | go-module-binary-cataloger |
+| go.yaml.in/yaml/v2 | v2.4.4 |  | go-module-binary-cataloger |
+| go.yaml.in/yaml/v2 | v2.4.4 |  | go-module-binary-cataloger |
+| go.yaml.in/yaml/v2 | v2.4.4 |  | go-module-binary-cataloger |
 | go.yaml.in/yaml/v2 | v2.4.4 |  | go-module-binary-cataloger |
 | go.yaml.in/yaml/v3 | v3.0.4 |  | go-module-binary-cataloger |
-| go.yaml.in/yaml/v3 | v3.0.5 |  | go-module-binary-cataloger |
-| go.yaml.in/yaml/v3 | v3.0.5 |  | go-module-binary-cataloger |
-| go.yaml.in/yaml/v4 | v4.0.0-rc.4 |  | go-module-binary-cataloger |
-| go4.org/netipx | v0.0.0-20230125063823-8449b0a6169f |  | go-module-binary-cataloger |
+| go.yaml.in/yaml/v3 | v3.0.4 |  | go-module-binary-cataloger |
+| go.yaml.in/yaml/v3 | v3.0.4 |  | go-module-binary-cataloger |
+| go.yaml.in/yaml/v3 | v3.0.4 |  | go-module-binary-cataloger |
+| go.yaml.in/yaml/v3 | v3.0.4 |  | go-module-binary-cataloger |
+| go.yaml.in/yaml/v3 | v3.0.4 |  | go-module-binary-cataloger |
+| go.yaml.in/yaml/v4 | v4.0.0-rc.5 |  | go-module-binary-cataloger |
+| go4.org/netipx | v0.0.0-20231129151722-fdeea329fbba |  | go-module-binary-cataloger |
 | gocloud.dev | v0.45.0 |  | go-module-binary-cataloger |
-| golang.org/x/crypto | v0.56.0 |  | go-module-binary-cataloger |
-| golang.org/x/crypto | v0.56.0 |  | go-module-binary-cataloger |
-| golang.org/x/crypto | v0.56.0 |  | go-module-binary-cataloger |
+| golang.org/x/crypto | v0.52.0 |  | go-module-binary-cataloger |
+| golang.org/x/crypto | v0.53.0 |  | go-module-binary-cataloger |
+| golang.org/x/crypto | v0.53.0 |  | go-module-binary-cataloger |
+| golang.org/x/crypto | v0.53.0 |  | go-module-binary-cataloger |
+| golang.org/x/crypto | v0.54.0 |  | go-module-binary-cataloger |
+| golang.org/x/crypto | v0.54.0 |  | go-module-binary-cataloger |
+| golang.org/x/exp | v0.0.0-20251002181428-27f1f14c8bb9 |  | go-module-binary-cataloger |
+| golang.org/x/exp | v0.0.0-20260112195511-716be5621a96 |  | go-module-binary-cataloger |
+| golang.org/x/exp | v0.0.0-20260112195511-716be5621a96 |  | go-module-binary-cataloger |
+| golang.org/x/exp | v0.0.0-20260112195511-716be5621a96 |  | go-module-binary-cataloger |
+| golang.org/x/exp | v0.0.0-20260112195511-716be5621a96 |  | go-module-binary-cataloger |
+| golang.org/x/exp | v0.0.0-20260112195511-716be5621a96 |  | go-module-binary-cataloger |
+| golang.org/x/exp | v0.0.0-20260112195511-716be5621a96 |  | go-module-binary-cataloger |
+| golang.org/x/exp | v0.0.0-20260112195511-716be5621a96 |  | go-module-binary-cataloger |
+| golang.org/x/exp | v0.0.0-20260112195511-716be5621a96 |  | go-module-binary-cataloger |
+| golang.org/x/exp | v0.0.0-20260218203240-3dfff04db8fa |  | go-module-binary-cataloger |
+| golang.org/x/exp | v0.0.0-20260312153236-7ab1446f8b90 |  | go-module-binary-cataloger |
+| golang.org/x/exp | v0.0.0-20260312153236-7ab1446f8b90 |  | go-module-binary-cataloger |
+| golang.org/x/exp | v0.0.0-20260709172345-9ea1abe57597 |  | go-module-binary-cataloger |
+| golang.org/x/exp | v0.0.0-20260709172345-9ea1abe57597 |  | go-module-binary-cataloger |
 | golang.org/x/exp | v0.0.0-20260718201538-764159d718ef |  | go-module-binary-cataloger |
-| golang.org/x/exp | v0.0.0-20260813180055-c1d0aacb2297 |  | go-module-binary-cataloger |
-| golang.org/x/exp | v0.0.0-20260813180055-c1d0aacb2297 |  | go-module-binary-cataloger |
-| golang.org/x/exp | v0.0.0-20260813180055-c1d0aacb2297 |  | go-module-binary-cataloger |
-| golang.org/x/net | v0.58.0 |  | go-module-binary-cataloger |
-| golang.org/x/net | v0.58.0 |  | go-module-binary-cataloger |
-| golang.org/x/net | v0.58.0 |  | go-module-binary-cataloger |
-| golang.org/x/net | v0.58.0 |  | go-module-binary-cataloger |
+| golang.org/x/net | v0.51.0 |  | go-module-binary-cataloger |
+| golang.org/x/net | v0.55.0 |  | go-module-binary-cataloger |
+| golang.org/x/net | v0.55.0 |  | go-module-binary-cataloger |
+| golang.org/x/net | v0.55.0 |  | go-module-binary-cataloger |
+| golang.org/x/net | v0.55.0 |  | go-module-binary-cataloger |
+| golang.org/x/net | v0.55.0 |  | go-module-binary-cataloger |
+| golang.org/x/net | v0.56.0 |  | go-module-binary-cataloger |
+| golang.org/x/net | v0.56.0 |  | go-module-binary-cataloger |
+| golang.org/x/net | v0.56.0 |  | go-module-binary-cataloger |
+| golang.org/x/net | v0.56.0 |  | go-module-binary-cataloger |
+| golang.org/x/net | v0.56.0 |  | go-module-binary-cataloger |
+| golang.org/x/net | v0.56.0 |  | go-module-binary-cataloger |
+| golang.org/x/net | v0.56.0 |  | go-module-binary-cataloger |
+| golang.org/x/net | v0.57.0 |  | go-module-binary-cataloger |
+| golang.org/x/net | v0.57.0 |  | go-module-binary-cataloger |
 | golang.org/x/oauth2 | v0.36.0 |  | go-module-binary-cataloger |
+| golang.org/x/oauth2 | v0.36.0 |  | go-module-binary-cataloger |
+| golang.org/x/oauth2 | v0.36.0 |  | go-module-binary-cataloger |
+| golang.org/x/sync | v0.20.0 |  | go-module-binary-cataloger |
+| golang.org/x/sync | v0.21.0 |  | go-module-binary-cataloger |
+| golang.org/x/sync | v0.21.0 |  | go-module-binary-cataloger |
+| golang.org/x/sync | v0.21.0 |  | go-module-binary-cataloger |
+| golang.org/x/sync | v0.21.0 |  | go-module-binary-cataloger |
+| golang.org/x/sync | v0.21.0 |  | go-module-binary-cataloger |
 | golang.org/x/sync | v0.22.0 |  | go-module-binary-cataloger |
 | golang.org/x/sync | v0.22.0 |  | go-module-binary-cataloger |
-| golang.org/x/sync | v0.22.0 |  | go-module-binary-cataloger |
+| golang.org/x/sys | v0.41.0 |  | go-module-binary-cataloger |
+| golang.org/x/sys | v0.45.0 |  | go-module-binary-cataloger |
+| golang.org/x/sys | v0.45.0 |  | go-module-binary-cataloger |
+| golang.org/x/sys | v0.45.0 |  | go-module-binary-cataloger |
+| golang.org/x/sys | v0.45.0 |  | go-module-binary-cataloger |
+| golang.org/x/sys | v0.45.0 |  | go-module-binary-cataloger |
+| golang.org/x/sys | v0.46.0 |  | go-module-binary-cataloger |
+| golang.org/x/sys | v0.46.0 |  | go-module-binary-cataloger |
+| golang.org/x/sys | v0.46.0 |  | go-module-binary-cataloger |
+| golang.org/x/sys | v0.46.0 |  | go-module-binary-cataloger |
+| golang.org/x/sys | v0.46.0 |  | go-module-binary-cataloger |
+| golang.org/x/sys | v0.46.0 |  | go-module-binary-cataloger |
 | golang.org/x/sys | v0.47.0 |  | go-module-binary-cataloger |
-| golang.org/x/sys | v0.48.0 |  | go-module-binary-cataloger |
-| golang.org/x/sys | v0.48.0 |  | go-module-binary-cataloger |
-| golang.org/x/sys | v0.48.0 |  | go-module-binary-cataloger |
+| golang.org/x/sys | v0.47.0 |  | go-module-binary-cataloger |
+| golang.org/x/sys | v0.47.0 |  | go-module-binary-cataloger |
+| golang.org/x/term | v0.44.0 |  | go-module-binary-cataloger |
+| golang.org/x/term | v0.44.0 |  | go-module-binary-cataloger |
 | golang.org/x/term | v0.45.0 |  | go-module-binary-cataloger |
 | golang.org/x/term | v0.45.0 |  | go-module-binary-cataloger |
-| golang.org/x/term | v0.45.0 |  | go-module-binary-cataloger |
-| golang.org/x/text | v0.41.0 |  | go-module-binary-cataloger |
-| golang.org/x/text | v0.41.0 |  | go-module-binary-cataloger |
-| golang.org/x/text | v0.41.0 |  | go-module-binary-cataloger |
-| golang.org/x/text | v0.41.0 |  | go-module-binary-cataloger |
+| golang.org/x/text | v0.34.0 |  | go-module-binary-cataloger |
+| golang.org/x/text | v0.37.0 |  | go-module-binary-cataloger |
+| golang.org/x/text | v0.37.0 |  | go-module-binary-cataloger |
+| golang.org/x/text | v0.37.0 |  | go-module-binary-cataloger |
+| golang.org/x/text | v0.37.0 |  | go-module-binary-cataloger |
+| golang.org/x/text | v0.37.0 |  | go-module-binary-cataloger |
+| golang.org/x/text | v0.39.0 |  | go-module-binary-cataloger |
+| golang.org/x/text | v0.39.0 |  | go-module-binary-cataloger |
+| golang.org/x/text | v0.39.0 |  | go-module-binary-cataloger |
+| golang.org/x/text | v0.39.0 |  | go-module-binary-cataloger |
+| golang.org/x/text | v0.39.0 |  | go-module-binary-cataloger |
+| golang.org/x/text | v0.39.0 |  | go-module-binary-cataloger |
+| golang.org/x/text | v0.39.0 |  | go-module-binary-cataloger |
+| golang.org/x/text | v0.40.0 |  | go-module-binary-cataloger |
+| golang.org/x/text | v0.40.0 |  | go-module-binary-cataloger |
+| golang.org/x/time | v0.15.0 |  | go-module-binary-cataloger |
 | golang.org/x/time | v0.15.0 |  | go-module-binary-cataloger |
 | golang.org/x/tools | v0.48.0 |  | go-module-binary-cataloger |
 | golang.org/x/xerrors | v0.0.0-20240903120638-7835f813f4da |  | go-module-binary-cataloger |
+| golang.org/x/xerrors | v0.0.0-20240903120638-7835f813f4da |  | go-module-binary-cataloger |
+| golang.org/x/xerrors | v0.0.0-20240903120638-7835f813f4da |  | go-module-binary-cataloger |
+| golang.org/x/xerrors | v0.0.0-20240903120638-7835f813f4da |  | go-module-binary-cataloger |
+| golang.org/x/xerrors | v0.0.0-20240903120638-7835f813f4da |  | go-module-binary-cataloger |
+| golang.org/x/xerrors | v0.0.0-20240903120638-7835f813f4da |  | go-module-binary-cataloger |
 | gomodules.xyz/jsonpatch/v2 | v2.5.0 |  | go-module-binary-cataloger |
 | gonum.org/v1/gonum | v0.17.0 |  | go-module-binary-cataloger |
-| google.golang.org/api | v0.283.0 |  | go-module-binary-cataloger |
+| google.golang.org/api | v0.233.0 |  | go-module-binary-cataloger |
+| google.golang.org/api | v0.288.0 |  | go-module-binary-cataloger |
 | google.golang.org/genproto | v0.0.0-20210630183607-d20f26d13c79 |  | go-module-binary-cataloger |
 | google.golang.org/genproto | v0.0.0-20210630183607-d20f26d13c79 |  | go-module-binary-cataloger |
 | google.golang.org/genproto | v0.0.0-20210630183607-d20f26d13c79 |  | go-module-binary-cataloger |
-| google.golang.org/genproto | v0.0.0-20260319201613-d00831a3d3e7 |  | go-module-binary-cataloger |
-| google.golang.org/genproto/googleapis/api | v0.0.0-20260803160001-6ac0973c030d |  | go-module-binary-cataloger |
-| google.golang.org/genproto/googleapis/rpc | v0.0.0-20260803160001-6ac0973c030d |  | go-module-binary-cataloger |
-| google.golang.org/grpc | v1.83.2 |  | go-module-binary-cataloger |
-| google.golang.org/grpc | v1.83.2 |  | go-module-binary-cataloger |
-| google.golang.org/grpc | v1.83.2 |  | go-module-binary-cataloger |
-| google.golang.org/grpc | v1.83.2 |  | go-module-binary-cataloger |
-| google.golang.org/protobuf | v1.36.12 |  | go-module-binary-cataloger |
-| google.golang.org/protobuf | v1.36.12 |  | go-module-binary-cataloger |
-| google.golang.org/protobuf | v1.36.12 |  | go-module-binary-cataloger |
+| google.golang.org/genproto | v0.0.0-20210630183607-d20f26d13c79 |  | go-module-binary-cataloger |
+| google.golang.org/genproto | v0.0.0-20210630183607-d20f26d13c79 |  | go-module-binary-cataloger |
+| google.golang.org/genproto | v0.0.0-20210630183607-d20f26d13c79 |  | go-module-binary-cataloger |
+| google.golang.org/genproto | v0.0.0-20210630183607-d20f26d13c79 |  | go-module-binary-cataloger |
+| google.golang.org/genproto | v0.0.0-20210630183607-d20f26d13c79 |  | go-module-binary-cataloger |
+| google.golang.org/genproto | v0.0.0-20210630183607-d20f26d13c79 |  | go-module-binary-cataloger |
+| google.golang.org/genproto | v0.0.0-20210630183607-d20f26d13c79 |  | go-module-binary-cataloger |
+| google.golang.org/genproto | v0.0.0-20210630183607-d20f26d13c79 |  | go-module-binary-cataloger |
+| google.golang.org/genproto | v0.0.0-20210630183607-d20f26d13c79 |  | go-module-binary-cataloger |
+| google.golang.org/genproto | v0.0.0-20260519071638-aa98bba5eb94 |  | go-module-binary-cataloger |
+| google.golang.org/genproto/googleapis/api | v0.0.0-20260401024825-9d38bb4040a9 |  | go-module-binary-cataloger |
+| google.golang.org/genproto/googleapis/api | v0.0.0-20260615183401-62b3387ff324 |  | go-module-binary-cataloger |
+| google.golang.org/genproto/googleapis/api | v0.0.0-20260720211330-0afa2a65878a |  | go-module-binary-cataloger |
+| google.golang.org/genproto/googleapis/rpc | v0.0.0-20260406210006-6f92a3bedf2d |  | go-module-binary-cataloger |
+| google.golang.org/genproto/googleapis/rpc | v0.0.0-20260610212136-7ab31c22f7ad |  | go-module-binary-cataloger |
+| google.golang.org/genproto/googleapis/rpc | v0.0.0-20260720211330-0afa2a65878a |  | go-module-binary-cataloger |
+| google.golang.org/grpc | v1.79.3 |  | go-module-binary-cataloger |
+| google.golang.org/grpc | v1.79.3 |  | go-module-binary-cataloger |
+| google.golang.org/grpc | v1.80.0 |  | go-module-binary-cataloger |
+| google.golang.org/grpc | v1.80.0 |  | go-module-binary-cataloger |
+| google.golang.org/grpc | v1.81.1 |  | go-module-binary-cataloger |
+| google.golang.org/grpc | v1.81.1 |  | go-module-binary-cataloger |
+| google.golang.org/grpc | v1.82.0 |  | go-module-binary-cataloger |
+| google.golang.org/grpc | v1.82.1 |  | go-module-binary-cataloger |
+| google.golang.org/grpc | v1.82.1 |  | go-module-binary-cataloger |
+| google.golang.org/grpc | v1.82.1 |  | go-module-binary-cataloger |
+| google.golang.org/grpc | v1.82.1 |  | go-module-binary-cataloger |
+| google.golang.org/grpc | v1.82.1 |  | go-module-binary-cataloger |
+| google.golang.org/grpc | v1.82.1 |  | go-module-binary-cataloger |
+| google.golang.org/grpc | v1.82.1 |  | go-module-binary-cataloger |
+| google.golang.org/grpc | v1.82.1 |  | go-module-binary-cataloger |
+| google.golang.org/protobuf | v1.36.11 |  | go-module-binary-cataloger |
+| google.golang.org/protobuf | v1.36.11 |  | go-module-binary-cataloger |
+| google.golang.org/protobuf | v1.36.11 |  | go-module-binary-cataloger |
+| google.golang.org/protobuf | v1.36.11 |  | go-module-binary-cataloger |
+| google.golang.org/protobuf | v1.36.11 |  | go-module-binary-cataloger |
+| google.golang.org/protobuf | v1.36.11 |  | go-module-binary-cataloger |
+| google.golang.org/protobuf | v1.36.11 |  | go-module-binary-cataloger |
+| google.golang.org/protobuf | v1.36.11 |  | go-module-binary-cataloger |
+| google.golang.org/protobuf | v1.36.11 |  | go-module-binary-cataloger |
+| google.golang.org/protobuf | v1.36.11 |  | go-module-binary-cataloger |
+| google.golang.org/protobuf | v1.36.11 |  | go-module-binary-cataloger |
+| google.golang.org/protobuf | v1.36.11 |  | go-module-binary-cataloger |
+| google.golang.org/protobuf | v1.36.12-0.20260120151049-f2248ac996af |  | go-module-binary-cataloger |
+| google.golang.org/protobuf | v1.36.12-0.20260120151049-f2248ac996af |  | go-module-binary-cataloger |
 | google.golang.org/protobuf | v1.36.12-0.20260120151049-f2248ac996af |  | go-module-binary-cataloger |
 | gopkg.in/evanphx/json-patch.v4 | v4.13.0 |  | go-module-binary-cataloger |
+| gopkg.in/inf.v0 | v0.9.1 |  | go-module-binary-cataloger |
+| gopkg.in/inf.v0 | v0.9.1 |  | go-module-binary-cataloger |
 | gopkg.in/inf.v0 | v0.9.1 |  | go-module-binary-cataloger |
 | gopkg.in/ini.v1 | v1.67.2 |  | go-module-binary-cataloger |
 | gopkg.in/mail.v2 | v2.3.1 |  | go-module-binary-cataloger |
@@ -6532,33 +7847,49 @@ The complete source code for Traefik is publicly available at https://github.com
 | gopkg.in/src-d/go-errors.v1 | v1.0.0 |  | go-module-binary-cataloger |
 | gopkg.in/telebot.v3 | v3.3.8 |  | go-module-binary-cataloger |
 | gopkg.in/yaml.v2 | v2.4.0 |  | go-module-binary-cataloger |
+| gopkg.in/yaml.v2 | v2.4.0 |  | go-module-binary-cataloger |
 | gopkg.in/yaml.v3 | v3.0.1 |  | go-module-binary-cataloger |
-| grafana | 13.1.7 |  | binary-classifier-cataloger |
-| k8s.io/api | v0.36.1 |  | go-module-binary-cataloger |
-| k8s.io/apiextensions-apiserver | v0.36.0 |  | go-module-binary-cataloger |
-| k8s.io/apimachinery | v0.36.1 |  | go-module-binary-cataloger |
-| k8s.io/apiserver | v0.36.0 |  | go-module-binary-cataloger |
-| k8s.io/client-go | v0.36.1 |  | go-module-binary-cataloger |
-| k8s.io/component-base | v0.36.0 |  | go-module-binary-cataloger |
+| gopkg.in/yaml.v3 | v3.0.1 |  | go-module-binary-cataloger |
+| gopkg.in/yaml.v3 | v3.0.1 |  | go-module-binary-cataloger |
+| gopkg.in/yaml.v3 | v3.0.1 |  | go-module-binary-cataloger |
+| gopkg.in/yaml.v3 | v3.0.1 |  | go-module-binary-cataloger |
+| grafana | 13.2.0 |  | binary-classifier-cataloger |
+| k8s.io/api | v0.36.2 |  | go-module-binary-cataloger |
+| k8s.io/apiextensions-apiserver | v0.36.2 |  | go-module-binary-cataloger |
+| k8s.io/apimachinery | v0.36.2 |  | go-module-binary-cataloger |
+| k8s.io/apimachinery | v0.36.2 |  | go-module-binary-cataloger |
+| k8s.io/apimachinery | v0.36.2 |  | go-module-binary-cataloger |
+| k8s.io/apiserver | v0.36.2 |  | go-module-binary-cataloger |
+| k8s.io/client-go | v0.36.2 |  | go-module-binary-cataloger |
+| k8s.io/client-go | v0.36.2 |  | go-module-binary-cataloger |
+| k8s.io/component-base | v0.36.2 |  | go-module-binary-cataloger |
 | k8s.io/klog/v2 | v2.140.0 |  | go-module-binary-cataloger |
-| k8s.io/kms | v0.36.0 |  | go-module-binary-cataloger |
+| k8s.io/klog/v2 | v2.140.0 |  | go-module-binary-cataloger |
+| k8s.io/klog/v2 | v2.140.0 |  | go-module-binary-cataloger |
+| k8s.io/kms | v0.36.2 |  | go-module-binary-cataloger |
 | k8s.io/kube-aggregator | v0.36.0 |  | go-module-binary-cataloger |
+| k8s.io/kube-openapi | v0.0.0-20260127142750-a19766b6e2d4 |  | go-module-binary-cataloger |
+| k8s.io/kube-openapi | v0.0.0-20260127142750-a19766b6e2d4 |  | go-module-binary-cataloger |
 | k8s.io/kube-openapi | v0.0.0-20260317180543-43fb72c5454a |  | go-module-binary-cataloger |
-| k8s.io/streaming | v0.36.1 |  | go-module-binary-cataloger |
+| k8s.io/kube-openapi | v0.0.0-20260317180543-43fb72c5454a |  | go-module-binary-cataloger |
+| k8s.io/kube-openapi | v0.0.0-20260706235625-cdb1db5517a0 |  | go-module-binary-cataloger |
+| k8s.io/streaming | v0.36.2 |  | go-module-binary-cataloger |
 | k8s.io/utils | v0.0.0-20260210185600-b8788abfbbc2 |  | go-module-binary-cataloger |
-| libapk | 3.0.8-r0 | GPL-2.0-only | apk-db-cataloger |
+| k8s.io/utils | v0.0.0-20260210185600-b8788abfbbc2 |  | go-module-binary-cataloger |
+| k8s.io/utils | v0.0.0-20260707023825-cf1189d6abe3 |  | go-module-binary-cataloger |
+| libapk | 3.0.6-r0 | GPL-2.0-only | apk-db-cataloger |
 | libcap2 | 2.78-r0 | BSD-3-Clause OR GPL-2.0-only | apk-db-cataloger |
-| libcrypto3 | 3.5.8-r0 | Apache-2.0 | apk-db-cataloger |
-| libcurl | 8.22.0-r0 | curl | apk-db-cataloger |
+| libcrypto3 | 3.5.7-r0 | Apache-2.0 | apk-db-cataloger |
+| libcurl | 8.21.0-r0 | curl | apk-db-cataloger |
 | libidn2 | 2.3.8-r0 | GPL-2.0-or-later OR LGPL-3.0-or-later | apk-db-cataloger |
 | libncursesw | 6.6_p20260516-r0 | X11 | apk-db-cataloger |
 | libpsl | 0.21.5-r3 | MIT | apk-db-cataloger |
-| libssl3 | 3.5.8-r0 | Apache-2.0 | apk-db-cataloger |
+| libssl3 | 3.5.7-r0 | Apache-2.0 | apk-db-cataloger |
 | libunistring | 1.4.2-r0 | GPL-2.0-or-later OR LGPL-3.0-or-later | apk-db-cataloger |
-| modernc.org/libc | v1.74.3 |  | go-module-binary-cataloger |
+| modernc.org/libc | v1.73.4 |  | go-module-binary-cataloger |
 | modernc.org/mathutil | v1.7.1 |  | go-module-binary-cataloger |
 | modernc.org/memory | v1.11.0 |  | go-module-binary-cataloger |
-| modernc.org/sqlite | v1.54.0 |  | go-module-binary-cataloger |
+| modernc.org/sqlite | v1.53.0 |  | go-module-binary-cataloger |
 | musl | 1.2.6-r2 | MIT | apk-db-cataloger |
 | musl-utils | 1.2.6-r2 | MIT AND BSD-2-Clause AND GPL-2.0-or-later | apk-db-cataloger |
 | ncurses-terminfo-base | 6.6_p20260516-r0 | X11 | apk-db-cataloger |
@@ -6567,16 +7898,36 @@ The complete source code for Traefik is publicly available at https://github.com
 | scanelf | 1.3.9-r1 | GPL-2.0-only | apk-db-cataloger |
 | sigs.k8s.io/apiserver-network-proxy/konnectivity-client | v0.34.0 |  | go-module-binary-cataloger |
 | sigs.k8s.io/json | v0.0.0-20250730193827-2d320260d730 |  | go-module-binary-cataloger |
+| sigs.k8s.io/json | v0.0.0-20250730193827-2d320260d730 |  | go-module-binary-cataloger |
+| sigs.k8s.io/json | v0.0.0-20250730193827-2d320260d730 |  | go-module-binary-cataloger |
 | sigs.k8s.io/randfill | v1.0.0 |  | go-module-binary-cataloger |
-| sigs.k8s.io/structured-merge-diff/v6 | v6.4.0 |  | go-module-binary-cataloger |
+| sigs.k8s.io/randfill | v1.0.0 |  | go-module-binary-cataloger |
+| sigs.k8s.io/randfill | v1.0.0 |  | go-module-binary-cataloger |
+| sigs.k8s.io/randfill | v1.0.0 |  | go-module-binary-cataloger |
+| sigs.k8s.io/randfill | v1.0.0 |  | go-module-binary-cataloger |
+| sigs.k8s.io/structured-merge-diff/v6 | v6.3.2 |  | go-module-binary-cataloger |
+| sigs.k8s.io/structured-merge-diff/v6 | v6.4.2 |  | go-module-binary-cataloger |
+| sigs.k8s.io/structured-merge-diff/v6 | v6.4.2 |  | go-module-binary-cataloger |
+| sigs.k8s.io/yaml | v1.6.0 |  | go-module-binary-cataloger |
 | sigs.k8s.io/yaml | v1.6.0 |  | go-module-binary-cataloger |
 | software.sslmate.com/src/go-pkcs12 | v0.7.2 |  | go-module-binary-cataloger |
 | ssl_client | 1.37.0-r31 | GPL-2.0-only | apk-db-cataloger |
+| stdlib | go1.25.7 | BSD-3-Clause | go-module-binary-cataloger |
+| stdlib | go1.26.3 | BSD-3-Clause | go-module-binary-cataloger |
+| stdlib | go1.26.3 | BSD-3-Clause | go-module-binary-cataloger |
+| stdlib | go1.26.3 | BSD-3-Clause | go-module-binary-cataloger |
+| stdlib | go1.26.3 | BSD-3-Clause | go-module-binary-cataloger |
+| stdlib | go1.26.3 | BSD-3-Clause | go-module-binary-cataloger |
+| stdlib | go1.26.3 | BSD-3-Clause | go-module-binary-cataloger |
+| stdlib | go1.26.4 | BSD-3-Clause | go-module-binary-cataloger |
+| stdlib | go1.26.4 | BSD-3-Clause | go-module-binary-cataloger |
+| stdlib | go1.26.4 | BSD-3-Clause | go-module-binary-cataloger |
+| stdlib | go1.26.4 | BSD-3-Clause | go-module-binary-cataloger |
+| stdlib | go1.26.4 | BSD-3-Clause | go-module-binary-cataloger |
+| stdlib | go1.26.5 | BSD-3-Clause | go-module-binary-cataloger |
+| stdlib | go1.26.5 | BSD-3-Clause | go-module-binary-cataloger |
 | stdlib | go1.26.6 | BSD-3-Clause | go-module-binary-cataloger |
-| stdlib | go1.26.7 | BSD-3-Clause | go-module-binary-cataloger |
-| stdlib | go1.26.7 | BSD-3-Clause | go-module-binary-cataloger |
-| stdlib | go1.26.7 | BSD-3-Clause | go-module-binary-cataloger |
-| tzdata | 2026d-r0 |  | apk-db-cataloger |
+| tzdata | 2026c-r0 |  | apk-db-cataloger |
 | xorm.io/builder | v0.3.13 |  | go-module-binary-cataloger |
 | zlib | 1.3.2-r0 | Zlib | apk-db-cataloger |
 | zstd-libs | 1.5.7-r2 | BSD-3-Clause OR GPL-2.0-or-later | apk-db-cataloger |
@@ -6779,191 +8130,188 @@ The complete source code for Traefik is publicly available at https://github.com
 
 | Package | Version | License | Found by |
 | ------- | --------| ------- | -------- |
-| alpine-baselayout | 3.7.2-r0 | GPL-2.0-only | apk-db-cataloger |
-| alpine-baselayout-data | 3.7.2-r0 | GPL-2.0-only | apk-db-cataloger |
+| alpine-baselayout | 3.7.2-r1 | GPL-2.0-only | apk-db-cataloger |
+| alpine-baselayout-data | 3.7.2-r1 | GPL-2.0-only | apk-db-cataloger |
 | alpine-keys | 2.6-r0 | MIT | apk-db-cataloger |
-| alpine-release | 3.23.6-r0 | MIT | apk-db-cataloger |
-| apk-tools | 3.0.8-r0 | GPL-2.0-only | apk-db-cataloger |
-| busybox | 1.37.0-r30 | GPL-2.0-only | apk-db-cataloger |
-| busybox-binsh | 1.37.0-r30 | GPL-2.0-only | apk-db-cataloger |
-| ca-certificates-bundle | 20260909-r0 | MPL-2.0 AND MIT | apk-db-cataloger |
-| libapk | 3.0.8-r0 | GPL-2.0-only | apk-db-cataloger |
-| libcrypto3 | 3.5.8-r0 | Apache-2.0 | apk-db-cataloger |
-| libssl3 | 3.5.8-r0 | Apache-2.0 | apk-db-cataloger |
-| musl | 1.2.5-r23 | MIT | apk-db-cataloger |
-| musl-utils | 1.2.5-r23 | MIT AND BSD-2-Clause AND GPL-2.0-or-later | apk-db-cataloger |
-| scanelf | 1.3.8-r2 | GPL-2.0-only | apk-db-cataloger |
-| ssl_client | 1.37.0-r30 | GPL-2.0-only | apk-db-cataloger |
+| alpine-release | 3.24.1-r0 | MIT | apk-db-cataloger |
+| apk-tools | 3.0.6-r0 | GPL-2.0-only | apk-db-cataloger |
+| busybox | 1.37.0-r31 | GPL-2.0-only | apk-db-cataloger |
+| busybox-binsh | 1.37.0-r31 | GPL-2.0-only | apk-db-cataloger |
+| ca-certificates-bundle | 20260611-r0 | MPL-2.0 AND MIT | apk-db-cataloger |
+| libapk | 3.0.6-r0 | GPL-2.0-only | apk-db-cataloger |
+| libcrypto3 | 3.5.7-r0 | Apache-2.0 | apk-db-cataloger |
+| libssl3 | 3.5.7-r0 | Apache-2.0 | apk-db-cataloger |
+| musl | 1.2.6-r2 | MIT | apk-db-cataloger |
+| musl-utils | 1.2.6-r2 | MIT AND BSD-2-Clause AND GPL-2.0-or-later | apk-db-cataloger |
+| scanelf | 1.3.9-r1 | GPL-2.0-only | apk-db-cataloger |
+| ssl_client | 1.37.0-r31 | GPL-2.0-only | apk-db-cataloger |
 | zlib | 1.3.2-r0 | Zlib | apk-db-cataloger |
 
 ### registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/seaweedfs
 
 | Package | Version | License | Found by |
 | ------- | --------| ------- | -------- |
-| alpine-baselayout | 3.7.2-r0 | GPL-2.0-only | apk-db-cataloger |
-| alpine-baselayout-data | 3.7.2-r0 | GPL-2.0-only | apk-db-cataloger |
+| alpine-baselayout | 3.7.2-r1 | GPL-2.0-only | apk-db-cataloger |
+| alpine-baselayout-data | 3.7.2-r1 | GPL-2.0-only | apk-db-cataloger |
 | alpine-keys | 2.6-r0 | MIT | apk-db-cataloger |
-| alpine-release | 3.23.4-r0 | MIT | apk-db-cataloger |
-| apk-tools | 3.0.6-r0 | GPL-2.0-only | apk-db-cataloger |
+| alpine-release | 3.24.1-r0 | MIT | apk-db-cataloger |
+| apk-tools | 3.0.7-r0 | GPL-2.0-only | apk-db-cataloger |
 | atomicgo.dev/cursor | v0.2.0 |  | go-module-binary-cataloger |
 | atomicgo.dev/keyboard | v0.2.9 |  | go-module-binary-cataloger |
 | atomicgo.dev/schedule | v0.1.0 |  | go-module-binary-cataloger |
-| brotli-libs | 1.2.0-r0 | MIT | apk-db-cataloger |
-| busybox | 1.37.0-r30 | GPL-2.0-only | apk-db-cataloger |
-| busybox-binsh | 1.37.0-r30 | GPL-2.0-only | apk-db-cataloger |
-| c-ares | 1.34.6-r0 | MIT | apk-db-cataloger |
-| ca-certificates-bundle | 20260413-r0 | MPL-2.0 AND MIT | apk-db-cataloger |
-| cel.dev/expr | v0.25.1 |  | go-module-binary-cataloger |
+| brotli-libs | 1.2.0-r1 | MIT | apk-db-cataloger |
+| busybox | 1.37.0-r31 | GPL-2.0-only | apk-db-cataloger |
+| busybox-binsh | 1.37.0-r31 | GPL-2.0-only | apk-db-cataloger |
+| c-ares | 1.34.8-r0 | MIT | apk-db-cataloger |
+| ca-certificates-bundle | 20260611-r0 | MPL-2.0 AND MIT | apk-db-cataloger |
+| cel.dev/expr | v0.25.2 |  | go-module-binary-cataloger |
 | cloud.google.com/go | v0.123.0 |  | go-module-binary-cataloger |
-| cloud.google.com/go/auth | v0.18.2 |  | go-module-binary-cataloger |
+| cloud.google.com/go/auth | v0.20.0 |  | go-module-binary-cataloger |
 | cloud.google.com/go/auth/oauth2adapt | v0.2.8 |  | go-module-binary-cataloger |
 | cloud.google.com/go/compute/metadata | v0.9.0 |  | go-module-binary-cataloger |
-| cloud.google.com/go/iam | v1.5.3 |  | go-module-binary-cataloger |
-| cloud.google.com/go/kms | v1.26.0 |  | go-module-binary-cataloger |
-| cloud.google.com/go/longrunning | v0.8.0 |  | go-module-binary-cataloger |
-| cloud.google.com/go/monitoring | v1.24.3 |  | go-module-binary-cataloger |
-| cloud.google.com/go/pubsub | v1.50.2 |  | go-module-binary-cataloger |
-| cloud.google.com/go/pubsub/v2 | v2.4.0 |  | go-module-binary-cataloger |
-| cloud.google.com/go/storage | v1.60.0 |  | go-module-binary-cataloger |
-| curl | 8.17.0-r1 | curl | apk-db-cataloger |
-| filippo.io/edwards25519 | v1.1.1 |  | go-module-binary-cataloger |
+| cloud.google.com/go/iam | v1.11.0 |  | go-module-binary-cataloger |
+| cloud.google.com/go/kms | v1.33.0 |  | go-module-binary-cataloger |
+| cloud.google.com/go/longrunning | v1.2.0 |  | go-module-binary-cataloger |
+| cloud.google.com/go/monitoring | v1.29.0 |  | go-module-binary-cataloger |
+| cloud.google.com/go/pubsub | v1.51.0 |  | go-module-binary-cataloger |
+| cloud.google.com/go/pubsub/v2 | v2.6.0 |  | go-module-binary-cataloger |
+| cloud.google.com/go/storage | v1.64.0 |  | go-module-binary-cataloger |
+| curl | 8.21.0-r0 | curl | apk-db-cataloger |
+| filippo.io/edwards25519 | v1.2.0 |  | go-module-binary-cataloger |
 | fuse | 2.9.9-r7 | GPL-2.0-only AND LGPL-2.1-only | apk-db-cataloger |
-| fuse-common | 3.17.3-r1 | GPL-2.0-only AND LGPL-2.1-only | apk-db-cataloger |
-| github.com/Azure/azure-sdk-for-go/sdk/azcore | v1.21.0 |  | go-module-binary-cataloger |
-| github.com/Azure/azure-sdk-for-go/sdk/azidentity | v1.13.1 |  | go-module-binary-cataloger |
-| github.com/Azure/azure-sdk-for-go/sdk/internal | v1.11.2 |  | go-module-binary-cataloger |
-| github.com/Azure/azure-sdk-for-go/sdk/storage/azblob | v1.6.4 |  | go-module-binary-cataloger |
-| github.com/Azure/azure-sdk-for-go/sdk/storage/azfile | v1.5.3 |  | go-module-binary-cataloger |
+| fuse-common | 3.18.2-r0 | GPL-2.0-only AND LGPL-2.1-only | apk-db-cataloger |
+| github.com/Azure/azure-sdk-for-go/sdk/azcore | v1.22.0 |  | go-module-binary-cataloger |
+| github.com/Azure/azure-sdk-for-go/sdk/azidentity | v1.14.0 |  | go-module-binary-cataloger |
+| github.com/Azure/azure-sdk-for-go/sdk/internal | v1.12.0 |  | go-module-binary-cataloger |
+| github.com/Azure/azure-sdk-for-go/sdk/storage/azblob | v1.8.0 |  | go-module-binary-cataloger |
+| github.com/Azure/azure-sdk-for-go/sdk/storage/azfile | v1.7.0 |  | go-module-binary-cataloger |
 | github.com/Azure/go-ntlmssp | v0.1.1 |  | go-module-binary-cataloger |
-| github.com/AzureAD/microsoft-authentication-library-for-go | v1.6.0 |  | go-module-binary-cataloger |
-| github.com/FilenCloudDienste/filen-sdk-go | v0.0.38 |  | go-module-binary-cataloger |
-| github.com/Files-com/files-sdk-go/v3 | v3.2.264 |  | go-module-binary-cataloger |
-| github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp | v1.30.0 |  | go-module-binary-cataloger |
-| github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric | v0.55.0 |  | go-module-binary-cataloger |
-| github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping | v0.55.0 |  | go-module-binary-cataloger |
-| github.com/IBM/go-sdk-core/v5 | v5.21.0 |  | go-module-binary-cataloger |
+| github.com/AzureAD/microsoft-authentication-library-for-go | v1.7.2 |  | go-module-binary-cataloger |
+| github.com/FilenCloudDienste/filen-sdk-go | v0.0.39 |  | go-module-binary-cataloger |
+| github.com/Files-com/files-sdk-go/v3 | v3.3.194 |  | go-module-binary-cataloger |
+| github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp | v1.34.0 |  | go-module-binary-cataloger |
+| github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric | v0.57.0 |  | go-module-binary-cataloger |
+| github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping | v0.57.0 |  | go-module-binary-cataloger |
+| github.com/IBM/go-sdk-core/v5 | v5.23.1 |  | go-module-binary-cataloger |
 | github.com/Jille/raft-grpc-transport | v1.6.1 |  | go-module-binary-cataloger |
 | github.com/Max-Sum/base32768 | v0.0.0-20230304063302-18e6ce5945fd |  | go-module-binary-cataloger |
 | github.com/ProtonMail/bcrypt | v0.0.0-20211005172633-e235017c1baf |  | go-module-binary-cataloger |
 | github.com/ProtonMail/gluon | v0.17.1-0.20230724134000-308be39be96e |  | go-module-binary-cataloger |
-| github.com/ProtonMail/go-crypto | v1.3.0 |  | go-module-binary-cataloger |
-| github.com/ProtonMail/go-mime | v0.0.0-20230322103455-7d82a3887f2f |  | go-module-binary-cataloger |
+| github.com/ProtonMail/go-crypto | v1.4.1 |  | go-module-binary-cataloger |
 | github.com/ProtonMail/go-srp | v0.0.7 |  | go-module-binary-cataloger |
-| github.com/ProtonMail/gopenpgp/v2 | v2.9.0 |  | go-module-binary-cataloger |
-| github.com/PuerkitoBio/goquery | v1.10.3 |  | go-module-binary-cataloger |
+| github.com/ProtonMail/gopenpgp/v3 | v3.4.1 |  | go-module-binary-cataloger |
+| github.com/PuerkitoBio/goquery | v1.12.0 |  | go-module-binary-cataloger |
 | github.com/Shopify/sarama | v1.38.1 |  | go-module-binary-cataloger |
-| github.com/ThreeDotsLabs/watermill | v1.5.1 |  | go-module-binary-cataloger |
-| github.com/a-h/templ | v0.3.977 |  | go-module-binary-cataloger |
+| github.com/ThreeDotsLabs/watermill | v1.5.2 |  | go-module-binary-cataloger |
+| github.com/a-h/templ | v0.3.1020 |  | go-module-binary-cataloger |
 | github.com/a1ex3/zstd-seekable-format-go/pkg | v0.10.0 |  | go-module-binary-cataloger |
 | github.com/abbot/go-http-auth | v0.4.0 |  | go-module-binary-cataloger |
-| github.com/anchore/go-lzo | v0.1.0 |  | go-module-binary-cataloger |
-| github.com/andybalholm/brotli | v1.2.0 |  | go-module-binary-cataloger |
-| github.com/andybalholm/cascadia | v1.3.3 |  | go-module-binary-cataloger |
+| github.com/adrg/xdg | v0.5.3 |  | go-module-binary-cataloger |
+| github.com/anchore/go-lzo | v0.1.1 |  | go-module-binary-cataloger |
+| github.com/andybalholm/brotli | v1.2.2 |  | go-module-binary-cataloger |
+| github.com/andybalholm/cascadia | v1.3.4 |  | go-module-binary-cataloger |
 | github.com/antlr4-go/antlr/v4 | v4.13.1 |  | go-module-binary-cataloger |
-| github.com/apache/arrow-go/v18 | v18.5.2-0.20260220015023-a886a5722b87 |  | go-module-binary-cataloger |
-| github.com/apache/cassandra-gocql-driver/v2 | v2.1.0 |  | go-module-binary-cataloger |
-| github.com/apache/iceberg-go | v0.5.0 |  | go-module-binary-cataloger |
-| github.com/apache/thrift | v0.22.0 |  | go-module-binary-cataloger |
+| github.com/apache/arrow-go/v18 | v18.7.0 |  | go-module-binary-cataloger |
+| github.com/apache/cassandra-gocql-driver/v2 | v2.1.2 |  | go-module-binary-cataloger |
+| github.com/apache/iceberg-go | v0.6.0 |  | go-module-binary-cataloger |
+| github.com/apache/thrift | v0.23.1-0.20260429145742-d2acd3c49e58 |  | go-module-binary-cataloger |
 | github.com/appscode/go-querystring | v0.0.0-20170504095604-0126cfb3f1dc |  | go-module-binary-cataloger |
 | github.com/arangodb/go-driver | v1.6.9 |  | go-module-binary-cataloger |
 | github.com/arangodb/go-velocypack | v0.0.0-20200318135517-5af53c29c67e |  | go-module-binary-cataloger |
 | github.com/armon/go-metrics | v0.4.1 |  | go-module-binary-cataloger |
 | github.com/aws/aws-sdk-go | v1.55.8 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2 | v1.41.6 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream | v1.7.8 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/config | v1.32.14 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/credentials | v1.19.14 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/feature/ec2/imds | v1.18.21 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/feature/s3/manager | v1.22.1 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/internal/configsources | v1.4.21 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 | v2.7.21 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/internal/ini | v1.8.6 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/internal/v4a | v1.4.22 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding | v1.13.7 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/internal/checksum | v1.9.13 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/internal/presigned-url | v1.13.21 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/internal/s3shared | v1.19.21 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/s3 | v1.99.0 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/signin | v1.0.9 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/sns | v1.39.7 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/sqs | v1.42.17 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/sso | v1.30.15 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/ssooidc | v1.35.19 |  | go-module-binary-cataloger |
-| github.com/aws/aws-sdk-go-v2/service/sts | v1.41.10 |  | go-module-binary-cataloger |
-| github.com/aws/smithy-go | v1.25.0 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2 | v1.43.4 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream | v1.7.14 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/config | v1.32.33 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/credentials | v1.19.34 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/feature/ec2/imds | v1.18.35 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/feature/s3/manager | v1.22.34 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/internal/configsources | v1.4.35 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 | v2.7.35 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/internal/v4a | v1.4.36 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding | v1.13.15 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/internal/checksum | v1.9.23 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/internal/presigned-url | v1.13.35 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/internal/s3shared | v1.19.31 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/s3 | v1.105.2 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/signin | v1.5.4 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/sns | v1.39.14 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/sqs | v1.42.24 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/sso | v1.33.4 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/ssooidc | v1.38.4 |  | go-module-binary-cataloger |
+| github.com/aws/aws-sdk-go-v2/service/sts | v1.45.4 |  | go-module-binary-cataloger |
+| github.com/aws/smithy-go | v1.27.6 |  | go-module-binary-cataloger |
 | github.com/bahlo/generic-list-go | v0.2.0 |  | go-module-binary-cataloger |
 | github.com/beorn7/perks | v1.0.1 |  | go-module-binary-cataloger |
 | github.com/boltdb/bolt | v1.3.1 |  | go-module-binary-cataloger |
 | github.com/boombuler/barcode | v1.1.0 |  | go-module-binary-cataloger |
 | github.com/bradenaw/juniper | v0.15.3 |  | go-module-binary-cataloger |
-| github.com/bradfitz/iter | v0.0.0-20191230175014-e8f45d346db8 |  | go-module-binary-cataloger |
 | github.com/buengese/sgzip | v0.1.1 |  | go-module-binary-cataloger |
-| github.com/buger/jsonparser | v1.1.2 |  | go-module-binary-cataloger |
+| github.com/buger/jsonparser | v1.2.0 |  | go-module-binary-cataloger |
 | github.com/bwmarrin/snowflake | v0.3.0 |  | go-module-binary-cataloger |
 | github.com/calebcase/tmpfile | v1.0.3 |  | go-module-binary-cataloger |
 | github.com/cenkalti/backoff/v4 | v4.3.0 |  | go-module-binary-cataloger |
 | github.com/cenkalti/backoff/v5 | v5.0.3 |  | go-module-binary-cataloger |
 | github.com/cespare/xxhash/v2 | v2.3.0 |  | go-module-binary-cataloger |
 | github.com/chilts/sid | v0.0.0-20190607042430-660e94789ec9 |  | go-module-binary-cataloger |
-| github.com/clipperhouse/stringish | v0.1.1 |  | go-module-binary-cataloger |
-| github.com/clipperhouse/uax29/v2 | v2.3.0 |  | go-module-binary-cataloger |
-| github.com/cloudflare/circl | v1.6.3 |  | go-module-binary-cataloger |
-| github.com/cloudinary/cloudinary-go/v2 | v2.13.0 |  | go-module-binary-cataloger |
-| github.com/cloudsoda/go-smb2 | v0.0.0-20250228001242-d4c70e6251cc |  | go-module-binary-cataloger |
+| github.com/clipperhouse/uax29/v2 | v2.7.0 |  | go-module-binary-cataloger |
+| github.com/cloudflare/circl | v1.6.4 |  | go-module-binary-cataloger |
+| github.com/cloudinary/cloudinary-go/v2 | v2.16.0 |  | go-module-binary-cataloger |
+| github.com/cloudsoda/go-smb2 | v0.0.0-20260701064823-d8c5600d73b8 |  | go-module-binary-cataloger |
 | github.com/cloudsoda/sddl | v0.0.0-20250224235906-926454e91efc |  | go-module-binary-cataloger |
-| github.com/cncf/xds/go | v0.0.0-20251210132809-ee656c7534f5 |  | go-module-binary-cataloger |
+| github.com/cncf/xds/go | v0.0.0-20260202195803-dba9d589def2 |  | go-module-binary-cataloger |
 | github.com/cockroachdb/apd/v3 | v3.2.1 |  | go-module-binary-cataloger |
-| github.com/cognusion/imaging | v1.0.2 |  | go-module-binary-cataloger |
+| github.com/cognusion/imaging | v1.0.4 |  | go-module-binary-cataloger |
 | github.com/colinmarc/hdfs/v2 | v2.4.0 |  | go-module-binary-cataloger |
 | github.com/containerd/console | v1.0.5 |  | go-module-binary-cataloger |
 | github.com/coreos/go-semver | v0.3.1 |  | go-module-binary-cataloger |
 | github.com/coreos/go-systemd/v22 | v22.6.0 |  | go-module-binary-cataloger |
+| github.com/cosmos/go-bip39 | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/creasty/defaults | v1.8.0 |  | go-module-binary-cataloger |
-| github.com/cronokirby/saferith | v0.33.0 |  | go-module-binary-cataloger |
+| github.com/cronokirby/saferith | v0.33.1-0.20250226174546-1f11f94ce488 |  | go-module-binary-cataloger |
 | github.com/cznic/mathutil | v0.0.0-20181122101859-297441e03548 |  | go-module-binary-cataloger |
 | github.com/davecgh/go-spew | v1.1.2-0.20180830191138-d8f796af33cc |  | go-module-binary-cataloger |
 | github.com/dgryski/go-farm | v0.0.0-20200201041132-a6ae2369ad13 |  | go-module-binary-cataloger |
-| github.com/dgryski/go-rendezvous | v0.0.0-20200823014737-9f7001d12a5f |  | go-module-binary-cataloger |
-| github.com/diskfs/go-diskfs | v1.7.0 |  | go-module-binary-cataloger |
+| github.com/diskfs/go-diskfs | v1.9.4 |  | go-module-binary-cataloger |
 | github.com/dromara/dongle | v1.0.1 |  | go-module-binary-cataloger |
-| github.com/dropbox/dropbox-sdk-go-unofficial/v6 | v6.0.5 |  | go-module-binary-cataloger |
+| github.com/dropbox/dropbox-sdk-go-unofficial/v6 | v6.4.0 |  | go-module-binary-cataloger |
 | github.com/dustin/go-humanize | v1.0.1 |  | go-module-binary-cataloger |
 | github.com/eapache/go-resiliency | v1.6.0 |  | go-module-binary-cataloger |
 | github.com/eapache/go-xerial-snappy | v0.0.0-20230731223053-c322873962e3 |  | go-module-binary-cataloger |
 | github.com/eapache/queue | v1.1.0 |  | go-module-binary-cataloger |
 | github.com/elastic/gosigar | v0.14.3 |  | go-module-binary-cataloger |
 | github.com/emersion/go-message | v0.18.2 |  | go-module-binary-cataloger |
-| github.com/emersion/go-vcard | v0.0.0-20241024213814-c9703dde27ff |  | go-module-binary-cataloger |
-| github.com/envoyproxy/go-control-plane/envoy | v1.36.0 |  | go-module-binary-cataloger |
-| github.com/envoyproxy/protoc-gen-validate | v1.3.0 |  | go-module-binary-cataloger |
+| github.com/emersion/go-vcard | v0.0.0-20260618161152-d854b7e0e2d3 |  | go-module-binary-cataloger |
+| github.com/envoyproxy/go-control-plane/envoy | v1.37.0 |  | go-module-binary-cataloger |
+| github.com/envoyproxy/protoc-gen-validate | v1.3.3 |  | go-module-binary-cataloger |
 | github.com/facebookgo/clock | v0.0.0-20150410010913-600d898af40a |  | go-module-binary-cataloger |
 | github.com/facebookgo/stats | v0.0.0-20151006221625-1b76add642e4 |  | go-module-binary-cataloger |
 | github.com/fatih/color | v1.18.0 |  | go-module-binary-cataloger |
-| github.com/felixge/httpsnoop | v1.0.4 |  | go-module-binary-cataloger |
+| github.com/felixge/httpsnoop | v1.1.0 |  | go-module-binary-cataloger |
 | github.com/fluent/fluent-logger-golang | v1.10.1 |  | go-module-binary-cataloger |
 | github.com/flynn/noise | v1.1.0 |  | go-module-binary-cataloger |
 | github.com/fsnotify/fsnotify | v1.9.0 |  | go-module-binary-cataloger |
-| github.com/gabriel-vasile/mimetype | v1.4.11 |  | go-module-binary-cataloger |
+| github.com/gabriel-vasile/mimetype | v1.4.13 |  | go-module-binary-cataloger |
 | github.com/geoffgarside/ber | v1.2.0 |  | go-module-binary-cataloger |
 | github.com/getsentry/sentry-go | v0.44.1 |  | go-module-binary-cataloger |
 | github.com/go-asn1-ber/asn1-ber | v1.5.8-0.20250403174932-29230038a667 |  | go-module-binary-cataloger |
-| github.com/go-chi/chi/v5 | v5.2.5 |  | go-module-binary-cataloger |
-| github.com/go-git/go-billy/v5 | v5.8.0 |  | go-module-binary-cataloger |
+| github.com/go-chi/chi/v5 | v5.3.1 |  | go-module-binary-cataloger |
+| github.com/go-git/go-billy/v5 | v5.9.0 |  | go-module-binary-cataloger |
 | github.com/go-jose/go-jose/v4 | v4.1.4 |  | go-module-binary-cataloger |
 | github.com/go-ldap/ldap/v3 | v3.4.13 |  | go-module-binary-cataloger |
 | github.com/go-logr/logr | v1.4.3 |  | go-module-binary-cataloger |
 | github.com/go-logr/stdr | v1.2.2 |  | go-module-binary-cataloger |
-| github.com/go-openapi/errors | v0.22.4 |  | go-module-binary-cataloger |
-| github.com/go-openapi/strfmt | v0.25.0 |  | go-module-binary-cataloger |
+| github.com/go-openapi/errors | v0.22.8 |  | go-module-binary-cataloger |
+| github.com/go-openapi/strfmt | v0.27.0 |  | go-module-binary-cataloger |
 | github.com/go-playground/locales | v0.14.1 |  | go-module-binary-cataloger |
 | github.com/go-playground/universal-translator | v0.18.1 |  | go-module-binary-cataloger |
-| github.com/go-playground/validator/v10 | v10.28.0 |  | go-module-binary-cataloger |
-| github.com/go-redsync/redsync/v4 | v4.16.0 |  | go-module-binary-cataloger |
-| github.com/go-resty/resty/v2 | v2.16.5 |  | go-module-binary-cataloger |
-| github.com/go-sql-driver/mysql | v1.9.3 |  | go-module-binary-cataloger |
-| github.com/go-viper/mapstructure/v2 | v2.4.0 |  | go-module-binary-cataloger |
+| github.com/go-playground/validator/v10 | v10.30.3 |  | go-module-binary-cataloger |
+| github.com/go-redsync/redsync/v4 | v4.17.0 |  | go-module-binary-cataloger |
+| github.com/go-resty/resty/v2 | v2.17.2 |  | go-module-binary-cataloger |
+| github.com/go-sql-driver/mysql | v1.10.0 |  | go-module-binary-cataloger |
+| github.com/go-viper/mapstructure/v2 | v2.5.0 |  | go-module-binary-cataloger |
 | github.com/go-zookeeper/zk | v1.0.4 |  | go-module-binary-cataloger |
-| github.com/goccy/go-json | v0.10.5 |  | go-module-binary-cataloger |
+| github.com/goccy/go-json | v0.10.6 |  | go-module-binary-cataloger |
 | github.com/goccy/go-yaml | v1.18.0 |  | go-module-binary-cataloger |
 | github.com/gofrs/flock | v0.13.0 |  | go-module-binary-cataloger |
 | github.com/gogo/protobuf | v1.3.2 |  | go-module-binary-cataloger |
@@ -6976,16 +8324,15 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/google/s2a-go | v0.1.9 |  | go-module-binary-cataloger |
 | github.com/google/uuid | v1.6.0 |  | go-module-binary-cataloger |
 | github.com/google/wire | v0.7.0 |  | go-module-binary-cataloger |
-| github.com/googleapis/enterprise-certificate-proxy | v0.3.14 |  | go-module-binary-cataloger |
-| github.com/googleapis/gax-go/v2 | v2.19.0 |  | go-module-binary-cataloger |
-| github.com/gookit/color | v1.5.4 |  | go-module-binary-cataloger |
+| github.com/googleapis/enterprise-certificate-proxy | v0.3.18 |  | go-module-binary-cataloger |
+| github.com/googleapis/gax-go/v2 | v2.23.0 |  | go-module-binary-cataloger |
+| github.com/gookit/color | v1.6.0 |  | go-module-binary-cataloger |
 | github.com/gorilla/mux | v1.8.1 |  | go-module-binary-cataloger |
 | github.com/gorilla/schema | v1.4.1 |  | go-module-binary-cataloger |
 | github.com/gorilla/securecookie | v1.1.2 |  | go-module-binary-cataloger |
 | github.com/gorilla/sessions | v1.4.0 |  | go-module-binary-cataloger |
 | github.com/grpc-ecosystem/go-grpc-middleware | v1.4.0 |  | go-module-binary-cataloger |
-| github.com/grpc-ecosystem/grpc-gateway/v2 | v2.27.3 |  | go-module-binary-cataloger |
-| github.com/hamba/avro/v2 | v2.31.0 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/grpc-gateway/v2 | v2.28.0 |  | go-module-binary-cataloger |
 | github.com/hashicorp/errwrap | v1.1.0 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-cleanhttp | v0.5.2 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-hclog | v1.6.3 |  | go-module-binary-cataloger |
@@ -7000,14 +8347,15 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/hashicorp/go-sockaddr | v1.0.7 |  | go-module-binary-cataloger |
 | github.com/hashicorp/go-uuid | v1.0.3 |  | go-module-binary-cataloger |
 | github.com/hashicorp/golang-lru | v0.6.0 |  | go-module-binary-cataloger |
+| github.com/hashicorp/golang-lru/v2 | v2.0.7 |  | go-module-binary-cataloger |
 | github.com/hashicorp/hcl | v1.0.1-vault-7 |  | go-module-binary-cataloger |
 | github.com/hashicorp/raft | v1.7.3 |  | go-module-binary-cataloger |
 | github.com/hashicorp/raft-boltdb/v2 | v2.3.1 |  | go-module-binary-cataloger |
 | github.com/hashicorp/vault/api | v1.23.0 |  | go-module-binary-cataloger |
-| github.com/internxt/rclone-adapter | v0.0.0-20260220172730-613f4cc8b8fd |  | go-module-binary-cataloger |
+| github.com/internxt/rclone-adapter | v0.0.0-20260708165336-dd6561bacfa2 |  | go-module-binary-cataloger |
 | github.com/jackc/pgpassfile | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/jackc/pgservicefile | v0.0.0-20240606120523-5a60cdf6a761 |  | go-module-binary-cataloger |
-| github.com/jackc/pgx/v5 | v5.9.2 |  | go-module-binary-cataloger |
+| github.com/jackc/pgx/v5 | v5.10.0 |  | go-module-binary-cataloger |
 | github.com/jackc/puddle/v2 | v2.2.2 |  | go-module-binary-cataloger |
 | github.com/jcmturner/aescts/v2 | v2.0.0 |  | go-module-binary-cataloger |
 | github.com/jcmturner/dnsutils/v2 | v2.0.0 |  | go-module-binary-cataloger |
@@ -7017,7 +8365,7 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/jcmturner/rpc/v2 | v2.0.3 |  | go-module-binary-cataloger |
 | github.com/jhump/protoreflect | v1.18.0 |  | go-module-binary-cataloger |
 | github.com/jhump/protoreflect/v2 | v2.0.0-beta.1 |  | go-module-binary-cataloger |
-| github.com/jlaffaye/ftp | v0.2.1-0.20240918233326-1b970516f5d3 |  | go-module-binary-cataloger |
+| github.com/jlaffaye/ftp | v0.2.1-0.20251026020404-6602e981a1bb |  | go-module-binary-cataloger |
 | github.com/jmespath/go-jmespath | v0.4.0 |  | go-module-binary-cataloger |
 | github.com/jonboulle/clockwork | v0.5.0 |  | go-module-binary-cataloger |
 | github.com/josharian/intern | v1.0.0 |  | go-module-binary-cataloger |
@@ -7025,9 +8373,9 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/jtolio/noiseconn | v0.0.0-20231127013910-f6d9ecbf1de7 |  | go-module-binary-cataloger |
 | github.com/jzelinskie/whirlpool | v0.0.0-20201016144138-0675e54bb004 |  | go-module-binary-cataloger |
 | github.com/karlseguin/ccache/v2 | v2.0.8 |  | go-module-binary-cataloger |
-| github.com/klauspost/compress | v1.18.5 |  | go-module-binary-cataloger |
-| github.com/klauspost/cpuid/v2 | v2.3.0 |  | go-module-binary-cataloger |
-| github.com/klauspost/reedsolomon | v1.13.3 |  | go-module-binary-cataloger |
+| github.com/klauspost/compress | v1.19.1 |  | go-module-binary-cataloger |
+| github.com/klauspost/cpuid/v2 | v2.4.0 |  | go-module-binary-cataloger |
+| github.com/klauspost/reedsolomon | v1.14.1 |  | go-module-binary-cataloger |
 | github.com/koofr/go-httpclient | v0.0.0-20240520111329-e20f8f203988 |  | go-module-binary-cataloger |
 | github.com/koofr/go-koofrclient | v0.0.0-20221207135200-cbd7fc9ad6a6 |  | go-module-binary-cataloger |
 | github.com/kr/fs | v0.1.0 |  | go-module-binary-cataloger |
@@ -7038,11 +8386,11 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/linkedin/goavro/v2 | v2.15.0 |  | go-module-binary-cataloger |
 | github.com/lithammer/fuzzysearch | v1.1.8 |  | go-module-binary-cataloger |
 | github.com/lithammer/shortuuid/v3 | v3.0.7 |  | go-module-binary-cataloger |
-| github.com/lpar/date | v1.0.0 |  | go-module-binary-cataloger |
-| github.com/mailru/easyjson | v0.9.1 |  | go-module-binary-cataloger |
-| github.com/mattn/go-colorable | v0.1.14 |  | go-module-binary-cataloger |
-| github.com/mattn/go-isatty | v0.0.20 |  | go-module-binary-cataloger |
-| github.com/mattn/go-runewidth | v0.0.19 |  | go-module-binary-cataloger |
+| github.com/lpar/calendar | v0.2.0 |  | go-module-binary-cataloger |
+| github.com/mailru/easyjson | v0.9.2 |  | go-module-binary-cataloger |
+| github.com/mattn/go-colorable | v0.1.15 |  | go-module-binary-cataloger |
+| github.com/mattn/go-isatty | v0.0.24 |  | go-module-binary-cataloger |
+| github.com/mattn/go-runewidth | v0.0.24 |  | go-module-binary-cataloger |
 | github.com/minio/crc64nvme | v1.1.1 |  | go-module-binary-cataloger |
 | github.com/mitchellh/colorstring | v0.0.0-20190213212951-d06e56a500db |  | go-module-binary-cataloger |
 | github.com/mitchellh/go-homedir | v1.1.0 |  | go-module-binary-cataloger |
@@ -7051,98 +8399,101 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/modern-go/reflect2 | v1.0.2 |  | go-module-binary-cataloger |
 | github.com/montanaflynn/stats | v0.7.1 |  | go-module-binary-cataloger |
 | github.com/munnerz/goautoneg | v0.0.0-20191010083416-a7dc8b61c822 |  | go-module-binary-cataloger |
-| github.com/nats-io/nats.go | v1.48.0 |  | go-module-binary-cataloger |
-| github.com/nats-io/nkeys | v0.4.12 |  | go-module-binary-cataloger |
+| github.com/nats-io/nats.go | v1.49.0 |  | go-module-binary-cataloger |
+| github.com/nats-io/nkeys | v0.4.15 |  | go-module-binary-cataloger |
 | github.com/nats-io/nuid | v1.0.1 |  | go-module-binary-cataloger |
 | github.com/ncw/swift/v2 | v2.0.5 |  | go-module-binary-cataloger |
 | github.com/oklog/ulid | v1.3.1 |  | go-module-binary-cataloger |
+| github.com/oklog/ulid/v2 | v2.1.1 |  | go-module-binary-cataloger |
 | github.com/olivere/elastic/v7 | v7.0.32 |  | go-module-binary-cataloger |
 | github.com/opentracing/opentracing-go | v1.2.0 |  | go-module-binary-cataloger |
-| github.com/oracle/oci-go-sdk/v65 | v65.104.0 |  | go-module-binary-cataloger |
+| github.com/oracle/oci-go-sdk/v65 | v65.121.0 |  | go-module-binary-cataloger |
 | github.com/orcaman/concurrent-map/v2 | v2.0.1 |  | go-module-binary-cataloger |
-| github.com/panjf2000/ants/v2 | v2.11.3 |  | go-module-binary-cataloger |
+| github.com/panjf2000/ants/v2 | v2.12.1 |  | go-module-binary-cataloger |
 | github.com/parquet-go/bitpack | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/parquet-go/jsonlite | v1.0.0 |  | go-module-binary-cataloger |
-| github.com/parquet-go/parquet-go | v0.28.0 |  | go-module-binary-cataloger |
+| github.com/parquet-go/parquet-go | v0.30.1 |  | go-module-binary-cataloger |
 | github.com/patrickmn/go-cache | v2.1.0+incompatible |  | go-module-binary-cataloger |
 | github.com/pelletier/go-toml/v2 | v2.2.4 |  | go-module-binary-cataloger |
 | github.com/pengsrc/go-shared | v0.2.1-0.20190131101655-1999055a4a14 |  | go-module-binary-cataloger |
 | github.com/peterh/liner | v1.2.2 |  | go-module-binary-cataloger |
 | github.com/philhofer/fwd | v1.2.0 |  | go-module-binary-cataloger |
-| github.com/pierrec/lz4/v4 | v4.1.26 |  | go-module-binary-cataloger |
+| github.com/pierrec/lz4/v4 | v4.1.28 |  | go-module-binary-cataloger |
 | github.com/pingcap/errors | v0.11.5-0.20211224045212-9687c2b0f87c |  | go-module-binary-cataloger |
 | github.com/pingcap/failpoint | v0.0.0-20220801062533-2eaa32854a6c |  | go-module-binary-cataloger |
 | github.com/pingcap/kvproto | v0.0.0-20230403051650-e166ae588106 |  | go-module-binary-cataloger |
 | github.com/pingcap/log | v1.1.1-0.20221110025148-ca232912c9f3 |  | go-module-binary-cataloger |
 | github.com/pkg/browser | v0.0.0-20240102092130-5ac0b6a4141c |  | go-module-binary-cataloger |
 | github.com/pkg/errors | v0.9.1 |  | go-module-binary-cataloger |
-| github.com/pkg/sftp | v1.13.10 |  | go-module-binary-cataloger |
+| github.com/pkg/sftp | v1.13.11 |  | go-module-binary-cataloger |
 | github.com/pkg/xattr | v0.4.12 |  | go-module-binary-cataloger |
+| github.com/planetscale/vtprotobuf | v0.6.1-0.20240319094008-0393e58bdf10 |  | go-module-binary-cataloger |
 | github.com/pmezard/go-difflib | v1.0.1-0.20181226105442-5d4384ee4fb2 |  | go-module-binary-cataloger |
 | github.com/posener/complete | v1.2.3 |  | go-module-binary-cataloger |
 | github.com/pquerna/cachecontrol | v0.2.0 |  | go-module-binary-cataloger |
 | github.com/pquerna/otp | v1.5.0 |  | go-module-binary-cataloger |
-| github.com/prometheus/client_golang | v1.23.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_golang | v1.24.1 |  | go-module-binary-cataloger |
 | github.com/prometheus/client_model | v0.6.2 |  | go-module-binary-cataloger |
-| github.com/prometheus/common | v0.67.2 |  | go-module-binary-cataloger |
-| github.com/prometheus/procfs | v0.20.1 |  | go-module-binary-cataloger |
-| github.com/pterm/pterm | v0.12.82 |  | go-module-binary-cataloger |
+| github.com/prometheus/common | v0.70.1 |  | go-module-binary-cataloger |
+| github.com/prometheus/procfs | v0.21.1 |  | go-module-binary-cataloger |
+| github.com/pterm/pterm | v0.12.83 |  | go-module-binary-cataloger |
 | github.com/putdotio/go-putio/putio | v0.0.0-20200123120452-16d982cac2b8 |  | go-module-binary-cataloger |
-| github.com/rabbitmq/amqp091-go | v1.10.0 |  | go-module-binary-cataloger |
-| github.com/rasky/go-xdr | v0.0.0-20170124162913-1a41d1a06c93 |  | go-module-binary-cataloger |
-| github.com/rclone/Proton-API-Bridge | v1.0.1-0.20260127174007-77f974840d11 |  | go-module-binary-cataloger |
-| github.com/rclone/go-proton-api | v1.0.1-0.20260127173028-eb465cac3b18 |  | go-module-binary-cataloger |
-| github.com/rclone/rclone | v1.73.5 |  | go-module-binary-cataloger |
+| github.com/rabbitmq/amqp091-go | v1.11.0 |  | go-module-binary-cataloger |
+| github.com/rclone/Proton-API-Bridge | v1.0.4 |  | go-module-binary-cataloger |
+| github.com/rclone/go-proton-api | v1.0.3 |  | go-module-binary-cataloger |
+| github.com/rclone/rclone | v1.75.0 |  | go-module-binary-cataloger |
 | github.com/rcrowley/go-metrics | v0.0.0-20201227073835-cf1acfcdf475 |  | go-module-binary-cataloger |
 | github.com/rdleal/intervalst | v1.5.0 |  | go-module-binary-cataloger |
-| github.com/redis/go-redis/v9 | v9.18.0 |  | go-module-binary-cataloger |
+| github.com/redis/go-redis/v9 | v9.21.0 |  | go-module-binary-cataloger |
 | github.com/relvacode/iso8601 | v1.7.0 |  | go-module-binary-cataloger |
 | github.com/remyoudompheng/bigfft | v0.0.0-20230129092748-24d4a6f8daec |  | go-module-binary-cataloger |
-| github.com/rfjakob/eme | v1.1.2 |  | go-module-binary-cataloger |
+| github.com/rfjakob/eme | v1.2.0 |  | go-module-binary-cataloger |
 | github.com/rivo/uniseg | v0.4.7 |  | go-module-binary-cataloger |
 | github.com/ryanuber/go-glob | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/sabhiram/go-gitignore | v0.0.0-20210923224102-525f6e181f06 |  | go-module-binary-cataloger |
 | github.com/sagikazarmark/locafero | v0.11.0 |  | go-module-binary-cataloger |
-| github.com/samber/lo | v1.52.0 |  | go-module-binary-cataloger |
-| github.com/schollz/progressbar/v3 | v3.19.0 |  | go-module-binary-cataloger |
-| github.com/seaweedfs/go-fuse/v2 | v2.9.3 |  | go-module-binary-cataloger |
+| github.com/samber/lo | v1.53.0 |  | go-module-binary-cataloger |
+| github.com/schollz/progressbar/v3 | v3.19.1 |  | go-module-binary-cataloger |
+| github.com/seaweedfs/go-fuse/v2 | v2.9.4 |  | go-module-binary-cataloger |
 | github.com/seaweedfs/goexif | v1.0.3 |  | go-module-binary-cataloger |
-| github.com/seaweedfs/raft | v1.1.8 |  | go-module-binary-cataloger |
-| github.com/seaweedfs/seaweedfs | v0.0.0-20260504061534-73fc9e3833cf |  | go-module-binary-cataloger |
-| github.com/shirou/gopsutil/v4 | v4.26.2 |  | go-module-binary-cataloger |
-| github.com/sirupsen/logrus | v1.9.4-0.20230606125235-dd1b4c2e81af |  | go-module-binary-cataloger |
+| github.com/seaweedfs/raft | v1.2.0 |  | go-module-binary-cataloger |
+| github.com/seaweedfs/seaweedfs | v0.0.0-20260817071532-f04da8e9ad8d |  | go-module-binary-cataloger |
+| github.com/shirou/gopsutil/v4 | v4.26.6 |  | go-module-binary-cataloger |
+| github.com/sirupsen/logrus | v1.9.4 |  | go-module-binary-cataloger |
 | github.com/skratchdot/open-golang | v0.0.0-20200116055534-eef842397966 |  | go-module-binary-cataloger |
 | github.com/sony/gobreaker | v1.0.0 |  | go-module-binary-cataloger |
+| github.com/sony/gobreaker/v2 | v2.4.0 |  | go-module-binary-cataloger |
 | github.com/sourcegraph/conc | v0.3.1-0.20240121214520-5f936abd7ae8 |  | go-module-binary-cataloger |
 | github.com/spacemonkeygo/monkit/v3 | v3.0.25-0.20251022131615-eb24eb109368 |  | go-module-binary-cataloger |
 | github.com/spf13/afero | v1.15.0 |  | go-module-binary-cataloger |
 | github.com/spf13/cast | v1.10.0 |  | go-module-binary-cataloger |
 | github.com/spf13/pflag | v1.0.10 |  | go-module-binary-cataloger |
 | github.com/spf13/viper | v1.21.0 |  | go-module-binary-cataloger |
-| github.com/spiffe/go-spiffe/v2 | v2.6.0 |  | go-module-binary-cataloger |
-| github.com/stretchr/objx | v0.5.2 |  | go-module-binary-cataloger |
+| github.com/spiffe/go-spiffe/v2 | v2.8.1 |  | go-module-binary-cataloger |
+| github.com/stretchr/objx | v0.5.3 |  | go-module-binary-cataloger |
 | github.com/stretchr/testify | v1.11.1 |  | go-module-binary-cataloger |
 | github.com/subosito/gotenv | v1.6.0 |  | go-module-binary-cataloger |
-| github.com/substrait-io/substrait | v0.81.0 |  | go-module-binary-cataloger |
-| github.com/substrait-io/substrait-go/v7 | v7.4.0 |  | go-module-binary-cataloger |
-| github.com/substrait-io/substrait-protobuf/go | v0.81.0 |  | go-module-binary-cataloger |
+| github.com/substrait-io/substrait | v0.87.0 |  | go-module-binary-cataloger |
+| github.com/substrait-io/substrait-go/v8 | v8.1.1 |  | go-module-binary-cataloger |
+| github.com/substrait-io/substrait-protobuf/go | v0.85.0 |  | go-module-binary-cataloger |
 | github.com/syndtr/goleveldb | v1.0.1-0.20190318030020-c3a204f8e965 |  | go-module-binary-cataloger |
-| github.com/t3rm1n4l/go-mega | v0.0.0-20251031123324-a804aaa87491 |  | go-module-binary-cataloger |
+| github.com/t3rm1n4l/go-mega | v0.0.0-20260717075258-c6acd6a5bd04 |  | go-module-binary-cataloger |
 | github.com/tarantool/go-iproto | v1.1.0 |  | go-module-binary-cataloger |
-| github.com/tarantool/go-tarantool/v2 | v2.4.2 |  | go-module-binary-cataloger |
+| github.com/tarantool/go-option | v1.1.0 |  | go-module-binary-cataloger |
+| github.com/tarantool/go-tarantool/v3 | v3.0.0 |  | go-module-binary-cataloger |
 | github.com/tiancaiamao/gp | v0.0.0-20221230034425-4025bc8a4d4a |  | go-module-binary-cataloger |
 | github.com/tidwall/gjson | v1.18.0 |  | go-module-binary-cataloger |
 | github.com/tidwall/match | v1.2.0 |  | go-module-binary-cataloger |
 | github.com/tidwall/pretty | v1.2.0 |  | go-module-binary-cataloger |
 | github.com/tikv/client-go/v2 | v2.0.7 |  | go-module-binary-cataloger |
 | github.com/tikv/pd/client | v0.0.0-20230329114254-1948c247c2b1 |  | go-module-binary-cataloger |
-| github.com/tinylib/msgp | v1.5.0 |  | go-module-binary-cataloger |
-| github.com/tklauser/go-sysconf | v0.3.16 |  | go-module-binary-cataloger |
-| github.com/tklauser/numcpus | v0.11.0 |  | go-module-binary-cataloger |
+| github.com/tinylib/msgp | v1.6.4 |  | go-module-binary-cataloger |
+| github.com/tklauser/go-sysconf | v0.4.0 |  | go-module-binary-cataloger |
+| github.com/tklauser/numcpus | v0.12.0 |  | go-module-binary-cataloger |
 | github.com/tsuna/gohbase | v0.0.0-20201125011725-348991136365 |  | go-module-binary-cataloger |
+| github.com/twmb/avro | v1.7.2 |  | go-module-binary-cataloger |
 | github.com/twmb/murmur3 | v1.1.8 |  | go-module-binary-cataloger |
 | github.com/twpayne/go-geom | v1.6.1 |  | go-module-binary-cataloger |
-| github.com/tyler-smith/go-bip39 | v1.1.0 |  | go-module-binary-cataloger |
 | github.com/tylertreat/BoomFilters | v0.0.0-20210315201527-1a82519a3e43 |  | go-module-binary-cataloger |
 | github.com/ulikunitz/xz | v0.5.15 |  | go-module-binary-cataloger |
 | github.com/unknwon/goconfig | v1.0.0 |  | go-module-binary-cataloger |
@@ -7150,8 +8501,6 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/viant/ptrie | v1.0.1 |  | go-module-binary-cataloger |
 | github.com/vmihailenco/msgpack/v5 | v5.4.1 |  | go-module-binary-cataloger |
 | github.com/vmihailenco/tagparser/v2 | v2.0.0 |  | go-module-binary-cataloger |
-| github.com/willscott/go-nfs | v0.0.3 |  | go-module-binary-cataloger |
-| github.com/willscott/go-nfs-client | v0.0.0-20251022144359-801f10d98886 |  | go-module-binary-cataloger |
 | github.com/wk8/go-ordered-map/v2 | v2.1.8 |  | go-module-binary-cataloger |
 | github.com/xanzy/ssh-agent | v0.3.3 |  | go-module-binary-cataloger |
 | github.com/xdg-go/scram | v1.2.0 |  | go-module-binary-cataloger |
@@ -7161,9 +8510,9 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/xeipuuv/gojsonschema | v1.2.0 |  | go-module-binary-cataloger |
 | github.com/xo/terminfo | v0.0.0-20220910002029-abceb7e1c41e |  | go-module-binary-cataloger |
 | github.com/yandex-cloud/go-genproto | v0.0.0-20211115083454-9ca41db5ed9e |  | go-module-binary-cataloger |
-| github.com/ydb-platform/ydb-go-genproto | v0.0.0-20260311095541-ebbf792c1180 |  | go-module-binary-cataloger |
-| github.com/ydb-platform/ydb-go-sdk-auth-environ | v0.5.1 |  | go-module-binary-cataloger |
-| github.com/ydb-platform/ydb-go-sdk/v3 | v3.134.2 |  | go-module-binary-cataloger |
+| github.com/ydb-platform/ydb-go-genproto | v0.0.0-20260428144813-1c07baab7f7b |  | go-module-binary-cataloger |
+| github.com/ydb-platform/ydb-go-sdk-auth-environ | v0.5.2 |  | go-module-binary-cataloger |
+| github.com/ydb-platform/ydb-go-sdk/v3 | v3.147.1 |  | go-module-binary-cataloger |
 | github.com/ydb-platform/ydb-go-yc | v0.12.1 |  | go-module-binary-cataloger |
 | github.com/ydb-platform/ydb-go-yc-metadata | v0.6.1 |  | go-module-binary-cataloger |
 | github.com/youmark/pkcs8 | v0.0.0-20240726163527-a2c0da244d78 |  | go-module-binary-cataloger |
@@ -7171,45 +8520,45 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/zeebo/blake3 | v0.2.4 |  | go-module-binary-cataloger |
 | github.com/zeebo/errs | v1.4.0 |  | go-module-binary-cataloger |
 | github.com/zeebo/xxh3 | v1.1.0 |  | go-module-binary-cataloger |
-| go.etcd.io/bbolt | v1.4.3 |  | go-module-binary-cataloger |
-| go.etcd.io/etcd/api/v3 | v3.6.10 |  | go-module-binary-cataloger |
-| go.etcd.io/etcd/client/pkg/v3 | v3.6.10 |  | go-module-binary-cataloger |
-| go.etcd.io/etcd/client/v3 | v3.6.10 |  | go-module-binary-cataloger |
+| go.etcd.io/bbolt | v1.5.0 |  | go-module-binary-cataloger |
+| go.etcd.io/etcd/api/v3 | v3.6.12 |  | go-module-binary-cataloger |
+| go.etcd.io/etcd/client/pkg/v3 | v3.6.12 |  | go-module-binary-cataloger |
+| go.etcd.io/etcd/client/v3 | v3.6.12 |  | go-module-binary-cataloger |
 | go.mongodb.org/mongo-driver | v1.17.9 |  | go-module-binary-cataloger |
 | go.opencensus.io | v0.24.0 |  | go-module-binary-cataloger |
 | go.opentelemetry.io/auto/sdk | v1.2.1 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/contrib/detectors/gcp | v1.39.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc | v0.63.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp | v0.63.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel | v1.43.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/metric | v1.43.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/sdk | v1.43.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/sdk/metric | v1.43.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/trace | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/detectors/gcp | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc | v0.68.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp | v0.69.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/metric | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/sdk | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/sdk/metric | v1.44.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/trace | v1.44.0 |  | go-module-binary-cataloger |
 | go.uber.org/atomic | v1.11.0 |  | go-module-binary-cataloger |
 | go.uber.org/multierr | v1.11.0 |  | go-module-binary-cataloger |
 | go.uber.org/zap | v1.27.1 |  | go-module-binary-cataloger |
-| go.yaml.in/yaml/v2 | v2.4.3 |  | go-module-binary-cataloger |
+| go.yaml.in/yaml/v2 | v2.4.4 |  | go-module-binary-cataloger |
 | go.yaml.in/yaml/v3 | v3.0.4 |  | go-module-binary-cataloger |
-| gocloud.dev | v0.45.0 |  | go-module-binary-cataloger |
-| gocloud.dev/pubsub/natspubsub | v0.45.0 |  | go-module-binary-cataloger |
-| gocloud.dev/pubsub/rabbitpubsub | v0.45.0 |  | go-module-binary-cataloger |
-| golang.org/x/crypto | v0.50.0 |  | go-module-binary-cataloger |
-| golang.org/x/exp | v0.0.0-20260218203240-3dfff04db8fa |  | go-module-binary-cataloger |
-| golang.org/x/image | v0.38.0 |  | go-module-binary-cataloger |
-| golang.org/x/net | v0.53.0 |  | go-module-binary-cataloger |
+| gocloud.dev | v0.46.0 |  | go-module-binary-cataloger |
+| gocloud.dev/pubsub/natspubsub | v0.46.0 |  | go-module-binary-cataloger |
+| gocloud.dev/pubsub/rabbitpubsub | v0.46.0 |  | go-module-binary-cataloger |
+| golang.org/x/crypto | v0.54.0 |  | go-module-binary-cataloger |
+| golang.org/x/exp | v0.0.0-20260709172345-9ea1abe57597 |  | go-module-binary-cataloger |
+| golang.org/x/image | v0.44.0 |  | go-module-binary-cataloger |
+| golang.org/x/net | v0.57.0 |  | go-module-binary-cataloger |
 | golang.org/x/oauth2 | v0.36.0 |  | go-module-binary-cataloger |
-| golang.org/x/sync | v0.20.0 |  | go-module-binary-cataloger |
-| golang.org/x/sys | v0.43.0 |  | go-module-binary-cataloger |
-| golang.org/x/term | v0.42.0 |  | go-module-binary-cataloger |
-| golang.org/x/text | v0.36.0 |  | go-module-binary-cataloger |
+| golang.org/x/sync | v0.22.0 |  | go-module-binary-cataloger |
+| golang.org/x/sys | v0.47.0 |  | go-module-binary-cataloger |
+| golang.org/x/term | v0.45.0 |  | go-module-binary-cataloger |
+| golang.org/x/text | v0.40.0 |  | go-module-binary-cataloger |
 | golang.org/x/time | v0.15.0 |  | go-module-binary-cataloger |
 | golang.org/x/xerrors | v0.0.0-20240903120638-7835f813f4da |  | go-module-binary-cataloger |
-| google.golang.org/api | v0.274.0 |  | go-module-binary-cataloger |
-| google.golang.org/genproto | v0.0.0-20260316180232-0b37fe3546d5 |  | go-module-binary-cataloger |
-| google.golang.org/genproto/googleapis/api | v0.0.0-20260316180232-0b37fe3546d5 |  | go-module-binary-cataloger |
-| google.golang.org/genproto/googleapis/rpc | v0.0.0-20260319201613-d00831a3d3e7 |  | go-module-binary-cataloger |
-| google.golang.org/grpc | v1.79.3 |  | go-module-binary-cataloger |
+| google.golang.org/api | v0.289.0 |  | go-module-binary-cataloger |
+| google.golang.org/genproto | v0.0.0-20260519071638-aa98bba5eb94 |  | go-module-binary-cataloger |
+| google.golang.org/genproto/googleapis/api | v0.0.0-20260706201446-f0a921348800 |  | go-module-binary-cataloger |
+| google.golang.org/genproto/googleapis/rpc | v0.0.0-20260715232425-e75dac1f907d |  | go-module-binary-cataloger |
+| google.golang.org/grpc | v1.84.0-dev.0.20260723093437-b6eac429d7b6 |  | go-module-binary-cataloger |
 | google.golang.org/grpc/security/advancedtls | v1.0.0 |  | go-module-binary-cataloger |
 | google.golang.org/protobuf | v1.36.11 |  | go-module-binary-cataloger |
 | gopkg.in/inf.v0 | v0.9.1 |  | go-module-binary-cataloger |
@@ -7217,34 +8566,33 @@ The complete source code for Traefik is publicly available at https://github.com
 | gopkg.in/validator.v2 | v2.0.1 |  | go-module-binary-cataloger |
 | gopkg.in/yaml.v2 | v2.4.0 |  | go-module-binary-cataloger |
 | gopkg.in/yaml.v3 | v3.0.1 |  | go-module-binary-cataloger |
-| libapk | 3.0.6-r0 | GPL-2.0-only | apk-db-cataloger |
-| libcrypto3 | 3.5.6-r0 | Apache-2.0 | apk-db-cataloger |
-| libcurl | 8.17.0-r1 | curl | apk-db-cataloger |
-| libgcc | 15.2.0-r2 | GPL-2.0-or-later AND LGPL-2.1-or-later | apk-db-cataloger |
+| libapk | 3.0.7-r0 | GPL-2.0-only | apk-db-cataloger |
+| libcrypto3 | 3.5.7-r0 | Apache-2.0 | apk-db-cataloger |
+| libcurl | 8.21.0-r0 | curl | apk-db-cataloger |
+| libgcc | 15.2.0-r5 | GPL-2.0-or-later AND LGPL-2.1-or-later | apk-db-cataloger |
 | libidn2 | 2.3.8-r0 | GPL-2.0-or-later OR LGPL-3.0-or-later | apk-db-cataloger |
 | libpsl | 0.21.5-r3 | MIT | apk-db-cataloger |
-| libssl3 | 3.5.6-r0 | Apache-2.0 | apk-db-cataloger |
-| libunistring | 1.4.1-r0 | GPL-2.0-or-later OR LGPL-3.0-or-later | apk-db-cataloger |
+| libssl3 | 3.5.7-r0 | Apache-2.0 | apk-db-cataloger |
+| libunistring | 1.4.2-r0 | GPL-2.0-or-later OR LGPL-3.0-or-later | apk-db-cataloger |
 | modernc.org/b | v1.0.0 |  | go-module-binary-cataloger |
-| modernc.org/libc | v1.72.0 |  | go-module-binary-cataloger |
+| modernc.org/libc | v1.74.4 |  | go-module-binary-cataloger |
 | modernc.org/mathutil | v1.7.1 |  | go-module-binary-cataloger |
 | modernc.org/memory | v1.11.0 |  | go-module-binary-cataloger |
-| modernc.org/sqlite | v1.49.1 |  | go-module-binary-cataloger |
+| modernc.org/sqlite | v1.56.0 |  | go-module-binary-cataloger |
 | moul.io/http2curl/v2 | v2.3.0 |  | go-module-binary-cataloger |
-| musl | 1.2.5-r23 | MIT | apk-db-cataloger |
-| musl-utils | 1.2.5-r23 | MIT AND BSD-2-Clause AND GPL-2.0-or-later | apk-db-cataloger |
+| musl | 1.2.6-r2 | MIT | apk-db-cataloger |
+| musl-utils | 1.2.6-r2 | MIT AND BSD-2-Clause AND GPL-2.0-or-later | apk-db-cataloger |
 | nghttp2-libs | 1.69.0-r0 | MIT | apk-db-cataloger |
-| nghttp3 | 1.13.1-r0 | MIT | apk-db-cataloger |
-| scanelf | 1.3.8-r2 | GPL-2.0-only | apk-db-cataloger |
+| scanelf | 1.3.9-r1 | GPL-2.0-only | apk-db-cataloger |
 | sigs.k8s.io/yaml | v1.6.0 |  | go-module-binary-cataloger |
-| ssl_client | 1.37.0-r30 | GPL-2.0-only | apk-db-cataloger |
-| stdlib | go1.25.9 | BSD-3-Clause | go-module-binary-cataloger |
-| storj.io/common | v0.0.0-20251107171817-6221ae45072c |  | go-module-binary-cataloger |
-| storj.io/drpc | v0.0.35-0.20250513201419-f7819ea69b55 |  | go-module-binary-cataloger |
-| storj.io/eventkit | v0.0.0-20250410172343-61f26d3de156 |  | go-module-binary-cataloger |
+| ssl_client | 1.37.0-r31 | GPL-2.0-only | apk-db-cataloger |
+| stdlib | go1.25.13 | BSD-3-Clause | go-module-binary-cataloger |
+| storj.io/common | v0.0.0-20260629224719-ba1bff0a7846 |  | go-module-binary-cataloger |
+| storj.io/drpc | v1.0.0 |  | go-module-binary-cataloger |
+| storj.io/eventkit | v0.0.0-20260716074419-6861a92e2aa5 |  | go-module-binary-cataloger |
 | storj.io/infectious | v0.0.2 |  | go-module-binary-cataloger |
 | storj.io/picobuf | v0.0.4 |  | go-module-binary-cataloger |
-| storj.io/uplink | v1.13.1 |  | go-module-binary-cataloger |
+| storj.io/uplink | v1.14.3 |  | go-module-binary-cataloger |
 | su-exec | 0.3-r0 | MIT | apk-db-cataloger |
 | zlib | 1.3.2-r0 | Zlib | apk-db-cataloger |
 | zstd-libs | 1.5.7-r2 | BSD-3-Clause OR GPL-2.0-or-later | apk-db-cataloger |
@@ -7253,38 +8601,36 @@ The complete source code for Traefik is publicly available at https://github.com
 
 | Package | Version | License | Found by |
 | ------- | --------| ------- | -------- |
-| alpine-baselayout | 3.7.2-r0 | GPL-2.0-only | apk-db-cataloger |
-| alpine-baselayout-data | 3.7.2-r0 | GPL-2.0-only | apk-db-cataloger |
+| alpine-baselayout | 3.7.2-r1 | GPL-2.0-only | apk-db-cataloger |
+| alpine-baselayout-data | 3.7.2-r1 | GPL-2.0-only | apk-db-cataloger |
 | alpine-keys | 2.6-r0 | MIT | apk-db-cataloger |
-| alpine-release | 3.23.6-r0 | MIT | apk-db-cataloger |
-| apk-tools | 3.0.8-r0 | GPL-2.0-only | apk-db-cataloger |
-| bash | 5.3.3-r1 | GPL-3.0-or-later | apk-db-cataloger |
-| busybox | 1.37.0-r30 | GPL-2.0-only | apk-db-cataloger |
-| busybox-binsh | 1.37.0-r30 | GPL-2.0-only | apk-db-cataloger |
+| alpine-release | 3.24.1-r0 | MIT | apk-db-cataloger |
+| apk-tools | 3.0.6-r0 | GPL-2.0-only | apk-db-cataloger |
+| bash | 5.3.9-r1 | GPL-3.0-or-later | apk-db-cataloger |
+| busybox | 1.37.0-r31 | GPL-2.0-only | apk-db-cataloger |
+| busybox-binsh | 1.37.0-r31 | GPL-2.0-only | apk-db-cataloger |
 | ca-certificates | 20261020-r0 | MPL-2.0 AND MIT | apk-db-cataloger |
-| ca-certificates-bundle | 20260909-r0 | MPL-2.0 AND MIT | apk-db-cataloger |
+| ca-certificates-bundle | 20260611-r0 | MPL-2.0 AND MIT | apk-db-cataloger |
 | github.com/MakeNowJust/heredoc | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/beorn7/perks | v1.0.1 |  | go-module-binary-cataloger |
 | github.com/blang/semver/v4 | v4.0.0 |  | go-module-binary-cataloger |
 | github.com/cespare/xxhash/v2 | v2.3.0 |  | go-module-binary-cataloger |
 | github.com/chai2010/gettext-go | v1.0.2 |  | go-module-binary-cataloger |
-| github.com/davecgh/go-spew | v1.1.1 |  | go-module-binary-cataloger |
+| github.com/davecgh/go-spew | v1.1.2-0.20180830191138-d8f796af33cc |  | go-module-binary-cataloger |
 | github.com/distribution/reference | v0.6.0 |  | go-module-binary-cataloger |
-| github.com/emicklei/go-restful/v3 | v3.12.2 |  | go-module-binary-cataloger |
+| github.com/emicklei/go-restful/v3 | v3.13.0 |  | go-module-binary-cataloger |
 | github.com/exponent-io/jsonpath | v0.0.0-20210407135951-1de76d718b3f |  | go-module-binary-cataloger |
 | github.com/fatih/camelcase | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/fxamacker/cbor/v2 | v2.9.0 |  | go-module-binary-cataloger |
 | github.com/go-errors/errors | v1.4.2 |  | go-module-binary-cataloger |
-| github.com/go-logr/logr | v1.4.2 |  | go-module-binary-cataloger |
+| github.com/go-logr/logr | v1.4.3 |  | go-module-binary-cataloger |
 | github.com/go-openapi/jsonpointer | v0.21.0 |  | go-module-binary-cataloger |
 | github.com/go-openapi/jsonreference | v0.20.2 |  | go-module-binary-cataloger |
 | github.com/go-openapi/swag | v0.23.0 |  | go-module-binary-cataloger |
-| github.com/gogo/protobuf | v1.3.2 |  | go-module-binary-cataloger |
 | github.com/google/btree | v1.1.3 |  | go-module-binary-cataloger |
 | github.com/google/gnostic-models | v0.7.0 |  | go-module-binary-cataloger |
 | github.com/google/uuid | v1.6.0 |  | go-module-binary-cataloger |
 | github.com/gorilla/websocket | v1.5.4-0.20250319132907-e064f32e3674 |  | go-module-binary-cataloger |
-| github.com/gregjones/httpcache | v0.0.0-20190611155906-901d90724c79 |  | go-module-binary-cataloger |
 | github.com/jonboulle/clockwork | v0.5.0 |  | go-module-binary-cataloger |
 | github.com/josharian/intern | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/json-iterator/go | v1.1.12 |  | go-module-binary-cataloger |
@@ -7292,7 +8638,7 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/lithammer/dedent | v1.1.0 |  | go-module-binary-cataloger |
 | github.com/mailru/easyjson | v0.7.7 |  | go-module-binary-cataloger |
 | github.com/mitchellh/go-wordwrap | v1.0.1 |  | go-module-binary-cataloger |
-| github.com/moby/spdystream | v0.5.0 |  | go-module-binary-cataloger |
+| github.com/moby/spdystream | v0.5.1 |  | go-module-binary-cataloger |
 | github.com/moby/term | v0.5.0 |  | go-module-binary-cataloger |
 | github.com/modern-go/concurrent | v0.0.0-20180306012644-bacd9c7ef1dd |  | go-module-binary-cataloger |
 | github.com/modern-go/reflect2 | v1.0.3-0.20250322232337-35a7c28c31ee |  | go-module-binary-cataloger |
@@ -7301,30 +8647,29 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/mxk/go-flowrate | v0.0.0-20140419014527-cca7078d478f |  | go-module-binary-cataloger |
 | github.com/opencontainers/go-digest | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/peterbourgon/diskv | v2.0.1+incompatible |  | go-module-binary-cataloger |
-| github.com/pkg/errors | v0.9.1 |  | go-module-binary-cataloger |
-| github.com/pmezard/go-difflib | v1.0.0 |  | go-module-binary-cataloger |
-| github.com/prometheus/client_golang | v1.22.0 |  | go-module-binary-cataloger |
-| github.com/prometheus/client_model | v0.6.1 |  | go-module-binary-cataloger |
-| github.com/prometheus/common | v0.62.0 |  | go-module-binary-cataloger |
-| github.com/prometheus/procfs | v0.15.1 |  | go-module-binary-cataloger |
+| github.com/pmezard/go-difflib | v1.0.1-0.20181226105442-5d4384ee4fb2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_golang | v1.23.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/client_model | v0.6.2 |  | go-module-binary-cataloger |
+| github.com/prometheus/common | v0.67.5 |  | go-module-binary-cataloger |
+| github.com/prometheus/procfs | v0.19.2 |  | go-module-binary-cataloger |
 | github.com/russross/blackfriday/v2 | v2.1.0 |  | go-module-binary-cataloger |
-| github.com/spf13/cobra | v1.9.1 |  | go-module-binary-cataloger |
-| github.com/spf13/pflag | v1.0.6 |  | go-module-binary-cataloger |
+| github.com/spf13/cobra | v1.10.2 |  | go-module-binary-cataloger |
+| github.com/spf13/pflag | v1.0.9 |  | go-module-binary-cataloger |
 | github.com/x448/float16 | v0.8.4 |  | go-module-binary-cataloger |
 | github.com/xlab/treeprint | v1.2.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel | v1.35.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/trace | v1.35.0 |  | go-module-binary-cataloger |
-| go.yaml.in/yaml/v2 | v2.4.2 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel | v1.41.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/trace | v1.41.0 |  | go-module-binary-cataloger |
+| go.yaml.in/yaml/v2 | v2.4.3 |  | go-module-binary-cataloger |
 | go.yaml.in/yaml/v3 | v3.0.4 |  | go-module-binary-cataloger |
-| golang.org/x/net | v0.38.0 |  | go-module-binary-cataloger |
-| golang.org/x/oauth2 | v0.27.0 |  | go-module-binary-cataloger |
-| golang.org/x/sync | v0.12.0 |  | go-module-binary-cataloger |
-| golang.org/x/sys | v0.31.0 |  | go-module-binary-cataloger |
-| golang.org/x/term | v0.30.0 |  | go-module-binary-cataloger |
-| golang.org/x/text | v0.23.0 |  | go-module-binary-cataloger |
-| golang.org/x/time | v0.9.0 |  | go-module-binary-cataloger |
-| google.golang.org/protobuf | v1.36.5 |  | go-module-binary-cataloger |
-| gopkg.in/evanphx/json-patch.v4 | v4.12.0 |  | go-module-binary-cataloger |
+| golang.org/x/net | v0.49.0 |  | go-module-binary-cataloger |
+| golang.org/x/oauth2 | v0.34.0 |  | go-module-binary-cataloger |
+| golang.org/x/sync | v0.19.0 |  | go-module-binary-cataloger |
+| golang.org/x/sys | v0.40.0 |  | go-module-binary-cataloger |
+| golang.org/x/term | v0.39.0 |  | go-module-binary-cataloger |
+| golang.org/x/text | v0.33.0 |  | go-module-binary-cataloger |
+| golang.org/x/time | v0.14.0 |  | go-module-binary-cataloger |
+| google.golang.org/protobuf | v1.36.12-0.20260120151049-f2248ac996af |  | go-module-binary-cataloger |
+| gopkg.in/evanphx/json-patch.v4 | v4.13.0 |  | go-module-binary-cataloger |
 | gopkg.in/inf.v0 | v0.9.1 |  | go-module-binary-cataloger |
 | gopkg.in/yaml.v3 | v3.0.1 |  | go-module-binary-cataloger |
 | k8s.io/api | UNKNOWN |  | go-module-binary-cataloger |
@@ -7333,64 +8678,65 @@ The complete source code for Traefik is publicly available at https://github.com
 | k8s.io/client-go | UNKNOWN |  | go-module-binary-cataloger |
 | k8s.io/component-base | UNKNOWN |  | go-module-binary-cataloger |
 | k8s.io/component-helpers | UNKNOWN |  | go-module-binary-cataloger |
-| k8s.io/klog/v2 | v2.130.1 |  | go-module-binary-cataloger |
-| k8s.io/kube-openapi | v0.0.0-20250710124328-f3f2b991d03b |  | go-module-binary-cataloger |
+| k8s.io/klog/v2 | v2.140.0 |  | go-module-binary-cataloger |
+| k8s.io/kube-openapi | v0.0.0-20260317180543-43fb72c5454a |  | go-module-binary-cataloger |
 | k8s.io/kubectl | UNKNOWN |  | go-module-binary-cataloger |
 | k8s.io/kubernetes | UNKNOWN |  | go-module-binary-cataloger |
 | k8s.io/metrics | UNKNOWN |  | go-module-binary-cataloger |
-| k8s.io/utils | v0.0.0-20250604170112-4c0f3b243397 |  | go-module-binary-cataloger |
-| kubectl | 1.34.2-r6 | Apache-2.0 | apk-db-cataloger |
-| libapk | 3.0.8-r0 | GPL-2.0-only | apk-db-cataloger |
-| libcrypto3 | 3.5.9-r0 | Apache-2.0 | apk-db-cataloger |
-| libncursesw | 6.5_p20251123-r0 | X11 | apk-db-cataloger |
-| libssl3 | 3.5.9-r0 | Apache-2.0 | apk-db-cataloger |
-| musl | 1.2.5-r23 | MIT | apk-db-cataloger |
-| musl-utils | 1.2.5-r23 | MIT AND BSD-2-Clause AND GPL-2.0-or-later | apk-db-cataloger |
-| ncurses-terminfo-base | 6.5_p20251123-r0 | X11 | apk-db-cataloger |
-| openssl | 3.5.9-r0 | Apache-2.0 | apk-db-cataloger |
-| readline | 8.3.1-r0 | GPL-3.0-or-later | apk-db-cataloger |
-| scanelf | 1.3.8-r2 | GPL-2.0-only | apk-db-cataloger |
-| sigs.k8s.io/json | v0.0.0-20241014173422-cfa47c3a1cc8 |  | go-module-binary-cataloger |
-| sigs.k8s.io/kustomize/api | v0.20.1 |  | go-module-binary-cataloger |
-| sigs.k8s.io/kustomize/kustomize/v5 | v5.7.1 |  | go-module-binary-cataloger |
-| sigs.k8s.io/kustomize/kyaml | v0.20.1 |  | go-module-binary-cataloger |
+| k8s.io/streaming | UNKNOWN |  | go-module-binary-cataloger |
+| k8s.io/utils | v0.0.0-20260210185600-b8788abfbbc2 |  | go-module-binary-cataloger |
+| kubectl | 1.36.1-r2 | Apache-2.0 | apk-db-cataloger |
+| libapk | 3.0.6-r0 | GPL-2.0-only | apk-db-cataloger |
+| libcrypto3 | 3.5.9-r1 | Apache-2.0 | apk-db-cataloger |
+| libncursesw | 6.6_p20260516-r0 | X11 | apk-db-cataloger |
+| libssl3 | 3.5.9-r1 | Apache-2.0 | apk-db-cataloger |
+| musl | 1.2.6-r2 | MIT | apk-db-cataloger |
+| musl-utils | 1.2.6-r2 | MIT AND BSD-2-Clause AND GPL-2.0-or-later | apk-db-cataloger |
+| ncurses-terminfo-base | 6.6_p20260516-r0 | X11 | apk-db-cataloger |
+| openssl | 3.5.9-r1 | Apache-2.0 | apk-db-cataloger |
+| readline | 8.3.3-r1 | GPL-3.0-or-later | apk-db-cataloger |
+| scanelf | 1.3.9-r1 | GPL-2.0-only | apk-db-cataloger |
+| sigs.k8s.io/json | v0.0.0-20250730193827-2d320260d730 |  | go-module-binary-cataloger |
+| sigs.k8s.io/kustomize/api | v0.21.1 |  | go-module-binary-cataloger |
+| sigs.k8s.io/kustomize/kustomize/v5 | v5.8.1 |  | go-module-binary-cataloger |
+| sigs.k8s.io/kustomize/kyaml | v0.21.1 |  | go-module-binary-cataloger |
 | sigs.k8s.io/randfill | v1.0.0 |  | go-module-binary-cataloger |
-| sigs.k8s.io/structured-merge-diff/v6 | v6.3.0 |  | go-module-binary-cataloger |
+| sigs.k8s.io/structured-merge-diff/v6 | v6.3.2 |  | go-module-binary-cataloger |
 | sigs.k8s.io/yaml | v1.6.0 |  | go-module-binary-cataloger |
-| ssl_client | 1.37.0-r30 | GPL-2.0-only | apk-db-cataloger |
-| stdlib | go1.25.10 | BSD-3-Clause | go-module-binary-cataloger |
+| ssl_client | 1.37.0-r31 | GPL-2.0-only | apk-db-cataloger |
+| stdlib | go1.26.9 | BSD-3-Clause | go-module-binary-cataloger |
 | zlib | 1.3.2-r0 | Zlib | apk-db-cataloger |
 
 ### registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/elasticvue
 
 | Package | Version | License | Found by |
 | ------- | --------| ------- | -------- |
-| alpine-baselayout | 3.7.1-r8 | GPL-2.0-only | apk-db-cataloger |
-| alpine-baselayout-data | 3.7.1-r8 | GPL-2.0-only | apk-db-cataloger |
+| alpine-baselayout | 3.7.2-r0 | GPL-2.0-only | apk-db-cataloger |
+| alpine-baselayout-data | 3.7.2-r0 | GPL-2.0-only | apk-db-cataloger |
 | alpine-keys | 2.6-r0 | MIT | apk-db-cataloger |
-| alpine-release | 3.23.3-r0 | MIT | apk-db-cataloger |
+| alpine-release | 3.23.4-r0 | MIT | apk-db-cataloger |
 | aom-libs | 3.13.1-r1 | BSD-2-Clause | apk-db-cataloger |
-| apk-tools | 3.0.3-r1 | GPL-2.0-only | apk-db-cataloger |
+| apk-tools | 3.0.6-r0 | GPL-2.0-only | apk-db-cataloger |
 | brotli-libs | 1.2.0-r0 | MIT | apk-db-cataloger |
 | busybox | 1.37.0-r30 | GPL-2.0-only | apk-db-cataloger |
 | busybox-binsh | 1.37.0-r30 | GPL-2.0-only | apk-db-cataloger |
 | c-ares | 1.34.6-r0 | MIT | apk-db-cataloger |
-| ca-certificates | 20251003-r0 | MPL-2.0 AND MIT | apk-db-cataloger |
-| ca-certificates-bundle | 20251003-r0 | MPL-2.0 AND MIT | apk-db-cataloger |
+| ca-certificates | 20260413-r0 | MPL-2.0 AND MIT | apk-db-cataloger |
+| ca-certificates-bundle | 20260413-r0 | MPL-2.0 AND MIT | apk-db-cataloger |
 | curl | 8.17.0-r1 | curl | apk-db-cataloger |
 | fontconfig | 2.17.1-r0 | MIT | apk-db-cataloger |
 | freetype | 2.14.1-r0 | FTL OR GPL-2.0-or-later | apk-db-cataloger |
 | geoip | 1.6.12-r6 | LGPL-2.1-or-later | apk-db-cataloger |
 | gettext-envsubst | 0.24.1-r1 | GPL-3.0-or-later AND LGPL-2.1-or-later AND MIT | apk-db-cataloger |
-| libapk | 3.0.3-r1 | GPL-2.0-only | apk-db-cataloger |
+| libapk | 3.0.6-r0 | GPL-2.0-only | apk-db-cataloger |
 | libavif | 1.3.0-r0 | BSD-2-Clause | apk-db-cataloger |
 | libbsd | 0.12.2-r0 | BSD-3-Clause | apk-db-cataloger |
 | libbz2 | 1.0.8-r6 | bzip2-1.0.6 | apk-db-cataloger |
-| libcrypto3 | 3.5.5-r0 | Apache-2.0 | apk-db-cataloger |
+| libcrypto3 | 3.5.6-r0 | Apache-2.0 | apk-db-cataloger |
 | libcurl | 8.17.0-r1 | curl | apk-db-cataloger |
 | libdav1d | 1.5.2-r0 | BSD-2-Clause | apk-db-cataloger |
 | libedit | 20251016.3.1-r0 | BSD-3-Clause | apk-db-cataloger |
-| libexpat | 2.7.4-r0 | MIT | apk-db-cataloger |
+| libexpat | 2.7.5-r0 | MIT | apk-db-cataloger |
 | libgcc | 15.2.0-r2 | GPL-2.0-or-later AND LGPL-2.1-or-later | apk-db-cataloger |
 | libgd | 2.3.3-r10 | GD | apk-db-cataloger |
 | libice | 1.1.2-r0 | X11 | apk-db-cataloger |
@@ -7399,14 +8745,14 @@ The complete source code for Traefik is publicly available at https://github.com
 | libjpeg-turbo | 3.1.2-r0 | BSD-3-Clause AND IJG AND Zlib | apk-db-cataloger |
 | libmd | 1.1.0-r0 | BSD-2-Clause, BSD-3-Clause, Beerware, ISC | apk-db-cataloger |
 | libncursesw | 6.5_p20251123-r0 | X11 | apk-db-cataloger |
-| libpng | 1.6.55-r0 | Libpng | apk-db-cataloger |
+| libpng | 1.6.57-r0 | Libpng | apk-db-cataloger |
 | libpsl | 0.21.5-r3 | MIT | apk-db-cataloger |
 | libsharpyuv | 1.6.0-r0 | BSD-3-Clause | apk-db-cataloger |
 | libsm | 1.2.6-r0 | MIT | apk-db-cataloger |
-| libssl3 | 3.5.5-r0 | Apache-2.0 | apk-db-cataloger |
+| libssl3 | 3.5.6-r0 | Apache-2.0 | apk-db-cataloger |
 | libstdc++ | 15.2.0-r2 | GPL-2.0-or-later AND LGPL-2.1-or-later | apk-db-cataloger |
 | libunistring | 1.4.1-r0 | GPL-2.0-or-later OR LGPL-3.0-or-later | apk-db-cataloger |
-| libuuid | 2.41.2-r0 | BSD-3-Clause | apk-db-cataloger |
+| libuuid | 2.41.4-r0 | BSD-3-Clause | apk-db-cataloger |
 | libwebp | 1.6.0-r0 | BSD-3-Clause | apk-db-cataloger |
 | libx11 | 1.8.12-r1 | X11 | apk-db-cataloger |
 | libxau | 1.0.12-r0 | MIT | apk-db-cataloger |
@@ -7414,27 +8760,27 @@ The complete source code for Traefik is publicly available at https://github.com
 | libxdmcp | 1.1.5-r1 | MIT | apk-db-cataloger |
 | libxext | 1.3.6-r2 | MIT | apk-db-cataloger |
 | libxml2 | 2.13.9-r0 | MIT | apk-db-cataloger |
-| libxpm | 3.5.17-r0 | X11 | apk-db-cataloger |
+| libxpm | 3.5.19-r0 | X11 | apk-db-cataloger |
 | libxslt | 1.1.43-r3 | X11 | apk-db-cataloger |
 | libxt | 1.3.1-r0 | MIT | apk-db-cataloger |
 | libyuv | 0.0.1887.20251502-r1 | BSD-3-Clause | apk-db-cataloger |
-| musl | 1.2.5-r21 | MIT | apk-db-cataloger |
-| musl-utils | 1.2.5-r21 | MIT AND BSD-2-Clause AND GPL-2.0-or-later | apk-db-cataloger |
+| musl | 1.2.5-r23 | MIT | apk-db-cataloger |
+| musl-utils | 1.2.5-r23 | MIT AND BSD-2-Clause AND GPL-2.0-or-later | apk-db-cataloger |
 | ncurses-terminfo-base | 6.5_p20251123-r0 | X11 | apk-db-cataloger |
-| nghttp2-libs | 1.68.0-r0 | MIT | apk-db-cataloger |
+| nghttp2-libs | 1.69.0-r0 | MIT | apk-db-cataloger |
 | nghttp3 | 1.13.1-r0 | MIT | apk-db-cataloger |
-| nginx | 1.29.5-r1 |  | apk-db-cataloger |
-| nginx-module-geoip | 1.29.5-r1 |  | apk-db-cataloger |
-| nginx-module-image-filter | 1.29.5-r1 |  | apk-db-cataloger |
-| nginx-module-njs | 1.29.5.0.9.5-r1 |  | apk-db-cataloger |
-| nginx-module-xslt | 1.29.5-r1 |  | apk-db-cataloger |
+| nginx | 1.29.8-r1 |  | apk-db-cataloger |
+| nginx-module-geoip | 1.29.8-r1 |  | apk-db-cataloger |
+| nginx-module-image-filter | 1.29.8-r1 |  | apk-db-cataloger |
+| nginx-module-njs | 1.29.8.0.9.6-r1 |  | apk-db-cataloger |
+| nginx-module-xslt | 1.29.8-r1 |  | apk-db-cataloger |
 | pcre2 | 10.47-r0 | BSD-3-Clause | apk-db-cataloger |
 | scanelf | 1.3.8-r2 | GPL-2.0-only | apk-db-cataloger |
 | ssl_client | 1.37.0-r30 | GPL-2.0-only | apk-db-cataloger |
 | tiff | 4.7.1-r0 | libtiff | apk-db-cataloger |
-| tzdata | 2026a-r0 |  | apk-db-cataloger |
-| xz-libs | 5.8.2-r0 | 0BSD, GPL-2.0-or-later, LGPL-2.1-or-later | apk-db-cataloger |
-| zlib | 1.3.1-r2 | Zlib | apk-db-cataloger |
+| tzdata | 2026b-r0 |  | apk-db-cataloger |
+| xz-libs | 5.8.3-r0 | 0BSD, GPL-2.0-or-later, LGPL-2.1-or-later | apk-db-cataloger |
+| zlib | 1.3.2-r0 | Zlib | apk-db-cataloger |
 | zstd-libs | 1.5.7-r2 | BSD-3-Clause OR GPL-2.0-or-later | apk-db-cataloger |
 
 ### registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/redisinsight
@@ -7526,9 +8872,9 @@ The complete source code for Traefik is publicly available at https://github.com
 | @types/cookie | 0.4.1 | MIT | javascript-package-cataloger |
 | @types/cors | 2.8.17 | MIT | javascript-package-cataloger |
 | @types/json-bigint | 1.0.4 | MIT | javascript-package-cataloger |
-| @types/node | 18.19.76 | MIT | javascript-package-cataloger |
 | @types/node | 22.7.5 | MIT | javascript-package-cataloger |
 | @types/node | 24.10.1 | MIT | javascript-package-cataloger |
+| @types/node | 24.13.0 | MIT | javascript-package-cataloger |
 | @types/triple-beam | 1.3.2 | MIT | javascript-package-cataloger |
 | @types/urijs | 1.19.25 | MIT | javascript-package-cataloger |
 | @types/validator | 13.12.2 | MIT | javascript-package-cataloger |
@@ -7557,7 +8903,7 @@ The complete source code for Traefik is publicly available at https://github.com
 | ansi-styles | 4.3.0 | MIT | javascript-package-cataloger |
 | ansi-styles | 6.2.1 | MIT | javascript-package-cataloger |
 | ansi-styles | 6.2.3 | MIT | javascript-package-cataloger |
-| ansis | 3.17.0 | ISC | javascript-package-cataloger |
+| ansis | 4.3.1 | ISC | javascript-package-cataloger |
 | apk-tools | 3.0.3-r1 | GPL-2.0-only | apk-db-cataloger |
 | app-root-path | 3.1.0 | MIT | javascript-package-cataloger |
 | append-field | 1.0.0 | MIT | javascript-package-cataloger |
@@ -7571,14 +8917,14 @@ The complete source code for Traefik is publicly available at https://github.com
 | asynckit | 0.4.0 | MIT | javascript-package-cataloger |
 | atob | 2.1.2 | (MIT OR Apache-2.0) | javascript-package-cataloger |
 | available-typed-arrays | 1.0.7 | MIT | javascript-package-cataloger |
-| axios | 1.15.0 | MIT | javascript-package-cataloger |
+| axios | 1.16.0 | MIT | javascript-package-cataloger |
 | balanced-match | 1.0.2 | MIT | javascript-package-cataloger |
 | balanced-match | 1.0.2 | MIT | javascript-package-cataloger |
 | base64-js | 1.5.1 | MIT | javascript-package-cataloger |
 | base64id | 2.0.0 | MIT | javascript-package-cataloger |
 | bcrypt-pbkdf | 1.0.2 | BSD-3-Clause | javascript-package-cataloger |
 | beep-boop | 1.2.3 |  | javascript-package-cataloger |
-| better-sqlite3 | 12.8.0 | MIT | javascript-package-cataloger |
+| better-sqlite3 | 12.10.1 | MIT | javascript-package-cataloger |
 | bignumber.js | 9.1.2 | MIT | javascript-package-cataloger |
 | bin-links | 5.0.0 | ISC | javascript-package-cataloger |
 | binary-extensions | 2.3.0 | MIT | javascript-package-cataloger |
@@ -7656,7 +9002,7 @@ The complete source code for Traefik is publicly available at https://github.com
 | cross-spawn | 7.0.6 | MIT | javascript-package-cataloger |
 | cssesc | 3.0.0 | MIT | javascript-package-cataloger |
 | date-fns | 2.29.3 | MIT | javascript-package-cataloger |
-| dayjs | 1.11.13 | MIT | javascript-package-cataloger |
+| dayjs | 1.11.21 | MIT | javascript-package-cataloger |
 | debug | 2.6.9 | MIT | javascript-package-cataloger |
 | debug | 4.3.7 | MIT | javascript-package-cataloger |
 | debug | 4.3.7 | MIT | javascript-package-cataloger |
@@ -7666,7 +9012,7 @@ The complete source code for Traefik is publicly available at https://github.com
 | debug | 4.4.1 | MIT | javascript-package-cataloger |
 | debug | 4.4.3 | MIT | javascript-package-cataloger |
 | decompress-response | 6.0.0 | MIT | javascript-package-cataloger |
-| dedent | 1.6.0 | MIT | javascript-package-cataloger |
+| dedent | 1.7.2 | MIT | javascript-package-cataloger |
 | deep-extend | 0.6.0 | MIT | javascript-package-cataloger |
 | define-data-property | 1.1.4 | MIT | javascript-package-cataloger |
 | delayed-stream | 1.0.0 | MIT | javascript-package-cataloger |
@@ -7738,7 +9084,7 @@ The complete source code for Traefik is publicly available at https://github.com
 | file-uri-to-path | 1.0.0 | MIT | javascript-package-cataloger |
 | finalhandler | 2.1.0 | MIT | javascript-package-cataloger |
 | fn.name | 1.1.0 | MIT | javascript-package-cataloger |
-| follow-redirects | 1.15.11 | MIT | javascript-package-cataloger |
+| follow-redirects | 1.16.0 | MIT | javascript-package-cataloger |
 | for-each | 0.3.5 | MIT | javascript-package-cataloger |
 | foreground-child | 3.3.1 | ISC | javascript-package-cataloger |
 | foreground-child | 3.3.1 | ISC | javascript-package-cataloger |
@@ -7751,6 +9097,7 @@ The complete source code for Traefik is publicly available at https://github.com
 | fs-minipass | 3.0.3 | ISC | javascript-package-cataloger |
 | function-bind | 1.1.2 | MIT | javascript-package-cataloger |
 | generic-pool | 3.9.0 | MIT | javascript-package-cataloger |
+| geodata | 0.0.1 |  | javascript-package-cataloger |
 | get-caller-file | 2.0.5 | ISC | javascript-package-cataloger |
 | get-intrinsic | 1.2.4 | MIT | javascript-package-cataloger |
 | get-intrinsic | 1.3.0 | MIT | javascript-package-cataloger |
@@ -7818,7 +9165,7 @@ The complete source code for Traefik is publicly available at https://github.com
 | jackspeak | 3.4.3 | BlueOak-1.0.0 | javascript-package-cataloger |
 | jose | 5.4.0 | MIT | javascript-package-cataloger |
 | js-base64 | 3.7.7 | BSD-3-Clause | javascript-package-cataloger |
-| js-cookie | 3.0.5 | MIT | javascript-package-cataloger |
+| js-cookie | 3.0.7 | MIT | javascript-package-cataloger |
 | js-yaml | 4.1.1 | MIT | javascript-package-cataloger |
 | jsbn | 1.1.0 | MIT | javascript-package-cataloger |
 | json-bigint | 1.0.0 | MIT | javascript-package-cataloger |
@@ -7837,7 +9184,7 @@ The complete source code for Traefik is publicly available at https://github.com
 | keytar | 7.9.0 | MIT | javascript-package-cataloger |
 | kuler | 2.0.0 | MIT | javascript-package-cataloger |
 | libapk | 3.0.3-r1 | GPL-2.0-only | apk-db-cataloger |
-| libcrypto3 | 3.5.6-r0 | Apache-2.0 | apk-db-cataloger |
+| libcrypto3 | 3.5.7-r0 | Apache-2.0 | apk-db-cataloger |
 | libgcc | 15.2.0-r2 | GPL-2.0-or-later AND LGPL-2.1-or-later | apk-db-cataloger |
 | libnpmaccess | 9.0.0 | ISC | javascript-package-cataloger |
 | libnpmdiff | 7.0.1 | ISC | javascript-package-cataloger |
@@ -7860,7 +9207,7 @@ The complete source code for Traefik is publicly available at https://github.com
 | libphonenumber-js/mobile | UNKNOWN |  | javascript-package-cataloger |
 | libphonenumber-js/mobile/examples | UNKNOWN |  | javascript-package-cataloger |
 | libphonenumber-js/mobile/metadata | UNKNOWN |  | javascript-package-cataloger |
-| libssl3 | 3.5.6-r0 | Apache-2.0 | apk-db-cataloger |
+| libssl3 | 3.5.7-r0 | Apache-2.0 | apk-db-cataloger |
 | libstdc++ | 15.2.0-r2 | GPL-2.0-or-later AND LGPL-2.1-or-later | apk-db-cataloger |
 | load-esm | 1.0.2 | MIT | javascript-package-cataloger |
 | lodash | 4.17.21 | MIT | javascript-package-cataloger |
@@ -7937,7 +9284,7 @@ The complete source code for Traefik is publicly available at https://github.com
 | nest-winston | 1.10.2 | MIT | javascript-package-cataloger |
 | nestjs-form-data | 1.9.93 | MIT | javascript-package-cataloger |
 | node | 22.22.0 |  | binary-classifier-cataloger |
-| node-abi | 3.40.0 | MIT | javascript-package-cataloger |
+| node-abi | 3.92.0 | MIT | javascript-package-cataloger |
 | node-addon-api | 4.3.0 | MIT | javascript-package-cataloger |
 | node-cache | 5.1.2 | MIT | javascript-package-cataloger |
 | node-fetch | 2.6.12 | MIT | javascript-package-cataloger |
@@ -8028,9 +9375,10 @@ The complete source code for Traefik is publicly available at https://github.com
 | redis-errors | 1.2.0 | MIT | javascript-package-cataloger |
 | redis-parser | 3.0.0 | MIT | javascript-package-cataloger |
 | redisearch | 0.0.2 |  | javascript-package-cataloger |
-| redisinsight-api | 3.4.2 |  | javascript-package-cataloger |
+| redisinsight-api | 3.8.0 |  | javascript-package-cataloger |
 | redistimeseries | 0.0.2 |  | javascript-package-cataloger |
 | reflect-metadata | 0.1.13 | Apache-2.0 | javascript-package-cataloger |
+| reflect-metadata | 0.2.2 | Apache-2.0 | javascript-package-cataloger |
 | regenerator-runtime | 0.14.1 | MIT | javascript-package-cataloger |
 | require-directory | 2.1.1 | MIT | javascript-package-cataloger |
 | retry | 0.12.0 | MIT | javascript-package-cataloger |
@@ -8149,13 +9497,13 @@ The complete source code for Traefik is publicly available at https://github.com
 | type-is | 2.0.1 | MIT | javascript-package-cataloger |
 | typed-array-buffer | 1.0.3 | MIT | javascript-package-cataloger |
 | typedarray | 0.0.6 | MIT | javascript-package-cataloger |
-| typeorm | 0.3.26 | MIT | javascript-package-cataloger |
+| typeorm | 0.3.29 | MIT | javascript-package-cataloger |
 | typescript | 4.9.5 | Apache-2.0 | javascript-package-cataloger |
 | uid | 2.0.2 | MIT | javascript-package-cataloger |
 | uint8array-extras | 1.4.0 | MIT | javascript-package-cataloger |
-| undici-types | 5.26.5 | MIT | javascript-package-cataloger |
 | undici-types | 6.19.8 | MIT | javascript-package-cataloger |
 | undici-types | 7.16.0 | MIT | javascript-package-cataloger |
+| undici-types | 7.18.2 | MIT | javascript-package-cataloger |
 | unicode-properties | 1.4.1 | MIT | javascript-package-cataloger |
 | unicode-trie | 2.0.0 | MIT | javascript-package-cataloger |
 | unique-filename | 4.0.0 | ISC | javascript-package-cataloger |
@@ -8166,7 +9514,8 @@ The complete source code for Traefik is publicly available at https://github.com
 | urijs | 1.19.11 | MIT | javascript-package-cataloger |
 | util-deprecate | 1.0.2 | MIT | javascript-package-cataloger |
 | util-deprecate | 1.0.2 | MIT | javascript-package-cataloger |
-| uuid | 11.1.0 | MIT | javascript-package-cataloger |
+| uuid | 11.1.1 | MIT | javascript-package-cataloger |
+| uuid | 14.0.0 | MIT | javascript-package-cataloger |
 | uuid | 8.3.2 | MIT | javascript-package-cataloger |
 | v8-compile-cache-lib | 3.0.1 | MIT | javascript-package-cataloger |
 | validate-npm-package-license | 3.0.4 | Apache-2.0 | javascript-package-cataloger |
@@ -8866,57 +10215,55 @@ The complete source code for Traefik is publicly available at https://github.com
 
 | Package | Version | License | Found by |
 | ------- | --------| ------- | -------- |
-| base-files | 12.4+deb12u13 |  | dpkg-db-cataloger |
-| cel.dev/expr | v0.24.0 |  | go-module-binary-cataloger |
+| base-files | 13.8+deb13u6 | GPL-2.0-or-later | dpkg-db-cataloger |
+| cel.dev/expr | v0.25.1 |  | go-module-binary-cataloger |
 | github.com/KimMachineGun/automemlimit | v0.7.5 |  | go-module-binary-cataloger |
 | github.com/antlr4-go/antlr/v4 | v4.13.0 |  | go-module-binary-cataloger |
 | github.com/beorn7/perks | v1.0.1 |  | go-module-binary-cataloger |
 | github.com/blang/semver/v4 | v4.0.0 |  | go-module-binary-cataloger |
-| github.com/cenkalti/backoff/v5 | v5.0.2 |  | go-module-binary-cataloger |
+| github.com/cenkalti/backoff/v5 | v5.0.3 |  | go-module-binary-cataloger |
 | github.com/cespare/xxhash/v2 | v2.3.0 |  | go-module-binary-cataloger |
-| github.com/coreos/go-systemd/v22 | v22.6.0 |  | go-module-binary-cataloger |
+| github.com/coreos/go-systemd/v22 | v22.7.0 |  | go-module-binary-cataloger |
 | github.com/davecgh/go-spew | v1.1.2-0.20180830191138-d8f796af33cc |  | go-module-binary-cataloger |
 | github.com/dgryski/go-jump | v0.0.0-20211018200510-ba001c3ffce0 |  | go-module-binary-cataloger |
-| github.com/dlclark/regexp2 | v1.11.5 |  | go-module-binary-cataloger |
-| github.com/emicklei/go-restful/v3 | v3.12.2 |  | go-module-binary-cataloger |
+| github.com/dlclark/regexp2/v2 | v2.6.0 |  | go-module-binary-cataloger |
+| github.com/emicklei/go-restful/v3 | v3.13.0 |  | go-module-binary-cataloger |
 | github.com/felixge/httpsnoop | v1.0.4 |  | go-module-binary-cataloger |
-| github.com/fsnotify/fsnotify | v1.9.0 |  | go-module-binary-cataloger |
+| github.com/fsnotify/fsnotify | v1.10.1 |  | go-module-binary-cataloger |
 | github.com/fxamacker/cbor/v2 | v2.9.0 |  | go-module-binary-cataloger |
-| github.com/go-logr/logr | v1.4.3 |  | go-module-binary-cataloger |
+| github.com/go-logr/logr | v1.4.4 |  | go-module-binary-cataloger |
 | github.com/go-logr/stdr | v1.2.2 |  | go-module-binary-cataloger |
 | github.com/go-openapi/jsonpointer | v0.21.0 |  | go-module-binary-cataloger |
 | github.com/go-openapi/jsonreference | v0.20.2 |  | go-module-binary-cataloger |
 | github.com/go-openapi/swag | v0.23.0 |  | go-module-binary-cataloger |
 | github.com/go-viper/mapstructure/v2 | v2.4.0 |  | go-module-binary-cataloger |
 | github.com/gobuffalo/flect | v1.0.3 |  | go-module-binary-cataloger |
-| github.com/gogo/protobuf | v1.3.2 |  | go-module-binary-cataloger |
-| github.com/golang-jwt/jwt/v5 | v5.3.0 |  | go-module-binary-cataloger |
+| github.com/golang-jwt/jwt/v5 | v5.3.1 |  | go-module-binary-cataloger |
 | github.com/google/cel-go | v0.26.0 |  | go-module-binary-cataloger |
 | github.com/google/gnostic-models | v0.7.0 |  | go-module-binary-cataloger |
 | github.com/google/go-cmp | v0.7.0 |  | go-module-binary-cataloger |
 | github.com/google/uuid | v1.6.0 |  | go-module-binary-cataloger |
-| github.com/grpc-ecosystem/grpc-gateway/v2 | v2.26.3 |  | go-module-binary-cataloger |
+| github.com/grpc-ecosystem/grpc-gateway/v2 | v2.27.7 |  | go-module-binary-cataloger |
 | github.com/josharian/intern | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/jpillora/backoff | v1.0.0 |  | go-module-binary-cataloger |
 | github.com/json-iterator/go | v1.1.12 |  | go-module-binary-cataloger |
 | github.com/mailru/easyjson | v0.7.7 |  | go-module-binary-cataloger |
-| github.com/mdlayher/socket | v0.4.1 |  | go-module-binary-cataloger |
-| github.com/mdlayher/vsock | v1.2.1 |  | go-module-binary-cataloger |
+| github.com/mdlayher/socket | v0.6.0 |  | go-module-binary-cataloger |
+| github.com/mdlayher/vsock | v1.3.0 |  | go-module-binary-cataloger |
 | github.com/modern-go/concurrent | v0.0.0-20180306012644-bacd9c7ef1dd |  | go-module-binary-cataloger |
 | github.com/modern-go/reflect2 | v1.0.3-0.20250322232337-35a7c28c31ee |  | go-module-binary-cataloger |
 | github.com/munnerz/goautoneg | v0.0.0-20191010083416-a7dc8b61c822 |  | go-module-binary-cataloger |
 | github.com/mwitkow/go-conntrack | v0.0.0-20190716064945-2f068394615f |  | go-module-binary-cataloger |
+| github.com/netresearch/go-cron | v0.15.1 |  | go-module-binary-cataloger |
 | github.com/oklog/run | v1.2.0 |  | go-module-binary-cataloger |
 | github.com/pbnjay/memory | v0.0.0-20210728143218-7b4eea64cf58 |  | go-module-binary-cataloger |
 | github.com/pelletier/go-toml/v2 | v2.2.4 |  | go-module-binary-cataloger |
-| github.com/pkg/errors | v0.9.1 |  | go-module-binary-cataloger |
 | github.com/pmezard/go-difflib | v1.0.1-0.20181226105442-5d4384ee4fb2 |  | go-module-binary-cataloger |
-| github.com/prometheus/client_golang | v1.23.3-0.20251103151724-a5ae20370e5e |  | go-module-binary-cataloger |
+| github.com/prometheus/client_golang | v1.24.1 |  | go-module-binary-cataloger |
 | github.com/prometheus/client_model | v0.6.2 |  | go-module-binary-cataloger |
-| github.com/prometheus/common | v0.67.5 |  | go-module-binary-cataloger |
-| github.com/prometheus/exporter-toolkit | v0.15.1 |  | go-module-binary-cataloger |
-| github.com/prometheus/procfs | v0.19.2 |  | go-module-binary-cataloger |
-| github.com/robfig/cron/v3 | v3.0.1 |  | go-module-binary-cataloger |
+| github.com/prometheus/common | v0.70.1 |  | go-module-binary-cataloger |
+| github.com/prometheus/exporter-toolkit | v0.17.1 |  | go-module-binary-cataloger |
+| github.com/prometheus/procfs | v0.21.1 |  | go-module-binary-cataloger |
 | github.com/sagikazarmark/locafero | v0.11.0 |  | go-module-binary-cataloger |
 | github.com/sourcegraph/conc | v0.3.1-0.20240121214520-5f936abd7ae8 |  | go-module-binary-cataloger |
 | github.com/spf13/afero | v1.15.0 |  | go-module-binary-cataloger |
@@ -8927,53 +10274,56 @@ The complete source code for Traefik is publicly available at https://github.com
 | github.com/stoewer/go-strcase | v1.3.0 |  | go-module-binary-cataloger |
 | github.com/subosito/gotenv | v1.6.0 |  | go-module-binary-cataloger |
 | github.com/x448/float16 | v0.8.4 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/auto/sdk | v1.1.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp | v0.60.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel | v1.37.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/exporters/otlp/otlptrace | v1.36.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc | v1.36.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/metric | v1.37.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/sdk | v1.37.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/otel/trace | v1.37.0 |  | go-module-binary-cataloger |
-| go.opentelemetry.io/proto/otlp | v1.6.0 |  | go-module-binary-cataloger |
-| go.yaml.in/yaml/v2 | v2.4.3 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/auto/sdk | v1.2.1 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp | v0.65.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace | v1.40.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc | v1.40.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/metric | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/sdk | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/otel/trace | v1.43.0 |  | go-module-binary-cataloger |
+| go.opentelemetry.io/proto/otlp | v1.9.0 |  | go-module-binary-cataloger |
+| go.yaml.in/yaml/v2 | v2.4.4 |  | go-module-binary-cataloger |
 | go.yaml.in/yaml/v3 | v3.0.4 |  | go-module-binary-cataloger |
-| golang.org/x/crypto | v0.46.0 |  | go-module-binary-cataloger |
-| golang.org/x/exp | v0.0.0-20250819193227-8b4c13bb791b |  | go-module-binary-cataloger |
-| golang.org/x/net | v0.48.0 |  | go-module-binary-cataloger |
-| golang.org/x/oauth2 | v0.34.0 |  | go-module-binary-cataloger |
-| golang.org/x/sync | v0.19.0 |  | go-module-binary-cataloger |
-| golang.org/x/sys | v0.39.0 |  | go-module-binary-cataloger |
-| golang.org/x/term | v0.38.0 |  | go-module-binary-cataloger |
-| golang.org/x/text | v0.32.0 |  | go-module-binary-cataloger |
-| golang.org/x/time | v0.14.0 |  | go-module-binary-cataloger |
-| google.golang.org/genproto/googleapis/api | v0.0.0-20250707201910-8d1bb00bc6a7 |  | go-module-binary-cataloger |
-| google.golang.org/genproto/googleapis/rpc | v0.0.0-20250707201910-8d1bb00bc6a7 |  | go-module-binary-cataloger |
-| google.golang.org/grpc | v1.75.1 |  | go-module-binary-cataloger |
-| google.golang.org/protobuf | v1.36.11 |  | go-module-binary-cataloger |
-| gopkg.in/evanphx/json-patch.v4 | v4.12.0 |  | go-module-binary-cataloger |
+| golang.org/x/crypto | v0.54.0 |  | go-module-binary-cataloger |
+| golang.org/x/exp | v0.0.0-20251219203646-944ab1f22d93 |  | go-module-binary-cataloger |
+| golang.org/x/net | v0.57.0 |  | go-module-binary-cataloger |
+| golang.org/x/oauth2 | v0.36.0 |  | go-module-binary-cataloger |
+| golang.org/x/sync | v0.22.0 |  | go-module-binary-cataloger |
+| golang.org/x/sys | v0.47.0 |  | go-module-binary-cataloger |
+| golang.org/x/term | v0.45.0 |  | go-module-binary-cataloger |
+| golang.org/x/text | v0.40.0 |  | go-module-binary-cataloger |
+| golang.org/x/time | v0.15.0 |  | go-module-binary-cataloger |
+| google.golang.org/genproto/googleapis/api | v0.0.0-20260128011058-8636f8732409 |  | go-module-binary-cataloger |
+| google.golang.org/genproto/googleapis/rpc | v0.0.0-20260128011058-8636f8732409 |  | go-module-binary-cataloger |
+| google.golang.org/grpc | v1.79.3 |  | go-module-binary-cataloger |
+| google.golang.org/protobuf | v1.36.12-0.20260120151049-f2248ac996af |  | go-module-binary-cataloger |
+| gopkg.in/evanphx/json-patch.v4 | v4.13.0 |  | go-module-binary-cataloger |
 | gopkg.in/inf.v0 | v0.9.1 |  | go-module-binary-cataloger |
 | gopkg.in/yaml.v3 | v3.0.1 |  | go-module-binary-cataloger |
-| k8s.io/api | v0.34.3 |  | go-module-binary-cataloger |
-| k8s.io/apimachinery | v0.34.3 |  | go-module-binary-cataloger |
-| k8s.io/apiserver | v0.34.1 |  | go-module-binary-cataloger |
-| k8s.io/client-go | v0.34.3 |  | go-module-binary-cataloger |
-| k8s.io/component-base | v0.34.3 |  | go-module-binary-cataloger |
-| k8s.io/klog/v2 | v2.130.1 |  | go-module-binary-cataloger |
-| k8s.io/kube-openapi | v0.0.0-20250710124328-f3f2b991d03b |  | go-module-binary-cataloger |
-| k8s.io/kube-state-metrics/v2 | v0.34.3 |  | go-module-binary-cataloger |
-| k8s.io/sample-controller | v0.34.3 |  | go-module-binary-cataloger |
-| k8s.io/utils | v0.0.0-20250820121507-0af2bda4dd1d |  | go-module-binary-cataloger |
-| media-types | 10.0.0 |  | dpkg-db-cataloger |
-| netbase | 6.4 | GPL-2.0-only | dpkg-db-cataloger |
-| sigs.k8s.io/apiserver-network-proxy/konnectivity-client | v0.33.0 |  | go-module-binary-cataloger |
-| sigs.k8s.io/controller-runtime | v0.22.4 |  | go-module-binary-cataloger |
-| sigs.k8s.io/json | v0.0.0-20241014173422-cfa47c3a1cc8 |  | go-module-binary-cataloger |
+| k8s.io/api | v0.36.3 |  | go-module-binary-cataloger |
+| k8s.io/apimachinery | v0.36.3 |  | go-module-binary-cataloger |
+| k8s.io/apiserver | v0.36.0 |  | go-module-binary-cataloger |
+| k8s.io/client-go | v0.36.3 |  | go-module-binary-cataloger |
+| k8s.io/component-base | v0.36.3 |  | go-module-binary-cataloger |
+| k8s.io/component-helpers | v0.36.3 |  | go-module-binary-cataloger |
+| k8s.io/klog/v2 | v2.140.0 |  | go-module-binary-cataloger |
+| k8s.io/kube-openapi | v0.0.0-20260317180543-43fb72c5454a |  | go-module-binary-cataloger |
+| k8s.io/kube-state-metrics/v2 | v0.36.3 |  | go-module-binary-cataloger |
+| k8s.io/sample-controller | v0.36.3 |  | go-module-binary-cataloger |
+| k8s.io/streaming | v0.36.3 |  | go-module-binary-cataloger |
+| k8s.io/utils | v0.0.0-20260210185600-b8788abfbbc2 |  | go-module-binary-cataloger |
+| media-types | 13.0.0 |  | dpkg-db-cataloger |
+| netbase | 6.5 | GPL-2.0-only | dpkg-db-cataloger |
+| sigs.k8s.io/apiserver-network-proxy/konnectivity-client | v0.34.0 |  | go-module-binary-cataloger |
+| sigs.k8s.io/controller-runtime | v0.24.1 |  | go-module-binary-cataloger |
+| sigs.k8s.io/json | v0.0.0-20250730193827-2d320260d730 |  | go-module-binary-cataloger |
 | sigs.k8s.io/randfill | v1.0.0 |  | go-module-binary-cataloger |
-| sigs.k8s.io/structured-merge-diff/v6 | v6.3.0 |  | go-module-binary-cataloger |
+| sigs.k8s.io/structured-merge-diff/v6 | v6.3.3 |  | go-module-binary-cataloger |
 | sigs.k8s.io/yaml | v1.6.0 |  | go-module-binary-cataloger |
-| stdlib | go1.25.5 | BSD-3-Clause | go-module-binary-cataloger |
-| tzdata | 2025b-0+deb12u2 |  | dpkg-db-cataloger |
+| stdlib | go1.26.6 | BSD-3-Clause | go-module-binary-cataloger |
+| tzdata | 2026b-0+deb13u1 |  | dpkg-db-cataloger |
+| tzdata-legacy | 2026b-0+deb13u1 |  | dpkg-db-cataloger |
 
 ### registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/ollama-runtime-rocm
 

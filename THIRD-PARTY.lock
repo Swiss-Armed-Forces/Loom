@@ -11,28 +11,28 @@
 # keeps the generated document stable across runners and pipelines. Rescan
 # everything with: generate-third-party --refresh
 # syft 1.51.0
-registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/alpine lic-747f8ce491e2cad9dba72f981bfd8c2cc43947624607c87463f7ad6001120ad4
+registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/alpine lic-4c430d0a1668abba00325c1ad02fd3be579047ba85f684e61321896ccd73e137
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/api lic-41bd449ef74287e093ef2ac97bea02d7f3c7a64014df9d4ec2eba5aa0f058863
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/crawler lic-87cb2a8e4ceab24e5769f4d81021da2a4718c972f3395ac1202d9b74f3d14105
-registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/elasticsearch lic-b04901bb1054b206a26aa1a0b8ec228d42185e9e844fce1d8e1824c5857ffa60
-registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/elasticsearch-exporter lic-1c6046afef9782662ab14b86f6ca34beb88d8d73386ee974eef0b018ae1717fd
-registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/elasticvue lic-bf42789944040fb370a6b52f9e9c1a52898c6a23c3b4c1efbd62226286ea8400
-registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/frontend lic-a167e666e35662322a87d6618b9b0955d3b688a41e87a03fb92189c2be06fc6c
+registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/elasticsearch lic-9fc5ba4eb6eef36e426473406c8d9477e423f33f25edb2614705e0822de9125e
+registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/elasticsearch-exporter lic-e74890f4296c50d527d04381ee55f1d86c32f6d35b002b19b1bb43715796662f
+registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/elasticvue lic-1d75e4fbe8d4eb18486107545b244702b2730a92320be300bda8e7efaa8e6995
+registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/frontend lic-caa55420d39d0133599f6df97863e4902aa682b8a0d46386e53ea37ca99d4092
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/gotenberg lic-f2969689c32a3611b168242e9d018c73f81c593a610f5b216e9af094e5dc6442
-registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/grafana lic-6752071c90fcf198da11ca2dd0b55ad44337904999edb29aba81a4d690f398e8
+registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/grafana lic-9092699bf0eaa5a21aeed7b8dcb771ef93a16005501056a1c0a83a5f2ae399c0
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/kedacore/keda lic-1cbcaa06d182cfb7a02def3d72d336f8a2511e44b4d675649a173e4351e18519
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/kedacore/keda-metrics-apiserver lic-c584e369d0161cf4f555b7a03c8f2a7dbae9e0d6290336bc0d3c7afa4d982d3b
-registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/kube-state-metrics lic-589ecf178d2057699b972f88fb73095f8228a061d8ad30796f1e17d44ee7fc2a
-registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/ollama-models lic-0901ab952dcc923af68c1f02ca49570099c83b28ce8de06564a12f3ad47a22f8
+registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/kube-state-metrics lic-19488b0451c1382aa3b56f0da82fa47ee0266886b60bdd6fe620eaf37e507a70
+registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/ollama-models lic-3b277fed2eaf526578011bdfee690934a3ec3218386b8143dba5b5ee3c814edf
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/ollama-runtime-nvidia lic-a64dd3837282eacda3863ba004dcec486529895868a830312ca2369d55974a7b
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/ollama-runtime-rocm lic-0aa8b8489663bef0922f578af1c470684e6ac5e19a5f4bb8062a3dce8ca34b75
-registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/prometheus lic-3d4f51f2446d337a4ac880d842c2cf7602fdf8ce565cf2ed75f27e0a14be2597
+registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/prometheus lic-b597434cbca7e927d15120016b86e38f0447face85a2ec59958eff26d02aa1c7
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/rabbit lic-636bb982b682e3104321b788853929f096182055bebce4cc7976cc570294a517
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/redis lic-0d122d5ec394fbf55c24b3da23c75b6da572fa78dbef27514a526214061ba2fd
-registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/redis-exporter lic-225ce040759dd92e28eaba7233dd003b41f559dcf100b821ae753928d3e18ca0
-registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/redisinsight lic-b9d0ace46bf98b8d3b64c762e73909e8285e59c55bf5f272b3424efa2d526fdf
-registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/rspamd lic-ae9ef5980231c636fc8f1e8dc1cff5d2a828ec2bba747e400001e0992148c23d
-registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/seaweedfs lic-84f1b2ae9f66083226c9649a43ccc37171288fdb34626ab205c6a17e5609112b
+registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/redis-exporter lic-5991c9d24d706ff1bcf94f60330f21a834090d462d044a77599034f23d5222b3
+registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/redisinsight lic-d95ed09422ce14e6c568c25a54c2db96a533cce5cbaf3a1b0da9c226b46f8c6f
+registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/rspamd lic-04b1f056deca2c19114ec74391bee1bffa93c6ad527010ad5e5983c0109aa773
+registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/seaweedfs lic-40cda17467fc1f30104a82b83f0458cda2229ac61e2645ae67993b6c9587fc84
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/tika lic-31c08c045eff4111b86c0b2aef4f8769a8ff257206d30eed6f138c8cbbf2d7b5
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/traefik lic-29242ee07bc7b96c339b3209ba4e5def40d53805c3417897bfadc5dd8033a17d
-registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/worker lic-33a8f5abc2963e3717f9a5dc108d31a6172c55f4dd67312450e5faf4f88b55d7
+registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/worker lic-c2f0b995eb18964fb47d9cf048ef17a0ebe2e886317892bbd8163885e07b834f

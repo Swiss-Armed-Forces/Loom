@@ -5074,59 +5074,6 @@
       "version": "1.0.4"
     },
     {
-      "author": "Microsoft TypeScript (https://github.com/Microsoft), Alberto Schiabel (https://github.com/jkomyno), Alvis HT Tang (https://github.com/alvis), Andrew Makarov (https://github.com/r3nya), Benjamin Toueg (https://github.com/btoueg), Chigozirim C. (https://github.com/smac89), David Junger (https://github.com/touffy), Deividas Bakanas (https://github.com/DeividasBakanas), Eugene Y. Q. Shen (https://github.com/eyqs), Hannes Magnusson (https://github.com/Hannes-Magnusson-CK), Huw (https://github.com/hoo29), Kelvin Jin (https://github.com/kjin), Klaus Meinhardt (https://github.com/ajafff), Lishude (https://github.com/islishude), Mariusz Wiktorczyk (https://github.com/mwiktorczyk), Mohsen Azimi (https://github.com/mohsen1), Nikita Galkin (https://github.com/galkin), Parambir Singh (https://github.com/parambirs), Sebastian Silbermann (https://github.com/eps1lon), Simon Schick (https://github.com/SimonSchick), Thomas den Hollander (https://github.com/ThomasdenH), Wilco Bakker (https://github.com/WilcoBakker), wwwy3y3 (https://github.com/wwwy3y3), Samuel Ainsworth (https://github.com/samuela), Kyle Uehlein (https://github.com/kuehlein), Thanik Bhongbhibhat (https://github.com/bhongy), Marcin Kopacz (https://github.com/chyzwar), Trivikram Kamat (https://github.com/trivikr), Junxiao Shi (https://github.com/yoursunny), Ilia Baryshnikov (https://github.com/qwelias), ExE Boss (https://github.com/ExE-Boss), Piotr B\u0142a\u017cejewicz (https://github.com/peterblazejewicz), Anna Henningsen (https://github.com/addaleax), Victor Perin (https://github.com/victorperin), NodeJS Contributors (https://github.com/NodeJS), Linus Unneb\u00e4ck (https://github.com/LinusU), wafuwafu13 (https://github.com/wafuwafu13), Matteo Collina (https://github.com/mcollina), Dmitry Semigradsky (https://github.com/Semigradsky)",
-      "bom-ref": "pkg:npm/%40types/node@18.19.76?package-id=4d5ef0fe79952d5a",
-      "cpe": "cpe:2.3:a:DefinitelyTyped:\\@types\\/node:18.19.76:*:*:*:*:*:*:*",
-      "description": "TypeScript definitions for node",
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "name": "@types/node",
-      "properties": [
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:\\@types\\/node:\\@types\\/node:18.19.76:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:location:0:path",
-          "value": "/usr/src/app/redisinsight/api/node_modules/@types/node/package.json"
-        },
-        {
-          "name": "syft:package:foundBy",
-          "value": "javascript-package-cataloger"
-        },
-        {
-          "name": "syft:package:language",
-          "value": "javascript"
-        },
-        {
-          "name": "syft:package:metadataType",
-          "value": "javascript-npm-package"
-        },
-        {
-          "name": "syft:package:type",
-          "value": "npm"
-        }
-      ],
-      "purl": "pkg:npm/%40types/node@18.19.76",
-      "type": "library",
-      "version": "18.19.76"
-    },
-    {
       "author": "Microsoft TypeScript (https://github.com/Microsoft), Alberto Schiabel (https://github.com/jkomyno), Alvis HT Tang (https://github.com/alvis), Andrew Makarov (https://github.com/r3nya), Benjamin Toueg (https://github.com/btoueg), Chigozirim C. (https://github.com/smac89), David Junger (https://github.com/touffy), Deividas Bakanas (https://github.com/DeividasBakanas), Eugene Y. Q. Shen (https://github.com/eyqs), Hannes Magnusson (https://github.com/Hannes-Magnusson-CK), Huw (https://github.com/hoo29), Kelvin Jin (https://github.com/kjin), Klaus Meinhardt (https://github.com/ajafff), Lishude (https://github.com/islishude), Mariusz Wiktorczyk (https://github.com/mwiktorczyk), Mohsen Azimi (https://github.com/mohsen1), Nikita Galkin (https://github.com/galkin), Parambir Singh (https://github.com/parambirs), Sebastian Silbermann (https://github.com/eps1lon), Thomas den Hollander (https://github.com/ThomasdenH), Wilco Bakker (https://github.com/WilcoBakker), wwwy3y3 (https://github.com/wwwy3y3), Samuel Ainsworth (https://github.com/samuela), Kyle Uehlein (https://github.com/kuehlein), Thanik Bhongbhibhat (https://github.com/bhongy), Marcin Kopacz (https://github.com/chyzwar), Trivikram Kamat (https://github.com/trivikr), Junxiao Shi (https://github.com/yoursunny), Ilia Baryshnikov (https://github.com/qwelias), ExE Boss (https://github.com/ExE-Boss), Piotr B\u0142a\u017cejewicz (https://github.com/peterblazejewicz), Anna Henningsen (https://github.com/addaleax), Victor Perin (https://github.com/victorperin), Yongsheng Zhang (https://github.com/ZYSzys), NodeJS Contributors (https://github.com/NodeJS), Linus Unneb\u00e4ck (https://github.com/LinusU), wafuwafu13 (https://github.com/wafuwafu13), Matteo Collina (https://github.com/mcollina), Dmitry Semigradsky (https://github.com/Semigradsky)",
       "bom-ref": "pkg:npm/%40types/node@22.7.5?package-id=ab577ab97f6c00cb",
       "cpe": "cpe:2.3:a:DefinitelyTyped:\\@types\\/node:22.7.5:*:*:*:*:*:*:*",
@@ -5231,6 +5178,59 @@
       "purl": "pkg:npm/%40types/node@24.10.1",
       "type": "library",
       "version": "24.10.1"
+    },
+    {
+      "author": "Microsoft TypeScript (https://github.com/Microsoft), Alberto Schiabel (https://github.com/jkomyno), Andrew Makarov (https://github.com/r3nya), Benjamin Toueg (https://github.com/btoueg), David Junger (https://github.com/touffy), Mohsen Azimi (https://github.com/mohsen1), Nikita Galkin (https://github.com/galkin), Sebastian Silbermann (https://github.com/eps1lon), Wilco Bakker (https://github.com/WilcoBakker), Marcin Kopacz (https://github.com/chyzwar), Trivikram Kamat (https://github.com/trivikr), Junxiao Shi (https://github.com/yoursunny), Ilia Baryshnikov (https://github.com/qwelias), ExE Boss (https://github.com/ExE-Boss), Piotr B\u0142a\u017cejewicz (https://github.com/peterblazejewicz), Anna Henningsen (https://github.com/addaleax), Victor Perin (https://github.com/victorperin), NodeJS Contributors (https://github.com/NodeJS), Linus Unneb\u00e4ck (https://github.com/LinusU), wafuwafu13 (https://github.com/wafuwafu13), Matteo Collina (https://github.com/mcollina), Dmitry Semigradsky (https://github.com/Semigradsky), Ren\u00e9 (https://github.com/Renegade334), Yagiz Nizipli (https://github.com/anonrig)",
+      "bom-ref": "pkg:npm/%40types/node@24.13.0?package-id=5af7dd9bc7a9017d",
+      "cpe": "cpe:2.3:a:DefinitelyTyped:\\@types\\/node:24.13.0:*:*:*:*:*:*:*",
+      "description": "TypeScript definitions for node",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "@types/node",
+      "properties": [
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@types\\/node:\\@types\\/node:24.13.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/src/app/redisinsight/api/node_modules/@types/node/package.json"
+        },
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-package-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        }
+      ],
+      "purl": "pkg:npm/%40types/node@24.13.0",
+      "type": "library",
+      "version": "24.13.0"
     },
     {
       "author": "Daniel Byrne (https://github.com/danwbyrne)",
@@ -6836,8 +6836,8 @@
     },
     {
       "author": "webdiscus",
-      "bom-ref": "pkg:npm/ansis@3.17.0?package-id=63c52e1be7af4049",
-      "cpe": "cpe:2.3:a:ansis:ansis:3.17.0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:npm/ansis@4.3.1?package-id=21a04105d121f679",
+      "cpe": "cpe:2.3:a:ansis:ansis:4.3.1:*:*:*:*:*:*:*",
       "description": "ANSI color lib",
       "licenses": [
         {
@@ -6869,9 +6869,9 @@
           "value": "npm"
         }
       ],
-      "purl": "pkg:npm/ansis@3.17.0",
+      "purl": "pkg:npm/ansis@4.3.1",
       "type": "library",
-      "version": "3.17.0"
+      "version": "4.3.1"
     },
     {
       "bom-ref": "pkg:apk/alpine/apk-tools@3.0.3-r1?arch=x86_64&distro=alpine-3.23.3&package-id=d5075db778b6368b",
@@ -7679,9 +7679,9 @@
       "version": "1.0.7"
     },
     {
-      "author": "Matt Zabriskie, Matt Zabriskie (https://github.com/mzabriskie), Jay (https://github.com/jasonsaayman), Dmitriy Mozgovoy (https://github.com/DigitalBrainJS), Nick Uraltsev (https://github.com/nickuraltsev), Emily Morehouse (https://github.com/emilyemorehouse), Rub\u00e9n Norte (https://github.com/rubennorte), Justin Beckwith (https://github.com/JustinBeckwith), Martti Laine (https://github.com/codeclown), Xianming Zhong (https://github.com/chinesedfan), Remco Haszing (https://github.com/remcohaszing), Willian Agostini (https://github.com/WillianAgostini), Rikki Gibson (https://github.com/RikkiGibson), Ben Carp (https://github.com/carpben)",
-      "bom-ref": "pkg:npm/axios@1.15.0?package-id=1ad734dabfdb587c",
-      "cpe": "cpe:2.3:a:axios:axios:1.15.0:*:*:*:*:node.js:*:*",
+      "author": "Matt Zabriskie, Matt Zabriskie (https://github.com/mzabriskie), Jay (https://github.com/jasonsaayman), Dmitriy Mozgovoy (https://github.com/DigitalBrainJS), Nick Uraltsev (https://github.com/nickuraltsev), Emily Morehouse (https://github.com/emilyemorehouse), Rub\u00e9n Norte (https://github.com/rubennorte), Justin Beckwith (https://github.com/JustinBeckwith), Martti Laine (https://github.com/codeclown), Xianming Zhong (https://github.com/chinesedfan), Willian Agostini (https://github.com/WillianAgostini), Shaan Majid (https://github.com/shaanmajid), Remco Haszing (https://github.com/remcohaszing), Rikki Gibson (https://github.com/RikkiGibson)",
+      "bom-ref": "pkg:npm/axios@1.16.0?package-id=d93e2f2c83146535",
+      "cpe": "cpe:2.3:a:axios:axios:1.16.0:*:*:*:*:node.js:*:*",
       "description": "Promise based HTTP client for the browser and node.js",
       "externalReferences": [
         {
@@ -7723,9 +7723,9 @@
           "value": "npm"
         }
       ],
-      "purl": "pkg:npm/axios@1.15.0",
+      "purl": "pkg:npm/axios@1.16.0",
       "type": "library",
-      "version": "1.15.0"
+      "version": "1.16.0"
     },
     {
       "author": "Julian Gruber <mail@juliangruber.com> (http://juliangruber.com)",
@@ -8131,8 +8131,8 @@
     },
     {
       "author": "Joshua Wise <joshuathomaswise@gmail.com>",
-      "bom-ref": "pkg:npm/better-sqlite3@12.8.0?package-id=9ea37b462c67fb18",
-      "cpe": "cpe:2.3:a:better-sqlite3:better-sqlite3:12.8.0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:npm/better-sqlite3@12.10.1?package-id=4a7c78b341c90631",
+      "cpe": "cpe:2.3:a:better-sqlite3:better-sqlite3:12.10.1:*:*:*:*:*:*:*",
       "description": "The fastest and simplest library for SQLite in Node.js.",
       "externalReferences": [
         {
@@ -8155,31 +8155,31 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:WiseLibs:better-sqlite3:12.8.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:WiseLibs:better-sqlite3:12.10.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:WiseLibs:better_sqlite3:12.8.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:WiseLibs:better_sqlite3:12.10.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:better-sqlite3:better_sqlite3:12.8.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:better-sqlite3:better_sqlite3:12.10.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:better:better-sqlite3:12.8.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:better:better-sqlite3:12.10.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:better:better_sqlite3:12.8.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:better:better_sqlite3:12.10.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:better_sqlite3:better-sqlite3:12.8.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:better_sqlite3:better-sqlite3:12.10.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:better_sqlite3:better_sqlite3:12.8.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:better_sqlite3:better_sqlite3:12.10.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -8202,9 +8202,9 @@
           "value": "npm"
         }
       ],
-      "purl": "pkg:npm/better-sqlite3@12.8.0",
+      "purl": "pkg:npm/better-sqlite3@12.10.1",
       "type": "library",
-      "version": "12.8.0"
+      "version": "12.10.1"
     },
     {
       "author": "Michael Mclaughlin <M8ch88l@gmail.com>",
@@ -12849,8 +12849,8 @@
     },
     {
       "author": "iamkun",
-      "bom-ref": "pkg:npm/dayjs@1.11.13?package-id=6a8998431f0c6a28",
-      "cpe": "cpe:2.3:a:iamkun:dayjs:1.11.13:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:npm/dayjs@1.11.21?package-id=e4f0a440bc217e0d",
+      "cpe": "cpe:2.3:a:iamkun:dayjs:1.11.21:*:*:*:*:*:*:*",
       "description": "2KB immutable date time library alternative to Moment.js with the same modern API ",
       "externalReferences": [
         {
@@ -12873,7 +12873,7 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:dayjs:dayjs:1.11.13:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:dayjs:dayjs:1.11.21:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -12896,9 +12896,9 @@
           "value": "npm"
         }
       ],
-      "purl": "pkg:npm/dayjs@1.11.13",
+      "purl": "pkg:npm/dayjs@1.11.21",
       "type": "library",
-      "version": "1.11.13"
+      "version": "1.11.21"
     },
     {
       "author": "TJ Holowaychuk <tj@vision-media.ca>, Nathan Rajlich <nathan@tootallnate.net> (http://n8.io), Andrew Rhyne <rhyneandrew@gmail.com>",
@@ -13321,8 +13321,8 @@
     },
     {
       "author": "Desmond Brand <dmnd@desmondbrand.com> (http://desmondbrand.com)",
-      "bom-ref": "pkg:npm/dedent@1.6.0?package-id=fe841857151bf068",
-      "cpe": "cpe:2.3:a:dedent:dedent:1.6.0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:npm/dedent@1.7.2?package-id=2c965ff56d997cfa",
+      "cpe": "cpe:2.3:a:dedent:dedent:1.7.2:*:*:*:*:*:*:*",
       "description": "A string tag that strips indentation from multi-line strings. \u2b05\ufe0f",
       "externalReferences": [
         {
@@ -13345,7 +13345,7 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:dmnd:dedent:1.6.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:dmnd:dedent:1.7.2:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -13368,9 +13368,9 @@
           "value": "npm"
         }
       ],
-      "purl": "pkg:npm/dedent@1.6.0",
+      "purl": "pkg:npm/dedent@1.7.2",
       "type": "library",
-      "version": "1.6.0"
+      "version": "1.7.2"
     },
     {
       "author": "Viacheslav Lotsmanov <lotsmanov89@gmail.com>, Romain Prieto (https://github.com/rprieto), Max Maximov (https://github.com/maxmaximov), Marshall Bowers (https://github.com/maxdeviant), Misha Wakerman (https://github.com/mwakerman)",
@@ -17897,8 +17897,8 @@
     },
     {
       "author": "Ruben Verborgh <ruben@verborgh.org> (https://ruben.verborgh.org/), Olivier Lalonde <olalonde@gmail.com> (http://www.syskall.com), James Talmage <james@talmage.io>",
-      "bom-ref": "pkg:npm/follow-redirects@1.15.11?package-id=e70c87dc29035be2",
-      "cpe": "cpe:2.3:a:follow-redirects:follow_redirects:1.15.11:*:*:*:*:node.js:*:*",
+      "bom-ref": "pkg:npm/follow-redirects@1.16.0?package-id=e77cfc1db4b62c8c",
+      "cpe": "cpe:2.3:a:follow-redirects:follow_redirects:1.16.0:*:*:*:*:node.js:*:*",
       "description": "HTTP and HTTPS modules that follow redirects.",
       "externalReferences": [
         {
@@ -17940,9 +17940,9 @@
           "value": "npm"
         }
       ],
-      "purl": "pkg:npm/follow-redirects@1.15.11",
+      "purl": "pkg:npm/follow-redirects@1.16.0",
       "type": "library",
-      "version": "1.15.11"
+      "version": "1.16.0"
     },
     {
       "author": "Raynos <raynos2@gmail.com>, Jake Verbaten, Jordan Harband (https://github.com/ljharb)",
@@ -18755,6 +18755,38 @@
       "purl": "pkg:npm/generic-pool@3.9.0",
       "type": "library",
       "version": "3.9.0"
+    },
+    {
+      "author": "Redis Ltd. <support@redis.com> (https://redis.com/redis-enterprise/redis-insight)",
+      "bom-ref": "pkg:npm/geodata@0.0.1?package-id=50d209bb6981a332",
+      "cpe": "cpe:2.3:a:geodata:geodata:0.0.1:*:*:*:*:*:*:*",
+      "description": "Redis Insight geospatial Workbench visualizations",
+      "name": "geodata",
+      "properties": [
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/src/app/redisinsight/api/dist/static/plugins/geodata/package.json"
+        },
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-package-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        }
+      ],
+      "purl": "pkg:npm/geodata@0.0.1",
+      "type": "library",
+      "version": "0.0.1"
     },
     {
       "author": "Stefan Penner",
@@ -23124,8 +23156,8 @@
     },
     {
       "author": "Klaus Hartl",
-      "bom-ref": "pkg:npm/js-cookie@3.0.5?package-id=b57be08caaba2023",
-      "cpe": "cpe:2.3:a:js-cookie:js-cookie:3.0.5:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:npm/js-cookie@3.0.7?package-id=58c5fd2e743c2078",
+      "cpe": "cpe:2.3:a:js-cookie:js-cookie:3.0.7:*:*:*:*:*:*:*",
       "description": "A simple, lightweight JavaScript API for handling cookies",
       "externalReferences": [
         {
@@ -23144,23 +23176,23 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:js-cookie:js_cookie:3.0.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:js-cookie:js_cookie:3.0.7:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:js:js-cookie:3.0.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:js:js-cookie:3.0.7:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:js:js_cookie:3.0.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:js:js_cookie:3.0.7:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:js_cookie:js-cookie:3.0.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:js_cookie:js-cookie:3.0.7:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:js_cookie:js_cookie:3.0.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:js_cookie:js_cookie:3.0.7:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -23183,9 +23215,9 @@
           "value": "npm"
         }
       ],
-      "purl": "pkg:npm/js-cookie@3.0.5",
+      "purl": "pkg:npm/js-cookie@3.0.7",
       "type": "library",
-      "version": "3.0.5"
+      "version": "3.0.7"
     },
     {
       "author": "Vladimir Zapparov <dervus.grim@gmail.com>, Aleksey V Zapparov <ixti@member.fsf.org> (http://www.ixti.net/), Vitaly Puzrin <vitaly@rcdesign.ru> (https://github.com/puzrin), Martin Grenfell <martin.grenfell@gmail.com> (http://got-ravings.blogspot.com)",
@@ -24243,8 +24275,8 @@
       "version": "3.0.3-r1"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libcrypto3@3.5.6-r0?arch=x86_64&distro=alpine-3.23.3&package-id=83488dfb37873b67&upstream=openssl",
-      "cpe": "cpe:2.3:a:libcrypto3:libcrypto3:3.5.6-r0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/libcrypto3@3.5.7-r0?arch=x86_64&distro=alpine-3.23.3&package-id=9a1394d3c4afe71a&upstream=openssl",
+      "cpe": "cpe:2.3:a:libcrypto3:libcrypto3:3.5.7-r0:*:*:*:*:*:*:*",
       "description": "Crypto library from openssl",
       "externalReferences": [
         {
@@ -24263,15 +24295,15 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libcrypto3:libcrypto:3.5.6-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libcrypto3:libcrypto:3.5.7-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libcrypto:libcrypto3:3.5.6-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libcrypto:libcrypto3:3.5.7-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libcrypto:libcrypto:3.5.6-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libcrypto:libcrypto:3.5.7-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -24279,7 +24311,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "c630cf83bed943e4e671f1ea54f907d299a958e7"
+          "value": "0ca3c59c63240aaf5e762174f8d93109f9cabd8d"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -24295,7 +24327,7 @@
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1nnqGbQ0FLSkNP51iGkyJIUGIrP8="
+          "value": "Q1K0bIfdG7j8K/VRhhbdxcoohw+Cg="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
@@ -24303,7 +24335,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "1976080"
+          "value": "1976827"
         },
         {
           "name": "syft:package:foundBy",
@@ -24319,9 +24351,9 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libcrypto3@3.5.6-r0?arch=x86_64&distro=alpine-3.23.3&upstream=openssl",
+      "purl": "pkg:apk/alpine/libcrypto3@3.5.7-r0?arch=x86_64&distro=alpine-3.23.3&upstream=openssl",
       "type": "library",
-      "version": "3.5.6-r0"
+      "version": "3.5.7-r0"
     },
     {
       "bom-ref": "pkg:apk/alpine/libgcc@15.2.0-r2?arch=x86_64&distro=alpine-3.23.3&package-id=bfa73c27129dc0da&upstream=gcc",
@@ -25437,8 +25469,8 @@
       "version": "UNKNOWN"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libssl3@3.5.6-r0?arch=x86_64&distro=alpine-3.23.3&package-id=997e381db1c605c0&upstream=openssl",
-      "cpe": "cpe:2.3:a:libssl3:libssl3:3.5.6-r0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/libssl3@3.5.7-r0?arch=x86_64&distro=alpine-3.23.3&package-id=2f07d3293434c63c&upstream=openssl",
+      "cpe": "cpe:2.3:a:libssl3:libssl3:3.5.7-r0:*:*:*:*:*:*:*",
       "description": "SSL shared libraries",
       "externalReferences": [
         {
@@ -25457,15 +25489,15 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libssl3:libssl:3.5.6-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libssl3:libssl:3.5.7-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libssl:libssl3:3.5.6-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libssl:libssl3:3.5.7-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libssl:libssl:3.5.6-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libssl:libssl:3.5.7-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -25473,7 +25505,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "c630cf83bed943e4e671f1ea54f907d299a958e7"
+          "value": "0ca3c59c63240aaf5e762174f8d93109f9cabd8d"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -25489,11 +25521,11 @@
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1WiYg1QdDSQO3R0cKdrR+JLIi3l4="
+          "value": "Q1PSqUy230XpGafQ/Hvy/k0blzq1I="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
-          "value": "libcrypto3=3.5.6-r0"
+          "value": "libcrypto3=3.5.7-r0"
         },
         {
           "name": "syft:metadata:pullDependencies:1",
@@ -25505,7 +25537,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "378674"
+          "value": "379277"
         },
         {
           "name": "syft:package:foundBy",
@@ -25521,9 +25553,9 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libssl3@3.5.6-r0?arch=x86_64&distro=alpine-3.23.3&upstream=openssl",
+      "purl": "pkg:apk/alpine/libssl3@3.5.7-r0?arch=x86_64&distro=alpine-3.23.3&upstream=openssl",
       "type": "library",
-      "version": "3.5.6-r0"
+      "version": "3.5.7-r0"
     },
     {
       "bom-ref": "pkg:apk/alpine/libstdc%2B%2B@15.2.0-r2?arch=x86_64&distro=alpine-3.23.3&package-id=7e5ddced01633c47&upstream=gcc",
@@ -29606,13 +29638,13 @@
     },
     {
       "author": "Lukas Geiger",
-      "bom-ref": "pkg:npm/node-abi@3.40.0?package-id=e7e9603097e10d51",
-      "cpe": "cpe:2.3:a:electron:node-abi:3.40.0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:npm/node-abi@3.92.0?package-id=de0a37c50e268864",
+      "cpe": "cpe:2.3:a:electron:node-abi:3.92.0:*:*:*:*:*:*:*",
       "description": "Get the Node ABI for a given target and runtime, and vice versa.",
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://github.com/electron/node-abi.git"
+          "url": "git+https://github.com/electron/node-abi.git"
         },
         {
           "type": "website",
@@ -29630,31 +29662,31 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:electron:node_abi:3.40.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:electron:node_abi:3.92.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:node-abi:node-abi:3.40.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:node-abi:node-abi:3.92.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:node-abi:node_abi:3.40.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:node-abi:node_abi:3.92.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:node:node-abi:3.40.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:node:node-abi:3.92.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:node:node_abi:3.40.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:node:node_abi:3.92.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:node_abi:node-abi:3.40.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:node_abi:node-abi:3.92.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:node_abi:node_abi:3.40.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:node_abi:node_abi:3.92.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -29677,9 +29709,9 @@
           "value": "npm"
         }
       ],
-      "purl": "pkg:npm/node-abi@3.40.0",
+      "purl": "pkg:npm/node-abi@3.92.0",
       "type": "library",
-      "version": "3.40.0"
+      "version": "3.92.0"
     },
     {
       "author": "Abhishek Kumar Singh (https://github.com/abhi11210646), Alba Mendez (https://github.com/jmendeth), Alexander Floh (https://github.com/alexanderfloh), Andr\u00e1s Tim\u00e1r, Dr (https://github.com/timarandras), Andrew Petersen (https://github.com/kirbysayshi), Anisha Rohra (https://github.com/anisha-rohra), Anna Henningsen (https://github.com/addaleax), Arnaud Botella (https://github.com/BotellaA), Arunesh Chandra (https://github.com/aruneshchandra), Azlan Mukhtar (https://github.com/azlan), Ben Berman (https://github.com/rivertam), Benjamin Byholm (https://github.com/kkoopa), Bill Gallafent (https://github.com/gallafent), blagoev (https://github.com/blagoev), Bruce A. MacNaughton (https://github.com/bmacnaughton), Cory Mickelson (https://github.com/corymickelson), Daniel Bevenius (https://github.com/danbev), Darshan Sen (https://github.com/RaisinTen), David Halls (https://github.com/davedoesdev), Deepak Rajamohan (https://github.com/deepakrkris), Dmitry Ashkadov (https://github.com/dmitryash), Dongjin Na (https://github.com/nadongguri), Doni Rubiagatra (https://github.com/rubiagatra), Ferdinand Holzer (https://github.com/fholzer), Eric Bickle (https://github.com/ebickle), Gabriel Schulhof (https://github.com/gabrielschulhof), Guenter Sandner (https://github.com/gms1), Gus Caplan (https://github.com/devsnek), Helio Frota (https://github.com/helio-frota), Hitesh Kanwathirtha (https://github.com/digitalinfinity), ikokostya (https://github.com/ikokostya), Jack Xia (https://github.com/JckXia), Jake Barnes (https://github.com/DuBistKomisch), Jake Yoon (https://github.com/yjaeseok), Jason Ginchereau (https://github.com/jasongin), Jeroen Janssen (https://github.com/japj), Jim Schlight (https://github.com/jschlight), Jinho Bang (https://github.com/romandev), Jos\u00e9 Exp\u00f3sito (https://github.com/JoseExposito), joshgarde (https://github.com/joshgarde), Kasumi Hanazuki (https://github.com/hanazuki), Kelvin (https://github.com/kelvinhammond), Kevin Eady (https://github.com/KevinEady), K\u00e9vin VOYER (https://github.com/kecsou), kidneysolo (https://github.com/kidneysolo), Koki Nishihara (https://github.com/Nishikoh), Konstantin Tarkus (https://github.com/koistya), Kyle Farnung (https://github.com/kfarnung), legendecas (https://github.com/legendecas), LongYinan (https://github.com/Brooooooklyn), Lovell Fuller (https://github.com/lovell), Luciano Martorella (https://github.com/lmartorella), mastergberry (https://github.com/mastergberry), Mathias K\u00fcsel (https://github.com/mathiask88), Matteo Collina (https://github.com/mcollina), Michael Dawson (https://github.com/mhdawson), Michael Price (https://github.com/mikepricedev), Michele Campus (https://github.com/kYroL01), Mikhail Cheshkov (https://github.com/mcheshkov), nempoBu4 (https://github.com/nempoBu4), Nicola Del Gobbo (https://github.com/NickNaso), Nick Soggin (https://github.com/iSkore), Nikolai Vavilov (https://github.com/seishun), Nurbol Alpysbayev (https://github.com/anurbol), pacop (https://github.com/pacop), Philipp Renoth (https://github.com/DaAitch), Rolf Timmermans (https://github.com/rolftimmermans), Ross Weir (https://github.com/ross-weir), Ryuichi Okumura (https://github.com/okuryu), Sampson Gao (https://github.com/sampsongao), Sam Roberts (https://github.com/sam-github), strager (https://github.com/strager), Taylor Woll (https://github.com/boingoing), Thomas Gentilhomme (https://github.com/fraxken), Tim Rach (https://github.com/timrach), Tobias Nie\u00dfen (https://github.com/tniessen), todoroff (https://github.com/todoroff), Tux3 (https://github.com/tux3), Vlad Velmisov (https://github.com/Velmisov), WenheLI (https://github.com/WenheLI), Yohei Kishimoto (https://github.com/morokosi), Yulong Wang (https://github.com/fs-eire), Ziqiu Zhao (https://github.com/ZzqiZQute)",
@@ -35546,30 +35578,30 @@
     },
     {
       "author": "Redis Ltd. <support@redis.com> (https://redis.com/redis-enterprise/redis-insight)",
-      "bom-ref": "pkg:npm/redisinsight-api@3.4.2?package-id=6520f7d9f220c56c",
-      "cpe": "cpe:2.3:a:redisinsight-api:redisinsight-api:3.4.2:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:npm/redisinsight-api@3.8.0?package-id=7fdd7c50297c90d7",
+      "cpe": "cpe:2.3:a:redisinsight-api:redisinsight-api:3.8.0:*:*:*:*:*:*:*",
       "description": "Redis Insight API",
       "name": "redisinsight-api",
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:redisinsight-api:redisinsight_api:3.4.2:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:redisinsight-api:redisinsight_api:3.8.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:redisinsight:redisinsight-api:3.4.2:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:redisinsight:redisinsight-api:3.8.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:redisinsight:redisinsight_api:3.4.2:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:redisinsight:redisinsight_api:3.8.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:redisinsight_api:redisinsight-api:3.4.2:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:redisinsight_api:redisinsight-api:3.8.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:redisinsight_api:redisinsight_api:3.4.2:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:redisinsight_api:redisinsight_api:3.8.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -35592,9 +35624,9 @@
           "value": "npm"
         }
       ],
-      "purl": "pkg:npm/redisinsight-api@3.4.2",
+      "purl": "pkg:npm/redisinsight-api@3.8.0",
       "type": "library",
-      "version": "3.4.2"
+      "version": "3.8.0"
     },
     {
       "author": "Redis Ltd. <support@redis.com> (https://redis.com/redis-enterprise/redis-insight)",
@@ -35704,6 +35736,83 @@
       "purl": "pkg:npm/reflect-metadata@0.1.13",
       "type": "library",
       "version": "0.1.13"
+    },
+    {
+      "author": "Ron Buckton <ron.buckton@microsoft.com> (http://github.com/rbuckton)",
+      "bom-ref": "pkg:npm/reflect-metadata@0.2.2?package-id=c6a443a45cbf4923",
+      "cpe": "cpe:2.3:a:reflect-metadata:reflect-metadata:0.2.2:*:*:*:*:*:*:*",
+      "description": "Polyfill for Metadata Reflection API",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/rbuckton/reflect-metadata.git"
+        },
+        {
+          "type": "website",
+          "url": "http://rbuckton.github.io/reflect-metadata"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "reflect-metadata",
+      "properties": [
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:rbuckton:reflect-metadata:0.2.2:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:rbuckton:reflect_metadata:0.2.2:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:reflect-metadata:reflect_metadata:0.2.2:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:reflect:reflect-metadata:0.2.2:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:reflect:reflect_metadata:0.2.2:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:reflect_metadata:reflect-metadata:0.2.2:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:reflect_metadata:reflect_metadata:0.2.2:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/src/app/redisinsight/api/node_modules/typeorm/node_modules/reflect-metadata/package.json"
+        },
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-package-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        }
+      ],
+      "purl": "pkg:npm/reflect-metadata@0.2.2",
+      "type": "library",
+      "version": "0.2.2"
     },
     {
       "author": "Ben Newman <bn@cs.stanford.edu>",
@@ -43076,9 +43185,9 @@
       "version": "0.0.6"
     },
     {
-      "author": "Umed Khudoiberdiev <pleerock.me@gmail.com>",
-      "bom-ref": "pkg:npm/typeorm@0.3.26?package-id=4b2e121124fda189",
-      "cpe": "cpe:2.3:a:typeorm:typeorm:0.3.26:*:*:*:*:*:*:*",
+      "author": "TypeORM <maintainers@typeorm.io>",
+      "bom-ref": "pkg:npm/typeorm@0.3.29?package-id=e05fca14458ce5ee",
+      "cpe": "cpe:2.3:a:typeorm:typeorm:0.3.29:*:*:*:*:*:*:*",
       "description": "Data-Mapper ORM for TypeScript and ES2021+. Supports MySQL/MariaDB, PostgreSQL, MS SQL Server, Oracle, SAP HANA, SQLite, MongoDB databases.",
       "externalReferences": [
         {
@@ -43120,9 +43229,9 @@
           "value": "npm"
         }
       ],
-      "purl": "pkg:npm/typeorm@0.3.26",
+      "purl": "pkg:npm/typeorm@0.3.29",
       "type": "library",
-      "version": "0.3.26"
+      "version": "0.3.29"
     },
     {
       "author": "Microsoft Corp.",
@@ -43277,75 +43386,6 @@
     },
     {
       "author": "Daniele Belardi (https://github.com/dnlup), Ethan Arrowood (https://github.com/ethan-arrowood), Matteo Collina (https://github.com/mcollina), Matthew Aitken (https://github.com/KhafraDev), Robert Nagy (https://github.com/ronag), Szymon Marczak (https://github.com/szmarczak), Tomas Della Vedova (https://github.com/delvedor)",
-      "bom-ref": "pkg:npm/undici-types@5.26.5?package-id=29b7f0679b0b18fe",
-      "cpe": "cpe:2.3:a:undici-types:undici-types:5.26.5:*:*:*:*:*:*:*",
-      "description": "A stand-alone types package for Undici",
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "git+https://github.com/nodejs/undici.git"
-        },
-        {
-          "type": "website",
-          "url": "https://undici.nodejs.org"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "name": "undici-types",
-      "properties": [
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:undici-types:undici_types:5.26.5:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:undici:undici-types:5.26.5:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:undici:undici_types:5.26.5:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:undici_types:undici-types:5.26.5:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:undici_types:undici_types:5.26.5:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:location:0:path",
-          "value": "/usr/src/app/redisinsight/api/node_modules/undici-types/package.json"
-        },
-        {
-          "name": "syft:package:foundBy",
-          "value": "javascript-package-cataloger"
-        },
-        {
-          "name": "syft:package:language",
-          "value": "javascript"
-        },
-        {
-          "name": "syft:package:metadataType",
-          "value": "javascript-npm-package"
-        },
-        {
-          "name": "syft:package:type",
-          "value": "npm"
-        }
-      ],
-      "purl": "pkg:npm/undici-types@5.26.5",
-      "type": "library",
-      "version": "5.26.5"
-    },
-    {
-      "author": "Daniele Belardi (https://github.com/dnlup), Ethan Arrowood (https://github.com/ethan-arrowood), Matteo Collina (https://github.com/mcollina), Matthew Aitken (https://github.com/KhafraDev), Robert Nagy (https://github.com/ronag), Szymon Marczak (https://github.com/szmarczak), Tomas Della Vedova (https://github.com/delvedor)",
       "bom-ref": "pkg:npm/undici-types@6.19.8?package-id=692ec00489f68d5c",
       "cpe": "cpe:2.3:a:undici-types:undici-types:6.19.8:*:*:*:*:*:*:*",
       "description": "A stand-alone types package for Undici",
@@ -43481,6 +43521,75 @@
       "purl": "pkg:npm/undici-types@7.16.0",
       "type": "library",
       "version": "7.16.0"
+    },
+    {
+      "author": "Daniele Belardi (https://github.com/dnlup), Ethan Arrowood (https://github.com/ethan-arrowood), Matteo Collina (https://github.com/mcollina), Matthew Aitken (https://github.com/KhafraDev), Robert Nagy (https://github.com/ronag), Szymon Marczak (https://github.com/szmarczak), Tomas Della Vedova (https://github.com/delvedor)",
+      "bom-ref": "pkg:npm/undici-types@7.18.2?package-id=a75c55bf21d37bc2",
+      "cpe": "cpe:2.3:a:undici-types:undici-types:7.18.2:*:*:*:*:*:*:*",
+      "description": "A stand-alone types package for Undici",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "git+https://github.com/nodejs/undici.git"
+        },
+        {
+          "type": "website",
+          "url": "https://undici.nodejs.org"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "undici-types",
+      "properties": [
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:undici-types:undici_types:7.18.2:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:undici:undici-types:7.18.2:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:undici:undici_types:7.18.2:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:undici_types:undici-types:7.18.2:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:undici_types:undici_types:7.18.2:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/src/app/redisinsight/api/node_modules/undici-types/package.json"
+        },
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-package-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        }
+      ],
+      "purl": "pkg:npm/undici-types@7.18.2",
+      "type": "library",
+      "version": "7.18.2"
     },
     {
       "author": "Devon Govett <devongovett@gmail.com>",
@@ -44119,8 +44228,8 @@
       "version": "1.0.2"
     },
     {
-      "bom-ref": "pkg:npm/uuid@11.1.0?package-id=f3d3ca6b22c7d0c5",
-      "cpe": "cpe:2.3:a:uuidjs:uuid:11.1.0:*:*:*:*:node.js:*:*",
+      "bom-ref": "pkg:npm/uuid@11.1.1?package-id=702185c1780f85f6",
+      "cpe": "cpe:2.3:a:uuidjs:uuid:11.1.1:*:*:*:*:node.js:*:*",
       "description": "RFC9562 UUIDs",
       "externalReferences": [
         {
@@ -44158,12 +44267,56 @@
           "value": "npm"
         }
       ],
-      "purl": "pkg:npm/uuid@11.1.0",
+      "purl": "pkg:npm/uuid@11.1.1",
       "type": "library",
-      "version": "11.1.0"
+      "version": "11.1.1"
     },
     {
-      "bom-ref": "pkg:npm/uuid@8.3.2?package-id=dd1c57767e0e1085",
+      "bom-ref": "pkg:npm/uuid@14.0.0?package-id=d14a0914acdb2b92",
+      "cpe": "cpe:2.3:a:uuidjs:uuid:14.0.0:*:*:*:*:node.js:*:*",
+      "description": "RFC9562 UUIDs",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/uuidjs/uuid.git"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "uuid",
+      "properties": [
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/src/app/redisinsight/api/node_modules/uuid/package.json"
+        },
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-package-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        }
+      ],
+      "purl": "pkg:npm/uuid@14.0.0",
+      "type": "library",
+      "version": "14.0.0"
+    },
+    {
+      "bom-ref": "pkg:npm/uuid@8.3.2?package-id=74bb14c2e2bf6a90",
       "cpe": "cpe:2.3:a:uuidjs:uuid:8.3.2:*:*:*:*:node.js:*:*",
       "description": "RFC4122 (v1, v4, and v5) UUIDs",
       "externalReferences": [
@@ -44183,7 +44336,7 @@
       "properties": [
         {
           "name": "syft:location:0:path",
-          "value": "/usr/src/app/redisinsight/api/node_modules/uuid/package.json"
+          "value": "/usr/src/app/redisinsight/api/node_modules/@azure/msal-node/node_modules/uuid/package.json"
         },
         {
           "name": "syft:package:foundBy",
@@ -46710,7 +46863,7 @@
       "dependsOn": [
         "pkg:apk/alpine/ca-certificates-bundle@20251003-r0?arch=x86_64&distro=alpine-3.23.3&package-id=5fe540df697bb59a&upstream=ca-certificates",
         "pkg:apk/alpine/libapk@3.0.3-r1?arch=x86_64&distro=alpine-3.23.3&package-id=184448da49f09753&upstream=apk-tools",
-        "pkg:apk/alpine/libcrypto3@3.5.6-r0?arch=x86_64&distro=alpine-3.23.3&package-id=83488dfb37873b67&upstream=openssl",
+        "pkg:apk/alpine/libcrypto3@3.5.7-r0?arch=x86_64&distro=alpine-3.23.3&package-id=9a1394d3c4afe71a&upstream=openssl",
         "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.3&package-id=7fd51e794b42703b",
         "pkg:apk/alpine/zlib@1.3.1-r2?arch=x86_64&distro=alpine-3.23.3&package-id=c795dfeb214fce30"
       ],
@@ -46733,8 +46886,8 @@
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/libcrypto3@3.5.6-r0?arch=x86_64&distro=alpine-3.23.3&package-id=83488dfb37873b67&upstream=openssl",
-        "pkg:apk/alpine/libssl3@3.5.6-r0?arch=x86_64&distro=alpine-3.23.3&package-id=997e381db1c605c0&upstream=openssl",
+        "pkg:apk/alpine/libcrypto3@3.5.7-r0?arch=x86_64&distro=alpine-3.23.3&package-id=9a1394d3c4afe71a&upstream=openssl",
+        "pkg:apk/alpine/libssl3@3.5.7-r0?arch=x86_64&distro=alpine-3.23.3&package-id=2f07d3293434c63c&upstream=openssl",
         "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.3&package-id=7fd51e794b42703b",
         "pkg:apk/alpine/zlib@1.3.1-r2?arch=x86_64&distro=alpine-3.23.3&package-id=c795dfeb214fce30"
       ],
@@ -46744,7 +46897,7 @@
       "dependsOn": [
         "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.3&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libcrypto3@3.5.6-r0?arch=x86_64&distro=alpine-3.23.3&package-id=83488dfb37873b67&upstream=openssl"
+      "ref": "pkg:apk/alpine/libcrypto3@3.5.7-r0?arch=x86_64&distro=alpine-3.23.3&package-id=9a1394d3c4afe71a&upstream=openssl"
     },
     {
       "dependsOn": [
@@ -46754,10 +46907,10 @@
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/libcrypto3@3.5.6-r0?arch=x86_64&distro=alpine-3.23.3&package-id=83488dfb37873b67&upstream=openssl",
+        "pkg:apk/alpine/libcrypto3@3.5.7-r0?arch=x86_64&distro=alpine-3.23.3&package-id=9a1394d3c4afe71a&upstream=openssl",
         "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.3&package-id=7fd51e794b42703b"
       ],
-      "ref": "pkg:apk/alpine/libssl3@3.5.6-r0?arch=x86_64&distro=alpine-3.23.3&package-id=997e381db1c605c0&upstream=openssl"
+      "ref": "pkg:apk/alpine/libssl3@3.5.7-r0?arch=x86_64&distro=alpine-3.23.3&package-id=2f07d3293434c63c&upstream=openssl"
     },
     {
       "dependsOn": [
@@ -46784,8 +46937,8 @@
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/libcrypto3@3.5.6-r0?arch=x86_64&distro=alpine-3.23.3&package-id=83488dfb37873b67&upstream=openssl",
-        "pkg:apk/alpine/libssl3@3.5.6-r0?arch=x86_64&distro=alpine-3.23.3&package-id=997e381db1c605c0&upstream=openssl",
+        "pkg:apk/alpine/libcrypto3@3.5.7-r0?arch=x86_64&distro=alpine-3.23.3&package-id=9a1394d3c4afe71a&upstream=openssl",
+        "pkg:apk/alpine/libssl3@3.5.7-r0?arch=x86_64&distro=alpine-3.23.3&package-id=2f07d3293434c63c&upstream=openssl",
         "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.3&package-id=7fd51e794b42703b"
       ],
       "ref": "pkg:apk/alpine/ssl_client@1.37.0-r30?arch=x86_64&distro=alpine-3.23.3&package-id=70e62fc46b7f6a24&upstream=busybox"
@@ -47052,13 +47205,13 @@
       "ref": "pkg:npm/%40types/json-bigint@1.0.4?package-id=90221ea1397c69fe"
     },
     {
-      "ref": "pkg:npm/%40types/node@18.19.76?package-id=4d5ef0fe79952d5a"
-    },
-    {
       "ref": "pkg:npm/%40types/node@22.7.5?package-id=ab577ab97f6c00cb"
     },
     {
       "ref": "pkg:npm/%40types/node@24.10.1?package-id=485f9709dd20e45f"
+    },
+    {
+      "ref": "pkg:npm/%40types/node@24.13.0?package-id=5af7dd9bc7a9017d"
     },
     {
       "ref": "pkg:npm/%40types/triple-beam@1.3.2?package-id=ec0c5fc3f1492063"
@@ -47133,7 +47286,7 @@
       "ref": "pkg:npm/ansi-styles@6.2.3?package-id=1f3221fa02e870a3"
     },
     {
-      "ref": "pkg:npm/ansis@3.17.0?package-id=63c52e1be7af4049"
+      "ref": "pkg:npm/ansis@4.3.1?package-id=21a04105d121f679"
     },
     {
       "ref": "pkg:npm/app-root-path@3.1.0?package-id=58262d375783845e"
@@ -47172,7 +47325,7 @@
       "ref": "pkg:npm/available-typed-arrays@1.0.7?package-id=743e9539b7624338"
     },
     {
-      "ref": "pkg:npm/axios@1.15.0?package-id=1ad734dabfdb587c"
+      "ref": "pkg:npm/axios@1.16.0?package-id=d93e2f2c83146535"
     },
     {
       "ref": "pkg:npm/balanced-match@1.0.2?package-id=12b833f038f53020"
@@ -47196,7 +47349,7 @@
       "ref": "pkg:npm/beep-boop@1.2.3?package-id=3d749f6ae111dcb7"
     },
     {
-      "ref": "pkg:npm/better-sqlite3@12.8.0?package-id=9ea37b462c67fb18"
+      "ref": "pkg:npm/better-sqlite3@12.10.1?package-id=4a7c78b341c90631"
     },
     {
       "ref": "pkg:npm/bignumber.js@9.1.2?package-id=7687a9c37bf77d43"
@@ -47421,7 +47574,7 @@
       "ref": "pkg:npm/date-fns@2.29.3?package-id=eb8523a8e48aa0f0"
     },
     {
-      "ref": "pkg:npm/dayjs@1.11.13?package-id=6a8998431f0c6a28"
+      "ref": "pkg:npm/dayjs@1.11.21?package-id=e4f0a440bc217e0d"
     },
     {
       "ref": "pkg:npm/debug@2.6.9?package-id=4cd552609d690996"
@@ -47451,7 +47604,7 @@
       "ref": "pkg:npm/decompress-response@6.0.0?package-id=c7ef3e1cd42451b1"
     },
     {
-      "ref": "pkg:npm/dedent@1.6.0?package-id=fe841857151bf068"
+      "ref": "pkg:npm/dedent@1.7.2?package-id=2c965ff56d997cfa"
     },
     {
       "ref": "pkg:npm/deep-extend@0.6.0?package-id=a07cde4c0969dd34"
@@ -47667,7 +47820,7 @@
       "ref": "pkg:npm/fn.name@1.1.0?package-id=efb2a41d8bbc9e5c"
     },
     {
-      "ref": "pkg:npm/follow-redirects@1.15.11?package-id=e70c87dc29035be2"
+      "ref": "pkg:npm/follow-redirects@1.16.0?package-id=e77cfc1db4b62c8c"
     },
     {
       "ref": "pkg:npm/for-each@0.3.5?package-id=db337ac575765d04"
@@ -47704,6 +47857,9 @@
     },
     {
       "ref": "pkg:npm/generic-pool@3.9.0?package-id=6b1537a92c01526f"
+    },
+    {
+      "ref": "pkg:npm/geodata@0.0.1?package-id=50d209bb6981a332"
     },
     {
       "ref": "pkg:npm/get-caller-file@2.0.5?package-id=b0271323ea75f0cc"
@@ -47907,7 +48063,7 @@
       "ref": "pkg:npm/js-base64@3.7.7?package-id=d63a3bdbe70bfc97"
     },
     {
-      "ref": "pkg:npm/js-cookie@3.0.5?package-id=b57be08caaba2023"
+      "ref": "pkg:npm/js-cookie@3.0.7?package-id=58c5fd2e743c2078"
     },
     {
       "ref": "pkg:npm/js-yaml@4.1.1?package-id=6306a6772695f047"
@@ -48240,7 +48396,7 @@
       "ref": "pkg:npm/nestjs-form-data@1.9.93?package-id=22246e021866c2c0"
     },
     {
-      "ref": "pkg:npm/node-abi@3.40.0?package-id=e7e9603097e10d51"
+      "ref": "pkg:npm/node-abi@3.92.0?package-id=de0a37c50e268864"
     },
     {
       "ref": "pkg:npm/node-addon-api@4.3.0?package-id=d41483b3a92a21f4"
@@ -48510,13 +48666,16 @@
       "ref": "pkg:npm/redisearch@0.0.2?package-id=a70e3a9b03ce2edd"
     },
     {
-      "ref": "pkg:npm/redisinsight-api@3.4.2?package-id=6520f7d9f220c56c"
+      "ref": "pkg:npm/redisinsight-api@3.8.0?package-id=7fdd7c50297c90d7"
     },
     {
       "ref": "pkg:npm/redistimeseries@0.0.2?package-id=dcf6a116a2f429a4"
     },
     {
       "ref": "pkg:npm/reflect-metadata@0.1.13?package-id=e60f7cda6f70cbe6"
+    },
+    {
+      "ref": "pkg:npm/reflect-metadata@0.2.2?package-id=c6a443a45cbf4923"
     },
     {
       "ref": "pkg:npm/regenerator-runtime@0.14.1?package-id=54c22e94b416606e"
@@ -48867,7 +49026,7 @@
       "ref": "pkg:npm/typedarray@0.0.6?package-id=c5a93b7d4041e7ae"
     },
     {
-      "ref": "pkg:npm/typeorm@0.3.26?package-id=4b2e121124fda189"
+      "ref": "pkg:npm/typeorm@0.3.29?package-id=e05fca14458ce5ee"
     },
     {
       "ref": "pkg:npm/typescript@4.9.5?package-id=59f1cbaf56fc81e0"
@@ -48879,13 +49038,13 @@
       "ref": "pkg:npm/uint8array-extras@1.4.0?package-id=75b92822c2746050"
     },
     {
-      "ref": "pkg:npm/undici-types@5.26.5?package-id=29b7f0679b0b18fe"
-    },
-    {
       "ref": "pkg:npm/undici-types@6.19.8?package-id=692ec00489f68d5c"
     },
     {
       "ref": "pkg:npm/undici-types@7.16.0?package-id=d337fc6b07120a30"
+    },
+    {
+      "ref": "pkg:npm/undici-types@7.18.2?package-id=a75c55bf21d37bc2"
     },
     {
       "ref": "pkg:npm/unicode-properties@1.4.1?package-id=218a43afe4027c15"
@@ -48918,10 +49077,13 @@
       "ref": "pkg:npm/util-deprecate@1.0.2?package-id=4f2326567e3772dc"
     },
     {
-      "ref": "pkg:npm/uuid@11.1.0?package-id=f3d3ca6b22c7d0c5"
+      "ref": "pkg:npm/uuid@11.1.1?package-id=702185c1780f85f6"
     },
     {
-      "ref": "pkg:npm/uuid@8.3.2?package-id=dd1c57767e0e1085"
+      "ref": "pkg:npm/uuid@14.0.0?package-id=d14a0914acdb2b92"
+    },
+    {
+      "ref": "pkg:npm/uuid@8.3.2?package-id=74bb14c2e2bf6a90"
     },
     {
       "ref": "pkg:npm/v8-compile-cache-lib@3.0.1?package-id=3937b2c3d6fde1ae"
@@ -49053,7 +49215,7 @@
     "properties": [
       {
         "name": "loom:lock-key",
-        "value": "lic-b9d0ace46bf98b8d3b64c762e73909e8285e59c55bf5f272b3424efa2d526fdf"
+        "value": "lic-d95ed09422ce14e6c568c25a54c2db96a533cce5cbaf3a1b0da9c226b46f8c6f"
       }
     ],
     "tools": {
@@ -49067,7 +49229,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:e7c04105-061c-5b16-a864-155925a500e9",
+  "serialNumber": "urn:uuid:dffa50c6-cc2c-5ef8-92c6-bf515b9386b4",
   "version": 1,
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",

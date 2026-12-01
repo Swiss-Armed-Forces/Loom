@@ -1,8 +1,8 @@
 {
   "components": [
     {
-      "bom-ref": "pkg:apk/alpine/alpine-baselayout@3.7.2-r0?arch=x86_64&distro=alpine-3.23.6&package-id=307598d85e573e0f",
-      "cpe": "cpe:2.3:a:alpine-baselayout:alpine-baselayout:3.7.2-r0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/alpine-baselayout@3.7.2-r1?arch=x86_64&distro=alpine-3.24.1&package-id=1e1affaf659b0bd3",
+      "cpe": "cpe:2.3:a:alpine-baselayout:alpine-baselayout:3.7.2-r1:*:*:*:*:*:*:*",
       "description": "Alpine base dir structure and init scripts",
       "externalReferences": [
         {
@@ -21,23 +21,23 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine-baselayout:alpine_baselayout:3.7.2-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine-baselayout:alpine_baselayout:3.7.2-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine:alpine-baselayout:3.7.2-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine:alpine-baselayout:3.7.2-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine:alpine_baselayout:3.7.2-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine:alpine_baselayout:3.7.2-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine_baselayout:alpine-baselayout:3.7.2-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine_baselayout:alpine-baselayout:3.7.2-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine_baselayout:alpine_baselayout:3.7.2-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine_baselayout:alpine_baselayout:3.7.2-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -45,7 +45,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "15b3b78187b3808104f98f765e9632e0b09281a7"
+          "value": "60a7585bbab2fa0f762504eb617dbca90216e31f"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -57,11 +57,11 @@
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1VFqm8pEgmviZMrdh2eQiwneFlsw="
+          "value": "Q18Pz9wvTaBYr2RzvEXE6rYpFiJbI="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
-          "value": "alpine-baselayout-data=3.7.2-r0"
+          "value": "alpine-baselayout-data=3.7.2-r1"
         },
         {
           "name": "syft:metadata:pullDependencies:1",
@@ -69,7 +69,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "8279"
+          "value": "8281"
         },
         {
           "name": "syft:package:foundBy",
@@ -85,13 +85,13 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/alpine-baselayout@3.7.2-r0?arch=x86_64&distro=alpine-3.23.6",
+      "purl": "pkg:apk/alpine/alpine-baselayout@3.7.2-r1?arch=x86_64&distro=alpine-3.24.1",
       "type": "library",
-      "version": "3.7.2-r0"
+      "version": "3.7.2-r1"
     },
     {
-      "bom-ref": "pkg:apk/alpine/alpine-baselayout-data@3.7.2-r0?arch=x86_64&distro=alpine-3.23.6&package-id=1c56775a8069ec5f&upstream=alpine-baselayout",
-      "cpe": "cpe:2.3:a:alpine-baselayout-data:alpine-baselayout-data:3.7.2-r0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/alpine-baselayout-data@3.7.2-r1?arch=x86_64&distro=alpine-3.24.1&package-id=4cc5d861091994fc&upstream=alpine-baselayout",
+      "cpe": "cpe:2.3:a:alpine-baselayout-data:alpine-baselayout-data:3.7.2-r1:*:*:*:*:*:*:*",
       "description": "Alpine base dir structure and init scripts",
       "externalReferences": [
         {
@@ -110,39 +110,39 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine-baselayout-data:alpine_baselayout_data:3.7.2-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine-baselayout-data:alpine_baselayout_data:3.7.2-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine-baselayout:alpine-baselayout-data:3.7.2-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine-baselayout:alpine-baselayout-data:3.7.2-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine-baselayout:alpine_baselayout_data:3.7.2-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine-baselayout:alpine_baselayout_data:3.7.2-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine:alpine-baselayout-data:3.7.2-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine:alpine-baselayout-data:3.7.2-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine:alpine_baselayout_data:3.7.2-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine:alpine_baselayout_data:3.7.2-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine_baselayout:alpine-baselayout-data:3.7.2-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine_baselayout:alpine-baselayout-data:3.7.2-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine_baselayout:alpine_baselayout_data:3.7.2-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine_baselayout:alpine_baselayout_data:3.7.2-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine_baselayout_data:alpine-baselayout-data:3.7.2-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine_baselayout_data:alpine-baselayout-data:3.7.2-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine_baselayout_data:alpine_baselayout_data:3.7.2-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine_baselayout_data:alpine_baselayout_data:3.7.2-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -150,7 +150,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "15b3b78187b3808104f98f765e9632e0b09281a7"
+          "value": "60a7585bbab2fa0f762504eb617dbca90216e31f"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -162,11 +162,11 @@
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1hYFmMtvOB7p+nnpin6We3b0Wh/s="
+          "value": "Q1xvm97RfYRLbxsLtXZtLDXA1chQg="
         },
         {
           "name": "syft:metadata:size",
-          "value": "10790"
+          "value": "10792"
         },
         {
           "name": "syft:package:foundBy",
@@ -182,12 +182,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/alpine-baselayout-data@3.7.2-r0?arch=x86_64&distro=alpine-3.23.6&upstream=alpine-baselayout",
+      "purl": "pkg:apk/alpine/alpine-baselayout-data@3.7.2-r1?arch=x86_64&distro=alpine-3.24.1&upstream=alpine-baselayout",
       "type": "library",
-      "version": "3.7.2-r0"
+      "version": "3.7.2-r1"
     },
     {
-      "bom-ref": "pkg:apk/alpine/alpine-keys@2.6-r0?arch=x86_64&distro=alpine-3.23.6&package-id=afad29d3ea43d3cb",
+      "bom-ref": "pkg:apk/alpine/alpine-keys@2.6-r0?arch=x86_64&distro=alpine-3.24.1&package-id=0ceaef0670a2bbd9",
       "cpe": "cpe:2.3:a:alpine-keys:alpine-keys:2.6-r0:*:*:*:*:*:*:*",
       "description": "Public keys for Alpine Linux packages",
       "externalReferences": [
@@ -243,11 +243,11 @@
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1XEWoIc1rhNVDu9f/EqfeGFXFzRM="
+          "value": "Q12Na4DlPAWad+SRXaeLqWTz/+okA="
         },
         {
           "name": "syft:metadata:size",
-          "value": "12199"
+          "value": "12200"
         },
         {
           "name": "syft:package:foundBy",
@@ -263,13 +263,13 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/alpine-keys@2.6-r0?arch=x86_64&distro=alpine-3.23.6",
+      "purl": "pkg:apk/alpine/alpine-keys@2.6-r0?arch=x86_64&distro=alpine-3.24.1",
       "type": "library",
       "version": "2.6-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/alpine-release@3.23.6-r0?arch=x86_64&distro=alpine-3.23.6&package-id=702da4882c5a40cd&upstream=alpine-base",
-      "cpe": "cpe:2.3:a:alpine-release:alpine-release:3.23.6-r0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/alpine-release@3.24.1-r0?arch=x86_64&distro=alpine-3.24.1&package-id=807a1940110a1826&upstream=alpine-base",
+      "cpe": "cpe:2.3:a:alpine-release:alpine-release:3.24.1-r0:*:*:*:*:*:*:*",
       "description": "Alpine release data",
       "externalReferences": [
         {
@@ -288,23 +288,23 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine-release:alpine_release:3.23.6-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine-release:alpine_release:3.24.1-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine:alpine-release:3.23.6-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine:alpine-release:3.24.1-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine:alpine_release:3.23.6-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine:alpine_release:3.24.1-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine_release:alpine-release:3.23.6-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine_release:alpine-release:3.24.1-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:alpine_release:alpine_release:3.23.6-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:alpine_release:alpine_release:3.24.1-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -312,7 +312,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "8608c79733409c3aa716f7985d1cb45aedba55bd"
+          "value": "0934530484bbcde7498e2c694c710a49616a450e"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -324,7 +324,7 @@
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1miIu5GtDJ2t+YH9m2rX6+RXROYQ="
+          "value": "Q1vGkSolzcdzPgA17VCezqpAJpRuM="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
@@ -332,7 +332,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "2093"
+          "value": "2095"
         },
         {
           "name": "syft:package:foundBy",
@@ -348,13 +348,13 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/alpine-release@3.23.6-r0?arch=x86_64&distro=alpine-3.23.6&upstream=alpine-base",
+      "purl": "pkg:apk/alpine/alpine-release@3.24.1-r0?arch=x86_64&distro=alpine-3.24.1&upstream=alpine-base",
       "type": "library",
-      "version": "3.23.6-r0"
+      "version": "3.24.1-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/apk-tools@3.0.8-r0?arch=x86_64&distro=alpine-3.23.6&package-id=e4165779e702de93",
-      "cpe": "cpe:2.3:a:apk-tools:apk-tools:3.0.8-r0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/apk-tools@3.0.6-r0?arch=x86_64&distro=alpine-3.24.1&package-id=d23f3477cd70e30d",
+      "cpe": "cpe:2.3:a:apk-tools:apk-tools:3.0.6-r0:*:*:*:*:*:*:*",
       "description": "Alpine Package Keeper - package manager for alpine",
       "externalReferences": [
         {
@@ -373,23 +373,23 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:apk-tools:apk_tools:3.0.8-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:apk-tools:apk_tools:3.0.6-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:apk:apk-tools:3.0.8-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:apk:apk-tools:3.0.6-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:apk:apk_tools:3.0.8-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:apk:apk_tools:3.0.6-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:apk_tools:apk-tools:3.0.8-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:apk_tools:apk-tools:3.0.6-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:apk_tools:apk_tools:3.0.8-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:apk_tools:apk_tools:3.0.6-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -397,7 +397,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "286502dc74df00f907f93b0563867630dcc139e5"
+          "value": "1403ea7a8ae3fb8e5a11207ddb1ff536eb8de912"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -409,15 +409,15 @@
         },
         {
           "name": "syft:metadata:provides:0",
-          "value": "apk-tools3=3.0.8-r0"
+          "value": "apk-tools3=3.0.6-r0"
         },
         {
           "name": "syft:metadata:provides:1",
-          "value": "cmd:apk=3.0.8-r0"
+          "value": "cmd:apk=3.0.6-r0"
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1+nqEIqu7teF5AzzuVFUSQAeBeyI="
+          "value": "Q1BDMzWJeYofUuCa5j8CbGyPpnbTQ="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
@@ -429,7 +429,7 @@
         },
         {
           "name": "syft:metadata:pullDependencies:2",
-          "value": "libapk=3.0.8-r0"
+          "value": "libapk=3.0.6-r0"
         },
         {
           "name": "syft:metadata:pullDependencies:3",
@@ -449,7 +449,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "55400"
+          "value": "54635"
         },
         {
           "name": "syft:package:foundBy",
@@ -465,13 +465,13 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/apk-tools@3.0.8-r0?arch=x86_64&distro=alpine-3.23.6",
+      "purl": "pkg:apk/alpine/apk-tools@3.0.6-r0?arch=x86_64&distro=alpine-3.24.1",
       "type": "library",
-      "version": "3.0.8-r0"
+      "version": "3.0.6-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/bash@5.3.3-r1?arch=x86_64&distro=alpine-3.23.6&package-id=5ab0c93c9daec37e",
-      "cpe": "cpe:2.3:a:bash:bash:5.3.3-r1:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/bash@5.3.9-r1?arch=x86_64&distro=alpine-3.24.1&package-id=61d6caed7d444257",
+      "cpe": "cpe:2.3:a:bash:bash:5.3.9-r1:*:*:*:*:*:*:*",
       "description": "The GNU Bourne Again shell",
       "externalReferences": [
         {
@@ -490,7 +490,7 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:gnu:bash:5.3.3-r1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:gnu:bash:5.3.9-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -498,7 +498,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "62f5c1ced949bdcec9759c442ff0f8e452d22ddb"
+          "value": "1522c3193610902d8493f9790a2755c11f21f26d"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -510,11 +510,11 @@
         },
         {
           "name": "syft:metadata:provides:0",
-          "value": "cmd:bash=5.3.3-r1"
+          "value": "cmd:bash=5.3.9-r1"
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1jpqyHU374PqoFRUXvYVbY7TjMBw="
+          "value": "Q1LOlgbxwxQ4KXtA31h12862avtnU="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
@@ -530,7 +530,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "480971"
+          "value": "480961"
         },
         {
           "name": "syft:package:foundBy",
@@ -546,13 +546,13 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/bash@5.3.3-r1?arch=x86_64&distro=alpine-3.23.6",
+      "purl": "pkg:apk/alpine/bash@5.3.9-r1?arch=x86_64&distro=alpine-3.24.1",
       "type": "library",
-      "version": "5.3.3-r1"
+      "version": "5.3.9-r1"
     },
     {
-      "bom-ref": "pkg:apk/alpine/busybox@1.37.0-r30?arch=x86_64&distro=alpine-3.23.6&package-id=5b8a9495e4efe754",
-      "cpe": "cpe:2.3:a:busybox:busybox:1.37.0-r30:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/busybox@1.37.0-r31?arch=x86_64&distro=alpine-3.24.1&package-id=fef07e9c95ea2bda",
+      "cpe": "cpe:2.3:a:busybox:busybox:1.37.0-r31:*:*:*:*:*:*:*",
       "description": "Size optimized toolbox of many common UNIX utilities",
       "externalReferences": [
         {
@@ -575,7 +575,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "1e823a60eb85606954b3a5af5f8e5bbd1ea680cf"
+          "value": "c3ef5d10e6ef6528852c51f0564963e2f8c1be19"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -587,11 +587,11 @@
         },
         {
           "name": "syft:metadata:provides:0",
-          "value": "cmd:busybox=1.37.0-r30"
+          "value": "cmd:busybox=1.37.0-r31"
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q18TR4AbuWsapA0X+CI3w/T/AqRyU="
+          "value": "Q1tUBevAL33YvpW2JlxUskPVRWq48="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
@@ -599,7 +599,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "504726"
+          "value": "504769"
         },
         {
           "name": "syft:package:foundBy",
@@ -615,13 +615,13 @@
         }
       ],
       "publisher": "S\u00f6ren Tempel <soeren+alpine@soeren-tempel.net>",
-      "purl": "pkg:apk/alpine/busybox@1.37.0-r30?arch=x86_64&distro=alpine-3.23.6",
+      "purl": "pkg:apk/alpine/busybox@1.37.0-r31?arch=x86_64&distro=alpine-3.24.1",
       "type": "library",
-      "version": "1.37.0-r30"
+      "version": "1.37.0-r31"
     },
     {
-      "bom-ref": "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=x86_64&distro=alpine-3.23.6&package-id=3e88c98a595f91bf&upstream=busybox",
-      "cpe": "cpe:2.3:a:busybox-binsh:busybox-binsh:1.37.0-r30:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/busybox-binsh@1.37.0-r31?arch=x86_64&distro=alpine-3.24.1&package-id=915155597fcdee9a&upstream=busybox",
+      "cpe": "cpe:2.3:a:busybox-binsh:busybox-binsh:1.37.0-r31:*:*:*:*:*:*:*",
       "description": "busybox ash /bin/sh",
       "externalReferences": [
         {
@@ -640,23 +640,23 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:busybox-binsh:busybox_binsh:1.37.0-r30:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:busybox-binsh:busybox_binsh:1.37.0-r31:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:busybox:busybox-binsh:1.37.0-r30:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:busybox:busybox-binsh:1.37.0-r31:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:busybox:busybox_binsh:1.37.0-r30:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:busybox:busybox_binsh:1.37.0-r31:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:busybox_binsh:busybox-binsh:1.37.0-r30:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:busybox_binsh:busybox-binsh:1.37.0-r31:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:busybox_binsh:busybox_binsh:1.37.0-r30:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:busybox_binsh:busybox_binsh:1.37.0-r31:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -664,7 +664,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "1e823a60eb85606954b3a5af5f8e5bbd1ea680cf"
+          "value": "c3ef5d10e6ef6528852c51f0564963e2f8c1be19"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -680,19 +680,19 @@
         },
         {
           "name": "syft:metadata:provides:1",
-          "value": "cmd:sh=1.37.0-r30"
+          "value": "cmd:sh=1.37.0-r31"
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1GI0tARCvpY6KPj5f1CSy2Zbfegk="
+          "value": "Q1XL0UrMbxgExbrGx33CxJLwELD8c="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
-          "value": "busybox=1.37.0-r30"
+          "value": "busybox=1.37.0-r31"
         },
         {
           "name": "syft:metadata:size",
-          "value": "1565"
+          "value": "1571"
         },
         {
           "name": "syft:package:foundBy",
@@ -708,12 +708,12 @@
         }
       ],
       "publisher": "S\u00f6ren Tempel <soeren+alpine@soeren-tempel.net>",
-      "purl": "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=x86_64&distro=alpine-3.23.6&upstream=busybox",
+      "purl": "pkg:apk/alpine/busybox-binsh@1.37.0-r31?arch=x86_64&distro=alpine-3.24.1&upstream=busybox",
       "type": "library",
-      "version": "1.37.0-r30"
+      "version": "1.37.0-r31"
     },
     {
-      "bom-ref": "pkg:apk/alpine/ca-certificates@20261020-r0?arch=x86_64&distro=alpine-3.23.6&package-id=3dd3da96ae30aded",
+      "bom-ref": "pkg:apk/alpine/ca-certificates@20261020-r0?arch=x86_64&distro=alpine-3.24.1&package-id=f945a4e70642e259",
       "cpe": "cpe:2.3:a:ca-certificates:ca-certificates:20261020-r0:*:*:*:*:*:*:*",
       "description": "Common CA certificates PEM files from Mozilla",
       "externalReferences": [
@@ -763,7 +763,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "ac857c298f6fd212498ce76bb87836d940cdba2d"
+          "value": "e78f5987166c6ffbe23f6472e2e8f040298fe2da"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -783,7 +783,7 @@
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1NkGIBOtW7uqNiQk/O3d1bd/SYRA="
+          "value": "Q1u5EAmbDnuKr2yRSXmG/co6uxPTU="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
@@ -799,7 +799,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "129340"
+          "value": "129361"
         },
         {
           "name": "syft:package:foundBy",
@@ -815,13 +815,13 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/ca-certificates@20261020-r0?arch=x86_64&distro=alpine-3.23.6",
+      "purl": "pkg:apk/alpine/ca-certificates@20261020-r0?arch=x86_64&distro=alpine-3.24.1",
       "type": "library",
       "version": "20261020-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/ca-certificates-bundle@20260909-r0?arch=x86_64&distro=alpine-3.23.6&package-id=a125134b3f88a02c&upstream=ca-certificates",
-      "cpe": "cpe:2.3:a:ca-certificates-bundle:ca-certificates-bundle:20260909-r0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/ca-certificates-bundle@20260611-r0?arch=x86_64&distro=alpine-3.24.1&package-id=10ea3158c0ed0be2&upstream=ca-certificates",
+      "cpe": "cpe:2.3:a:ca-certificates-bundle:ca-certificates-bundle:20260611-r0:*:*:*:*:*:*:*",
       "description": "Pre generated bundle of Mozilla certificates",
       "externalReferences": [
         {
@@ -838,47 +838,47 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ca-certificates-bundle:ca_certificates_bundle:20260909-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ca-certificates-bundle:ca_certificates_bundle:20260611-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ca-certificates:ca-certificates-bundle:20260909-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ca-certificates:ca-certificates-bundle:20260611-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ca-certificates:ca_certificates_bundle:20260909-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ca-certificates:ca_certificates_bundle:20260611-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ca:ca-certificates-bundle:20260909-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ca:ca-certificates-bundle:20260611-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ca:ca_certificates_bundle:20260909-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ca:ca_certificates_bundle:20260611-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ca_certificates:ca-certificates-bundle:20260909-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ca_certificates:ca-certificates-bundle:20260611-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ca_certificates:ca_certificates_bundle:20260909-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ca_certificates:ca_certificates_bundle:20260611-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ca_certificates_bundle:ca-certificates-bundle:20260909-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ca_certificates_bundle:ca-certificates-bundle:20260611-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ca_certificates_bundle:ca_certificates_bundle:20260909-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ca_certificates_bundle:ca_certificates_bundle:20260611-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:mozilla:ca-certificates-bundle:20260909-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:mozilla:ca-certificates-bundle:20260611-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:mozilla:ca_certificates_bundle:20260909-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:mozilla:ca_certificates_bundle:20260611-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -886,11 +886,11 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "c733d58a9d16316e7fb6a49e65f28ecda365c56b"
+          "value": "e41cbd2ae991adfe8df298ba8e8e777e90bd0e03"
         },
         {
           "name": "syft:metadata:installedSize",
-          "value": "181724"
+          "value": "179359"
         },
         {
           "name": "syft:metadata:originPackage",
@@ -898,15 +898,15 @@
         },
         {
           "name": "syft:metadata:provides:0",
-          "value": "ca-certificates-cacert=20260909-r0"
+          "value": "ca-certificates-cacert=20260611-r0"
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1C38kuKcTv0u4ad43dQWlBAI5p7w="
+          "value": "Q1yVNKA3UL3640HxCWkBYJD8Ef670="
         },
         {
           "name": "syft:metadata:size",
-          "value": "108530"
+          "value": "107328"
         },
         {
           "name": "syft:package:foundBy",
@@ -922,12 +922,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/ca-certificates-bundle@20260909-r0?arch=x86_64&distro=alpine-3.23.6&upstream=ca-certificates",
+      "purl": "pkg:apk/alpine/ca-certificates-bundle@20260611-r0?arch=x86_64&distro=alpine-3.24.1&upstream=ca-certificates",
       "type": "library",
-      "version": "20260909-r0"
+      "version": "20260611-r0"
     },
     {
-      "bom-ref": "pkg:golang/github.com/makenowjust/heredoc@v1.0.0?package-id=1ceced6a5d1435bc",
+      "bom-ref": "pkg:golang/github.com/makenowjust/heredoc@v1.0.0?package-id=2cb580208230fc16",
       "cpe": "cpe:2.3:a:MakeNowJust:heredoc:v1.0.0:*:*:*:*:*:*:*",
       "name": "github.com/MakeNowJust/heredoc",
       "properties": [
@@ -941,7 +941,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -969,7 +969,7 @@
       "version": "v1.0.0"
     },
     {
-      "bom-ref": "pkg:golang/github.com/beorn7/perks@v1.0.1?package-id=49f32d2d133bb616",
+      "bom-ref": "pkg:golang/github.com/beorn7/perks@v1.0.1?package-id=0933ea4863efb81c",
       "cpe": "cpe:2.3:a:beorn7:perks:v1.0.1:*:*:*:*:*:*:*",
       "name": "github.com/beorn7/perks",
       "properties": [
@@ -983,7 +983,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -1011,7 +1011,7 @@
       "version": "v1.0.1"
     },
     {
-      "bom-ref": "pkg:golang/github.com/blang/semver/v4@v4.0.0?package-id=5ed270856d2e7189",
+      "bom-ref": "pkg:golang/github.com/blang/semver/v4@v4.0.0?package-id=3c6dd0188fdf49ab",
       "cpe": "cpe:2.3:a:blang:semver\\/v4:v4.0.0:*:*:*:*:*:*:*",
       "name": "github.com/blang/semver/v4",
       "properties": [
@@ -1025,7 +1025,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -1053,7 +1053,7 @@
       "version": "v4.0.0"
     },
     {
-      "bom-ref": "pkg:golang/github.com/cespare/xxhash/v2@v2.3.0?package-id=3e436e3c5a83c5a7",
+      "bom-ref": "pkg:golang/github.com/cespare/xxhash/v2@v2.3.0?package-id=f846edff1dcced59",
       "cpe": "cpe:2.3:a:cespare:xxhash\\/v2:v2.3.0:*:*:*:*:*:*:*",
       "name": "github.com/cespare/xxhash/v2",
       "properties": [
@@ -1067,7 +1067,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -1095,7 +1095,7 @@
       "version": "v2.3.0"
     },
     {
-      "bom-ref": "pkg:golang/github.com/chai2010/gettext-go@v1.0.2?package-id=602149684fa0abf1",
+      "bom-ref": "pkg:golang/github.com/chai2010/gettext-go@v1.0.2?package-id=d945307300a202ff",
       "cpe": "cpe:2.3:a:chai2010:gettext-go:v1.0.2:*:*:*:*:*:*:*",
       "name": "github.com/chai2010/gettext-go",
       "properties": [
@@ -1113,7 +1113,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -1141,13 +1141,13 @@
       "version": "v1.0.2"
     },
     {
-      "bom-ref": "pkg:golang/github.com/davecgh/go-spew@v1.1.1?package-id=ca61ff203580ad8c",
-      "cpe": "cpe:2.3:a:davecgh:go-spew:v1.1.1:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:golang/github.com/davecgh/go-spew@v1.1.2-0.20180830191138-d8f796af33cc?package-id=6388752ebc47a8b1",
+      "cpe": "cpe:2.3:a:davecgh:go-spew:v1.1.2-0.20180830191138-d8f796af33cc:*:*:*:*:*:*:*",
       "name": "github.com/davecgh/go-spew",
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:davecgh:go_spew:v1.1.1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:davecgh:go_spew:v1.1.2-0.20180830191138-d8f796af33cc:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -1159,7 +1159,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -1182,12 +1182,12 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/github.com/davecgh/go-spew@v1.1.1",
+      "purl": "pkg:golang/github.com/davecgh/go-spew@v1.1.2-0.20180830191138-d8f796af33cc",
       "type": "library",
-      "version": "v1.1.1"
+      "version": "v1.1.2-0.20180830191138-d8f796af33cc"
     },
     {
-      "bom-ref": "pkg:golang/github.com/distribution/reference@v0.6.0?package-id=74309236e5c1d4a4",
+      "bom-ref": "pkg:golang/github.com/distribution/reference@v0.6.0?package-id=681dd7130733b366",
       "cpe": "cpe:2.3:a:distribution:reference:v0.6.0:*:*:*:*:*:*:*",
       "name": "github.com/distribution/reference",
       "properties": [
@@ -1201,7 +1201,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -1229,13 +1229,13 @@
       "version": "v0.6.0"
     },
     {
-      "bom-ref": "pkg:golang/github.com/emicklei/go-restful/v3@v3.12.2?package-id=4d124693d5ba523a",
-      "cpe": "cpe:2.3:a:emicklei:go-restful\\/v3:v3.12.2:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:golang/github.com/emicklei/go-restful/v3@v3.13.0?package-id=961585c194e8db27",
+      "cpe": "cpe:2.3:a:emicklei:go-restful\\/v3:v3.13.0:*:*:*:*:*:*:*",
       "name": "github.com/emicklei/go-restful/v3",
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:emicklei:go_restful\\/v3:v3.12.2:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:emicklei:go_restful\\/v3:v3.13.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -1247,7 +1247,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -1270,12 +1270,12 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/github.com/emicklei/go-restful/v3@v3.12.2",
+      "purl": "pkg:golang/github.com/emicklei/go-restful/v3@v3.13.0",
       "type": "library",
-      "version": "v3.12.2"
+      "version": "v3.13.0"
     },
     {
-      "bom-ref": "pkg:golang/github.com/exponent-io/jsonpath@v0.0.0-20210407135951-1de76d718b3f?package-id=3a743c5e43a3d676",
+      "bom-ref": "pkg:golang/github.com/exponent-io/jsonpath@v0.0.0-20210407135951-1de76d718b3f?package-id=05fafc8e973179fc",
       "cpe": "cpe:2.3:a:exponent-io:jsonpath:v0.0.0-20210407135951-1de76d718b3f:*:*:*:*:*:*:*",
       "name": "github.com/exponent-io/jsonpath",
       "properties": [
@@ -1297,7 +1297,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -1325,7 +1325,7 @@
       "version": "v0.0.0-20210407135951-1de76d718b3f"
     },
     {
-      "bom-ref": "pkg:golang/github.com/fatih/camelcase@v1.0.0?package-id=6501502c5dacaea5",
+      "bom-ref": "pkg:golang/github.com/fatih/camelcase@v1.0.0?package-id=b7be5fb9cfec226f",
       "cpe": "cpe:2.3:a:fatih:camelcase:v1.0.0:*:*:*:*:*:*:*",
       "name": "github.com/fatih/camelcase",
       "properties": [
@@ -1339,7 +1339,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -1367,7 +1367,7 @@
       "version": "v1.0.0"
     },
     {
-      "bom-ref": "pkg:golang/github.com/fxamacker/cbor/v2@v2.9.0?package-id=45d99754165db7c2",
+      "bom-ref": "pkg:golang/github.com/fxamacker/cbor/v2@v2.9.0?package-id=bd54d06ca6d725f4",
       "cpe": "cpe:2.3:a:fxamacker:cbor\\/v2:v2.9.0:*:*:*:*:*:*:*",
       "name": "github.com/fxamacker/cbor/v2",
       "properties": [
@@ -1381,7 +1381,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -1409,7 +1409,7 @@
       "version": "v2.9.0"
     },
     {
-      "bom-ref": "pkg:golang/github.com/go-errors/errors@v1.4.2?package-id=3687d820ed18f486",
+      "bom-ref": "pkg:golang/github.com/go-errors/errors@v1.4.2?package-id=4e8059f7973f4adc",
       "cpe": "cpe:2.3:a:go-errors:errors:v1.4.2:*:*:*:*:*:*:*",
       "name": "github.com/go-errors/errors",
       "properties": [
@@ -1431,7 +1431,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -1459,17 +1459,17 @@
       "version": "v1.4.2"
     },
     {
-      "bom-ref": "pkg:golang/github.com/go-logr/logr@v1.4.2?package-id=bfa19dc9348b761f",
-      "cpe": "cpe:2.3:a:go-logr:logr:v1.4.2:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:golang/github.com/go-logr/logr@v1.4.3?package-id=1abd661dff578fbb",
+      "cpe": "cpe:2.3:a:go-logr:logr:v1.4.3:*:*:*:*:*:*:*",
       "name": "github.com/go-logr/logr",
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:go:logr:v1.4.2:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:go:logr:v1.4.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:go_logr:logr:v1.4.2:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:go_logr:logr:v1.4.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -1481,7 +1481,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -1504,12 +1504,12 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/github.com/go-logr/logr@v1.4.2",
+      "purl": "pkg:golang/github.com/go-logr/logr@v1.4.3",
       "type": "library",
-      "version": "v1.4.2"
+      "version": "v1.4.3"
     },
     {
-      "bom-ref": "pkg:golang/github.com/go-openapi/jsonpointer@v0.21.0?package-id=4c48666aca772f70",
+      "bom-ref": "pkg:golang/github.com/go-openapi/jsonpointer@v0.21.0?package-id=51d234ffb4350352",
       "cpe": "cpe:2.3:a:go-openapi:jsonpointer:v0.21.0:*:*:*:*:*:*:*",
       "name": "github.com/go-openapi/jsonpointer",
       "properties": [
@@ -1531,7 +1531,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -1559,7 +1559,7 @@
       "version": "v0.21.0"
     },
     {
-      "bom-ref": "pkg:golang/github.com/go-openapi/jsonreference@v0.20.2?package-id=00bb08dac611b894",
+      "bom-ref": "pkg:golang/github.com/go-openapi/jsonreference@v0.20.2?package-id=25705b9d6d8c99e6",
       "cpe": "cpe:2.3:a:go-openapi:jsonreference:v0.20.2:*:*:*:*:*:*:*",
       "name": "github.com/go-openapi/jsonreference",
       "properties": [
@@ -1581,7 +1581,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -1609,7 +1609,7 @@
       "version": "v0.20.2"
     },
     {
-      "bom-ref": "pkg:golang/github.com/go-openapi/swag@v0.23.0?package-id=375d5ad9460bdd66",
+      "bom-ref": "pkg:golang/github.com/go-openapi/swag@v0.23.0?package-id=fdfcd14e56c4dfb8",
       "cpe": "cpe:2.3:a:go-openapi:swag:v0.23.0:*:*:*:*:*:*:*",
       "name": "github.com/go-openapi/swag",
       "properties": [
@@ -1631,7 +1631,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -1659,49 +1659,7 @@
       "version": "v0.23.0"
     },
     {
-      "bom-ref": "pkg:golang/github.com/gogo/protobuf@v1.3.2?package-id=59ee8a87ba20e83e",
-      "cpe": "cpe:2.3:a:gogo:protobuf:v1.3.2:*:*:*:*:*:*:*",
-      "name": "github.com/gogo/protobuf",
-      "properties": [
-        {
-          "name": "syft:location:0:path",
-          "value": "/usr/bin/kubectl"
-        },
-        {
-          "name": "syft:metadata:architecture",
-          "value": "amd64"
-        },
-        {
-          "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
-        },
-        {
-          "name": "syft:metadata:mainModule",
-          "value": "k8s.io/kubernetes"
-        },
-        {
-          "name": "syft:package:foundBy",
-          "value": "go-module-binary-cataloger"
-        },
-        {
-          "name": "syft:package:language",
-          "value": "go"
-        },
-        {
-          "name": "syft:package:metadataType",
-          "value": "go-module-buildinfo-entry"
-        },
-        {
-          "name": "syft:package:type",
-          "value": "go-module"
-        }
-      ],
-      "purl": "pkg:golang/github.com/gogo/protobuf@v1.3.2",
-      "type": "library",
-      "version": "v1.3.2"
-    },
-    {
-      "bom-ref": "pkg:golang/github.com/google/btree@v1.1.3?package-id=fba7837111435d79",
+      "bom-ref": "pkg:golang/github.com/google/btree@v1.1.3?package-id=705cac5d7e18a0a3",
       "cpe": "cpe:2.3:a:google:btree:v1.1.3:*:*:*:*:*:*:*",
       "name": "github.com/google/btree",
       "properties": [
@@ -1715,7 +1673,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -1743,7 +1701,7 @@
       "version": "v1.1.3"
     },
     {
-      "bom-ref": "pkg:golang/github.com/google/gnostic-models@v0.7.0?package-id=899ae62ee53b091f",
+      "bom-ref": "pkg:golang/github.com/google/gnostic-models@v0.7.0?package-id=1cfcf2ca0b8a20c5",
       "cpe": "cpe:2.3:a:google:gnostic-models:v0.7.0:*:*:*:*:*:*:*",
       "name": "github.com/google/gnostic-models",
       "properties": [
@@ -1761,7 +1719,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -1789,7 +1747,7 @@
       "version": "v0.7.0"
     },
     {
-      "bom-ref": "pkg:golang/github.com/google/uuid@v1.6.0?package-id=6dc6dc0a02d4d505",
+      "bom-ref": "pkg:golang/github.com/google/uuid@v1.6.0?package-id=6968617569445fbb",
       "cpe": "cpe:2.3:a:google:uuid:v1.6.0:*:*:*:*:*:*:*",
       "name": "github.com/google/uuid",
       "properties": [
@@ -1803,7 +1761,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -1831,7 +1789,7 @@
       "version": "v1.6.0"
     },
     {
-      "bom-ref": "pkg:golang/github.com/gorilla/websocket@v1.5.4-0.20250319132907-e064f32e3674?package-id=e76c027404347ce6",
+      "bom-ref": "pkg:golang/github.com/gorilla/websocket@v1.5.4-0.20250319132907-e064f32e3674?package-id=481980281dd3aa7c",
       "cpe": "cpe:2.3:a:gorilla:websocket:v1.5.4-0.20250319132907-e064f32e3674:*:*:*:*:*:*:*",
       "name": "github.com/gorilla/websocket",
       "properties": [
@@ -1845,7 +1803,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -1873,49 +1831,7 @@
       "version": "v1.5.4-0.20250319132907-e064f32e3674"
     },
     {
-      "bom-ref": "pkg:golang/github.com/gregjones/httpcache@v0.0.0-20190611155906-901d90724c79?package-id=21785e29cefba1d5",
-      "cpe": "cpe:2.3:a:gregjones:httpcache:v0.0.0-20190611155906-901d90724c79:*:*:*:*:*:*:*",
-      "name": "github.com/gregjones/httpcache",
-      "properties": [
-        {
-          "name": "syft:location:0:path",
-          "value": "/usr/bin/kubectl"
-        },
-        {
-          "name": "syft:metadata:architecture",
-          "value": "amd64"
-        },
-        {
-          "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
-        },
-        {
-          "name": "syft:metadata:mainModule",
-          "value": "k8s.io/kubernetes"
-        },
-        {
-          "name": "syft:package:foundBy",
-          "value": "go-module-binary-cataloger"
-        },
-        {
-          "name": "syft:package:language",
-          "value": "go"
-        },
-        {
-          "name": "syft:package:metadataType",
-          "value": "go-module-buildinfo-entry"
-        },
-        {
-          "name": "syft:package:type",
-          "value": "go-module"
-        }
-      ],
-      "purl": "pkg:golang/github.com/gregjones/httpcache@v0.0.0-20190611155906-901d90724c79",
-      "type": "library",
-      "version": "v0.0.0-20190611155906-901d90724c79"
-    },
-    {
-      "bom-ref": "pkg:golang/github.com/jonboulle/clockwork@v0.5.0?package-id=8503ff998e39908c",
+      "bom-ref": "pkg:golang/github.com/jonboulle/clockwork@v0.5.0?package-id=1cf617a3f7226bb6",
       "cpe": "cpe:2.3:a:jonboulle:clockwork:v0.5.0:*:*:*:*:*:*:*",
       "name": "github.com/jonboulle/clockwork",
       "properties": [
@@ -1929,7 +1845,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -1957,7 +1873,7 @@
       "version": "v0.5.0"
     },
     {
-      "bom-ref": "pkg:golang/github.com/josharian/intern@v1.0.0?package-id=439d75d51240dfd9",
+      "bom-ref": "pkg:golang/github.com/josharian/intern@v1.0.0?package-id=54410f0437cae6d7",
       "cpe": "cpe:2.3:a:josharian:intern:v1.0.0:*:*:*:*:*:*:*",
       "name": "github.com/josharian/intern",
       "properties": [
@@ -1971,7 +1887,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -1999,7 +1915,7 @@
       "version": "v1.0.0"
     },
     {
-      "bom-ref": "pkg:golang/github.com/json-iterator/go@v1.1.12?package-id=ec15759d7e1b59b3",
+      "bom-ref": "pkg:golang/github.com/json-iterator/go@v1.1.12?package-id=24a54a4fbecf0a69",
       "cpe": "cpe:2.3:a:json-iterator:go:v1.1.12:*:*:*:*:*:*:*",
       "name": "github.com/json-iterator/go",
       "properties": [
@@ -2021,7 +1937,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -2049,7 +1965,7 @@
       "version": "v1.1.12"
     },
     {
-      "bom-ref": "pkg:golang/github.com/liggitt/tabwriter@v0.0.0-20181228230101-89fcab3d43de?package-id=b462f8ae3263c6cc",
+      "bom-ref": "pkg:golang/github.com/liggitt/tabwriter@v0.0.0-20181228230101-89fcab3d43de?package-id=6c8ef7d7e76c580e",
       "cpe": "cpe:2.3:a:liggitt:tabwriter:v0.0.0-20181228230101-89fcab3d43de:*:*:*:*:*:*:*",
       "name": "github.com/liggitt/tabwriter",
       "properties": [
@@ -2063,7 +1979,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -2091,7 +2007,7 @@
       "version": "v0.0.0-20181228230101-89fcab3d43de"
     },
     {
-      "bom-ref": "pkg:golang/github.com/lithammer/dedent@v1.1.0?package-id=3bad8aa8b3b0a377",
+      "bom-ref": "pkg:golang/github.com/lithammer/dedent@v1.1.0?package-id=76f62b0707a62245",
       "cpe": "cpe:2.3:a:lithammer:dedent:v1.1.0:*:*:*:*:*:*:*",
       "name": "github.com/lithammer/dedent",
       "properties": [
@@ -2105,7 +2021,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -2133,7 +2049,7 @@
       "version": "v1.1.0"
     },
     {
-      "bom-ref": "pkg:golang/github.com/mailru/easyjson@v0.7.7?package-id=b4fb12f017641632",
+      "bom-ref": "pkg:golang/github.com/mailru/easyjson@v0.7.7?package-id=deba4d265fa4743c",
       "cpe": "cpe:2.3:a:mailru:easyjson:v0.7.7:*:*:*:*:*:*:*",
       "name": "github.com/mailru/easyjson",
       "properties": [
@@ -2147,7 +2063,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -2175,7 +2091,7 @@
       "version": "v0.7.7"
     },
     {
-      "bom-ref": "pkg:golang/github.com/mitchellh/go-wordwrap@v1.0.1?package-id=d8f027caf34b08bc",
+      "bom-ref": "pkg:golang/github.com/mitchellh/go-wordwrap@v1.0.1?package-id=75686e8b715fa29e",
       "cpe": "cpe:2.3:a:mitchellh:go-wordwrap:v1.0.1:*:*:*:*:*:*:*",
       "name": "github.com/mitchellh/go-wordwrap",
       "properties": [
@@ -2193,7 +2109,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -2221,8 +2137,8 @@
       "version": "v1.0.1"
     },
     {
-      "bom-ref": "pkg:golang/github.com/moby/spdystream@v0.5.0?package-id=1bfa7f25e1b046dd",
-      "cpe": "cpe:2.3:a:moby:spdystream:v0.5.0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:golang/github.com/moby/spdystream@v0.5.1?package-id=10c8515eb5368774",
+      "cpe": "cpe:2.3:a:moby:spdystream:v0.5.1:*:*:*:*:*:*:*",
       "name": "github.com/moby/spdystream",
       "properties": [
         {
@@ -2235,7 +2151,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -2258,12 +2174,12 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/github.com/moby/spdystream@v0.5.0",
+      "purl": "pkg:golang/github.com/moby/spdystream@v0.5.1",
       "type": "library",
-      "version": "v0.5.0"
+      "version": "v0.5.1"
     },
     {
-      "bom-ref": "pkg:golang/github.com/moby/term@v0.5.0?package-id=c476807ebbb95729",
+      "bom-ref": "pkg:golang/github.com/moby/term@v0.5.0?package-id=6413b2678d18bbb7",
       "cpe": "cpe:2.3:a:moby:term:v0.5.0:*:*:*:*:*:*:*",
       "name": "github.com/moby/term",
       "properties": [
@@ -2277,7 +2193,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -2305,7 +2221,7 @@
       "version": "v0.5.0"
     },
     {
-      "bom-ref": "pkg:golang/github.com/modern-go/concurrent@v0.0.0-20180306012644-bacd9c7ef1dd?package-id=2f1f84e5d58d6404",
+      "bom-ref": "pkg:golang/github.com/modern-go/concurrent@v0.0.0-20180306012644-bacd9c7ef1dd?package-id=564bc2ca967a2a0e",
       "cpe": "cpe:2.3:a:modern-go:concurrent:v0.0.0-20180306012644-bacd9c7ef1dd:*:*:*:*:*:*:*",
       "name": "github.com/modern-go/concurrent",
       "properties": [
@@ -2327,7 +2243,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -2355,7 +2271,7 @@
       "version": "v0.0.0-20180306012644-bacd9c7ef1dd"
     },
     {
-      "bom-ref": "pkg:golang/github.com/modern-go/reflect2@v1.0.3-0.20250322232337-35a7c28c31ee?package-id=6091be4af00d6edb",
+      "bom-ref": "pkg:golang/github.com/modern-go/reflect2@v1.0.3-0.20250322232337-35a7c28c31ee?package-id=15c2f1119ce06e51",
       "cpe": "cpe:2.3:a:modern-go:reflect2:v1.0.3-0.20250322232337-35a7c28c31ee:*:*:*:*:*:*:*",
       "name": "github.com/modern-go/reflect2",
       "properties": [
@@ -2377,7 +2293,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -2405,7 +2321,7 @@
       "version": "v1.0.3-0.20250322232337-35a7c28c31ee"
     },
     {
-      "bom-ref": "pkg:golang/github.com/monochromegane/go-gitignore@v0.0.0-20200626010858-205db1a8cc00?package-id=29f98a06b122bc6a",
+      "bom-ref": "pkg:golang/github.com/monochromegane/go-gitignore@v0.0.0-20200626010858-205db1a8cc00?package-id=7ccf0239fd2a5a10",
       "cpe": "cpe:2.3:a:monochromegane:go-gitignore:v0.0.0-20200626010858-205db1a8cc00:*:*:*:*:*:*:*",
       "name": "github.com/monochromegane/go-gitignore",
       "properties": [
@@ -2423,7 +2339,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -2451,7 +2367,7 @@
       "version": "v0.0.0-20200626010858-205db1a8cc00"
     },
     {
-      "bom-ref": "pkg:golang/github.com/munnerz/goautoneg@v0.0.0-20191010083416-a7dc8b61c822?package-id=f742ba6f8ca9aaf4",
+      "bom-ref": "pkg:golang/github.com/munnerz/goautoneg@v0.0.0-20191010083416-a7dc8b61c822?package-id=1297150f609da6c2",
       "cpe": "cpe:2.3:a:munnerz:goautoneg:v0.0.0-20191010083416-a7dc8b61c822:*:*:*:*:*:*:*",
       "name": "github.com/munnerz/goautoneg",
       "properties": [
@@ -2465,7 +2381,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -2493,7 +2409,7 @@
       "version": "v0.0.0-20191010083416-a7dc8b61c822"
     },
     {
-      "bom-ref": "pkg:golang/github.com/mxk/go-flowrate@v0.0.0-20140419014527-cca7078d478f?package-id=f9c6f136c2b04073",
+      "bom-ref": "pkg:golang/github.com/mxk/go-flowrate@v0.0.0-20140419014527-cca7078d478f?package-id=380c9ce5ca538e61",
       "cpe": "cpe:2.3:a:mxk:go-flowrate:v0.0.0-20140419014527-cca7078d478f:*:*:*:*:*:*:*",
       "name": "github.com/mxk/go-flowrate",
       "properties": [
@@ -2511,7 +2427,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -2539,7 +2455,7 @@
       "version": "v0.0.0-20140419014527-cca7078d478f"
     },
     {
-      "bom-ref": "pkg:golang/github.com/opencontainers/go-digest@v1.0.0?package-id=34c2b1d8b8bcca0e",
+      "bom-ref": "pkg:golang/github.com/opencontainers/go-digest@v1.0.0?package-id=bd7da90c938a5e40",
       "cpe": "cpe:2.3:a:opencontainers:go-digest:v1.0.0:*:*:*:*:*:*:*",
       "name": "github.com/opencontainers/go-digest",
       "properties": [
@@ -2557,7 +2473,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -2585,7 +2501,7 @@
       "version": "v1.0.0"
     },
     {
-      "bom-ref": "pkg:golang/github.com/peterbourgon/diskv@v2.0.1%2Bincompatible?package-id=e331640342312bcb",
+      "bom-ref": "pkg:golang/github.com/peterbourgon/diskv@v2.0.1%2Bincompatible?package-id=3ec515aea4ee7b71",
       "cpe": "cpe:2.3:a:peterbourgon:diskv:v2.0.1\\+incompatible:*:*:*:*:*:*:*",
       "name": "github.com/peterbourgon/diskv",
       "properties": [
@@ -2599,7 +2515,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -2627,55 +2543,13 @@
       "version": "v2.0.1+incompatible"
     },
     {
-      "bom-ref": "pkg:golang/github.com/pkg/errors@v0.9.1?package-id=8751d8e9aa7ca0f4",
-      "cpe": "cpe:2.3:a:pkg:errors:v0.9.1:*:*:*:*:*:*:*",
-      "name": "github.com/pkg/errors",
-      "properties": [
-        {
-          "name": "syft:location:0:path",
-          "value": "/usr/bin/kubectl"
-        },
-        {
-          "name": "syft:metadata:architecture",
-          "value": "amd64"
-        },
-        {
-          "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
-        },
-        {
-          "name": "syft:metadata:mainModule",
-          "value": "k8s.io/kubernetes"
-        },
-        {
-          "name": "syft:package:foundBy",
-          "value": "go-module-binary-cataloger"
-        },
-        {
-          "name": "syft:package:language",
-          "value": "go"
-        },
-        {
-          "name": "syft:package:metadataType",
-          "value": "go-module-buildinfo-entry"
-        },
-        {
-          "name": "syft:package:type",
-          "value": "go-module"
-        }
-      ],
-      "purl": "pkg:golang/github.com/pkg/errors@v0.9.1",
-      "type": "library",
-      "version": "v0.9.1"
-    },
-    {
-      "bom-ref": "pkg:golang/github.com/pmezard/go-difflib@v1.0.0?package-id=e4e2651a77663373",
-      "cpe": "cpe:2.3:a:pmezard:go-difflib:v1.0.0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:golang/github.com/pmezard/go-difflib@v1.0.1-0.20181226105442-5d4384ee4fb2?package-id=979835614bb18747",
+      "cpe": "cpe:2.3:a:pmezard:go-difflib:v1.0.1-0.20181226105442-5d4384ee4fb2:*:*:*:*:*:*:*",
       "name": "github.com/pmezard/go-difflib",
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:pmezard:go_difflib:v1.0.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:pmezard:go_difflib:v1.0.1-0.20181226105442-5d4384ee4fb2:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -2687,7 +2561,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -2710,18 +2584,18 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/github.com/pmezard/go-difflib@v1.0.0",
+      "purl": "pkg:golang/github.com/pmezard/go-difflib@v1.0.1-0.20181226105442-5d4384ee4fb2",
       "type": "library",
-      "version": "v1.0.0"
+      "version": "v1.0.1-0.20181226105442-5d4384ee4fb2"
     },
     {
-      "bom-ref": "pkg:golang/github.com/prometheus/client_golang@v1.22.0?package-id=af8206e066c47257",
-      "cpe": "cpe:2.3:a:prometheus:client-golang:v1.22.0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:golang/github.com/prometheus/client_golang@v1.23.2?package-id=4d6b84c278691c41",
+      "cpe": "cpe:2.3:a:prometheus:client-golang:v1.23.2:*:*:*:*:*:*:*",
       "name": "github.com/prometheus/client_golang",
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:prometheus:client_golang:v1.22.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:prometheus:client_golang:v1.23.2:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -2733,7 +2607,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -2756,18 +2630,18 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/github.com/prometheus/client_golang@v1.22.0",
+      "purl": "pkg:golang/github.com/prometheus/client_golang@v1.23.2",
       "type": "library",
-      "version": "v1.22.0"
+      "version": "v1.23.2"
     },
     {
-      "bom-ref": "pkg:golang/github.com/prometheus/client_model@v0.6.1?package-id=ee75845ade9d47c4",
-      "cpe": "cpe:2.3:a:prometheus:client-model:v0.6.1:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:golang/github.com/prometheus/client_model@v0.6.2?package-id=1c6bd5929544e457",
+      "cpe": "cpe:2.3:a:prometheus:client-model:v0.6.2:*:*:*:*:*:*:*",
       "name": "github.com/prometheus/client_model",
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:prometheus:client_model:v0.6.1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:prometheus:client_model:v0.6.2:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -2779,7 +2653,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -2802,13 +2676,13 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/github.com/prometheus/client_model@v0.6.1",
+      "purl": "pkg:golang/github.com/prometheus/client_model@v0.6.2",
       "type": "library",
-      "version": "v0.6.1"
+      "version": "v0.6.2"
     },
     {
-      "bom-ref": "pkg:golang/github.com/prometheus/common@v0.62.0?package-id=ad1a01e9693aa598",
-      "cpe": "cpe:2.3:a:prometheus:common:v0.62.0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:golang/github.com/prometheus/common@v0.67.5?package-id=f0f570520f847bf4",
+      "cpe": "cpe:2.3:a:prometheus:common:v0.67.5:*:*:*:*:*:*:*",
       "name": "github.com/prometheus/common",
       "properties": [
         {
@@ -2821,7 +2695,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -2844,13 +2718,13 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/github.com/prometheus/common@v0.62.0",
+      "purl": "pkg:golang/github.com/prometheus/common@v0.67.5",
       "type": "library",
-      "version": "v0.62.0"
+      "version": "v0.67.5"
     },
     {
-      "bom-ref": "pkg:golang/github.com/prometheus/procfs@v0.15.1?package-id=e673c7ba108432df",
-      "cpe": "cpe:2.3:a:prometheus:procfs:v0.15.1:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:golang/github.com/prometheus/procfs@v0.19.2?package-id=4e7b373b268fafa8",
+      "cpe": "cpe:2.3:a:prometheus:procfs:v0.19.2:*:*:*:*:*:*:*",
       "name": "github.com/prometheus/procfs",
       "properties": [
         {
@@ -2863,7 +2737,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -2886,12 +2760,12 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/github.com/prometheus/procfs@v0.15.1",
+      "purl": "pkg:golang/github.com/prometheus/procfs@v0.19.2",
       "type": "library",
-      "version": "v0.15.1"
+      "version": "v0.19.2"
     },
     {
-      "bom-ref": "pkg:golang/github.com/russross/blackfriday/v2@v2.1.0?package-id=bff5285b419d2e7b",
+      "bom-ref": "pkg:golang/github.com/russross/blackfriday/v2@v2.1.0?package-id=1b5205c30b0cfb29",
       "cpe": "cpe:2.3:a:russross:blackfriday\\/v2:v2.1.0:*:*:*:*:*:*:*",
       "name": "github.com/russross/blackfriday/v2",
       "properties": [
@@ -2905,7 +2779,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -2933,8 +2807,8 @@
       "version": "v2.1.0"
     },
     {
-      "bom-ref": "pkg:golang/github.com/spf13/cobra@v1.9.1?package-id=74c446b5fd6e0947",
-      "cpe": "cpe:2.3:a:spf13:cobra:v1.9.1:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:golang/github.com/spf13/cobra@v1.10.2?package-id=6564c6658b75fb9a",
+      "cpe": "cpe:2.3:a:spf13:cobra:v1.10.2:*:*:*:*:*:*:*",
       "name": "github.com/spf13/cobra",
       "properties": [
         {
@@ -2947,7 +2821,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -2970,13 +2844,13 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/github.com/spf13/cobra@v1.9.1",
+      "purl": "pkg:golang/github.com/spf13/cobra@v1.10.2",
       "type": "library",
-      "version": "v1.9.1"
+      "version": "v1.10.2"
     },
     {
-      "bom-ref": "pkg:golang/github.com/spf13/pflag@v1.0.6?package-id=217bf72e4d383366",
-      "cpe": "cpe:2.3:a:spf13:pflag:v1.0.6:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:golang/github.com/spf13/pflag@v1.0.9?package-id=c9372c4a4368ef4d",
+      "cpe": "cpe:2.3:a:spf13:pflag:v1.0.9:*:*:*:*:*:*:*",
       "name": "github.com/spf13/pflag",
       "properties": [
         {
@@ -2989,7 +2863,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -3012,12 +2886,12 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/github.com/spf13/pflag@v1.0.6",
+      "purl": "pkg:golang/github.com/spf13/pflag@v1.0.9",
       "type": "library",
-      "version": "v1.0.6"
+      "version": "v1.0.9"
     },
     {
-      "bom-ref": "pkg:golang/github.com/x448/float16@v0.8.4?package-id=bd20ec73a6689d92",
+      "bom-ref": "pkg:golang/github.com/x448/float16@v0.8.4?package-id=e091dfa55bcb5d64",
       "cpe": "cpe:2.3:a:x448:float16:v0.8.4:*:*:*:*:*:*:*",
       "name": "github.com/x448/float16",
       "properties": [
@@ -3031,7 +2905,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -3059,7 +2933,7 @@
       "version": "v0.8.4"
     },
     {
-      "bom-ref": "pkg:golang/github.com/xlab/treeprint@v1.2.0?package-id=f7464cb831922f12",
+      "bom-ref": "pkg:golang/github.com/xlab/treeprint@v1.2.0?package-id=bcb9ae0b5068cff0",
       "cpe": "cpe:2.3:a:xlab:treeprint:v1.2.0:*:*:*:*:*:*:*",
       "name": "github.com/xlab/treeprint",
       "properties": [
@@ -3073,7 +2947,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -3101,8 +2975,8 @@
       "version": "v1.2.0"
     },
     {
-      "bom-ref": "pkg:golang/go.opentelemetry.io/otel@v1.35.0?package-id=724800fcd7f41e72",
-      "cpe": "cpe:2.3:a:opentelemetry:opentelemetry:v1.35.0:*:*:*:*:go:*:*",
+      "bom-ref": "pkg:golang/go.opentelemetry.io/otel@v1.41.0?package-id=f66b5246ec861fca",
+      "cpe": "cpe:2.3:a:opentelemetry:opentelemetry:v1.41.0:*:*:*:*:go:*:*",
       "name": "go.opentelemetry.io/otel",
       "properties": [
         {
@@ -3115,7 +2989,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -3138,13 +3012,13 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/go.opentelemetry.io/otel@v1.35.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel@v1.41.0",
       "type": "library",
-      "version": "v1.35.0"
+      "version": "v1.41.0"
     },
     {
-      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/trace@v1.35.0?package-id=7b3692ff77b3db9c",
-      "cpe": "cpe:2.3:a:otel:trace:v1.35.0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/trace@v1.41.0?package-id=1ee1b9f3df159a64",
+      "cpe": "cpe:2.3:a:otel:trace:v1.41.0:*:*:*:*:*:*:*",
       "name": "go.opentelemetry.io/otel/trace",
       "properties": [
         {
@@ -3157,7 +3031,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -3180,13 +3054,13 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/go.opentelemetry.io/otel/trace@v1.35.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/trace@v1.41.0",
       "type": "library",
-      "version": "v1.35.0"
+      "version": "v1.41.0"
     },
     {
-      "bom-ref": "pkg:golang/go.yaml.in/yaml/v2@v2.4.2?package-id=7e7d5df021fe9cec",
-      "cpe": "cpe:2.3:a:yaml:v2:v2.4.2:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:golang/go.yaml.in/yaml/v2@v2.4.3?package-id=2a677b42b8f1ce86",
+      "cpe": "cpe:2.3:a:yaml:v2:v2.4.3:*:*:*:*:*:*:*",
       "name": "go.yaml.in/yaml/v2",
       "properties": [
         {
@@ -3199,7 +3073,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -3222,12 +3096,12 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/go.yaml.in/yaml/v2@v2.4.2",
+      "purl": "pkg:golang/go.yaml.in/yaml/v2@v2.4.3",
       "type": "library",
-      "version": "v2.4.2"
+      "version": "v2.4.3"
     },
     {
-      "bom-ref": "pkg:golang/go.yaml.in/yaml/v3@v3.0.4?package-id=2bdaf6f4b8161a3c",
+      "bom-ref": "pkg:golang/go.yaml.in/yaml/v3@v3.0.4?package-id=d1a2a62ab891b43a",
       "cpe": "cpe:2.3:a:yaml:v3:v3.0.4:*:*:*:*:*:*:*",
       "name": "go.yaml.in/yaml/v3",
       "properties": [
@@ -3241,7 +3115,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -3269,13 +3143,13 @@
       "version": "v3.0.4"
     },
     {
-      "bom-ref": "pkg:golang/golang.org/x/net@v0.38.0?package-id=b102aeb449378c42",
-      "cpe": "cpe:2.3:a:golang:networking:v0.38.0:*:*:*:*:go:*:*",
+      "bom-ref": "pkg:golang/golang.org/x/net@v0.49.0?package-id=87a54de1182b66a3",
+      "cpe": "cpe:2.3:a:golang:networking:v0.49.0:*:*:*:*:go:*:*",
       "name": "golang.org/x/net",
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:golang:net:v0.38.0:*:*:*:*:go:*:*"
+          "value": "cpe:2.3:a:golang:net:v0.49.0:*:*:*:*:go:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -3287,7 +3161,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -3310,13 +3184,13 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/golang.org/x/net@v0.38.0",
+      "purl": "pkg:golang/golang.org/x/net@v0.49.0",
       "type": "library",
-      "version": "v0.38.0"
+      "version": "v0.49.0"
     },
     {
-      "bom-ref": "pkg:golang/golang.org/x/oauth2@v0.27.0?package-id=9bd4bebde5e32d3f",
-      "cpe": "cpe:2.3:a:golang:x\\/oauth2:v0.27.0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:golang/golang.org/x/oauth2@v0.34.0?package-id=dc3815e0c2396a6d",
+      "cpe": "cpe:2.3:a:golang:x\\/oauth2:v0.34.0:*:*:*:*:*:*:*",
       "name": "golang.org/x/oauth2",
       "properties": [
         {
@@ -3329,7 +3203,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -3352,13 +3226,13 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/golang.org/x/oauth2@v0.27.0",
+      "purl": "pkg:golang/golang.org/x/oauth2@v0.34.0",
       "type": "library",
-      "version": "v0.27.0"
+      "version": "v0.34.0"
     },
     {
-      "bom-ref": "pkg:golang/golang.org/x/sync@v0.12.0?package-id=71ac5bd3647df63d",
-      "cpe": "cpe:2.3:a:golang:x\\/sync:v0.12.0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:golang/golang.org/x/sync@v0.19.0?package-id=c6072ab85ac6ce96",
+      "cpe": "cpe:2.3:a:golang:x\\/sync:v0.19.0:*:*:*:*:*:*:*",
       "name": "golang.org/x/sync",
       "properties": [
         {
@@ -3371,7 +3245,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -3394,13 +3268,13 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/golang.org/x/sync@v0.12.0",
+      "purl": "pkg:golang/golang.org/x/sync@v0.19.0",
       "type": "library",
-      "version": "v0.12.0"
+      "version": "v0.19.0"
     },
     {
-      "bom-ref": "pkg:golang/golang.org/x/sys@v0.31.0?package-id=d2c2fe6d74e3bfbc",
-      "cpe": "cpe:2.3:a:golang:x\\/sys:v0.31.0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:golang/golang.org/x/sys@v0.40.0?package-id=60ab27a249e34712",
+      "cpe": "cpe:2.3:a:golang:x\\/sys:v0.40.0:*:*:*:*:*:*:*",
       "name": "golang.org/x/sys",
       "properties": [
         {
@@ -3413,7 +3287,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -3436,13 +3310,13 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/golang.org/x/sys@v0.31.0",
+      "purl": "pkg:golang/golang.org/x/sys@v0.40.0",
       "type": "library",
-      "version": "v0.31.0"
+      "version": "v0.40.0"
     },
     {
-      "bom-ref": "pkg:golang/golang.org/x/term@v0.30.0?package-id=c9e35023e2077d4c",
-      "cpe": "cpe:2.3:a:golang:x\\/term:v0.30.0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:golang/golang.org/x/term@v0.39.0?package-id=aa43202c52e2a948",
+      "cpe": "cpe:2.3:a:golang:x\\/term:v0.39.0:*:*:*:*:*:*:*",
       "name": "golang.org/x/term",
       "properties": [
         {
@@ -3455,7 +3329,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -3478,13 +3352,13 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/golang.org/x/term@v0.30.0",
+      "purl": "pkg:golang/golang.org/x/term@v0.39.0",
       "type": "library",
-      "version": "v0.30.0"
+      "version": "v0.39.0"
     },
     {
-      "bom-ref": "pkg:golang/golang.org/x/text@v0.23.0?package-id=e984cc300edd733d",
-      "cpe": "cpe:2.3:a:golang:text:v0.23.0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:golang/golang.org/x/text@v0.33.0?package-id=d640bcbeb9d2c26c",
+      "cpe": "cpe:2.3:a:golang:text:v0.33.0:*:*:*:*:*:*:*",
       "name": "golang.org/x/text",
       "properties": [
         {
@@ -3497,7 +3371,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -3520,13 +3394,13 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/golang.org/x/text@v0.23.0",
+      "purl": "pkg:golang/golang.org/x/text@v0.33.0",
       "type": "library",
-      "version": "v0.23.0"
+      "version": "v0.33.0"
     },
     {
-      "bom-ref": "pkg:golang/golang.org/x/time@v0.9.0?package-id=a7ea1bf354dccfb6",
-      "cpe": "cpe:2.3:a:golang:x\\/time:v0.9.0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:golang/golang.org/x/time@v0.14.0?package-id=68596ad8716fc30c",
+      "cpe": "cpe:2.3:a:golang:x\\/time:v0.14.0:*:*:*:*:*:*:*",
       "name": "golang.org/x/time",
       "properties": [
         {
@@ -3539,7 +3413,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -3562,13 +3436,13 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/golang.org/x/time@v0.9.0",
+      "purl": "pkg:golang/golang.org/x/time@v0.14.0",
       "type": "library",
-      "version": "v0.9.0"
+      "version": "v0.14.0"
     },
     {
-      "bom-ref": "pkg:golang/google.golang.org/protobuf@v1.36.5?package-id=6bf7b0112c125f8f",
-      "cpe": "cpe:2.3:a:google:protobuf:v1.36.5:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:golang/google.golang.org/protobuf@v1.36.12-0.20260120151049-f2248ac996af?package-id=c4f758e688ab64bf",
+      "cpe": "cpe:2.3:a:google:protobuf:v1.36.12-0.20260120151049-f2248ac996af:*:*:*:*:*:*:*",
       "name": "google.golang.org/protobuf",
       "properties": [
         {
@@ -3581,7 +3455,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -3604,12 +3478,12 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/google.golang.org/protobuf@v1.36.5",
+      "purl": "pkg:golang/google.golang.org/protobuf@v1.36.12-0.20260120151049-f2248ac996af",
       "type": "library",
-      "version": "v1.36.5"
+      "version": "v1.36.12-0.20260120151049-f2248ac996af"
     },
     {
-      "bom-ref": "pkg:golang/gopkg.in/evanphx/json-patch.v4@v4.12.0?package-id=02ca3f30dadfe81c",
+      "bom-ref": "pkg:golang/gopkg.in/evanphx/json-patch.v4@v4.13.0?package-id=87ddb4a27e946bcd",
       "name": "gopkg.in/evanphx/json-patch.v4",
       "properties": [
         {
@@ -3622,7 +3496,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -3645,12 +3519,12 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/gopkg.in/evanphx/json-patch.v4@v4.12.0",
+      "purl": "pkg:golang/gopkg.in/evanphx/json-patch.v4@v4.13.0",
       "type": "library",
-      "version": "v4.12.0"
+      "version": "v4.13.0"
     },
     {
-      "bom-ref": "pkg:golang/gopkg.in/inf.v0@v0.9.1?package-id=20cf244e672ce99f",
+      "bom-ref": "pkg:golang/gopkg.in/inf.v0@v0.9.1?package-id=2f613282847a46bd",
       "name": "gopkg.in/inf.v0",
       "properties": [
         {
@@ -3663,7 +3537,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -3691,7 +3565,7 @@
       "version": "v0.9.1"
     },
     {
-      "bom-ref": "pkg:golang/gopkg.in/yaml.v3@v3.0.1?package-id=98b602b72d55d9b9",
+      "bom-ref": "pkg:golang/gopkg.in/yaml.v3@v3.0.1?package-id=756f20c3f7e5a9bf",
       "cpe": "cpe:2.3:a:yaml_project:yaml:v3.0.1:*:*:*:*:go:*:*",
       "name": "gopkg.in/yaml.v3",
       "properties": [
@@ -3705,7 +3579,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -3733,7 +3607,7 @@
       "version": "v3.0.1"
     },
     {
-      "bom-ref": "pkg:golang/k8s.io/api?package-id=9f7af6afc23513b3",
+      "bom-ref": "pkg:golang/k8s.io/api?package-id=23899151368d125d",
       "name": "k8s.io/api",
       "properties": [
         {
@@ -3746,7 +3620,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -3774,7 +3648,7 @@
       "version": "UNKNOWN"
     },
     {
-      "bom-ref": "pkg:golang/k8s.io/apimachinery?package-id=13dfb1356636fff7",
+      "bom-ref": "pkg:golang/k8s.io/apimachinery?package-id=f63986757feb9f2d",
       "name": "k8s.io/apimachinery",
       "properties": [
         {
@@ -3787,7 +3661,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -3815,7 +3689,7 @@
       "version": "UNKNOWN"
     },
     {
-      "bom-ref": "pkg:golang/k8s.io/cli-runtime?package-id=20fa62cae41b0137",
+      "bom-ref": "pkg:golang/k8s.io/cli-runtime?package-id=0050782e875c3659",
       "name": "k8s.io/cli-runtime",
       "properties": [
         {
@@ -3828,7 +3702,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -3856,7 +3730,7 @@
       "version": "UNKNOWN"
     },
     {
-      "bom-ref": "pkg:golang/k8s.io/client-go?package-id=9f27a78c02167fe9",
+      "bom-ref": "pkg:golang/k8s.io/client-go?package-id=82fe6d6f13b035fb",
       "name": "k8s.io/client-go",
       "properties": [
         {
@@ -3869,7 +3743,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -3897,7 +3771,7 @@
       "version": "UNKNOWN"
     },
     {
-      "bom-ref": "pkg:golang/k8s.io/component-base?package-id=b112ee541106fc73",
+      "bom-ref": "pkg:golang/k8s.io/component-base?package-id=b50098a8b69da905",
       "name": "k8s.io/component-base",
       "properties": [
         {
@@ -3910,7 +3784,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -3938,7 +3812,7 @@
       "version": "UNKNOWN"
     },
     {
-      "bom-ref": "pkg:golang/k8s.io/component-helpers?package-id=e4392e6fcfb1d2d5",
+      "bom-ref": "pkg:golang/k8s.io/component-helpers?package-id=8202a1388928ae33",
       "name": "k8s.io/component-helpers",
       "properties": [
         {
@@ -3951,7 +3825,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -3979,8 +3853,8 @@
       "version": "UNKNOWN"
     },
     {
-      "bom-ref": "pkg:golang/k8s.io/klog/v2@v2.130.1?package-id=d5bb8f5a523fbaff",
-      "cpe": "cpe:2.3:a:klog:v2:v2.130.1:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:golang/k8s.io/klog/v2@v2.140.0?package-id=8b9db6f42eac4b37",
+      "cpe": "cpe:2.3:a:klog:v2:v2.140.0:*:*:*:*:*:*:*",
       "name": "k8s.io/klog/v2",
       "properties": [
         {
@@ -3993,7 +3867,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -4016,12 +3890,12 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/k8s.io/klog/v2@v2.130.1",
+      "purl": "pkg:golang/k8s.io/klog/v2@v2.140.0",
       "type": "library",
-      "version": "v2.130.1"
+      "version": "v2.140.0"
     },
     {
-      "bom-ref": "pkg:golang/k8s.io/kube-openapi@v0.0.0-20250710124328-f3f2b991d03b?package-id=4ee7bde36a20c31a",
+      "bom-ref": "pkg:golang/k8s.io/kube-openapi@v0.0.0-20260317180543-43fb72c5454a?package-id=3421048bd05acb0d",
       "name": "k8s.io/kube-openapi",
       "properties": [
         {
@@ -4034,7 +3908,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -4057,12 +3931,12 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/k8s.io/kube-openapi@v0.0.0-20250710124328-f3f2b991d03b",
+      "purl": "pkg:golang/k8s.io/kube-openapi@v0.0.0-20260317180543-43fb72c5454a",
       "type": "library",
-      "version": "v0.0.0-20250710124328-f3f2b991d03b"
+      "version": "v0.0.0-20260317180543-43fb72c5454a"
     },
     {
-      "bom-ref": "pkg:golang/k8s.io/kubectl?package-id=18dd00501f91887b",
+      "bom-ref": "pkg:golang/k8s.io/kubectl?package-id=f512a10b32048e69",
       "name": "k8s.io/kubectl",
       "properties": [
         {
@@ -4075,7 +3949,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -4103,7 +3977,7 @@
       "version": "UNKNOWN"
     },
     {
-      "bom-ref": "pkg:golang/k8s.io/kubernetes?package-id=a3b21b434ff253e3",
+      "bom-ref": "pkg:golang/k8s.io/kubernetes?package-id=408bccbc52b944a0",
       "name": "k8s.io/kubernetes",
       "properties": [
         {
@@ -4116,7 +3990,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -4144,7 +4018,7 @@
       "version": "UNKNOWN"
     },
     {
-      "bom-ref": "pkg:golang/k8s.io/metrics?package-id=0513eead64e3338a",
+      "bom-ref": "pkg:golang/k8s.io/metrics?package-id=4f55849461a95540",
       "name": "k8s.io/metrics",
       "properties": [
         {
@@ -4157,7 +4031,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -4185,8 +4059,8 @@
       "version": "UNKNOWN"
     },
     {
-      "bom-ref": "pkg:golang/k8s.io/utils@v0.0.0-20250604170112-4c0f3b243397?package-id=cbf803a95d53d2ec",
-      "name": "k8s.io/utils",
+      "bom-ref": "pkg:golang/k8s.io/streaming?package-id=58dc9f4ee528b1e5",
+      "name": "k8s.io/streaming",
       "properties": [
         {
           "name": "syft:location:0:path",
@@ -4198,7 +4072,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -4221,13 +4095,54 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/k8s.io/utils@v0.0.0-20250604170112-4c0f3b243397",
+      "purl": "pkg:golang/k8s.io/streaming",
       "type": "library",
-      "version": "v0.0.0-20250604170112-4c0f3b243397"
+      "version": "UNKNOWN"
     },
     {
-      "bom-ref": "pkg:apk/alpine/kubectl@1.34.2-r6?arch=x86_64&distro=alpine-3.23.6&package-id=069dca08ee3a44b9&upstream=kubernetes",
-      "cpe": "cpe:2.3:a:kubectl:kubectl:1.34.2-r6:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:golang/k8s.io/utils@v0.0.0-20260210185600-b8788abfbbc2?package-id=92ce7e440e109427",
+      "name": "k8s.io/utils",
+      "properties": [
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/bin/kubectl"
+        },
+        {
+          "name": "syft:metadata:architecture",
+          "value": "amd64"
+        },
+        {
+          "name": "syft:metadata:goCompiledVersion",
+          "value": "go1.26.9"
+        },
+        {
+          "name": "syft:metadata:mainModule",
+          "value": "k8s.io/kubernetes"
+        },
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-binary-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-buildinfo-entry"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        }
+      ],
+      "purl": "pkg:golang/k8s.io/utils@v0.0.0-20260210185600-b8788abfbbc2",
+      "type": "library",
+      "version": "v0.0.0-20260210185600-b8788abfbbc2"
+    },
+    {
+      "bom-ref": "pkg:apk/alpine/kubectl@1.36.1-r2?arch=x86_64&distro=alpine-3.24.1&package-id=04d0e0b61e6cc2e7&upstream=kubernetes",
+      "cpe": "cpe:2.3:a:kubectl:kubectl:1.36.1-r2:*:*:*:*:*:*:*",
       "description": "Kubernetes - kubectl",
       "externalReferences": [
         {
@@ -4250,11 +4165,11 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "cb528479ce7389730baa832e757b0e00914bba19"
+          "value": "c02e0c037b032adc0301e2027ad0f3a1c0b98a7a"
         },
         {
           "name": "syft:metadata:installedSize",
-          "value": "69173888"
+          "value": "67988088"
         },
         {
           "name": "syft:metadata:originPackage",
@@ -4262,15 +4177,15 @@
         },
         {
           "name": "syft:metadata:provides:0",
-          "value": "cmd:kubectl=1.34.2-r6"
+          "value": "cmd:kubectl=1.36.1-r2"
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1oOkKjaxfM47NMvFWd4WpkVEVJA4="
+          "value": "Q1ASr3sId2mp1ZXjt6fJCDAuUsiTA="
         },
         {
           "name": "syft:metadata:size",
-          "value": "19628170"
+          "value": "19531245"
         },
         {
           "name": "syft:package:foundBy",
@@ -4286,13 +4201,13 @@
         }
       ],
       "publisher": "Francesco Colista <fcolista@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/kubectl@1.34.2-r6?arch=x86_64&distro=alpine-3.23.6&upstream=kubernetes",
+      "purl": "pkg:apk/alpine/kubectl@1.36.1-r2?arch=x86_64&distro=alpine-3.24.1&upstream=kubernetes",
       "type": "library",
-      "version": "1.34.2-r6"
+      "version": "1.36.1-r2"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libapk@3.0.8-r0?arch=x86_64&distro=alpine-3.23.6&package-id=4a06b7e8fc698288&upstream=apk-tools",
-      "cpe": "cpe:2.3:a:libapk:libapk:3.0.8-r0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/libapk@3.0.6-r0?arch=x86_64&distro=alpine-3.24.1&package-id=ef745636bda6d4ea&upstream=apk-tools",
+      "cpe": "cpe:2.3:a:libapk:libapk:3.0.6-r0:*:*:*:*:*:*:*",
       "description": "Alpine Package Keeper - package manager for alpine",
       "externalReferences": [
         {
@@ -4315,7 +4230,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "286502dc74df00f907f93b0563867630dcc139e5"
+          "value": "1403ea7a8ae3fb8e5a11207ddb1ff536eb8de912"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -4327,7 +4242,7 @@
         },
         {
           "name": "syft:metadata:provides:0",
-          "value": "libapk2=3.0.8-r0"
+          "value": "libapk2=3.0.6-r0"
         },
         {
           "name": "syft:metadata:provides:1",
@@ -4335,7 +4250,7 @@
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1KRMobR0CZB05Iom6UlhQvmhW3xE="
+          "value": "Q1UjqPWBBFifdPdD1QHIG/ZRcVU3g="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
@@ -4355,7 +4270,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "133919"
+          "value": "133469"
         },
         {
           "name": "syft:package:foundBy",
@@ -4371,13 +4286,13 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libapk@3.0.8-r0?arch=x86_64&distro=alpine-3.23.6&upstream=apk-tools",
+      "purl": "pkg:apk/alpine/libapk@3.0.6-r0?arch=x86_64&distro=alpine-3.24.1&upstream=apk-tools",
       "type": "library",
-      "version": "3.0.8-r0"
+      "version": "3.0.6-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libcrypto3@3.5.9-r0?arch=x86_64&distro=alpine-3.23.6&package-id=87ca68ae75902b80&upstream=openssl",
-      "cpe": "cpe:2.3:a:libcrypto3:libcrypto3:3.5.9-r0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/libcrypto3@3.5.9-r1?arch=x86_64&distro=alpine-3.24.1&package-id=c2547e49b4073f62&upstream=openssl",
+      "cpe": "cpe:2.3:a:libcrypto3:libcrypto3:3.5.9-r1:*:*:*:*:*:*:*",
       "description": "Crypto library from openssl",
       "externalReferences": [
         {
@@ -4396,15 +4311,15 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libcrypto3:libcrypto:3.5.9-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libcrypto3:libcrypto:3.5.9-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libcrypto:libcrypto3:3.5.9-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libcrypto:libcrypto3:3.5.9-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libcrypto:libcrypto:3.5.9-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libcrypto:libcrypto:3.5.9-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -4412,7 +4327,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "adcf4978067013c3c0917e54542f3b762d7bfc48"
+          "value": "0f4c7e8d0f5f7cebbdc2156eca4391080b732bf2"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -4428,7 +4343,7 @@
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1Ubt/ZmhM+YWFhgwtitzD8qoPZ3I="
+          "value": "Q1I05gx2S9sTHg77/A+WuZaCWiHJo="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
@@ -4436,7 +4351,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "1980193"
+          "value": "1980117"
         },
         {
           "name": "syft:package:foundBy",
@@ -4452,13 +4367,13 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libcrypto3@3.5.9-r0?arch=x86_64&distro=alpine-3.23.6&upstream=openssl",
+      "purl": "pkg:apk/alpine/libcrypto3@3.5.9-r1?arch=x86_64&distro=alpine-3.24.1&upstream=openssl",
       "type": "library",
-      "version": "3.5.9-r0"
+      "version": "3.5.9-r1"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libncursesw@6.5_p20251123-r0?arch=x86_64&distro=alpine-3.23.6&package-id=a03eb9a8494c5da1&upstream=ncurses",
-      "cpe": "cpe:2.3:a:libncursesw:libncursesw:6.5_p20251123-r0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/libncursesw@6.6_p20260516-r0?arch=x86_64&distro=alpine-3.24.1&package-id=122f6731c41f1b55&upstream=ncurses",
+      "cpe": "cpe:2.3:a:libncursesw:libncursesw:6.6_p20260516-r0:*:*:*:*:*:*:*",
       "description": "Console display library (libncursesw)",
       "externalReferences": [
         {
@@ -4481,7 +4396,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "f7479f62dcb52ace52d99650c80de275010ec3ac"
+          "value": "2cee8a7328d061418336ad327b512d96bcd7bc5e"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -4493,15 +4408,15 @@
         },
         {
           "name": "syft:metadata:provides:0",
-          "value": "so:libncursesw.so.6=6.5"
+          "value": "so:libncursesw.so.6=6.6"
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1ZJ0wQcUrgGIPtQqY9ZedJeu+FSM="
+          "value": "Q1nzGObjJNaCcnSCkZTPasavut7RI="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
-          "value": "ncurses-terminfo-base=6.5_p20251123-r0"
+          "value": "ncurses-terminfo-base=6.6_p20260516-r0"
         },
         {
           "name": "syft:metadata:pullDependencies:1",
@@ -4509,7 +4424,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "158748"
+          "value": "159438"
         },
         {
           "name": "syft:package:foundBy",
@@ -4524,14 +4439,14 @@
           "value": "apk"
         }
       ],
-      "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libncursesw@6.5_p20251123-r0?arch=x86_64&distro=alpine-3.23.6&upstream=ncurses",
+      "publisher": "Milan P. Stani\u0107 <mps@arvanta.net>",
+      "purl": "pkg:apk/alpine/libncursesw@6.6_p20260516-r0?arch=x86_64&distro=alpine-3.24.1&upstream=ncurses",
       "type": "library",
-      "version": "6.5_p20251123-r0"
+      "version": "6.6_p20260516-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/libssl3@3.5.9-r0?arch=x86_64&distro=alpine-3.23.6&package-id=7526ab62ab6eaa3c&upstream=openssl",
-      "cpe": "cpe:2.3:a:libssl3:libssl3:3.5.9-r0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/libssl3@3.5.9-r1?arch=x86_64&distro=alpine-3.24.1&package-id=01f2e1f35c0bcc5e&upstream=openssl",
+      "cpe": "cpe:2.3:a:libssl3:libssl3:3.5.9-r1:*:*:*:*:*:*:*",
       "description": "SSL shared libraries",
       "externalReferences": [
         {
@@ -4550,15 +4465,15 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libssl3:libssl:3.5.9-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libssl3:libssl:3.5.9-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libssl:libssl3:3.5.9-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libssl:libssl3:3.5.9-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libssl:libssl:3.5.9-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libssl:libssl:3.5.9-r1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -4566,11 +4481,11 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "adcf4978067013c3c0917e54542f3b762d7bfc48"
+          "value": "0f4c7e8d0f5f7cebbdc2156eca4391080b732bf2"
         },
         {
           "name": "syft:metadata:installedSize",
-          "value": "843640"
+          "value": "847736"
         },
         {
           "name": "syft:metadata:originPackage",
@@ -4582,11 +4497,11 @@
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q170vxHAYRS4o+qEErxLLXW0A7BuU="
+          "value": "Q1liSMx7iQMBbzF6s3hvx1ksKDoFw="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
-          "value": "libcrypto3=3.5.9-r0"
+          "value": "libcrypto3=3.5.9-r1"
         },
         {
           "name": "syft:metadata:pullDependencies:1",
@@ -4598,7 +4513,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "381864"
+          "value": "382098"
         },
         {
           "name": "syft:package:foundBy",
@@ -4614,13 +4529,13 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/libssl3@3.5.9-r0?arch=x86_64&distro=alpine-3.23.6&upstream=openssl",
+      "purl": "pkg:apk/alpine/libssl3@3.5.9-r1?arch=x86_64&distro=alpine-3.24.1&upstream=openssl",
       "type": "library",
-      "version": "3.5.9-r0"
+      "version": "3.5.9-r1"
     },
     {
-      "bom-ref": "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.6&package-id=7fd51e794b42703b",
-      "cpe": "cpe:2.3:a:musl-libc:musl:1.2.5-r23:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/musl@1.2.6-r2?arch=x86_64&distro=alpine-3.24.1&package-id=f7ad0ee8f1c27cb0",
+      "cpe": "cpe:2.3:a:musl-libc:musl:1.2.6-r2:*:*:*:*:*:*:*",
       "description": "the musl c library (libc) implementation",
       "externalReferences": [
         {
@@ -4639,11 +4554,11 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:musl:musl:1.2.5-r23:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:musl:musl:1.2.6-r2:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:musl_libc:musl:1.2.5-r23:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:musl_libc:musl:1.2.6-r2:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -4651,11 +4566,11 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "8aef0c37b0ad23dc4137f0e4755b97a59dc698b8"
+          "value": "f5640d3a10f664c9119720c60515265d3d6f6d01"
         },
         {
           "name": "syft:metadata:installedSize",
-          "value": "666216"
+          "value": "670312"
         },
         {
           "name": "syft:metadata:originPackage",
@@ -4667,11 +4582,11 @@
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1G2xQQm08BlbpxaVnpaWWAcf0MHo="
+          "value": "Q1D35YJ+ThpzYxvtont4QxqLokDgU="
         },
         {
           "name": "syft:metadata:size",
-          "value": "414071"
+          "value": "415475"
         },
         {
           "name": "syft:package:foundBy",
@@ -4687,13 +4602,13 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.6",
+      "purl": "pkg:apk/alpine/musl@1.2.6-r2?arch=x86_64&distro=alpine-3.24.1",
       "type": "library",
-      "version": "1.2.5-r23"
+      "version": "1.2.6-r2"
     },
     {
-      "bom-ref": "pkg:apk/alpine/musl-utils@1.2.5-r23?arch=x86_64&distro=alpine-3.23.6&package-id=98b8f915867ab553&upstream=musl",
-      "cpe": "cpe:2.3:a:musl-utils:musl-utils:1.2.5-r23:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/musl-utils@1.2.6-r2?arch=x86_64&distro=alpine-3.24.1&package-id=3b2be12f9ca81c73&upstream=musl",
+      "cpe": "cpe:2.3:a:musl-utils:musl-utils:1.2.6-r2:*:*:*:*:*:*:*",
       "description": "the musl c library (libc) implementation",
       "externalReferences": [
         {
@@ -4710,31 +4625,31 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:musl-libc:musl-utils:1.2.5-r23:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:musl-libc:musl-utils:1.2.6-r2:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:musl-libc:musl_utils:1.2.5-r23:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:musl-libc:musl_utils:1.2.6-r2:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:musl-utils:musl_utils:1.2.5-r23:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:musl-utils:musl_utils:1.2.6-r2:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:musl:musl-utils:1.2.5-r23:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:musl:musl-utils:1.2.6-r2:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:musl:musl_utils:1.2.5-r23:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:musl:musl_utils:1.2.6-r2:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:musl_utils:musl-utils:1.2.5-r23:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:musl_utils:musl-utils:1.2.6-r2:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:musl_utils:musl_utils:1.2.5-r23:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:musl_utils:musl_utils:1.2.6-r2:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -4742,7 +4657,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "8aef0c37b0ad23dc4137f0e4755b97a59dc698b8"
+          "value": "f5640d3a10f664c9119720c60515265d3d6f6d01"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -4754,31 +4669,31 @@
         },
         {
           "name": "syft:metadata:provides:0",
-          "value": "libc-utils=1.2.5-r23"
+          "value": "libc-utils=1.2.6-r2"
         },
         {
           "name": "syft:metadata:provides:1",
-          "value": "cmd:getconf=1.2.5-r23"
+          "value": "cmd:getconf=1.2.6-r2"
         },
         {
           "name": "syft:metadata:provides:2",
-          "value": "cmd:getent=1.2.5-r23"
+          "value": "cmd:getent=1.2.6-r2"
         },
         {
           "name": "syft:metadata:provides:3",
-          "value": "cmd:iconv=1.2.5-r23"
+          "value": "cmd:iconv=1.2.6-r2"
         },
         {
           "name": "syft:metadata:provides:4",
-          "value": "cmd:ldconfig=1.2.5-r23"
+          "value": "cmd:ldconfig=1.2.6-r2"
         },
         {
           "name": "syft:metadata:provides:5",
-          "value": "cmd:ldd=1.2.5-r23"
+          "value": "cmd:ldd=1.2.6-r2"
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1kv2+ltJfE/46PSl62lbk+5B6rOw="
+          "value": "Q1da2jxI1j7F2HxC/fk0o/3REpjcU="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
@@ -4790,7 +4705,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "13598"
+          "value": "13604"
         },
         {
           "name": "syft:package:foundBy",
@@ -4806,13 +4721,13 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/musl-utils@1.2.5-r23?arch=x86_64&distro=alpine-3.23.6&upstream=musl",
+      "purl": "pkg:apk/alpine/musl-utils@1.2.6-r2?arch=x86_64&distro=alpine-3.24.1&upstream=musl",
       "type": "library",
-      "version": "1.2.5-r23"
+      "version": "1.2.6-r2"
     },
     {
-      "bom-ref": "pkg:apk/alpine/ncurses-terminfo-base@6.5_p20251123-r0?arch=x86_64&distro=alpine-3.23.6&package-id=3774e00a611ea8fe&upstream=ncurses",
-      "cpe": "cpe:2.3:a:ncurses-terminfo-base:ncurses-terminfo-base:6.5_p20251123-r0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/ncurses-terminfo-base@6.6_p20260516-r0?arch=x86_64&distro=alpine-3.24.1&package-id=3bff5affeb28c3f1&upstream=ncurses",
+      "cpe": "cpe:2.3:a:ncurses-terminfo-base:ncurses-terminfo-base:6.6_p20260516-r0:*:*:*:*:*:*:*",
       "description": "Descriptions of common terminals",
       "externalReferences": [
         {
@@ -4831,39 +4746,39 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ncurses-terminfo-base:ncurses_terminfo_base:6.5_p20251123-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ncurses-terminfo-base:ncurses_terminfo_base:6.6_p20260516-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ncurses-terminfo:ncurses-terminfo-base:6.5_p20251123-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ncurses-terminfo:ncurses-terminfo-base:6.6_p20260516-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ncurses-terminfo:ncurses_terminfo_base:6.5_p20251123-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ncurses-terminfo:ncurses_terminfo_base:6.6_p20260516-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ncurses:ncurses-terminfo-base:6.5_p20251123-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ncurses:ncurses-terminfo-base:6.6_p20260516-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ncurses:ncurses_terminfo_base:6.5_p20251123-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ncurses:ncurses_terminfo_base:6.6_p20260516-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ncurses_terminfo:ncurses-terminfo-base:6.5_p20251123-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ncurses_terminfo:ncurses-terminfo-base:6.6_p20260516-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ncurses_terminfo:ncurses_terminfo_base:6.5_p20251123-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ncurses_terminfo:ncurses_terminfo_base:6.6_p20260516-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ncurses_terminfo_base:ncurses-terminfo-base:6.5_p20251123-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ncurses_terminfo_base:ncurses-terminfo-base:6.6_p20260516-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ncurses_terminfo_base:ncurses_terminfo_base:6.5_p20251123-r0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ncurses_terminfo_base:ncurses_terminfo_base:6.6_p20260516-r0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -4871,11 +4786,11 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "f7479f62dcb52ace52d99650c80de275010ec3ac"
+          "value": "2cee8a7328d061418336ad327b512d96bcd7bc5e"
         },
         {
           "name": "syft:metadata:installedSize",
-          "value": "101351"
+          "value": "103017"
         },
         {
           "name": "syft:metadata:originPackage",
@@ -4883,11 +4798,11 @@
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1V70dgSTslX7v6iMUvfRbDtEGjO4="
+          "value": "Q1nVUdgo6cjuUsWAHB1gRoKOvxV1I="
         },
         {
           "name": "syft:metadata:size",
-          "value": "21855"
+          "value": "22172"
         },
         {
           "name": "syft:package:foundBy",
@@ -4902,14 +4817,14 @@
           "value": "apk"
         }
       ],
-      "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/ncurses-terminfo-base@6.5_p20251123-r0?arch=x86_64&distro=alpine-3.23.6&upstream=ncurses",
+      "publisher": "Milan P. Stani\u0107 <mps@arvanta.net>",
+      "purl": "pkg:apk/alpine/ncurses-terminfo-base@6.6_p20260516-r0?arch=x86_64&distro=alpine-3.24.1&upstream=ncurses",
       "type": "library",
-      "version": "6.5_p20251123-r0"
+      "version": "6.6_p20260516-r0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/openssl@3.5.9-r0?arch=x86_64&distro=alpine-3.23.6&package-id=c7027fc0afb45964",
-      "cpe": "cpe:2.3:a:openssl:openssl:3.5.9-r0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/openssl@3.5.9-r1?arch=x86_64&distro=alpine-3.24.1&package-id=68cf49a8b0704529",
+      "cpe": "cpe:2.3:a:openssl:openssl:3.5.9-r1:*:*:*:*:*:*:*",
       "description": "Toolkit for Transport Layer Security (TLS)",
       "externalReferences": [
         {
@@ -4932,7 +4847,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "adcf4978067013c3c0917e54542f3b762d7bfc48"
+          "value": "0f4c7e8d0f5f7cebbdc2156eca4391080b732bf2"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -4944,23 +4859,23 @@
         },
         {
           "name": "syft:metadata:provides:0",
-          "value": "openssl3=3.5.9-r0"
+          "value": "openssl3=3.5.9-r1"
         },
         {
           "name": "syft:metadata:provides:1",
-          "value": "cmd:openssl=3.5.9-r0"
+          "value": "cmd:openssl=3.5.9-r1"
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1P9tnBg4kSg6hMrEbqkpdKofS9Ag="
+          "value": "Q1bFNY6buBJ9lOFFMnMz6XVI+5hZw="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
-          "value": "libssl3=3.5.9-r0"
+          "value": "libssl3=3.5.9-r1"
         },
         {
           "name": "syft:metadata:pullDependencies:1",
-          "value": "libcrypto3=3.5.9-r0"
+          "value": "libcrypto3=3.5.9-r1"
         },
         {
           "name": "syft:metadata:pullDependencies:2",
@@ -4976,7 +4891,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "340121"
+          "value": "340122"
         },
         {
           "name": "syft:package:foundBy",
@@ -4992,13 +4907,13 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/openssl@3.5.9-r0?arch=x86_64&distro=alpine-3.23.6",
+      "purl": "pkg:apk/alpine/openssl@3.5.9-r1?arch=x86_64&distro=alpine-3.24.1",
       "type": "library",
-      "version": "3.5.9-r0"
+      "version": "3.5.9-r1"
     },
     {
-      "bom-ref": "pkg:apk/alpine/readline@8.3.1-r0?arch=x86_64&distro=alpine-3.23.6&package-id=5ca0c022f7df04f5",
-      "cpe": "cpe:2.3:a:readline:readline:8.3.1-r0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/readline@8.3.3-r1?arch=x86_64&distro=alpine-3.24.1&package-id=45b15dde8de7a354",
+      "cpe": "cpe:2.3:a:readline:readline:8.3.3-r1:*:*:*:*:*:*:*",
       "description": "GNU readline library",
       "externalReferences": [
         {
@@ -5021,7 +4936,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "1d76ecdcac4abea004f7946038405cdb8b214522"
+          "value": "a854c03acdac188901fb012f7acbee70a36e8041"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -5037,7 +4952,7 @@
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1iuuBs6R3+SK5tqUzOBEUxj3ZKP4="
+          "value": "Q1lFsW43i8AORNidTegSS7p2R/300="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
@@ -5049,7 +4964,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "127218"
+          "value": "127194"
         },
         {
           "name": "syft:package:foundBy",
@@ -5064,14 +4979,14 @@
           "value": "apk"
         }
       ],
-      "publisher": "Celeste <cielesti@protonmail.com>",
-      "purl": "pkg:apk/alpine/readline@8.3.1-r0?arch=x86_64&distro=alpine-3.23.6",
+      "publisher": "qaqland <qaq@qaq.land>",
+      "purl": "pkg:apk/alpine/readline@8.3.3-r1?arch=x86_64&distro=alpine-3.24.1",
       "type": "library",
-      "version": "8.3.1-r0"
+      "version": "8.3.3-r1"
     },
     {
-      "bom-ref": "pkg:apk/alpine/scanelf@1.3.8-r2?arch=x86_64&distro=alpine-3.23.6&package-id=0d9a599ad23d3b02&upstream=pax-utils",
-      "cpe": "cpe:2.3:a:scanelf:scanelf:1.3.8-r2:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/scanelf@1.3.9-r1?arch=x86_64&distro=alpine-3.24.1&package-id=c10ef18816140a80&upstream=pax-utils",
+      "cpe": "cpe:2.3:a:scanelf:scanelf:1.3.9-r1:*:*:*:*:*:*:*",
       "description": "Scan ELF binaries for stuff",
       "externalReferences": [
         {
@@ -5094,7 +5009,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "3912b4fa83437852312ad3c37a00229ff59fab1c"
+          "value": "c61801eeacb3ffcd9c2025b09e402153bb93fb39"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -5106,11 +5021,11 @@
         },
         {
           "name": "syft:metadata:provides:0",
-          "value": "cmd:scanelf=1.3.8-r2"
+          "value": "cmd:scanelf=1.3.9-r1"
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1bqNt1E759jZPDN+r4J6hXS/b4ik="
+          "value": "Q1AT+QPQuiGWc6673QT3S7XtgrAfA="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
@@ -5118,7 +5033,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "32368"
+          "value": "32364"
         },
         {
           "name": "syft:package:foundBy",
@@ -5134,12 +5049,12 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/scanelf@1.3.8-r2?arch=x86_64&distro=alpine-3.23.6&upstream=pax-utils",
+      "purl": "pkg:apk/alpine/scanelf@1.3.9-r1?arch=x86_64&distro=alpine-3.24.1&upstream=pax-utils",
       "type": "library",
-      "version": "1.3.8-r2"
+      "version": "1.3.9-r1"
     },
     {
-      "bom-ref": "pkg:golang/sigs.k8s.io/json@v0.0.0-20241014173422-cfa47c3a1cc8?package-id=9ad1bd3c7bcf4009",
+      "bom-ref": "pkg:golang/sigs.k8s.io/json@v0.0.0-20250730193827-2d320260d730?package-id=7d7724536a4e1f13",
       "name": "sigs.k8s.io/json",
       "properties": [
         {
@@ -5152,7 +5067,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -5175,13 +5090,13 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/sigs.k8s.io/json@v0.0.0-20241014173422-cfa47c3a1cc8",
+      "purl": "pkg:golang/sigs.k8s.io/json@v0.0.0-20250730193827-2d320260d730",
       "type": "library",
-      "version": "v0.0.0-20241014173422-cfa47c3a1cc8"
+      "version": "v0.0.0-20250730193827-2d320260d730"
     },
     {
-      "bom-ref": "pkg:golang/sigs.k8s.io/kustomize/api@v0.20.1?package-id=9070943cefcc570f",
-      "cpe": "cpe:2.3:a:kustomize:api:v0.20.1:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:golang/sigs.k8s.io/kustomize/api@v0.21.1?package-id=4b69351273e7ae57",
+      "cpe": "cpe:2.3:a:kustomize:api:v0.21.1:*:*:*:*:*:*:*",
       "name": "sigs.k8s.io/kustomize/api",
       "properties": [
         {
@@ -5194,7 +5109,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -5217,13 +5132,13 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/sigs.k8s.io/kustomize/api@v0.20.1",
+      "purl": "pkg:golang/sigs.k8s.io/kustomize/api@v0.21.1",
       "type": "library",
-      "version": "v0.20.1"
+      "version": "v0.21.1"
     },
     {
-      "bom-ref": "pkg:golang/sigs.k8s.io/kustomize/kustomize/v5@v5.7.1?package-id=bd7987027205261a",
-      "cpe": "cpe:2.3:a:kustomize:kustomize\\/v5:v5.7.1:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:golang/sigs.k8s.io/kustomize/kustomize/v5@v5.8.1?package-id=3756fad212538b92",
+      "cpe": "cpe:2.3:a:kustomize:kustomize\\/v5:v5.8.1:*:*:*:*:*:*:*",
       "name": "sigs.k8s.io/kustomize/kustomize/v5",
       "properties": [
         {
@@ -5236,7 +5151,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -5259,13 +5174,13 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/sigs.k8s.io/kustomize/kustomize/v5@v5.7.1",
+      "purl": "pkg:golang/sigs.k8s.io/kustomize/kustomize/v5@v5.8.1",
       "type": "library",
-      "version": "v5.7.1"
+      "version": "v5.8.1"
     },
     {
-      "bom-ref": "pkg:golang/sigs.k8s.io/kustomize/kyaml@v0.20.1?package-id=8e1efeab7634bc4d",
-      "cpe": "cpe:2.3:a:kustomize:kyaml:v0.20.1:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:golang/sigs.k8s.io/kustomize/kyaml@v0.21.1?package-id=dfa88f293926e7d6",
+      "cpe": "cpe:2.3:a:kustomize:kyaml:v0.21.1:*:*:*:*:*:*:*",
       "name": "sigs.k8s.io/kustomize/kyaml",
       "properties": [
         {
@@ -5278,7 +5193,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -5301,12 +5216,12 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/sigs.k8s.io/kustomize/kyaml@v0.20.1",
+      "purl": "pkg:golang/sigs.k8s.io/kustomize/kyaml@v0.21.1",
       "type": "library",
-      "version": "v0.20.1"
+      "version": "v0.21.1"
     },
     {
-      "bom-ref": "pkg:golang/sigs.k8s.io/randfill@v1.0.0?package-id=ea5ef0b6bcd97385",
+      "bom-ref": "pkg:golang/sigs.k8s.io/randfill@v1.0.0?package-id=c4f161f07df781f7",
       "name": "sigs.k8s.io/randfill",
       "properties": [
         {
@@ -5319,7 +5234,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -5347,25 +5262,25 @@
       "version": "v1.0.0"
     },
     {
-      "bom-ref": "pkg:golang/sigs.k8s.io/structured-merge-diff/v6@v6.3.0?package-id=027621a3a3b9620a",
-      "cpe": "cpe:2.3:a:structured-merge-diff:v6:v6.3.0:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:golang/sigs.k8s.io/structured-merge-diff/v6@v6.3.2?package-id=fde67cd33f9084c4",
+      "cpe": "cpe:2.3:a:structured-merge-diff:v6:v6.3.2:*:*:*:*:*:*:*",
       "name": "sigs.k8s.io/structured-merge-diff/v6",
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:structured-merge:v6:v6.3.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:structured-merge:v6:v6.3.2:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:structured:v6:v6.3.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:structured:v6:v6.3.2:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:structured_merge:v6:v6.3.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:structured_merge:v6:v6.3.2:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:structured_merge_diff:v6:v6.3.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:structured_merge_diff:v6:v6.3.2:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -5377,7 +5292,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -5400,12 +5315,12 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/sigs.k8s.io/structured-merge-diff/v6@v6.3.0",
+      "purl": "pkg:golang/sigs.k8s.io/structured-merge-diff/v6@v6.3.2",
       "type": "library",
-      "version": "v6.3.0"
+      "version": "v6.3.2"
     },
     {
-      "bom-ref": "pkg:golang/sigs.k8s.io/yaml@v1.6.0?package-id=1ea0a9eb5115af31",
+      "bom-ref": "pkg:golang/sigs.k8s.io/yaml@v1.6.0?package-id=b690ee85daa0f18b",
       "name": "sigs.k8s.io/yaml",
       "properties": [
         {
@@ -5418,7 +5333,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:metadata:mainModule",
@@ -5446,8 +5361,8 @@
       "version": "v1.6.0"
     },
     {
-      "bom-ref": "pkg:apk/alpine/ssl_client@1.37.0-r30?arch=x86_64&distro=alpine-3.23.6&package-id=70e62fc46b7f6a24&upstream=busybox",
-      "cpe": "cpe:2.3:a:ssl-client:ssl-client:1.37.0-r30:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:apk/alpine/ssl_client@1.37.0-r31?arch=x86_64&distro=alpine-3.24.1&package-id=8a9ef44e1018f213&upstream=busybox",
+      "cpe": "cpe:2.3:a:ssl-client:ssl-client:1.37.0-r31:*:*:*:*:*:*:*",
       "description": "External ssl_client for busybox wget",
       "externalReferences": [
         {
@@ -5466,23 +5381,23 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ssl-client:ssl_client:1.37.0-r30:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ssl-client:ssl_client:1.37.0-r31:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ssl:ssl-client:1.37.0-r30:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ssl:ssl-client:1.37.0-r31:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ssl:ssl_client:1.37.0-r30:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ssl:ssl_client:1.37.0-r31:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ssl_client:ssl-client:1.37.0-r30:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ssl_client:ssl-client:1.37.0-r31:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:ssl_client:ssl_client:1.37.0-r30:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:ssl_client:ssl_client:1.37.0-r31:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -5490,7 +5405,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "1e823a60eb85606954b3a5af5f8e5bbd1ea680cf"
+          "value": "c3ef5d10e6ef6528852c51f0564963e2f8c1be19"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -5502,11 +5417,11 @@
         },
         {
           "name": "syft:metadata:provides:0",
-          "value": "cmd:ssl_client=1.37.0-r30"
+          "value": "cmd:ssl_client=1.37.0-r31"
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1W27Ak5z8m+R9lnejFSxUfMGLXt0="
+          "value": "Q1wiD0pRJaMTr3M+mN75QTK7Hp1A0="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
@@ -5522,7 +5437,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "4681"
+          "value": "4686"
         },
         {
           "name": "syft:package:foundBy",
@@ -5538,13 +5453,13 @@
         }
       ],
       "publisher": "S\u00f6ren Tempel <soeren+alpine@soeren-tempel.net>",
-      "purl": "pkg:apk/alpine/ssl_client@1.37.0-r30?arch=x86_64&distro=alpine-3.23.6&upstream=busybox",
+      "purl": "pkg:apk/alpine/ssl_client@1.37.0-r31?arch=x86_64&distro=alpine-3.24.1&upstream=busybox",
       "type": "library",
-      "version": "1.37.0-r30"
+      "version": "1.37.0-r31"
     },
     {
-      "bom-ref": "pkg:golang/stdlib@1.25.10?package-id=6f81125616066d99",
-      "cpe": "cpe:2.3:a:golang:go:1.25.10:-:*:*:*:*:*:*",
+      "bom-ref": "pkg:golang/stdlib@1.26.9?package-id=a53a8300fbb5c817",
+      "cpe": "cpe:2.3:a:golang:go:1.26.9:-:*:*:*:*:*:*",
       "licenses": [
         {
           "license": {
@@ -5560,7 +5475,7 @@
         },
         {
           "name": "syft:metadata:goCompiledVersion",
-          "value": "go1.25.10"
+          "value": "go1.26.9"
         },
         {
           "name": "syft:package:foundBy",
@@ -5579,12 +5494,12 @@
           "value": "go-module"
         }
       ],
-      "purl": "pkg:golang/stdlib@1.25.10",
+      "purl": "pkg:golang/stdlib@1.26.9",
       "type": "library",
-      "version": "go1.25.10"
+      "version": "go1.26.9"
     },
     {
-      "bom-ref": "pkg:apk/alpine/zlib@1.3.2-r0?arch=x86_64&distro=alpine-3.23.6&package-id=dff34ba311b00157",
+      "bom-ref": "pkg:apk/alpine/zlib@1.3.2-r0?arch=x86_64&distro=alpine-3.24.1&package-id=eb222fe89d397776",
       "cpe": "cpe:2.3:a:zlib:zlib:1.3.2-r0:*:*:*:*:*:*:*",
       "description": "A compression/decompression Library",
       "externalReferences": [
@@ -5608,7 +5523,7 @@
         },
         {
           "name": "syft:metadata:gitCommitOfApkPort",
-          "value": "f8c94d2e1d318ab29eb4ac5f00225341c877ed65"
+          "value": "f248b33b5943c7dc69bf691031d7612ab2e8ed93"
         },
         {
           "name": "syft:metadata:installedSize",
@@ -5624,7 +5539,7 @@
         },
         {
           "name": "syft:metadata:pullChecksum",
-          "value": "Q1aLuX6lJV53qpdOZUdtZIMq1WKIo="
+          "value": "Q13Uw9ECrK7ypxoUlZUdVfq8hoBhM="
         },
         {
           "name": "syft:metadata:pullDependencies:0",
@@ -5632,7 +5547,7 @@
         },
         {
           "name": "syft:metadata:size",
-          "value": "56191"
+          "value": "56195"
         },
         {
           "name": "syft:package:foundBy",
@@ -5648,13 +5563,13 @@
         }
       ],
       "publisher": "Natanael Copa <ncopa@alpinelinux.org>",
-      "purl": "pkg:apk/alpine/zlib@1.3.2-r0?arch=x86_64&distro=alpine-3.23.6",
+      "purl": "pkg:apk/alpine/zlib@1.3.2-r0?arch=x86_64&distro=alpine-3.24.1",
       "type": "library",
       "version": "1.3.2-r0"
     },
     {
-      "bom-ref": "os:alpine@3.23.6",
-      "description": "Alpine Linux v3.23",
+      "bom-ref": "os:alpine@3.24.1",
+      "description": "Alpine Linux v3.24",
       "externalReferences": [
         {
           "type": "issue-tracker",
@@ -5677,502 +5592,494 @@
         },
         {
           "name": "syft:distro:prettyName",
-          "value": "Alpine Linux v3.23"
+          "value": "Alpine Linux v3.24"
         },
         {
           "name": "syft:distro:versionID",
-          "value": "3.23.6"
+          "value": "3.24.1"
         }
       ],
       "swid": {
         "name": "alpine",
         "tagId": "alpine",
-        "version": "3.23.6"
+        "version": "3.24.1"
       },
       "type": "operating-system",
-      "version": "3.23.6"
+      "version": "3.24.1"
     }
   ],
   "dependencies": [
     {
-      "ref": "os:alpine@3.23.6"
+      "ref": "os:alpine@3.24.1"
     },
     {
-      "ref": "pkg:apk/alpine/alpine-baselayout-data@3.7.2-r0?arch=x86_64&distro=alpine-3.23.6&package-id=1c56775a8069ec5f&upstream=alpine-baselayout"
-    },
-    {
-      "dependsOn": [
-        "pkg:apk/alpine/alpine-baselayout-data@3.7.2-r0?arch=x86_64&distro=alpine-3.23.6&package-id=1c56775a8069ec5f&upstream=alpine-baselayout",
-        "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=x86_64&distro=alpine-3.23.6&package-id=3e88c98a595f91bf&upstream=busybox"
-      ],
-      "ref": "pkg:apk/alpine/alpine-baselayout@3.7.2-r0?arch=x86_64&distro=alpine-3.23.6&package-id=307598d85e573e0f"
-    },
-    {
-      "ref": "pkg:apk/alpine/alpine-keys@2.6-r0?arch=x86_64&distro=alpine-3.23.6&package-id=afad29d3ea43d3cb"
+      "ref": "pkg:apk/alpine/alpine-baselayout-data@3.7.2-r1?arch=x86_64&distro=alpine-3.24.1&package-id=4cc5d861091994fc&upstream=alpine-baselayout"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/alpine-keys@2.6-r0?arch=x86_64&distro=alpine-3.23.6&package-id=afad29d3ea43d3cb"
+        "pkg:apk/alpine/alpine-baselayout-data@3.7.2-r1?arch=x86_64&distro=alpine-3.24.1&package-id=4cc5d861091994fc&upstream=alpine-baselayout",
+        "pkg:apk/alpine/busybox-binsh@1.37.0-r31?arch=x86_64&distro=alpine-3.24.1&package-id=915155597fcdee9a&upstream=busybox"
       ],
-      "ref": "pkg:apk/alpine/alpine-release@3.23.6-r0?arch=x86_64&distro=alpine-3.23.6&package-id=702da4882c5a40cd&upstream=alpine-base"
+      "ref": "pkg:apk/alpine/alpine-baselayout@3.7.2-r1?arch=x86_64&distro=alpine-3.24.1&package-id=1e1affaf659b0bd3"
+    },
+    {
+      "ref": "pkg:apk/alpine/alpine-keys@2.6-r0?arch=x86_64&distro=alpine-3.24.1&package-id=0ceaef0670a2bbd9"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/ca-certificates-bundle@20260909-r0?arch=x86_64&distro=alpine-3.23.6&package-id=a125134b3f88a02c&upstream=ca-certificates",
-        "pkg:apk/alpine/libapk@3.0.8-r0?arch=x86_64&distro=alpine-3.23.6&package-id=4a06b7e8fc698288&upstream=apk-tools",
-        "pkg:apk/alpine/libcrypto3@3.5.9-r0?arch=x86_64&distro=alpine-3.23.6&package-id=87ca68ae75902b80&upstream=openssl",
-        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.6&package-id=7fd51e794b42703b",
-        "pkg:apk/alpine/zlib@1.3.2-r0?arch=x86_64&distro=alpine-3.23.6&package-id=dff34ba311b00157"
+        "pkg:apk/alpine/alpine-keys@2.6-r0?arch=x86_64&distro=alpine-3.24.1&package-id=0ceaef0670a2bbd9"
       ],
-      "ref": "pkg:apk/alpine/apk-tools@3.0.8-r0?arch=x86_64&distro=alpine-3.23.6&package-id=e4165779e702de93"
+      "ref": "pkg:apk/alpine/alpine-release@3.24.1-r0?arch=x86_64&distro=alpine-3.24.1&package-id=807a1940110a1826&upstream=alpine-base"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=x86_64&distro=alpine-3.23.6&package-id=3e88c98a595f91bf&upstream=busybox",
-        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.6&package-id=7fd51e794b42703b",
-        "pkg:apk/alpine/readline@8.3.1-r0?arch=x86_64&distro=alpine-3.23.6&package-id=5ca0c022f7df04f5"
+        "pkg:apk/alpine/ca-certificates-bundle@20260611-r0?arch=x86_64&distro=alpine-3.24.1&package-id=10ea3158c0ed0be2&upstream=ca-certificates",
+        "pkg:apk/alpine/libapk@3.0.6-r0?arch=x86_64&distro=alpine-3.24.1&package-id=ef745636bda6d4ea&upstream=apk-tools",
+        "pkg:apk/alpine/libcrypto3@3.5.9-r1?arch=x86_64&distro=alpine-3.24.1&package-id=c2547e49b4073f62&upstream=openssl",
+        "pkg:apk/alpine/musl@1.2.6-r2?arch=x86_64&distro=alpine-3.24.1&package-id=f7ad0ee8f1c27cb0",
+        "pkg:apk/alpine/zlib@1.3.2-r0?arch=x86_64&distro=alpine-3.24.1&package-id=eb222fe89d397776"
       ],
-      "ref": "pkg:apk/alpine/bash@5.3.3-r1?arch=x86_64&distro=alpine-3.23.6&package-id=5ab0c93c9daec37e"
+      "ref": "pkg:apk/alpine/apk-tools@3.0.6-r0?arch=x86_64&distro=alpine-3.24.1&package-id=d23f3477cd70e30d"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/busybox@1.37.0-r30?arch=x86_64&distro=alpine-3.23.6&package-id=5b8a9495e4efe754"
+        "pkg:apk/alpine/busybox-binsh@1.37.0-r31?arch=x86_64&distro=alpine-3.24.1&package-id=915155597fcdee9a&upstream=busybox",
+        "pkg:apk/alpine/musl@1.2.6-r2?arch=x86_64&distro=alpine-3.24.1&package-id=f7ad0ee8f1c27cb0",
+        "pkg:apk/alpine/readline@8.3.3-r1?arch=x86_64&distro=alpine-3.24.1&package-id=45b15dde8de7a354"
       ],
-      "ref": "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=x86_64&distro=alpine-3.23.6&package-id=3e88c98a595f91bf&upstream=busybox"
+      "ref": "pkg:apk/alpine/bash@5.3.9-r1?arch=x86_64&distro=alpine-3.24.1&package-id=61d6caed7d444257"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.6&package-id=7fd51e794b42703b"
+        "pkg:apk/alpine/busybox@1.37.0-r31?arch=x86_64&distro=alpine-3.24.1&package-id=fef07e9c95ea2bda"
       ],
-      "ref": "pkg:apk/alpine/busybox@1.37.0-r30?arch=x86_64&distro=alpine-3.23.6&package-id=5b8a9495e4efe754"
-    },
-    {
-      "ref": "pkg:apk/alpine/ca-certificates-bundle@20260909-r0?arch=x86_64&distro=alpine-3.23.6&package-id=a125134b3f88a02c&upstream=ca-certificates"
+      "ref": "pkg:apk/alpine/busybox-binsh@1.37.0-r31?arch=x86_64&distro=alpine-3.24.1&package-id=915155597fcdee9a&upstream=busybox"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/busybox-binsh@1.37.0-r30?arch=x86_64&distro=alpine-3.23.6&package-id=3e88c98a595f91bf&upstream=busybox",
-        "pkg:apk/alpine/libcrypto3@3.5.9-r0?arch=x86_64&distro=alpine-3.23.6&package-id=87ca68ae75902b80&upstream=openssl",
-        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.6&package-id=7fd51e794b42703b"
+        "pkg:apk/alpine/musl@1.2.6-r2?arch=x86_64&distro=alpine-3.24.1&package-id=f7ad0ee8f1c27cb0"
       ],
-      "ref": "pkg:apk/alpine/ca-certificates@20261020-r0?arch=x86_64&distro=alpine-3.23.6&package-id=3dd3da96ae30aded"
+      "ref": "pkg:apk/alpine/busybox@1.37.0-r31?arch=x86_64&distro=alpine-3.24.1&package-id=fef07e9c95ea2bda"
     },
     {
-      "ref": "pkg:apk/alpine/kubectl@1.34.2-r6?arch=x86_64&distro=alpine-3.23.6&package-id=069dca08ee3a44b9&upstream=kubernetes"
+      "ref": "pkg:apk/alpine/ca-certificates-bundle@20260611-r0?arch=x86_64&distro=alpine-3.24.1&package-id=10ea3158c0ed0be2&upstream=ca-certificates"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/libcrypto3@3.5.9-r0?arch=x86_64&distro=alpine-3.23.6&package-id=87ca68ae75902b80&upstream=openssl",
-        "pkg:apk/alpine/libssl3@3.5.9-r0?arch=x86_64&distro=alpine-3.23.6&package-id=7526ab62ab6eaa3c&upstream=openssl",
-        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.6&package-id=7fd51e794b42703b",
-        "pkg:apk/alpine/zlib@1.3.2-r0?arch=x86_64&distro=alpine-3.23.6&package-id=dff34ba311b00157"
+        "pkg:apk/alpine/busybox-binsh@1.37.0-r31?arch=x86_64&distro=alpine-3.24.1&package-id=915155597fcdee9a&upstream=busybox",
+        "pkg:apk/alpine/libcrypto3@3.5.9-r1?arch=x86_64&distro=alpine-3.24.1&package-id=c2547e49b4073f62&upstream=openssl",
+        "pkg:apk/alpine/musl@1.2.6-r2?arch=x86_64&distro=alpine-3.24.1&package-id=f7ad0ee8f1c27cb0"
       ],
-      "ref": "pkg:apk/alpine/libapk@3.0.8-r0?arch=x86_64&distro=alpine-3.23.6&package-id=4a06b7e8fc698288&upstream=apk-tools"
+      "ref": "pkg:apk/alpine/ca-certificates@20261020-r0?arch=x86_64&distro=alpine-3.24.1&package-id=f945a4e70642e259"
+    },
+    {
+      "ref": "pkg:apk/alpine/kubectl@1.36.1-r2?arch=x86_64&distro=alpine-3.24.1&package-id=04d0e0b61e6cc2e7&upstream=kubernetes"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.6&package-id=7fd51e794b42703b"
+        "pkg:apk/alpine/libcrypto3@3.5.9-r1?arch=x86_64&distro=alpine-3.24.1&package-id=c2547e49b4073f62&upstream=openssl",
+        "pkg:apk/alpine/libssl3@3.5.9-r1?arch=x86_64&distro=alpine-3.24.1&package-id=01f2e1f35c0bcc5e&upstream=openssl",
+        "pkg:apk/alpine/musl@1.2.6-r2?arch=x86_64&distro=alpine-3.24.1&package-id=f7ad0ee8f1c27cb0",
+        "pkg:apk/alpine/zlib@1.3.2-r0?arch=x86_64&distro=alpine-3.24.1&package-id=eb222fe89d397776"
       ],
-      "ref": "pkg:apk/alpine/libcrypto3@3.5.9-r0?arch=x86_64&distro=alpine-3.23.6&package-id=87ca68ae75902b80&upstream=openssl"
+      "ref": "pkg:apk/alpine/libapk@3.0.6-r0?arch=x86_64&distro=alpine-3.24.1&package-id=ef745636bda6d4ea&upstream=apk-tools"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.6&package-id=7fd51e794b42703b",
-        "pkg:apk/alpine/ncurses-terminfo-base@6.5_p20251123-r0?arch=x86_64&distro=alpine-3.23.6&package-id=3774e00a611ea8fe&upstream=ncurses"
+        "pkg:apk/alpine/musl@1.2.6-r2?arch=x86_64&distro=alpine-3.24.1&package-id=f7ad0ee8f1c27cb0"
       ],
-      "ref": "pkg:apk/alpine/libncursesw@6.5_p20251123-r0?arch=x86_64&distro=alpine-3.23.6&package-id=a03eb9a8494c5da1&upstream=ncurses"
+      "ref": "pkg:apk/alpine/libcrypto3@3.5.9-r1?arch=x86_64&distro=alpine-3.24.1&package-id=c2547e49b4073f62&upstream=openssl"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/libcrypto3@3.5.9-r0?arch=x86_64&distro=alpine-3.23.6&package-id=87ca68ae75902b80&upstream=openssl",
-        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.6&package-id=7fd51e794b42703b"
+        "pkg:apk/alpine/musl@1.2.6-r2?arch=x86_64&distro=alpine-3.24.1&package-id=f7ad0ee8f1c27cb0",
+        "pkg:apk/alpine/ncurses-terminfo-base@6.6_p20260516-r0?arch=x86_64&distro=alpine-3.24.1&package-id=3bff5affeb28c3f1&upstream=ncurses"
       ],
-      "ref": "pkg:apk/alpine/libssl3@3.5.9-r0?arch=x86_64&distro=alpine-3.23.6&package-id=7526ab62ab6eaa3c&upstream=openssl"
+      "ref": "pkg:apk/alpine/libncursesw@6.6_p20260516-r0?arch=x86_64&distro=alpine-3.24.1&package-id=122f6731c41f1b55&upstream=ncurses"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.6&package-id=7fd51e794b42703b",
-        "pkg:apk/alpine/scanelf@1.3.8-r2?arch=x86_64&distro=alpine-3.23.6&package-id=0d9a599ad23d3b02&upstream=pax-utils"
+        "pkg:apk/alpine/libcrypto3@3.5.9-r1?arch=x86_64&distro=alpine-3.24.1&package-id=c2547e49b4073f62&upstream=openssl",
+        "pkg:apk/alpine/musl@1.2.6-r2?arch=x86_64&distro=alpine-3.24.1&package-id=f7ad0ee8f1c27cb0"
       ],
-      "ref": "pkg:apk/alpine/musl-utils@1.2.5-r23?arch=x86_64&distro=alpine-3.23.6&package-id=98b8f915867ab553&upstream=musl"
-    },
-    {
-      "ref": "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.6&package-id=7fd51e794b42703b"
-    },
-    {
-      "ref": "pkg:apk/alpine/ncurses-terminfo-base@6.5_p20251123-r0?arch=x86_64&distro=alpine-3.23.6&package-id=3774e00a611ea8fe&upstream=ncurses"
+      "ref": "pkg:apk/alpine/libssl3@3.5.9-r1?arch=x86_64&distro=alpine-3.24.1&package-id=01f2e1f35c0bcc5e&upstream=openssl"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/libcrypto3@3.5.9-r0?arch=x86_64&distro=alpine-3.23.6&package-id=87ca68ae75902b80&upstream=openssl",
-        "pkg:apk/alpine/libssl3@3.5.9-r0?arch=x86_64&distro=alpine-3.23.6&package-id=7526ab62ab6eaa3c&upstream=openssl",
-        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.6&package-id=7fd51e794b42703b"
+        "pkg:apk/alpine/musl@1.2.6-r2?arch=x86_64&distro=alpine-3.24.1&package-id=f7ad0ee8f1c27cb0",
+        "pkg:apk/alpine/scanelf@1.3.9-r1?arch=x86_64&distro=alpine-3.24.1&package-id=c10ef18816140a80&upstream=pax-utils"
       ],
-      "ref": "pkg:apk/alpine/openssl@3.5.9-r0?arch=x86_64&distro=alpine-3.23.6&package-id=c7027fc0afb45964"
+      "ref": "pkg:apk/alpine/musl-utils@1.2.6-r2?arch=x86_64&distro=alpine-3.24.1&package-id=3b2be12f9ca81c73&upstream=musl"
+    },
+    {
+      "ref": "pkg:apk/alpine/musl@1.2.6-r2?arch=x86_64&distro=alpine-3.24.1&package-id=f7ad0ee8f1c27cb0"
+    },
+    {
+      "ref": "pkg:apk/alpine/ncurses-terminfo-base@6.6_p20260516-r0?arch=x86_64&distro=alpine-3.24.1&package-id=3bff5affeb28c3f1&upstream=ncurses"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/libncursesw@6.5_p20251123-r0?arch=x86_64&distro=alpine-3.23.6&package-id=a03eb9a8494c5da1&upstream=ncurses",
-        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.6&package-id=7fd51e794b42703b"
+        "pkg:apk/alpine/libcrypto3@3.5.9-r1?arch=x86_64&distro=alpine-3.24.1&package-id=c2547e49b4073f62&upstream=openssl",
+        "pkg:apk/alpine/libssl3@3.5.9-r1?arch=x86_64&distro=alpine-3.24.1&package-id=01f2e1f35c0bcc5e&upstream=openssl",
+        "pkg:apk/alpine/musl@1.2.6-r2?arch=x86_64&distro=alpine-3.24.1&package-id=f7ad0ee8f1c27cb0"
       ],
-      "ref": "pkg:apk/alpine/readline@8.3.1-r0?arch=x86_64&distro=alpine-3.23.6&package-id=5ca0c022f7df04f5"
+      "ref": "pkg:apk/alpine/openssl@3.5.9-r1?arch=x86_64&distro=alpine-3.24.1&package-id=68cf49a8b0704529"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.6&package-id=7fd51e794b42703b"
+        "pkg:apk/alpine/libncursesw@6.6_p20260516-r0?arch=x86_64&distro=alpine-3.24.1&package-id=122f6731c41f1b55&upstream=ncurses",
+        "pkg:apk/alpine/musl@1.2.6-r2?arch=x86_64&distro=alpine-3.24.1&package-id=f7ad0ee8f1c27cb0"
       ],
-      "ref": "pkg:apk/alpine/scanelf@1.3.8-r2?arch=x86_64&distro=alpine-3.23.6&package-id=0d9a599ad23d3b02&upstream=pax-utils"
+      "ref": "pkg:apk/alpine/readline@8.3.3-r1?arch=x86_64&distro=alpine-3.24.1&package-id=45b15dde8de7a354"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/libcrypto3@3.5.9-r0?arch=x86_64&distro=alpine-3.23.6&package-id=87ca68ae75902b80&upstream=openssl",
-        "pkg:apk/alpine/libssl3@3.5.9-r0?arch=x86_64&distro=alpine-3.23.6&package-id=7526ab62ab6eaa3c&upstream=openssl",
-        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.6&package-id=7fd51e794b42703b"
+        "pkg:apk/alpine/musl@1.2.6-r2?arch=x86_64&distro=alpine-3.24.1&package-id=f7ad0ee8f1c27cb0"
       ],
-      "ref": "pkg:apk/alpine/ssl_client@1.37.0-r30?arch=x86_64&distro=alpine-3.23.6&package-id=70e62fc46b7f6a24&upstream=busybox"
+      "ref": "pkg:apk/alpine/scanelf@1.3.9-r1?arch=x86_64&distro=alpine-3.24.1&package-id=c10ef18816140a80&upstream=pax-utils"
     },
     {
       "dependsOn": [
-        "pkg:apk/alpine/musl@1.2.5-r23?arch=x86_64&distro=alpine-3.23.6&package-id=7fd51e794b42703b"
+        "pkg:apk/alpine/libcrypto3@3.5.9-r1?arch=x86_64&distro=alpine-3.24.1&package-id=c2547e49b4073f62&upstream=openssl",
+        "pkg:apk/alpine/libssl3@3.5.9-r1?arch=x86_64&distro=alpine-3.24.1&package-id=01f2e1f35c0bcc5e&upstream=openssl",
+        "pkg:apk/alpine/musl@1.2.6-r2?arch=x86_64&distro=alpine-3.24.1&package-id=f7ad0ee8f1c27cb0"
       ],
-      "ref": "pkg:apk/alpine/zlib@1.3.2-r0?arch=x86_64&distro=alpine-3.23.6&package-id=dff34ba311b00157"
-    },
-    {
-      "ref": "pkg:golang/github.com/beorn7/perks@v1.0.1?package-id=49f32d2d133bb616"
-    },
-    {
-      "ref": "pkg:golang/github.com/blang/semver/v4@v4.0.0?package-id=5ed270856d2e7189"
-    },
-    {
-      "ref": "pkg:golang/github.com/cespare/xxhash/v2@v2.3.0?package-id=3e436e3c5a83c5a7"
-    },
-    {
-      "ref": "pkg:golang/github.com/chai2010/gettext-go@v1.0.2?package-id=602149684fa0abf1"
-    },
-    {
-      "ref": "pkg:golang/github.com/davecgh/go-spew@v1.1.1?package-id=ca61ff203580ad8c"
-    },
-    {
-      "ref": "pkg:golang/github.com/distribution/reference@v0.6.0?package-id=74309236e5c1d4a4"
-    },
-    {
-      "ref": "pkg:golang/github.com/emicklei/go-restful/v3@v3.12.2?package-id=4d124693d5ba523a"
-    },
-    {
-      "ref": "pkg:golang/github.com/exponent-io/jsonpath@v0.0.0-20210407135951-1de76d718b3f?package-id=3a743c5e43a3d676"
-    },
-    {
-      "ref": "pkg:golang/github.com/fatih/camelcase@v1.0.0?package-id=6501502c5dacaea5"
-    },
-    {
-      "ref": "pkg:golang/github.com/fxamacker/cbor/v2@v2.9.0?package-id=45d99754165db7c2"
-    },
-    {
-      "ref": "pkg:golang/github.com/go-errors/errors@v1.4.2?package-id=3687d820ed18f486"
-    },
-    {
-      "ref": "pkg:golang/github.com/go-logr/logr@v1.4.2?package-id=bfa19dc9348b761f"
-    },
-    {
-      "ref": "pkg:golang/github.com/go-openapi/jsonpointer@v0.21.0?package-id=4c48666aca772f70"
-    },
-    {
-      "ref": "pkg:golang/github.com/go-openapi/jsonreference@v0.20.2?package-id=00bb08dac611b894"
-    },
-    {
-      "ref": "pkg:golang/github.com/go-openapi/swag@v0.23.0?package-id=375d5ad9460bdd66"
-    },
-    {
-      "ref": "pkg:golang/github.com/gogo/protobuf@v1.3.2?package-id=59ee8a87ba20e83e"
-    },
-    {
-      "ref": "pkg:golang/github.com/google/btree@v1.1.3?package-id=fba7837111435d79"
-    },
-    {
-      "ref": "pkg:golang/github.com/google/gnostic-models@v0.7.0?package-id=899ae62ee53b091f"
-    },
-    {
-      "ref": "pkg:golang/github.com/google/uuid@v1.6.0?package-id=6dc6dc0a02d4d505"
-    },
-    {
-      "ref": "pkg:golang/github.com/gorilla/websocket@v1.5.4-0.20250319132907-e064f32e3674?package-id=e76c027404347ce6"
-    },
-    {
-      "ref": "pkg:golang/github.com/gregjones/httpcache@v0.0.0-20190611155906-901d90724c79?package-id=21785e29cefba1d5"
-    },
-    {
-      "ref": "pkg:golang/github.com/jonboulle/clockwork@v0.5.0?package-id=8503ff998e39908c"
-    },
-    {
-      "ref": "pkg:golang/github.com/josharian/intern@v1.0.0?package-id=439d75d51240dfd9"
-    },
-    {
-      "ref": "pkg:golang/github.com/json-iterator/go@v1.1.12?package-id=ec15759d7e1b59b3"
-    },
-    {
-      "ref": "pkg:golang/github.com/liggitt/tabwriter@v0.0.0-20181228230101-89fcab3d43de?package-id=b462f8ae3263c6cc"
-    },
-    {
-      "ref": "pkg:golang/github.com/lithammer/dedent@v1.1.0?package-id=3bad8aa8b3b0a377"
-    },
-    {
-      "ref": "pkg:golang/github.com/mailru/easyjson@v0.7.7?package-id=b4fb12f017641632"
-    },
-    {
-      "ref": "pkg:golang/github.com/makenowjust/heredoc@v1.0.0?package-id=1ceced6a5d1435bc"
-    },
-    {
-      "ref": "pkg:golang/github.com/mitchellh/go-wordwrap@v1.0.1?package-id=d8f027caf34b08bc"
-    },
-    {
-      "ref": "pkg:golang/github.com/moby/spdystream@v0.5.0?package-id=1bfa7f25e1b046dd"
-    },
-    {
-      "ref": "pkg:golang/github.com/moby/term@v0.5.0?package-id=c476807ebbb95729"
-    },
-    {
-      "ref": "pkg:golang/github.com/modern-go/concurrent@v0.0.0-20180306012644-bacd9c7ef1dd?package-id=2f1f84e5d58d6404"
-    },
-    {
-      "ref": "pkg:golang/github.com/modern-go/reflect2@v1.0.3-0.20250322232337-35a7c28c31ee?package-id=6091be4af00d6edb"
-    },
-    {
-      "ref": "pkg:golang/github.com/monochromegane/go-gitignore@v0.0.0-20200626010858-205db1a8cc00?package-id=29f98a06b122bc6a"
-    },
-    {
-      "ref": "pkg:golang/github.com/munnerz/goautoneg@v0.0.0-20191010083416-a7dc8b61c822?package-id=f742ba6f8ca9aaf4"
-    },
-    {
-      "ref": "pkg:golang/github.com/mxk/go-flowrate@v0.0.0-20140419014527-cca7078d478f?package-id=f9c6f136c2b04073"
-    },
-    {
-      "ref": "pkg:golang/github.com/opencontainers/go-digest@v1.0.0?package-id=34c2b1d8b8bcca0e"
-    },
-    {
-      "ref": "pkg:golang/github.com/peterbourgon/diskv@v2.0.1%2Bincompatible?package-id=e331640342312bcb"
-    },
-    {
-      "ref": "pkg:golang/github.com/pkg/errors@v0.9.1?package-id=8751d8e9aa7ca0f4"
-    },
-    {
-      "ref": "pkg:golang/github.com/pmezard/go-difflib@v1.0.0?package-id=e4e2651a77663373"
-    },
-    {
-      "ref": "pkg:golang/github.com/prometheus/client_golang@v1.22.0?package-id=af8206e066c47257"
-    },
-    {
-      "ref": "pkg:golang/github.com/prometheus/client_model@v0.6.1?package-id=ee75845ade9d47c4"
-    },
-    {
-      "ref": "pkg:golang/github.com/prometheus/common@v0.62.0?package-id=ad1a01e9693aa598"
-    },
-    {
-      "ref": "pkg:golang/github.com/prometheus/procfs@v0.15.1?package-id=e673c7ba108432df"
-    },
-    {
-      "ref": "pkg:golang/github.com/russross/blackfriday/v2@v2.1.0?package-id=bff5285b419d2e7b"
-    },
-    {
-      "ref": "pkg:golang/github.com/spf13/cobra@v1.9.1?package-id=74c446b5fd6e0947"
-    },
-    {
-      "ref": "pkg:golang/github.com/spf13/pflag@v1.0.6?package-id=217bf72e4d383366"
-    },
-    {
-      "ref": "pkg:golang/github.com/x448/float16@v0.8.4?package-id=bd20ec73a6689d92"
-    },
-    {
-      "ref": "pkg:golang/github.com/xlab/treeprint@v1.2.0?package-id=f7464cb831922f12"
-    },
-    {
-      "ref": "pkg:golang/go.opentelemetry.io/otel/trace@v1.35.0?package-id=7b3692ff77b3db9c"
-    },
-    {
-      "ref": "pkg:golang/go.opentelemetry.io/otel@v1.35.0?package-id=724800fcd7f41e72"
-    },
-    {
-      "ref": "pkg:golang/go.yaml.in/yaml/v2@v2.4.2?package-id=7e7d5df021fe9cec"
-    },
-    {
-      "ref": "pkg:golang/go.yaml.in/yaml/v3@v3.0.4?package-id=2bdaf6f4b8161a3c"
-    },
-    {
-      "ref": "pkg:golang/golang.org/x/net@v0.38.0?package-id=b102aeb449378c42"
-    },
-    {
-      "ref": "pkg:golang/golang.org/x/oauth2@v0.27.0?package-id=9bd4bebde5e32d3f"
-    },
-    {
-      "ref": "pkg:golang/golang.org/x/sync@v0.12.0?package-id=71ac5bd3647df63d"
-    },
-    {
-      "ref": "pkg:golang/golang.org/x/sys@v0.31.0?package-id=d2c2fe6d74e3bfbc"
-    },
-    {
-      "ref": "pkg:golang/golang.org/x/term@v0.30.0?package-id=c9e35023e2077d4c"
-    },
-    {
-      "ref": "pkg:golang/golang.org/x/text@v0.23.0?package-id=e984cc300edd733d"
-    },
-    {
-      "ref": "pkg:golang/golang.org/x/time@v0.9.0?package-id=a7ea1bf354dccfb6"
-    },
-    {
-      "ref": "pkg:golang/google.golang.org/protobuf@v1.36.5?package-id=6bf7b0112c125f8f"
-    },
-    {
-      "ref": "pkg:golang/gopkg.in/evanphx/json-patch.v4@v4.12.0?package-id=02ca3f30dadfe81c"
-    },
-    {
-      "ref": "pkg:golang/gopkg.in/inf.v0@v0.9.1?package-id=20cf244e672ce99f"
-    },
-    {
-      "ref": "pkg:golang/gopkg.in/yaml.v3@v3.0.1?package-id=98b602b72d55d9b9"
-    },
-    {
-      "ref": "pkg:golang/k8s.io/api?package-id=9f7af6afc23513b3"
-    },
-    {
-      "ref": "pkg:golang/k8s.io/apimachinery?package-id=13dfb1356636fff7"
-    },
-    {
-      "ref": "pkg:golang/k8s.io/cli-runtime?package-id=20fa62cae41b0137"
-    },
-    {
-      "ref": "pkg:golang/k8s.io/client-go?package-id=9f27a78c02167fe9"
-    },
-    {
-      "ref": "pkg:golang/k8s.io/component-base?package-id=b112ee541106fc73"
-    },
-    {
-      "ref": "pkg:golang/k8s.io/component-helpers?package-id=e4392e6fcfb1d2d5"
-    },
-    {
-      "ref": "pkg:golang/k8s.io/klog/v2@v2.130.1?package-id=d5bb8f5a523fbaff"
-    },
-    {
-      "ref": "pkg:golang/k8s.io/kube-openapi@v0.0.0-20250710124328-f3f2b991d03b?package-id=4ee7bde36a20c31a"
-    },
-    {
-      "ref": "pkg:golang/k8s.io/kubectl?package-id=18dd00501f91887b"
+      "ref": "pkg:apk/alpine/ssl_client@1.37.0-r31?arch=x86_64&distro=alpine-3.24.1&package-id=8a9ef44e1018f213&upstream=busybox"
     },
     {
       "dependsOn": [
-        "pkg:golang/github.com/beorn7/perks@v1.0.1?package-id=49f32d2d133bb616",
-        "pkg:golang/github.com/blang/semver/v4@v4.0.0?package-id=5ed270856d2e7189",
-        "pkg:golang/github.com/cespare/xxhash/v2@v2.3.0?package-id=3e436e3c5a83c5a7",
-        "pkg:golang/github.com/chai2010/gettext-go@v1.0.2?package-id=602149684fa0abf1",
-        "pkg:golang/github.com/davecgh/go-spew@v1.1.1?package-id=ca61ff203580ad8c",
-        "pkg:golang/github.com/distribution/reference@v0.6.0?package-id=74309236e5c1d4a4",
-        "pkg:golang/github.com/emicklei/go-restful/v3@v3.12.2?package-id=4d124693d5ba523a",
-        "pkg:golang/github.com/exponent-io/jsonpath@v0.0.0-20210407135951-1de76d718b3f?package-id=3a743c5e43a3d676",
-        "pkg:golang/github.com/fatih/camelcase@v1.0.0?package-id=6501502c5dacaea5",
-        "pkg:golang/github.com/fxamacker/cbor/v2@v2.9.0?package-id=45d99754165db7c2",
-        "pkg:golang/github.com/go-errors/errors@v1.4.2?package-id=3687d820ed18f486",
-        "pkg:golang/github.com/go-logr/logr@v1.4.2?package-id=bfa19dc9348b761f",
-        "pkg:golang/github.com/go-openapi/jsonpointer@v0.21.0?package-id=4c48666aca772f70",
-        "pkg:golang/github.com/go-openapi/jsonreference@v0.20.2?package-id=00bb08dac611b894",
-        "pkg:golang/github.com/go-openapi/swag@v0.23.0?package-id=375d5ad9460bdd66",
-        "pkg:golang/github.com/gogo/protobuf@v1.3.2?package-id=59ee8a87ba20e83e",
-        "pkg:golang/github.com/google/btree@v1.1.3?package-id=fba7837111435d79",
-        "pkg:golang/github.com/google/gnostic-models@v0.7.0?package-id=899ae62ee53b091f",
-        "pkg:golang/github.com/google/uuid@v1.6.0?package-id=6dc6dc0a02d4d505",
-        "pkg:golang/github.com/gorilla/websocket@v1.5.4-0.20250319132907-e064f32e3674?package-id=e76c027404347ce6",
-        "pkg:golang/github.com/gregjones/httpcache@v0.0.0-20190611155906-901d90724c79?package-id=21785e29cefba1d5",
-        "pkg:golang/github.com/jonboulle/clockwork@v0.5.0?package-id=8503ff998e39908c",
-        "pkg:golang/github.com/josharian/intern@v1.0.0?package-id=439d75d51240dfd9",
-        "pkg:golang/github.com/json-iterator/go@v1.1.12?package-id=ec15759d7e1b59b3",
-        "pkg:golang/github.com/liggitt/tabwriter@v0.0.0-20181228230101-89fcab3d43de?package-id=b462f8ae3263c6cc",
-        "pkg:golang/github.com/lithammer/dedent@v1.1.0?package-id=3bad8aa8b3b0a377",
-        "pkg:golang/github.com/mailru/easyjson@v0.7.7?package-id=b4fb12f017641632",
-        "pkg:golang/github.com/makenowjust/heredoc@v1.0.0?package-id=1ceced6a5d1435bc",
-        "pkg:golang/github.com/mitchellh/go-wordwrap@v1.0.1?package-id=d8f027caf34b08bc",
-        "pkg:golang/github.com/moby/spdystream@v0.5.0?package-id=1bfa7f25e1b046dd",
-        "pkg:golang/github.com/moby/term@v0.5.0?package-id=c476807ebbb95729",
-        "pkg:golang/github.com/modern-go/concurrent@v0.0.0-20180306012644-bacd9c7ef1dd?package-id=2f1f84e5d58d6404",
-        "pkg:golang/github.com/modern-go/reflect2@v1.0.3-0.20250322232337-35a7c28c31ee?package-id=6091be4af00d6edb",
-        "pkg:golang/github.com/monochromegane/go-gitignore@v0.0.0-20200626010858-205db1a8cc00?package-id=29f98a06b122bc6a",
-        "pkg:golang/github.com/munnerz/goautoneg@v0.0.0-20191010083416-a7dc8b61c822?package-id=f742ba6f8ca9aaf4",
-        "pkg:golang/github.com/mxk/go-flowrate@v0.0.0-20140419014527-cca7078d478f?package-id=f9c6f136c2b04073",
-        "pkg:golang/github.com/opencontainers/go-digest@v1.0.0?package-id=34c2b1d8b8bcca0e",
-        "pkg:golang/github.com/peterbourgon/diskv@v2.0.1%2Bincompatible?package-id=e331640342312bcb",
-        "pkg:golang/github.com/pkg/errors@v0.9.1?package-id=8751d8e9aa7ca0f4",
-        "pkg:golang/github.com/pmezard/go-difflib@v1.0.0?package-id=e4e2651a77663373",
-        "pkg:golang/github.com/prometheus/client_golang@v1.22.0?package-id=af8206e066c47257",
-        "pkg:golang/github.com/prometheus/client_model@v0.6.1?package-id=ee75845ade9d47c4",
-        "pkg:golang/github.com/prometheus/common@v0.62.0?package-id=ad1a01e9693aa598",
-        "pkg:golang/github.com/prometheus/procfs@v0.15.1?package-id=e673c7ba108432df",
-        "pkg:golang/github.com/russross/blackfriday/v2@v2.1.0?package-id=bff5285b419d2e7b",
-        "pkg:golang/github.com/spf13/cobra@v1.9.1?package-id=74c446b5fd6e0947",
-        "pkg:golang/github.com/spf13/pflag@v1.0.6?package-id=217bf72e4d383366",
-        "pkg:golang/github.com/x448/float16@v0.8.4?package-id=bd20ec73a6689d92",
-        "pkg:golang/github.com/xlab/treeprint@v1.2.0?package-id=f7464cb831922f12",
-        "pkg:golang/go.opentelemetry.io/otel/trace@v1.35.0?package-id=7b3692ff77b3db9c",
-        "pkg:golang/go.opentelemetry.io/otel@v1.35.0?package-id=724800fcd7f41e72",
-        "pkg:golang/go.yaml.in/yaml/v2@v2.4.2?package-id=7e7d5df021fe9cec",
-        "pkg:golang/go.yaml.in/yaml/v3@v3.0.4?package-id=2bdaf6f4b8161a3c",
-        "pkg:golang/golang.org/x/net@v0.38.0?package-id=b102aeb449378c42",
-        "pkg:golang/golang.org/x/oauth2@v0.27.0?package-id=9bd4bebde5e32d3f",
-        "pkg:golang/golang.org/x/sync@v0.12.0?package-id=71ac5bd3647df63d",
-        "pkg:golang/golang.org/x/sys@v0.31.0?package-id=d2c2fe6d74e3bfbc",
-        "pkg:golang/golang.org/x/term@v0.30.0?package-id=c9e35023e2077d4c",
-        "pkg:golang/golang.org/x/text@v0.23.0?package-id=e984cc300edd733d",
-        "pkg:golang/golang.org/x/time@v0.9.0?package-id=a7ea1bf354dccfb6",
-        "pkg:golang/google.golang.org/protobuf@v1.36.5?package-id=6bf7b0112c125f8f",
-        "pkg:golang/gopkg.in/evanphx/json-patch.v4@v4.12.0?package-id=02ca3f30dadfe81c",
-        "pkg:golang/gopkg.in/inf.v0@v0.9.1?package-id=20cf244e672ce99f",
-        "pkg:golang/gopkg.in/yaml.v3@v3.0.1?package-id=98b602b72d55d9b9",
-        "pkg:golang/k8s.io/api?package-id=9f7af6afc23513b3",
-        "pkg:golang/k8s.io/apimachinery?package-id=13dfb1356636fff7",
-        "pkg:golang/k8s.io/cli-runtime?package-id=20fa62cae41b0137",
-        "pkg:golang/k8s.io/client-go?package-id=9f27a78c02167fe9",
-        "pkg:golang/k8s.io/component-base?package-id=b112ee541106fc73",
-        "pkg:golang/k8s.io/component-helpers?package-id=e4392e6fcfb1d2d5",
-        "pkg:golang/k8s.io/klog/v2@v2.130.1?package-id=d5bb8f5a523fbaff",
-        "pkg:golang/k8s.io/kube-openapi@v0.0.0-20250710124328-f3f2b991d03b?package-id=4ee7bde36a20c31a",
-        "pkg:golang/k8s.io/kubectl?package-id=18dd00501f91887b",
-        "pkg:golang/k8s.io/metrics?package-id=0513eead64e3338a",
-        "pkg:golang/k8s.io/utils@v0.0.0-20250604170112-4c0f3b243397?package-id=cbf803a95d53d2ec",
-        "pkg:golang/sigs.k8s.io/json@v0.0.0-20241014173422-cfa47c3a1cc8?package-id=9ad1bd3c7bcf4009",
-        "pkg:golang/sigs.k8s.io/kustomize/api@v0.20.1?package-id=9070943cefcc570f",
-        "pkg:golang/sigs.k8s.io/kustomize/kustomize/v5@v5.7.1?package-id=bd7987027205261a",
-        "pkg:golang/sigs.k8s.io/kustomize/kyaml@v0.20.1?package-id=8e1efeab7634bc4d",
-        "pkg:golang/sigs.k8s.io/randfill@v1.0.0?package-id=ea5ef0b6bcd97385",
-        "pkg:golang/sigs.k8s.io/structured-merge-diff/v6@v6.3.0?package-id=027621a3a3b9620a",
-        "pkg:golang/sigs.k8s.io/yaml@v1.6.0?package-id=1ea0a9eb5115af31",
-        "pkg:golang/stdlib@1.25.10?package-id=6f81125616066d99"
+        "pkg:apk/alpine/musl@1.2.6-r2?arch=x86_64&distro=alpine-3.24.1&package-id=f7ad0ee8f1c27cb0"
       ],
-      "ref": "pkg:golang/k8s.io/kubernetes?package-id=a3b21b434ff253e3"
+      "ref": "pkg:apk/alpine/zlib@1.3.2-r0?arch=x86_64&distro=alpine-3.24.1&package-id=eb222fe89d397776"
     },
     {
-      "ref": "pkg:golang/k8s.io/metrics?package-id=0513eead64e3338a"
+      "ref": "pkg:golang/github.com/beorn7/perks@v1.0.1?package-id=0933ea4863efb81c"
     },
     {
-      "ref": "pkg:golang/k8s.io/utils@v0.0.0-20250604170112-4c0f3b243397?package-id=cbf803a95d53d2ec"
+      "ref": "pkg:golang/github.com/blang/semver/v4@v4.0.0?package-id=3c6dd0188fdf49ab"
     },
     {
-      "ref": "pkg:golang/sigs.k8s.io/json@v0.0.0-20241014173422-cfa47c3a1cc8?package-id=9ad1bd3c7bcf4009"
+      "ref": "pkg:golang/github.com/cespare/xxhash/v2@v2.3.0?package-id=f846edff1dcced59"
     },
     {
-      "ref": "pkg:golang/sigs.k8s.io/kustomize/api@v0.20.1?package-id=9070943cefcc570f"
+      "ref": "pkg:golang/github.com/chai2010/gettext-go@v1.0.2?package-id=d945307300a202ff"
     },
     {
-      "ref": "pkg:golang/sigs.k8s.io/kustomize/kustomize/v5@v5.7.1?package-id=bd7987027205261a"
+      "ref": "pkg:golang/github.com/davecgh/go-spew@v1.1.2-0.20180830191138-d8f796af33cc?package-id=6388752ebc47a8b1"
     },
     {
-      "ref": "pkg:golang/sigs.k8s.io/kustomize/kyaml@v0.20.1?package-id=8e1efeab7634bc4d"
+      "ref": "pkg:golang/github.com/distribution/reference@v0.6.0?package-id=681dd7130733b366"
     },
     {
-      "ref": "pkg:golang/sigs.k8s.io/randfill@v1.0.0?package-id=ea5ef0b6bcd97385"
+      "ref": "pkg:golang/github.com/emicklei/go-restful/v3@v3.13.0?package-id=961585c194e8db27"
     },
     {
-      "ref": "pkg:golang/sigs.k8s.io/structured-merge-diff/v6@v6.3.0?package-id=027621a3a3b9620a"
+      "ref": "pkg:golang/github.com/exponent-io/jsonpath@v0.0.0-20210407135951-1de76d718b3f?package-id=05fafc8e973179fc"
     },
     {
-      "ref": "pkg:golang/sigs.k8s.io/yaml@v1.6.0?package-id=1ea0a9eb5115af31"
+      "ref": "pkg:golang/github.com/fatih/camelcase@v1.0.0?package-id=b7be5fb9cfec226f"
     },
     {
-      "ref": "pkg:golang/stdlib@1.25.10?package-id=6f81125616066d99"
+      "ref": "pkg:golang/github.com/fxamacker/cbor/v2@v2.9.0?package-id=bd54d06ca6d725f4"
+    },
+    {
+      "ref": "pkg:golang/github.com/go-errors/errors@v1.4.2?package-id=4e8059f7973f4adc"
+    },
+    {
+      "ref": "pkg:golang/github.com/go-logr/logr@v1.4.3?package-id=1abd661dff578fbb"
+    },
+    {
+      "ref": "pkg:golang/github.com/go-openapi/jsonpointer@v0.21.0?package-id=51d234ffb4350352"
+    },
+    {
+      "ref": "pkg:golang/github.com/go-openapi/jsonreference@v0.20.2?package-id=25705b9d6d8c99e6"
+    },
+    {
+      "ref": "pkg:golang/github.com/go-openapi/swag@v0.23.0?package-id=fdfcd14e56c4dfb8"
+    },
+    {
+      "ref": "pkg:golang/github.com/google/btree@v1.1.3?package-id=705cac5d7e18a0a3"
+    },
+    {
+      "ref": "pkg:golang/github.com/google/gnostic-models@v0.7.0?package-id=1cfcf2ca0b8a20c5"
+    },
+    {
+      "ref": "pkg:golang/github.com/google/uuid@v1.6.0?package-id=6968617569445fbb"
+    },
+    {
+      "ref": "pkg:golang/github.com/gorilla/websocket@v1.5.4-0.20250319132907-e064f32e3674?package-id=481980281dd3aa7c"
+    },
+    {
+      "ref": "pkg:golang/github.com/jonboulle/clockwork@v0.5.0?package-id=1cf617a3f7226bb6"
+    },
+    {
+      "ref": "pkg:golang/github.com/josharian/intern@v1.0.0?package-id=54410f0437cae6d7"
+    },
+    {
+      "ref": "pkg:golang/github.com/json-iterator/go@v1.1.12?package-id=24a54a4fbecf0a69"
+    },
+    {
+      "ref": "pkg:golang/github.com/liggitt/tabwriter@v0.0.0-20181228230101-89fcab3d43de?package-id=6c8ef7d7e76c580e"
+    },
+    {
+      "ref": "pkg:golang/github.com/lithammer/dedent@v1.1.0?package-id=76f62b0707a62245"
+    },
+    {
+      "ref": "pkg:golang/github.com/mailru/easyjson@v0.7.7?package-id=deba4d265fa4743c"
+    },
+    {
+      "ref": "pkg:golang/github.com/makenowjust/heredoc@v1.0.0?package-id=2cb580208230fc16"
+    },
+    {
+      "ref": "pkg:golang/github.com/mitchellh/go-wordwrap@v1.0.1?package-id=75686e8b715fa29e"
+    },
+    {
+      "ref": "pkg:golang/github.com/moby/spdystream@v0.5.1?package-id=10c8515eb5368774"
+    },
+    {
+      "ref": "pkg:golang/github.com/moby/term@v0.5.0?package-id=6413b2678d18bbb7"
+    },
+    {
+      "ref": "pkg:golang/github.com/modern-go/concurrent@v0.0.0-20180306012644-bacd9c7ef1dd?package-id=564bc2ca967a2a0e"
+    },
+    {
+      "ref": "pkg:golang/github.com/modern-go/reflect2@v1.0.3-0.20250322232337-35a7c28c31ee?package-id=15c2f1119ce06e51"
+    },
+    {
+      "ref": "pkg:golang/github.com/monochromegane/go-gitignore@v0.0.0-20200626010858-205db1a8cc00?package-id=7ccf0239fd2a5a10"
+    },
+    {
+      "ref": "pkg:golang/github.com/munnerz/goautoneg@v0.0.0-20191010083416-a7dc8b61c822?package-id=1297150f609da6c2"
+    },
+    {
+      "ref": "pkg:golang/github.com/mxk/go-flowrate@v0.0.0-20140419014527-cca7078d478f?package-id=380c9ce5ca538e61"
+    },
+    {
+      "ref": "pkg:golang/github.com/opencontainers/go-digest@v1.0.0?package-id=bd7da90c938a5e40"
+    },
+    {
+      "ref": "pkg:golang/github.com/peterbourgon/diskv@v2.0.1%2Bincompatible?package-id=3ec515aea4ee7b71"
+    },
+    {
+      "ref": "pkg:golang/github.com/pmezard/go-difflib@v1.0.1-0.20181226105442-5d4384ee4fb2?package-id=979835614bb18747"
+    },
+    {
+      "ref": "pkg:golang/github.com/prometheus/client_golang@v1.23.2?package-id=4d6b84c278691c41"
+    },
+    {
+      "ref": "pkg:golang/github.com/prometheus/client_model@v0.6.2?package-id=1c6bd5929544e457"
+    },
+    {
+      "ref": "pkg:golang/github.com/prometheus/common@v0.67.5?package-id=f0f570520f847bf4"
+    },
+    {
+      "ref": "pkg:golang/github.com/prometheus/procfs@v0.19.2?package-id=4e7b373b268fafa8"
+    },
+    {
+      "ref": "pkg:golang/github.com/russross/blackfriday/v2@v2.1.0?package-id=1b5205c30b0cfb29"
+    },
+    {
+      "ref": "pkg:golang/github.com/spf13/cobra@v1.10.2?package-id=6564c6658b75fb9a"
+    },
+    {
+      "ref": "pkg:golang/github.com/spf13/pflag@v1.0.9?package-id=c9372c4a4368ef4d"
+    },
+    {
+      "ref": "pkg:golang/github.com/x448/float16@v0.8.4?package-id=e091dfa55bcb5d64"
+    },
+    {
+      "ref": "pkg:golang/github.com/xlab/treeprint@v1.2.0?package-id=bcb9ae0b5068cff0"
+    },
+    {
+      "ref": "pkg:golang/go.opentelemetry.io/otel/trace@v1.41.0?package-id=1ee1b9f3df159a64"
+    },
+    {
+      "ref": "pkg:golang/go.opentelemetry.io/otel@v1.41.0?package-id=f66b5246ec861fca"
+    },
+    {
+      "ref": "pkg:golang/go.yaml.in/yaml/v2@v2.4.3?package-id=2a677b42b8f1ce86"
+    },
+    {
+      "ref": "pkg:golang/go.yaml.in/yaml/v3@v3.0.4?package-id=d1a2a62ab891b43a"
+    },
+    {
+      "ref": "pkg:golang/golang.org/x/net@v0.49.0?package-id=87a54de1182b66a3"
+    },
+    {
+      "ref": "pkg:golang/golang.org/x/oauth2@v0.34.0?package-id=dc3815e0c2396a6d"
+    },
+    {
+      "ref": "pkg:golang/golang.org/x/sync@v0.19.0?package-id=c6072ab85ac6ce96"
+    },
+    {
+      "ref": "pkg:golang/golang.org/x/sys@v0.40.0?package-id=60ab27a249e34712"
+    },
+    {
+      "ref": "pkg:golang/golang.org/x/term@v0.39.0?package-id=aa43202c52e2a948"
+    },
+    {
+      "ref": "pkg:golang/golang.org/x/text@v0.33.0?package-id=d640bcbeb9d2c26c"
+    },
+    {
+      "ref": "pkg:golang/golang.org/x/time@v0.14.0?package-id=68596ad8716fc30c"
+    },
+    {
+      "ref": "pkg:golang/google.golang.org/protobuf@v1.36.12-0.20260120151049-f2248ac996af?package-id=c4f758e688ab64bf"
+    },
+    {
+      "ref": "pkg:golang/gopkg.in/evanphx/json-patch.v4@v4.13.0?package-id=87ddb4a27e946bcd"
+    },
+    {
+      "ref": "pkg:golang/gopkg.in/inf.v0@v0.9.1?package-id=2f613282847a46bd"
+    },
+    {
+      "ref": "pkg:golang/gopkg.in/yaml.v3@v3.0.1?package-id=756f20c3f7e5a9bf"
+    },
+    {
+      "ref": "pkg:golang/k8s.io/api?package-id=23899151368d125d"
+    },
+    {
+      "ref": "pkg:golang/k8s.io/apimachinery?package-id=f63986757feb9f2d"
+    },
+    {
+      "ref": "pkg:golang/k8s.io/cli-runtime?package-id=0050782e875c3659"
+    },
+    {
+      "ref": "pkg:golang/k8s.io/client-go?package-id=82fe6d6f13b035fb"
+    },
+    {
+      "ref": "pkg:golang/k8s.io/component-base?package-id=b50098a8b69da905"
+    },
+    {
+      "ref": "pkg:golang/k8s.io/component-helpers?package-id=8202a1388928ae33"
+    },
+    {
+      "ref": "pkg:golang/k8s.io/klog/v2@v2.140.0?package-id=8b9db6f42eac4b37"
+    },
+    {
+      "ref": "pkg:golang/k8s.io/kube-openapi@v0.0.0-20260317180543-43fb72c5454a?package-id=3421048bd05acb0d"
+    },
+    {
+      "ref": "pkg:golang/k8s.io/kubectl?package-id=f512a10b32048e69"
+    },
+    {
+      "dependsOn": [
+        "pkg:golang/github.com/beorn7/perks@v1.0.1?package-id=0933ea4863efb81c",
+        "pkg:golang/github.com/blang/semver/v4@v4.0.0?package-id=3c6dd0188fdf49ab",
+        "pkg:golang/github.com/cespare/xxhash/v2@v2.3.0?package-id=f846edff1dcced59",
+        "pkg:golang/github.com/chai2010/gettext-go@v1.0.2?package-id=d945307300a202ff",
+        "pkg:golang/github.com/davecgh/go-spew@v1.1.2-0.20180830191138-d8f796af33cc?package-id=6388752ebc47a8b1",
+        "pkg:golang/github.com/distribution/reference@v0.6.0?package-id=681dd7130733b366",
+        "pkg:golang/github.com/emicklei/go-restful/v3@v3.13.0?package-id=961585c194e8db27",
+        "pkg:golang/github.com/exponent-io/jsonpath@v0.0.0-20210407135951-1de76d718b3f?package-id=05fafc8e973179fc",
+        "pkg:golang/github.com/fatih/camelcase@v1.0.0?package-id=b7be5fb9cfec226f",
+        "pkg:golang/github.com/fxamacker/cbor/v2@v2.9.0?package-id=bd54d06ca6d725f4",
+        "pkg:golang/github.com/go-errors/errors@v1.4.2?package-id=4e8059f7973f4adc",
+        "pkg:golang/github.com/go-logr/logr@v1.4.3?package-id=1abd661dff578fbb",
+        "pkg:golang/github.com/go-openapi/jsonpointer@v0.21.0?package-id=51d234ffb4350352",
+        "pkg:golang/github.com/go-openapi/jsonreference@v0.20.2?package-id=25705b9d6d8c99e6",
+        "pkg:golang/github.com/go-openapi/swag@v0.23.0?package-id=fdfcd14e56c4dfb8",
+        "pkg:golang/github.com/google/btree@v1.1.3?package-id=705cac5d7e18a0a3",
+        "pkg:golang/github.com/google/gnostic-models@v0.7.0?package-id=1cfcf2ca0b8a20c5",
+        "pkg:golang/github.com/google/uuid@v1.6.0?package-id=6968617569445fbb",
+        "pkg:golang/github.com/gorilla/websocket@v1.5.4-0.20250319132907-e064f32e3674?package-id=481980281dd3aa7c",
+        "pkg:golang/github.com/jonboulle/clockwork@v0.5.0?package-id=1cf617a3f7226bb6",
+        "pkg:golang/github.com/josharian/intern@v1.0.0?package-id=54410f0437cae6d7",
+        "pkg:golang/github.com/json-iterator/go@v1.1.12?package-id=24a54a4fbecf0a69",
+        "pkg:golang/github.com/liggitt/tabwriter@v0.0.0-20181228230101-89fcab3d43de?package-id=6c8ef7d7e76c580e",
+        "pkg:golang/github.com/lithammer/dedent@v1.1.0?package-id=76f62b0707a62245",
+        "pkg:golang/github.com/mailru/easyjson@v0.7.7?package-id=deba4d265fa4743c",
+        "pkg:golang/github.com/makenowjust/heredoc@v1.0.0?package-id=2cb580208230fc16",
+        "pkg:golang/github.com/mitchellh/go-wordwrap@v1.0.1?package-id=75686e8b715fa29e",
+        "pkg:golang/github.com/moby/spdystream@v0.5.1?package-id=10c8515eb5368774",
+        "pkg:golang/github.com/moby/term@v0.5.0?package-id=6413b2678d18bbb7",
+        "pkg:golang/github.com/modern-go/concurrent@v0.0.0-20180306012644-bacd9c7ef1dd?package-id=564bc2ca967a2a0e",
+        "pkg:golang/github.com/modern-go/reflect2@v1.0.3-0.20250322232337-35a7c28c31ee?package-id=15c2f1119ce06e51",
+        "pkg:golang/github.com/monochromegane/go-gitignore@v0.0.0-20200626010858-205db1a8cc00?package-id=7ccf0239fd2a5a10",
+        "pkg:golang/github.com/munnerz/goautoneg@v0.0.0-20191010083416-a7dc8b61c822?package-id=1297150f609da6c2",
+        "pkg:golang/github.com/mxk/go-flowrate@v0.0.0-20140419014527-cca7078d478f?package-id=380c9ce5ca538e61",
+        "pkg:golang/github.com/opencontainers/go-digest@v1.0.0?package-id=bd7da90c938a5e40",
+        "pkg:golang/github.com/peterbourgon/diskv@v2.0.1%2Bincompatible?package-id=3ec515aea4ee7b71",
+        "pkg:golang/github.com/pmezard/go-difflib@v1.0.1-0.20181226105442-5d4384ee4fb2?package-id=979835614bb18747",
+        "pkg:golang/github.com/prometheus/client_golang@v1.23.2?package-id=4d6b84c278691c41",
+        "pkg:golang/github.com/prometheus/client_model@v0.6.2?package-id=1c6bd5929544e457",
+        "pkg:golang/github.com/prometheus/common@v0.67.5?package-id=f0f570520f847bf4",
+        "pkg:golang/github.com/prometheus/procfs@v0.19.2?package-id=4e7b373b268fafa8",
+        "pkg:golang/github.com/russross/blackfriday/v2@v2.1.0?package-id=1b5205c30b0cfb29",
+        "pkg:golang/github.com/spf13/cobra@v1.10.2?package-id=6564c6658b75fb9a",
+        "pkg:golang/github.com/spf13/pflag@v1.0.9?package-id=c9372c4a4368ef4d",
+        "pkg:golang/github.com/x448/float16@v0.8.4?package-id=e091dfa55bcb5d64",
+        "pkg:golang/github.com/xlab/treeprint@v1.2.0?package-id=bcb9ae0b5068cff0",
+        "pkg:golang/go.opentelemetry.io/otel/trace@v1.41.0?package-id=1ee1b9f3df159a64",
+        "pkg:golang/go.opentelemetry.io/otel@v1.41.0?package-id=f66b5246ec861fca",
+        "pkg:golang/go.yaml.in/yaml/v2@v2.4.3?package-id=2a677b42b8f1ce86",
+        "pkg:golang/go.yaml.in/yaml/v3@v3.0.4?package-id=d1a2a62ab891b43a",
+        "pkg:golang/golang.org/x/net@v0.49.0?package-id=87a54de1182b66a3",
+        "pkg:golang/golang.org/x/oauth2@v0.34.0?package-id=dc3815e0c2396a6d",
+        "pkg:golang/golang.org/x/sync@v0.19.0?package-id=c6072ab85ac6ce96",
+        "pkg:golang/golang.org/x/sys@v0.40.0?package-id=60ab27a249e34712",
+        "pkg:golang/golang.org/x/term@v0.39.0?package-id=aa43202c52e2a948",
+        "pkg:golang/golang.org/x/text@v0.33.0?package-id=d640bcbeb9d2c26c",
+        "pkg:golang/golang.org/x/time@v0.14.0?package-id=68596ad8716fc30c",
+        "pkg:golang/google.golang.org/protobuf@v1.36.12-0.20260120151049-f2248ac996af?package-id=c4f758e688ab64bf",
+        "pkg:golang/gopkg.in/evanphx/json-patch.v4@v4.13.0?package-id=87ddb4a27e946bcd",
+        "pkg:golang/gopkg.in/inf.v0@v0.9.1?package-id=2f613282847a46bd",
+        "pkg:golang/gopkg.in/yaml.v3@v3.0.1?package-id=756f20c3f7e5a9bf",
+        "pkg:golang/k8s.io/api?package-id=23899151368d125d",
+        "pkg:golang/k8s.io/apimachinery?package-id=f63986757feb9f2d",
+        "pkg:golang/k8s.io/cli-runtime?package-id=0050782e875c3659",
+        "pkg:golang/k8s.io/client-go?package-id=82fe6d6f13b035fb",
+        "pkg:golang/k8s.io/component-base?package-id=b50098a8b69da905",
+        "pkg:golang/k8s.io/component-helpers?package-id=8202a1388928ae33",
+        "pkg:golang/k8s.io/klog/v2@v2.140.0?package-id=8b9db6f42eac4b37",
+        "pkg:golang/k8s.io/kube-openapi@v0.0.0-20260317180543-43fb72c5454a?package-id=3421048bd05acb0d",
+        "pkg:golang/k8s.io/kubectl?package-id=f512a10b32048e69",
+        "pkg:golang/k8s.io/metrics?package-id=4f55849461a95540",
+        "pkg:golang/k8s.io/streaming?package-id=58dc9f4ee528b1e5",
+        "pkg:golang/k8s.io/utils@v0.0.0-20260210185600-b8788abfbbc2?package-id=92ce7e440e109427",
+        "pkg:golang/sigs.k8s.io/json@v0.0.0-20250730193827-2d320260d730?package-id=7d7724536a4e1f13",
+        "pkg:golang/sigs.k8s.io/kustomize/api@v0.21.1?package-id=4b69351273e7ae57",
+        "pkg:golang/sigs.k8s.io/kustomize/kustomize/v5@v5.8.1?package-id=3756fad212538b92",
+        "pkg:golang/sigs.k8s.io/kustomize/kyaml@v0.21.1?package-id=dfa88f293926e7d6",
+        "pkg:golang/sigs.k8s.io/randfill@v1.0.0?package-id=c4f161f07df781f7",
+        "pkg:golang/sigs.k8s.io/structured-merge-diff/v6@v6.3.2?package-id=fde67cd33f9084c4",
+        "pkg:golang/sigs.k8s.io/yaml@v1.6.0?package-id=b690ee85daa0f18b",
+        "pkg:golang/stdlib@1.26.9?package-id=a53a8300fbb5c817"
+      ],
+      "ref": "pkg:golang/k8s.io/kubernetes?package-id=408bccbc52b944a0"
+    },
+    {
+      "ref": "pkg:golang/k8s.io/metrics?package-id=4f55849461a95540"
+    },
+    {
+      "ref": "pkg:golang/k8s.io/streaming?package-id=58dc9f4ee528b1e5"
+    },
+    {
+      "ref": "pkg:golang/k8s.io/utils@v0.0.0-20260210185600-b8788abfbbc2?package-id=92ce7e440e109427"
+    },
+    {
+      "ref": "pkg:golang/sigs.k8s.io/json@v0.0.0-20250730193827-2d320260d730?package-id=7d7724536a4e1f13"
+    },
+    {
+      "ref": "pkg:golang/sigs.k8s.io/kustomize/api@v0.21.1?package-id=4b69351273e7ae57"
+    },
+    {
+      "ref": "pkg:golang/sigs.k8s.io/kustomize/kustomize/v5@v5.8.1?package-id=3756fad212538b92"
+    },
+    {
+      "ref": "pkg:golang/sigs.k8s.io/kustomize/kyaml@v0.21.1?package-id=dfa88f293926e7d6"
+    },
+    {
+      "ref": "pkg:golang/sigs.k8s.io/randfill@v1.0.0?package-id=c4f161f07df781f7"
+    },
+    {
+      "ref": "pkg:golang/sigs.k8s.io/structured-merge-diff/v6@v6.3.2?package-id=fde67cd33f9084c4"
+    },
+    {
+      "ref": "pkg:golang/sigs.k8s.io/yaml@v1.6.0?package-id=b690ee85daa0f18b"
+    },
+    {
+      "ref": "pkg:golang/stdlib@1.26.9?package-id=a53a8300fbb5c817"
     },
     {
       "ref": "registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/alpine"
@@ -6187,7 +6094,7 @@
     "properties": [
       {
         "name": "loom:lock-key",
-        "value": "lic-747f8ce491e2cad9dba72f981bfd8c2cc43947624607c87463f7ad6001120ad4"
+        "value": "lic-4c430d0a1668abba00325c1ad02fd3be579047ba85f684e61321896ccd73e137"
       }
     ],
     "tools": {
@@ -6201,7 +6108,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:8899e417-8409-51ce-8067-60b5b43d6e00",
+  "serialNumber": "urn:uuid:46ac16e8-819d-5d88-af03-bac5c1afc408",
   "version": 1,
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
