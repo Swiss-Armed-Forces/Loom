@@ -20,8 +20,8 @@ from common.services.encryption_service import FIXED_AES_KEY
 from common.services.lazybytes_service import FileStorageLazyBytesService
 from common.services.query_builder import QueryParameters
 from common.services.task_scheduling_service import (
-    INTERACTIVE_ACTION,
     ArchiveImportRequest,
+    IndexingPriority,
     TaskSchedulingService,
     UpdateArchiveRequest,
 )
@@ -182,7 +182,7 @@ def import_archive(
             # Sets the band of the import's own messages, and is what the plain-file
             # fallback indexes the blob in -- the likely outcome for somebody who
             # uploaded a zip Loom does not recognise as an archive.
-            priority=INTERACTIVE_ACTION,
+            priority=IndexingPriority.INTERACTIVE_ACTION,
         )
     )
 

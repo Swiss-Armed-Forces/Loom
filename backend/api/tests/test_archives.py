@@ -122,7 +122,7 @@ def test_import_archive_is_dispatched_as_interactive_work(client: TestClient):
 
     assert response.status_code == 202
     request = get_task_scheduling_service().dispatch_index_archive.call_args.args[0]
-    assert request.priority == IndexingPriority.HIGH
+    assert request.priority == IndexingPriority.INTERACTIVE_ACTION
 
 
 def test_hide_archive(client: TestClient):

@@ -1,36 +1,17 @@
 """Base task service providing shared Celery dispatch infrastructure."""
 
-from enum import IntEnum
 from typing import Optional
 from uuid import UUID
 
 from celery import Celery
 from celery.result import AsyncResult
 
-from common.celery_app import BaseTask
+from common.celery_app import BaseTask, TaskPriority
 from common.settings import settings
 from common.task_object.root_task_information_repository import (
     RootTaskInformationRepository,
 )
 from common.utils.sharding import compute_shard, get_persister_shard_name
-
-
-class TaskPriority(IntEnum):
-    """Priority carried by a task message, higher favoured by the broker.
-
-    Quorum queues are the only kind loom declares, and on RabbitMQ 4.x -- pinned by
-    `RABBIT_IMAGE_VERSION` in `Rabbit/Dockerfile` -- they carry two bands rather than
-    graded levels: [0, 4] is normal and anything above 4 is high, with high favoured
-    over normal at a 2:1 ratio. Only the step from MEDIUM to HIGH therefore changes
-    where a message lands -- LOW and MEDIUM share the normal band, and HIGH is the first
-    value in the other one. `x-max-priority` is what opts a *classic* queue into
-    priorities and is ignored by quorum queues, so the priority on the message is all
-    that is needed.
-    """
-
-    LOW = 0
-    MEDIUM = 4
-    HIGH = 5
 
 
 class TaskService:
@@ -85,11 +66,17 @@ class TaskService:
         root_id: str,
         entity_id: UUID,
     ) -> AsyncResult:
-        """Send a task routed to the persister shard for the given entity."""
+        """Send a task routed to the persister shard for the given entity.
+
+        The band is named rather than left out: `task_default_priority` is not honoured
+        by `app.send_task`, and kombu publishes a message with no `priority` at `0` --
+        which is `LOW`, the band that starves under strict dispatch.
+        """
         shard = compute_shard(entity_id, settings.num_persister_shards)
         return self._celery_app.send_task(
             task_name,
             args=args,
             root_id=root_id,
             routing_key=get_persister_shard_name(shard),
+            priority=TaskPriority.MEDIUM,
         )

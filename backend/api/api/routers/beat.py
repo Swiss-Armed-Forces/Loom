@@ -4,7 +4,7 @@ from typing import Annotated
 from common.celery_app import get_beat_schedule
 from common.dependencies import get_task_scheduling_service
 from common.services.task_scheduling_service import (
-    INTERACTIVE_ACTION,
+    IndexingPriority,
     TaskSchedulingService,
 )
 from fastapi import APIRouter, Depends, HTTPException
@@ -46,8 +46,12 @@ def trigger_scheduled_task(
     logger.info("Triggering scheduled task: %s", schedule_name)
 
     try:
+        # The press gets the interactive band for the beat message, which is the "did
+        # it start" latency this route is for. Whatever indexing the run then fans out
+        # into is a sweep and takes the sweep band -- `trigger_scheduled_task`'s
+        # `dispatched_work_priority` default.
         task_scheduling_service.trigger_scheduled_task(
-            schedule_name, priority=INTERACTIVE_ACTION
+            schedule_name, priority=IndexingPriority.INTERACTIVE_ACTION
         )
     except KeyError as ex:
         raise HTTPException(

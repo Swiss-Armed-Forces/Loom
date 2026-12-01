@@ -82,7 +82,7 @@ def test_upload_file(client: TestClient):
         uploaded_datetime=ANY,
         # Somebody is waiting for this one, so it outranks whatever the crawler is
         # sweeping through at the same time.
-        priority=IndexingPriority.HIGH,
+        priority=IndexingPriority.INTERACTIVE_ACTION,
     )
 
 
@@ -787,7 +787,7 @@ def test_index_file_dispatches_the_requested_depth(client: TestClient):
     get_task_scheduling_service().dispatch_reindex_file.assert_called_once_with(
         file_id=file_id,
         additional_recursion_depth=3,
-        priority=IndexingPriority.HIGH,
+        priority=IndexingPriority.INTERACTIVE_ACTION,
     )
 
 
@@ -801,7 +801,7 @@ def test_index_file_falls_back_to_the_configured_depth(client: TestClient):
     get_task_scheduling_service().dispatch_reindex_file.assert_called_once_with(
         file_id=file_id,
         additional_recursion_depth=settings.indexing_max_recursion_depth,
-        priority=IndexingPriority.HIGH,
+        priority=IndexingPriority.INTERACTIVE_ACTION,
     )
 
 

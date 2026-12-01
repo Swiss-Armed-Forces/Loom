@@ -18,7 +18,7 @@ def test_trigger_scheduled_task(client: TestClient):
     task_scheduling_service_mock.trigger_scheduled_task.assert_called_once_with(
         "throttle-and-flush-lazybytes",
         # Pressed by an operator who is waiting, not fired by beat overnight.
-        priority=IndexingPriority.HIGH,
+        priority=IndexingPriority.INTERACTIVE_ACTION,
     )
 
 

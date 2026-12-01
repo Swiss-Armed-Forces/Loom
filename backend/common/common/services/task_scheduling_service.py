@@ -7,23 +7,19 @@ from pydantic import BaseModel
 
 from common.ai_context.ai_context_repository import AiQuestion
 from common.archive.archive_repository import Archive
-from common.celery_app import PRIORITY_AWARE_SCHEDULES, get_beat_schedule
+from common.celery_app import (
+    PRIORITY_AWARE_SCHEDULES,
+    TaskPriority,
+    get_beat_schedule,
+)
 from common.file.file_repository import File, Tag
 from common.services.lazybytes_service import FileStorageLazyBytes, TempLazyBytes
 from common.services.query_builder import QueryParameters
-from common.services.task_service import TaskPriority, TaskService
+from common.services.task_service import TaskService
 from common.settings import settings
 from common.task_object.root_task_information_repository import RootTaskInformation
 
 IndexingPriority = TaskPriority
-
-# The two bands the API dispatches indexing in, named for the decision rather than for
-# the transport; which caller is entitled to which band is written down in
-# `Documentation/performance.md`. Aliases, not enum members: an equal-valued member is
-# an alias, so an IntEnum reports the canonical member's name and the intent name would
-# not reach logs.
-INTERACTIVE_ACTION = IndexingPriority.HIGH
-BULK_ACTION = IndexingPriority.MEDIUM
 
 # Ceiling the API enforces on a caller-supplied recursion depth. Every level multiplies
 # the number of extracted entries, and each entry costs a permanent object-storage
@@ -509,17 +505,23 @@ class TaskSchedulingService(TaskService):
         self,
         schedule_name: str,
         priority: IndexingPriority,
+        dispatched_work_priority: IndexingPriority = IndexingPriority.BULK_ACTION,
     ):
         """Trigger a scheduled (beat) task by name.
 
-        The priority rides on the message *and*, for a schedule in
-        `PRIORITY_AWARE_SCHEDULES`, is handed to the task as a keyword. Both are needed,
-        because the band on the beat message does not reach the indexing signatures the
-        task builds -- see `worker.periodic.tasks.reindex_lost_files` for why.
+        Two bands, because the run is two different kinds of work. `priority` rides on
+        the beat message and buys "did it start" latency for the press. For a schedule
+        in `PRIORITY_AWARE_SCHEDULES` the fan-out it dispatches is a sweep of up to
+        `reindex_lost_files_max_files` files, which gets the sweep band instead -- the
+        band on the beat message does not reach the indexing signatures the task builds,
+        so it is handed over as a keyword; see
+        `worker.periodic.tasks.reindex_lost_files` for why.
 
         Args:
             schedule_name: The name from beat_schedule (e.g., "flush-on-idle")
-            priority: Band this run is dispatched in.
+            priority: Band the beat message itself is dispatched in.
+            dispatched_work_priority: Band the indexing work the run fans out into is
+                dispatched in, for a schedule in `PRIORITY_AWARE_SCHEDULES`.
 
         Raises:
             KeyError: If schedule_name not found in beat_schedule
@@ -534,7 +536,7 @@ class TaskSchedulingService(TaskService):
         task_args = schedule_config.get("args", ())
         task_kwargs = dict(schedule_config.get("kwargs", {}))
         if schedule_name in PRIORITY_AWARE_SCHEDULES:
-            task_kwargs["priority"] = priority
+            task_kwargs["priority"] = dispatched_work_priority
 
         root_task_id = uuid4()
         self._root_task_information_repository.save(

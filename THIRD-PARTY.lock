@@ -27,7 +27,7 @@ registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/ollama-models lic-
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/ollama-runtime-nvidia lic-a64dd3837282eacda3863ba004dcec486529895868a830312ca2369d55974a7b
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/ollama-runtime-rocm lic-0aa8b8489663bef0922f578af1c470684e6ac5e19a5f4bb8062a3dce8ca34b75
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/prometheus lic-b597434cbca7e927d15120016b86e38f0447face85a2ec59958eff26d02aa1c7
-registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/rabbit lic-636bb982b682e3104321b788853929f096182055bebce4cc7976cc570294a517
+registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/rabbit lic-d9e23548ea2be79178e41fc7e9734bb74a72d5c48a680072f20bf825584a6e54
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/redis lic-0d122d5ec394fbf55c24b3da23c75b6da572fa78dbef27514a526214061ba2fd
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/redis-exporter lic-5991c9d24d706ff1bcf94f60330f21a834090d462d044a77599034f23d5222b3
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/redisinsight lic-d95ed09422ce14e6c568c25a54c2db96a533cce5cbaf3a1b0da9c226b46f8c6f

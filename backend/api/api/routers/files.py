@@ -45,8 +45,8 @@ from common.services.query_builder import (
     QueryParameters,
 )
 from common.services.task_scheduling_service import (
-    INTERACTIVE_ACTION,
     MAX_ADDITIONAL_RECURSION_DEPTH,
+    IndexingPriority,
     TaskSchedulingService,
     UpdateFileRequest,
 )
@@ -111,7 +111,7 @@ def upload_file(
         source_id=SOURCE_ID,
         parent_id=None,
         uploaded_datetime=uploaded_at,
-        priority=INTERACTIVE_ACTION,
+        priority=IndexingPriority.INTERACTIVE_ACTION,
     )
 
 
@@ -746,7 +746,7 @@ def index_file(
     task_scheduling_service.dispatch_reindex_file(
         file_id=file_id,
         additional_recursion_depth=additional_recursion_depth,
-        priority=INTERACTIVE_ACTION,
+        priority=IndexingPriority.INTERACTIVE_ACTION,
     )
 
 

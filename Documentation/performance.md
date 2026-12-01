@@ -29,42 +29,62 @@ An upload made through the browser while the crawler is working through a stick 
 `dispatch_index_file` queue as the stick's objects. What decides the order is the priority on the
 message, and who is entitled to raise it is a policy rather than a per-route decision:
 
-- **A single object somebody triggered and is waiting on** is dispatched in the high band. That is
-  the file upload (`POST /v1/files`), the single-file re-index (`POST /v1/files/{file_id}/index`)
-  and the archive import (`POST /v1/archive/import`). "A single object" means that object and the
+- **A single object somebody triggered and is waiting on** is dispatched in the interactive band,
+  the highest Loom publishes in. That is the file upload (`POST /v1/files`), the single-file
+  re-index (`POST /v1/files/{file_id}/index`) and the archive import
+  (`POST /v1/archive/import`). "A single object" means that object and the
   work of opening it — its extraction, its rendering, its thumbnail — and stops there. A file
   extracted out of it starts again as a file of its own and is ranked on its own by the decision
-  model (the bullet below), so a PST or a nested zip uploaded through the browser is itself high
-  while each member is dispatched in the band it was ranked into. Pressing upload buys the
-  container and the extraction, not a high band for everything the container turns out to hold.
-- **A sweep over a result set stays in the normal band.** `POST /v1/files/index` re-indexes
-  everything a query matches, which can be the whole corpus; raising it would make a fifty-thousand
-  file sweep and one browser upload the same urgency, and the one file a person is looking at would
-  queue behind the sweep they started before going to lunch.
-- **A schedule an operator pressed** (`POST /v1/beat/{schedule_name}`) is dispatched in the high
-  band, and for a name in `PRIORITY_AWARE_SCHEDULES` the band reaches the indexing work the run
-  dispatches as well as the beat message itself. Today that is `reindex-lost-files-on-idle` alone,
-  which is a sweep — the exception to the bullet above, and it holds only because
-  `reindex_lost_files_max_files` caps the burst at a hundred files by default. Raise that setting
-  far and the press starts competing with the upload it was meant to sit beside. For every other
-  schedule the band moves the beat message and nothing else, which buys "did it start" latency and
-  no more.
+  model (the bullet below), so a PST or a nested zip uploaded through the browser is itself
+  interactive while each member is dispatched in the band it was ranked into. Pressing upload buys
+  the container and the extraction, not the top band for everything the container turns out to
+  hold.
+- **A sweep over a result set gets a band of its own**, under the interactive one and over
+  everything the decision model ranks. `POST /v1/files/index` re-indexes everything a query
+  matches, which can be the whole corpus. Somebody pressed it, so it goes ahead of the intake the
+  crawler is working through; nobody is sitting in front of its fifty thousand files, so it stays
+  behind the one file a person is looking at. A sweep started before going to lunch therefore
+  overtakes the stick and not the upload.
+- **A schedule an operator pressed** (`POST /v1/beat/{schedule_name}`) has its beat message
+  dispatched in the interactive band, which buys "did it start" latency and no more. For a name in
+  `PRIORITY_AWARE_SCHEDULES` the run also fans out into indexing work, and that work takes the
+  sweep band rather than the message's — `reindex-lost-files-on-idle` is the only such name today,
+  it puts up to `reindex_lost_files_max_files` files on the dispatch queue, and that is a sweep
+  however it was started. The two bands are `trigger_scheduled_task`'s `priority` and its
+  `dispatched_work_priority`.
 - **Every other file is ranked on its own by the decision model** — see the `index_prioritization`
   client in [AI features](ai.md#system-one-models). That is every object the crawler takes in and
   every file extracted out of another one, each asked about for what it is rather than for where it
-  came from. The model can itself answer `HIGH`, so a file it ranks urgent shares the high band
-  with interactive work.
+  came from. Its three answers reach three bands of their own, all of them below the two above: a
+  press outranks a guess, so the file the model ranks most urgent still goes behind the sweep
+  somebody started.
 
-The two bands the API chooses between are named at the call sites as `INTERACTIVE_ACTION` and
-`BULK_ACTION` (`backend/common/common/services/task_scheduling_service.py`), beside the
-`IndexingPriority` they resolve to.
+The bands are `TaskPriority` in `backend/common/common/celery_app/_priority.py`, exported as
+`IndexingPriority` from `task_scheduling_service.py`. `LOW`, `MEDIUM` and `HIGH` are what the
+decision model ranks unasked-for work into and what anything unranked falls back to;
+`BULK_ACTION` and `INTERACTIVE_ACTION` are the two the API dispatches a press under.
 
-Two limits are worth knowing before reading anything into a band:
+Three limits are worth knowing before reading anything into a band:
 
-- **The broker has two bands, not three levels.** Loom declares quorum queues only, and on
-  RabbitMQ 4.x — pinned by `RABBIT_IMAGE_VERSION` in `Rabbit/Dockerfile` — they carry `[0, 4]` as
-  normal and anything above `4` as high, at a 2:1 ratio. `LOW` and `MEDIUM` are therefore
-  indistinguishable, and `HIGH` is the only value that moves a message at all.
+- **Priority is strict, so the lowest band can starve.** Loom declares quorum queues only, and on
+  the RabbitMQ `RABBIT_IMAGE_VERSION` pins in `Rabbit/Dockerfile` they carry the graded priority
+  levels `BROKER_PRIORITY_LEVELS` counts (`backend/common/common/celery_app/_priority.py`),
+  dispatched strictly: there is no interleaving between them,
+  and a sustained stream in a higher band delays every lower one for as long as it lasts. A
+  corpus-wide `POST /v1/files/index` really does hold the crawler's intake until it drains — and
+  it accumulates that intake rather than merely slowing it. The task queues are declared with
+  `x-delivery-limit` and neither `x-max-length` nor `x-message-ttl` (`_queues.py`), and the
+  crawler has no queue-depth backpressure, so the held-back messages pile up in the broker until
+  `vm_memory_high_watermark` (`charts/templates/rabbit/configMap.yaml`) trips publisher flow
+  control and blocks the API and the crawler alike. The symptom an operator sees is then "RabbitMQ
+  out of memory", not "somebody pressed re-index". Work that needs a guaranteed share rather than
+  an ordering needs a queue of its own, not a band.
+- **A message published with no band rides in `LOW`.** Nothing here depends on how the broker
+  treats an absent priority property, because this stack never sends one: kombu's
+  `Producer.publish` defaults `priority` to `0` and py-amqp puts that on the wire as a property
+  that is present. `0` is `LOW`, the band that starves. Every publisher therefore names a band —
+  `task_default_priority` supplies `MEDIUM` to `.delay()` and `.apply_async()`, and the two send
+  helpers in `TaskService` pass it themselves because `app.send_task` does not read that setting.
 - **A priority only ever orders a queue against itself.** Loom declares one queue per task name,
   and the band rides a file's whole pipeline rather than just the message that starts it:
   `index_file_task` republishes its chain with the band it was given, and hands it on to
@@ -80,8 +100,7 @@ Two limits are worth knowing before reading anything into a band:
   names `_queues.py` builds — the full name of the first is
   `loom:worker.index_file.dispatch_tasks.dispatch_index_file`.) An archive import hands its band on
   only as far as the blob being a file: when the blob really is an importable archive,
-  `unzip_loom_archive` restores the corpus in the normal band, because restoring an archive is a
-  sweep.
+  `unzip_loom_archive` restores the corpus in `MEDIUM`, because restoring an archive is a sweep.
 
 Worker capacity is a separate question from ordering: one undifferentiated pool subscribes to every
 task queue except the graveyard, dead, terminal and persister-shard queues, which the `reaper` and

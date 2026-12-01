@@ -22,10 +22,17 @@ spec:
       labels:
         app: {{ include "app.name" . }}-rabbit
         {{- include "app.labels.custom" (dict "context" . "component" "rabbit") | nindent 8 }}
-      {{- with include "app.annotations.custom" (dict "context" . "component" "rabbit") }}
       annotations:
+        {{/*
+        rabbitmq.conf is read once, at node start, and the ConfigMap is mounted with
+        subPath, which Kubernetes never updates in a running pod. Rolling the
+        StatefulSet on the rendered config is what makes an edited consumer_timeout or
+        memory watermark reach the node.
+        */}}
+        checksum/config: {{ include (print $.Template.BasePath "/rabbit/configMap.yaml") . | sha256sum }}
+        {{- with include "app.annotations.custom" (dict "context" . "component" "rabbit") }}
         {{- . | nindent 8 }}
-      {{- end }}
+        {{- end }}
     spec:
       {{- with .Values.rabbit.priorityClass }}
       priorityClassName: {{ include "app.fullname" $ }}-{{ . }}

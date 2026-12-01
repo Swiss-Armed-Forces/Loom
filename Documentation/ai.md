@@ -366,7 +366,8 @@ no text. Two consequences run through the whole configuration:
   silent. Levels must run contiguously from zero and every one must carry a docstring, or the
   question is demoted from a scored rubric to a pick-one of bare labels with no descriptions —
   which is why `index_prioritization` has its own `IndexingUrgency` rather than reusing the
-  broker's `IndexingPriority`, whose values are `0`, `4` and `5`. And a type wrapped in a model
+  broker's `IndexingPriority`, whose values are positions in the broker's priority range and
+  neither contiguous nor all of them answerable. And a type wrapped in a model
   reports its distribution under the *field* name, while a bare one reports it under a wrapper key
   pydantic-ai chooses — so `translation_language_detection`, which reads that distribution back,
   wraps `LanguagesToDetect` in `DetectedLanguageChoice` and derives the key from the model.
@@ -421,8 +422,8 @@ about rides on the `TikaAttachment` for the same reason: both producers have it 
 reading it off the attachment's body would mean fetching that body before the question.
 
 **The container's own priority is not part of the answer.** Every extracted file is ranked from
-scratch, however its container was ranked and whoever asked for it: a zip somebody re-indexed at
-`HIGH` is not a reason to index every image inside it ahead of everything else, and a zip the model
+scratch, however its container was ranked and whoever asked for it: a zip somebody re-indexed through the
+API is not a reason to index every image inside it ahead of everything else, and a zip the model
 ranked `LOW` is not a reason to leave the correspondence inside it there. What the container
 contributes is context for the question, not a floor under it. An attachment that cannot be ranked
 is dispatched at `dispatch_index_file`'s own `MEDIUM`, the same default an unrankable intake object
