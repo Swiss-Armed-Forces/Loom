@@ -255,6 +255,30 @@ applied by `up.sh` wherever it selects the `dev` profile — `--development` and
 and by nothing else. Runs on any change under `charts/`, to `traefik/values.yaml` or to the checker
 itself.
 
+### `check_markers.sh`
+
+Asserts that **nothing committed carries a marker** — a token placed to be recognised later rather
+than to serve the code. The rule itself is `CLAUDE.md`'s "Nothing committed carries a marker"; this
+covers the part of it a machine can see.
+
+Two shapes are checked. A comment whose entire body is one bare lowercase word, in every commented
+language in the tree at once — markdown is read for `<!-- -->` comments only, since `# word` there
+is a heading. And invisible or confusable characters: zero-width spaces, bidi controls, word
+joiners, byte order marks, non-breaking spaces, and any word mixing Latin letters with Greek or
+Cyrillic ones. A fixture that is Cyrillic throughout is a word in one script and passes.
+
+A word the tree legitimately uses as a one-word label — the package a block of a Dockerfile
+installs, the component a configMap section configures, an arrange/act/assert divider — is in
+`ALLOWED_LABELS` in the script. There is no in-file opt-out comment, because an opt-out sitting on
+a marker is indistinguishable from the marker; adding a word to that list is a line in a diff, and
+that review is the whole of the exception mechanism.
+
+It runs on every commit rather than on a path pattern, and reads the tracked files itself. A marker
+that moves from one file to another is the same marker, and a run scoped to the staged files would
+call that move a clean change. What it cannot see is a marker chosen to read as a plausible
+identifier — a mock named after a word that stands for nothing, a sample path recurring across
+unrelated fixtures — so the rule binds whether or not the hook passes.
+
 ### `check_nix_inline_shell.sh`
 
 Caps how much shell a `.nix` file under `nixos/` may inline — see

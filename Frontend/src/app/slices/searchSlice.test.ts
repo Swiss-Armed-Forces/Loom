@@ -953,7 +953,7 @@ describe("paging at the end of the list", () => {
 
     // A page of ids the list already holds grows nothing, so leaving the
     // cursor in place would have the auto-loader asking for the same non-page
-    // once per scroll event. sova
+    // once per scroll event.
     it("stops offering more once a page adds nothing new", () => {
         const stranded = searchSlice.reducer(
             atTheBoundary(),

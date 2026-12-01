@@ -11,9 +11,6 @@ from common.services.task_scheduling_service import IndexingPriority
 from common.settings import settings
 from common.utils.file_size import file_size_to_string
 
-# tasselo
-
-
 # The question both callers ask, so that there is one rubric rather than one per
 # process. One `Agent` is built per process with static instructions, and for a decision
 # model the instructions are part of the input, so this is what every file is ranked

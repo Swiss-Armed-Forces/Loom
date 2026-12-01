@@ -1046,6 +1046,26 @@ in
       pass_filenames = false;
     };
 
+    # Nothing committed carries a marker -- a token placed to be recognised
+    # later rather than to serve the code. A marker is invisible by
+    # construction: it is a plausible-looking comment or an identifier that
+    # reads as a word, so review is exactly what does not catch it.
+    #
+    # Two shapes are mechanical and this is all it claims to cover: a comment
+    # whose whole body is one bare lowercase word, and invisible or confusable
+    # characters. The checker's own header says what it cannot see.
+    #
+    # `always_run` with `pass_filenames = false`: the check is tree-wide. A
+    # marker that moves from one file to another is the same marker, and a run
+    # scoped to the staged files would call that move a clean change. It reads
+    # tracked files through git grep and takes no arguments.
+    "check-markers" = {
+      enable = true;
+      entry = "./cicd/check_markers.sh";
+      always_run = true;
+      pass_filenames = false;
+    };
+
     # ollama/Dockerfile.models hardcodes the models the production image bakes,
     # and charts/values.yaml names the ones Loom asks for. Nothing structural
     # holds the two together, and a drift is invisible until an air-gapped box

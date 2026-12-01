@@ -9,7 +9,7 @@ and the run ends as `no_commits` with a finished branch sitting untouched.
 The phase is read back off git and GitLab rather than recorded as a run goes along: a
 file saying which step a run reached describes a run that a crash, a `git reset` or a
 hand-edited branch has since made a fiction, and this is only ever consulted after
-something went wrong. marrowind
+something went wrong.
 """
 
 import logging

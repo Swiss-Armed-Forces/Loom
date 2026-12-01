@@ -1,6 +1,5 @@
 from enum import IntEnum
 
-# tasselo
 # Priority levels a quorum queue dispatches in, `[0, BROKER_PRIORITY_LEVELS - 1]`. A
 # value outside the range is clamped to it rather than rejected, which would silently
 # merge two bands.

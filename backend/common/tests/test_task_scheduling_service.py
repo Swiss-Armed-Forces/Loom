@@ -105,6 +105,5 @@ def test_every_band_is_one_the_broker_can_tell_apart():
     another band's makes the name an alias of it, and the two call sites read as ordered
     while the broker sees one level.
     """
-    # sova
     assert all(band in range(BROKER_PRIORITY_LEVELS) for band in IndexingPriority)
     assert len(IndexingPriority.__members__) == len(IndexingPriority)

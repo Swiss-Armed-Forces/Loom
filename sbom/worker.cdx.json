@@ -27866,8 +27866,8 @@
       "version": "3.19"
     },
     {
-      "bom-ref": "pkg:deb/debian/imagemagick@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=2e04b56892a3226a",
-      "cpe": "cpe:2.3:a:imagemagick:imagemagick:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:deb/debian/imagemagick@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&package-id=ef1aa1bc55c1faee",
+      "cpe": "cpe:2.3:a:imagemagick:imagemagick:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*",
       "licenses": [
         {
           "license": {
@@ -28031,7 +28031,7 @@
         },
         {
           "name": "syft:metadata:installedSize",
-          "value": "189"
+          "value": "190"
         },
         {
           "name": "syft:package:foundBy",
@@ -28047,13 +28047,13 @@
         }
       ],
       "publisher": "ImageMagick Packaging Team <pkg-gmagick-im-team@lists.alioth.debian.org>",
-      "purl": "pkg:deb/debian/imagemagick@8:6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15",
+      "purl": "pkg:deb/debian/imagemagick@8:6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15",
       "type": "library",
-      "version": "8:6.9.11.60+dfsg-1.6+deb12u15"
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u16"
     },
     {
-      "bom-ref": "pkg:deb/debian/imagemagick-6-common@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=all&distro=debian-12.15&package-id=405759a58422274a&upstream=imagemagick",
-      "cpe": "cpe:2.3:a:imagemagick-6-common:imagemagick-6-common:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:deb/debian/imagemagick-6-common@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=all&distro=debian-12.15&package-id=01737d0c43d70962&upstream=imagemagick",
+      "cpe": "cpe:2.3:a:imagemagick-6-common:imagemagick-6-common:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*",
       "licenses": [
         {
           "license": {
@@ -28185,39 +28185,39 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:imagemagick-6-common:imagemagick_6_common:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:imagemagick-6-common:imagemagick_6_common:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:imagemagick-6:imagemagick-6-common:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:imagemagick-6:imagemagick-6-common:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:imagemagick-6:imagemagick_6_common:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:imagemagick-6:imagemagick_6_common:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:imagemagick:imagemagick-6-common:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:imagemagick:imagemagick-6-common:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:imagemagick:imagemagick_6_common:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:imagemagick:imagemagick_6_common:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:imagemagick_6:imagemagick-6-common:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:imagemagick_6:imagemagick-6-common:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:imagemagick_6:imagemagick_6_common:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:imagemagick_6:imagemagick_6_common:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:imagemagick_6_common:imagemagick-6-common:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:imagemagick_6_common:imagemagick-6-common:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:imagemagick_6_common:imagemagick_6_common:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:imagemagick_6_common:imagemagick_6_common:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -28241,7 +28241,7 @@
         },
         {
           "name": "syft:metadata:installedSize",
-          "value": "551"
+          "value": "553"
         },
         {
           "name": "syft:metadata:source",
@@ -28261,13 +28261,13 @@
         }
       ],
       "publisher": "ImageMagick Packaging Team <pkg-gmagick-im-team@lists.alioth.debian.org>",
-      "purl": "pkg:deb/debian/imagemagick-6-common@8:6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=all&distro=debian-12.15&upstream=imagemagick",
+      "purl": "pkg:deb/debian/imagemagick-6-common@8:6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=all&distro=debian-12.15&upstream=imagemagick",
       "type": "library",
-      "version": "8:6.9.11.60+dfsg-1.6+deb12u15"
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u16"
     },
     {
-      "bom-ref": "pkg:deb/debian/imagemagick-6.q16@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=944506dd5684f3c6&upstream=imagemagick",
-      "cpe": "cpe:2.3:a:imagemagick-6.q16:imagemagick-6.q16:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:deb/debian/imagemagick-6.q16@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&package-id=ec99661d444923a6&upstream=imagemagick",
+      "cpe": "cpe:2.3:a:imagemagick-6.q16:imagemagick-6.q16:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*",
       "licenses": [
         {
           "license": {
@@ -28399,23 +28399,23 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:imagemagick-6.q16:imagemagick_6.q16:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:imagemagick-6.q16:imagemagick_6.q16:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:imagemagick:imagemagick-6.q16:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:imagemagick:imagemagick-6.q16:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:imagemagick:imagemagick_6.q16:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:imagemagick:imagemagick_6.q16:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:imagemagick_6.q16:imagemagick-6.q16:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:imagemagick_6.q16:imagemagick-6.q16:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:imagemagick_6.q16:imagemagick_6.q16:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:imagemagick_6.q16:imagemagick_6.q16:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -28443,7 +28443,7 @@
         },
         {
           "name": "syft:metadata:installedSize",
-          "value": "629"
+          "value": "631"
         },
         {
           "name": "syft:metadata:source",
@@ -28463,9 +28463,9 @@
         }
       ],
       "publisher": "ImageMagick Packaging Team <pkg-gmagick-im-team@lists.alioth.debian.org>",
-      "purl": "pkg:deb/debian/imagemagick-6.q16@8:6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&upstream=imagemagick",
+      "purl": "pkg:deb/debian/imagemagick-6.q16@8:6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&upstream=imagemagick",
       "type": "library",
-      "version": "8:6.9.11.60+dfsg-1.6+deb12u15"
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u16"
     },
     {
       "bom-ref": "pkg:deb/debian/init-system-helpers@1.65.2%2Bdeb12u1?arch=all&distro=debian-12.15&package-id=bc67df4e4ad2e833",
@@ -46703,8 +46703,8 @@
       "version": "1:5.44-3"
     },
     {
-      "bom-ref": "pkg:deb/debian/libmagickcore-6-arch-config@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=7f77322c152d6c70&upstream=imagemagick",
-      "cpe": "cpe:2.3:a:libmagickcore-6-arch-config:libmagickcore-6-arch-config:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:deb/debian/libmagickcore-6-arch-config@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&package-id=13bd84d61b51c521&upstream=imagemagick",
+      "cpe": "cpe:2.3:a:libmagickcore-6-arch-config:libmagickcore-6-arch-config:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*",
       "licenses": [
         {
           "license": {
@@ -46836,55 +46836,55 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore-6-arch-config:libmagickcore_6_arch_config:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore-6-arch-config:libmagickcore_6_arch_config:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore-6-arch:libmagickcore-6-arch-config:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore-6-arch:libmagickcore-6-arch-config:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore-6-arch:libmagickcore_6_arch_config:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore-6-arch:libmagickcore_6_arch_config:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore-6:libmagickcore-6-arch-config:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore-6:libmagickcore-6-arch-config:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore-6:libmagickcore_6_arch_config:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore-6:libmagickcore_6_arch_config:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore:libmagickcore-6-arch-config:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore:libmagickcore-6-arch-config:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore:libmagickcore_6_arch_config:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore:libmagickcore_6_arch_config:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore_6:libmagickcore-6-arch-config:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore_6:libmagickcore-6-arch-config:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore_6:libmagickcore_6_arch_config:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore_6:libmagickcore_6_arch_config:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore_6_arch:libmagickcore-6-arch-config:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore_6_arch:libmagickcore-6-arch-config:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore_6_arch:libmagickcore_6_arch_config:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore_6_arch:libmagickcore_6_arch_config:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore_6_arch_config:libmagickcore-6-arch-config:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore_6_arch_config:libmagickcore-6-arch-config:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore_6_arch_config:libmagickcore_6_arch_config:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore_6_arch_config:libmagickcore_6_arch_config:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -46900,7 +46900,7 @@
         },
         {
           "name": "syft:metadata:installedSize",
-          "value": "237"
+          "value": "239"
         },
         {
           "name": "syft:metadata:source",
@@ -46920,13 +46920,13 @@
         }
       ],
       "publisher": "ImageMagick Packaging Team <pkg-gmagick-im-team@lists.alioth.debian.org>",
-      "purl": "pkg:deb/debian/libmagickcore-6-arch-config@8:6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&upstream=imagemagick",
+      "purl": "pkg:deb/debian/libmagickcore-6-arch-config@8:6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&upstream=imagemagick",
       "type": "library",
-      "version": "8:6.9.11.60+dfsg-1.6+deb12u15"
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u16"
     },
     {
-      "bom-ref": "pkg:deb/debian/libmagickcore-6-headers@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=all&distro=debian-12.15&package-id=c414bd7a93429959&upstream=imagemagick",
-      "cpe": "cpe:2.3:a:libmagickcore-6-headers:libmagickcore-6-headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:deb/debian/libmagickcore-6-headers@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=all&distro=debian-12.15&package-id=6ca792c991353800&upstream=imagemagick",
+      "cpe": "cpe:2.3:a:libmagickcore-6-headers:libmagickcore-6-headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*",
       "licenses": [
         {
           "license": {
@@ -47058,39 +47058,39 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore-6-headers:libmagickcore_6_headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore-6-headers:libmagickcore_6_headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore-6:libmagickcore-6-headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore-6:libmagickcore-6-headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore-6:libmagickcore_6_headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore-6:libmagickcore_6_headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore:libmagickcore-6-headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore:libmagickcore-6-headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore:libmagickcore_6_headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore:libmagickcore_6_headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore_6:libmagickcore-6-headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore_6:libmagickcore-6-headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore_6:libmagickcore_6_headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore_6:libmagickcore_6_headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore_6_headers:libmagickcore-6-headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore_6_headers:libmagickcore-6-headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore_6_headers:libmagickcore_6_headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore_6_headers:libmagickcore_6_headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -47146,13 +47146,13 @@
         }
       ],
       "publisher": "ImageMagick Packaging Team <pkg-gmagick-im-team@lists.alioth.debian.org>",
-      "purl": "pkg:deb/debian/libmagickcore-6-headers@8:6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=all&distro=debian-12.15&upstream=imagemagick",
+      "purl": "pkg:deb/debian/libmagickcore-6-headers@8:6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=all&distro=debian-12.15&upstream=imagemagick",
       "type": "library",
-      "version": "8:6.9.11.60+dfsg-1.6+deb12u15"
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u16"
     },
     {
-      "bom-ref": "pkg:deb/debian/libmagickcore-6.q16-6@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=6b42afd64dd4a927&upstream=imagemagick",
-      "cpe": "cpe:2.3:a:libmagickcore-6.q16-6:libmagickcore-6.q16-6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:deb/debian/libmagickcore-6.q16-6@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&package-id=c33ecaaeeded4701&upstream=imagemagick",
+      "cpe": "cpe:2.3:a:libmagickcore-6.q16-6:libmagickcore-6.q16-6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*",
       "licenses": [
         {
           "license": {
@@ -47284,39 +47284,39 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore-6.q16-6:libmagickcore_6.q16_6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore-6.q16-6:libmagickcore_6.q16_6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore-6.q16:libmagickcore-6.q16-6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore-6.q16:libmagickcore-6.q16-6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore-6.q16:libmagickcore_6.q16_6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore-6.q16:libmagickcore_6.q16_6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore:libmagickcore-6.q16-6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore:libmagickcore-6.q16-6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore:libmagickcore_6.q16_6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore:libmagickcore_6.q16_6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore_6.q16:libmagickcore-6.q16-6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore_6.q16:libmagickcore-6.q16-6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore_6.q16:libmagickcore_6.q16_6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore_6.q16:libmagickcore_6.q16_6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore_6.q16_6:libmagickcore-6.q16-6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore_6.q16_6:libmagickcore-6.q16-6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore_6.q16_6:libmagickcore_6.q16_6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore_6.q16_6:libmagickcore_6.q16_6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -47332,7 +47332,7 @@
         },
         {
           "name": "syft:metadata:installedSize",
-          "value": "6661"
+          "value": "6671"
         },
         {
           "name": "syft:metadata:source",
@@ -47352,13 +47352,13 @@
         }
       ],
       "publisher": "ImageMagick Packaging Team <pkg-gmagick-im-team@lists.alioth.debian.org>",
-      "purl": "pkg:deb/debian/libmagickcore-6.q16-6@8:6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&upstream=imagemagick",
+      "purl": "pkg:deb/debian/libmagickcore-6.q16-6@8:6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&upstream=imagemagick",
       "type": "library",
-      "version": "8:6.9.11.60+dfsg-1.6+deb12u15"
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u16"
     },
     {
-      "bom-ref": "pkg:deb/debian/libmagickcore-6.q16-6-extra@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=3c2044985bc21fdc&upstream=imagemagick",
-      "cpe": "cpe:2.3:a:libmagickcore-6.q16-6-extra:libmagickcore-6.q16-6-extra:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:deb/debian/libmagickcore-6.q16-6-extra@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&package-id=acc567cab564093d&upstream=imagemagick",
+      "cpe": "cpe:2.3:a:libmagickcore-6.q16-6-extra:libmagickcore-6.q16-6-extra:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*",
       "licenses": [
         {
           "license": {
@@ -47490,55 +47490,55 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore-6.q16-6-extra:libmagickcore_6.q16_6_extra:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore-6.q16-6-extra:libmagickcore_6.q16_6_extra:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore-6.q16-6:libmagickcore-6.q16-6-extra:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore-6.q16-6:libmagickcore-6.q16-6-extra:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore-6.q16-6:libmagickcore_6.q16_6_extra:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore-6.q16-6:libmagickcore_6.q16_6_extra:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore-6.q16:libmagickcore-6.q16-6-extra:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore-6.q16:libmagickcore-6.q16-6-extra:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore-6.q16:libmagickcore_6.q16_6_extra:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore-6.q16:libmagickcore_6.q16_6_extra:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore:libmagickcore-6.q16-6-extra:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore:libmagickcore-6.q16-6-extra:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore:libmagickcore_6.q16_6_extra:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore:libmagickcore_6.q16_6_extra:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore_6.q16:libmagickcore-6.q16-6-extra:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore_6.q16:libmagickcore-6.q16-6-extra:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore_6.q16:libmagickcore_6.q16_6_extra:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore_6.q16:libmagickcore_6.q16_6_extra:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore_6.q16_6:libmagickcore-6.q16-6-extra:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore_6.q16_6:libmagickcore-6.q16-6-extra:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore_6.q16_6:libmagickcore_6.q16_6_extra:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore_6.q16_6:libmagickcore_6.q16_6_extra:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore_6.q16_6_extra:libmagickcore-6.q16-6-extra:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore_6.q16_6_extra:libmagickcore-6.q16-6-extra:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore_6.q16_6_extra:libmagickcore_6.q16_6_extra:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore_6.q16_6_extra:libmagickcore_6.q16_6_extra:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -47554,7 +47554,7 @@
         },
         {
           "name": "syft:metadata:installedSize",
-          "value": "405"
+          "value": "407"
         },
         {
           "name": "syft:metadata:source",
@@ -47574,13 +47574,13 @@
         }
       ],
       "publisher": "ImageMagick Packaging Team <pkg-gmagick-im-team@lists.alioth.debian.org>",
-      "purl": "pkg:deb/debian/libmagickcore-6.q16-6-extra@8:6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&upstream=imagemagick",
+      "purl": "pkg:deb/debian/libmagickcore-6.q16-6-extra@8:6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&upstream=imagemagick",
       "type": "library",
-      "version": "8:6.9.11.60+dfsg-1.6+deb12u15"
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u16"
     },
     {
-      "bom-ref": "pkg:deb/debian/libmagickcore-6.q16-dev@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=87bdc78445edf735&upstream=imagemagick",
-      "cpe": "cpe:2.3:a:libmagickcore-6.q16-dev:libmagickcore-6.q16-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:deb/debian/libmagickcore-6.q16-dev@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&package-id=80b2c3acc9b53447&upstream=imagemagick",
+      "cpe": "cpe:2.3:a:libmagickcore-6.q16-dev:libmagickcore-6.q16-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*",
       "licenses": [
         {
           "license": {
@@ -47712,39 +47712,39 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore-6.q16-dev:libmagickcore_6.q16_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore-6.q16-dev:libmagickcore_6.q16_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore-6.q16:libmagickcore-6.q16-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore-6.q16:libmagickcore-6.q16-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore-6.q16:libmagickcore_6.q16_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore-6.q16:libmagickcore_6.q16_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore:libmagickcore-6.q16-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore:libmagickcore-6.q16-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore:libmagickcore_6.q16_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore:libmagickcore_6.q16_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore_6.q16:libmagickcore-6.q16-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore_6.q16:libmagickcore-6.q16-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore_6.q16:libmagickcore_6.q16_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore_6.q16:libmagickcore_6.q16_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore_6.q16_dev:libmagickcore-6.q16-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore_6.q16_dev:libmagickcore-6.q16-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore_6.q16_dev:libmagickcore_6.q16_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore_6.q16_dev:libmagickcore_6.q16_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -47760,7 +47760,7 @@
         },
         {
           "name": "syft:metadata:installedSize",
-          "value": "5151"
+          "value": "5166"
         },
         {
           "name": "syft:metadata:source",
@@ -47780,13 +47780,13 @@
         }
       ],
       "publisher": "ImageMagick Packaging Team <pkg-gmagick-im-team@lists.alioth.debian.org>",
-      "purl": "pkg:deb/debian/libmagickcore-6.q16-dev@8:6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&upstream=imagemagick",
+      "purl": "pkg:deb/debian/libmagickcore-6.q16-dev@8:6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&upstream=imagemagick",
       "type": "library",
-      "version": "8:6.9.11.60+dfsg-1.6+deb12u15"
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u16"
     },
     {
-      "bom-ref": "pkg:deb/debian/libmagickcore-dev@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=all&distro=debian-12.15&package-id=d06c1c39ee713758&upstream=imagemagick",
-      "cpe": "cpe:2.3:a:libmagickcore-dev:libmagickcore-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:deb/debian/libmagickcore-dev@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=all&distro=debian-12.15&package-id=77b6d8c1793f159d&upstream=imagemagick",
+      "cpe": "cpe:2.3:a:libmagickcore-dev:libmagickcore-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*",
       "licenses": [
         {
           "license": {
@@ -47918,23 +47918,23 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore-dev:libmagickcore_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore-dev:libmagickcore_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore:libmagickcore-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore:libmagickcore-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore:libmagickcore_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore:libmagickcore_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore_dev:libmagickcore-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore_dev:libmagickcore-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickcore_dev:libmagickcore_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickcore_dev:libmagickcore_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -47990,13 +47990,13 @@
         }
       ],
       "publisher": "ImageMagick Packaging Team <pkg-gmagick-im-team@lists.alioth.debian.org>",
-      "purl": "pkg:deb/debian/libmagickcore-dev@8:6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=all&distro=debian-12.15&upstream=imagemagick",
+      "purl": "pkg:deb/debian/libmagickcore-dev@8:6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=all&distro=debian-12.15&upstream=imagemagick",
       "type": "library",
-      "version": "8:6.9.11.60+dfsg-1.6+deb12u15"
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u16"
     },
     {
-      "bom-ref": "pkg:deb/debian/libmagickwand-6-headers@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=all&distro=debian-12.15&package-id=6f1211f316b5cef9&upstream=imagemagick",
-      "cpe": "cpe:2.3:a:libmagickwand-6-headers:libmagickwand-6-headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:deb/debian/libmagickwand-6-headers@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=all&distro=debian-12.15&package-id=021ce954d0924d96&upstream=imagemagick",
+      "cpe": "cpe:2.3:a:libmagickwand-6-headers:libmagickwand-6-headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*",
       "licenses": [
         {
           "license": {
@@ -48128,39 +48128,39 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand-6-headers:libmagickwand_6_headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand-6-headers:libmagickwand_6_headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand-6:libmagickwand-6-headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand-6:libmagickwand-6-headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand-6:libmagickwand_6_headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand-6:libmagickwand_6_headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand:libmagickwand-6-headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand:libmagickwand-6-headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand:libmagickwand_6_headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand:libmagickwand_6_headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand_6:libmagickwand-6-headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand_6:libmagickwand-6-headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand_6:libmagickwand_6_headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand_6:libmagickwand_6_headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand_6_headers:libmagickwand-6-headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand_6_headers:libmagickwand-6-headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand_6_headers:libmagickwand_6_headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand_6_headers:libmagickwand_6_headers:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -48216,13 +48216,13 @@
         }
       ],
       "publisher": "ImageMagick Packaging Team <pkg-gmagick-im-team@lists.alioth.debian.org>",
-      "purl": "pkg:deb/debian/libmagickwand-6-headers@8:6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=all&distro=debian-12.15&upstream=imagemagick",
+      "purl": "pkg:deb/debian/libmagickwand-6-headers@8:6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=all&distro=debian-12.15&upstream=imagemagick",
       "type": "library",
-      "version": "8:6.9.11.60+dfsg-1.6+deb12u15"
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u16"
     },
     {
-      "bom-ref": "pkg:deb/debian/libmagickwand-6.q16-6@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=0a377236260ac8f9&upstream=imagemagick",
-      "cpe": "cpe:2.3:a:libmagickwand-6.q16-6:libmagickwand-6.q16-6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:deb/debian/libmagickwand-6.q16-6@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&package-id=d86f571a9ce06dc4&upstream=imagemagick",
+      "cpe": "cpe:2.3:a:libmagickwand-6.q16-6:libmagickwand-6.q16-6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*",
       "licenses": [
         {
           "license": {
@@ -48354,39 +48354,39 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand-6.q16-6:libmagickwand_6.q16_6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand-6.q16-6:libmagickwand_6.q16_6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand-6.q16:libmagickwand-6.q16-6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand-6.q16:libmagickwand-6.q16-6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand-6.q16:libmagickwand_6.q16_6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand-6.q16:libmagickwand_6.q16_6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand:libmagickwand-6.q16-6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand:libmagickwand-6.q16-6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand:libmagickwand_6.q16_6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand:libmagickwand_6.q16_6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand_6.q16:libmagickwand-6.q16-6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand_6.q16:libmagickwand-6.q16-6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand_6.q16:libmagickwand_6.q16_6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand_6.q16:libmagickwand_6.q16_6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand_6.q16_6:libmagickwand-6.q16-6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand_6.q16_6:libmagickwand-6.q16-6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand_6.q16_6:libmagickwand_6.q16_6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand_6.q16_6:libmagickwand_6.q16_6:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -48402,7 +48402,7 @@
         },
         {
           "name": "syft:metadata:installedSize",
-          "value": "1392"
+          "value": "1394"
         },
         {
           "name": "syft:metadata:source",
@@ -48422,13 +48422,13 @@
         }
       ],
       "publisher": "ImageMagick Packaging Team <pkg-gmagick-im-team@lists.alioth.debian.org>",
-      "purl": "pkg:deb/debian/libmagickwand-6.q16-6@8:6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&upstream=imagemagick",
+      "purl": "pkg:deb/debian/libmagickwand-6.q16-6@8:6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&upstream=imagemagick",
       "type": "library",
-      "version": "8:6.9.11.60+dfsg-1.6+deb12u15"
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u16"
     },
     {
-      "bom-ref": "pkg:deb/debian/libmagickwand-6.q16-dev@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=4109ccbc9158b362&upstream=imagemagick",
-      "cpe": "cpe:2.3:a:libmagickwand-6.q16-dev:libmagickwand-6.q16-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:deb/debian/libmagickwand-6.q16-dev@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&package-id=bb84dbf98b11b973&upstream=imagemagick",
+      "cpe": "cpe:2.3:a:libmagickwand-6.q16-dev:libmagickwand-6.q16-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*",
       "licenses": [
         {
           "license": {
@@ -48560,39 +48560,39 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand-6.q16-dev:libmagickwand_6.q16_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand-6.q16-dev:libmagickwand_6.q16_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand-6.q16:libmagickwand-6.q16-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand-6.q16:libmagickwand-6.q16-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand-6.q16:libmagickwand_6.q16_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand-6.q16:libmagickwand_6.q16_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand:libmagickwand-6.q16-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand:libmagickwand-6.q16-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand:libmagickwand_6.q16_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand:libmagickwand_6.q16_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand_6.q16:libmagickwand-6.q16-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand_6.q16:libmagickwand-6.q16-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand_6.q16:libmagickwand_6.q16_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand_6.q16:libmagickwand_6.q16_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand_6.q16_dev:libmagickwand-6.q16-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand_6.q16_dev:libmagickwand-6.q16-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand_6.q16_dev:libmagickwand_6.q16_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand_6.q16_dev:libmagickwand_6.q16_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -48608,7 +48608,7 @@
         },
         {
           "name": "syft:metadata:installedSize",
-          "value": "2667"
+          "value": "2669"
         },
         {
           "name": "syft:metadata:source",
@@ -48628,13 +48628,13 @@
         }
       ],
       "publisher": "ImageMagick Packaging Team <pkg-gmagick-im-team@lists.alioth.debian.org>",
-      "purl": "pkg:deb/debian/libmagickwand-6.q16-dev@8:6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&upstream=imagemagick",
+      "purl": "pkg:deb/debian/libmagickwand-6.q16-dev@8:6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&upstream=imagemagick",
       "type": "library",
-      "version": "8:6.9.11.60+dfsg-1.6+deb12u15"
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u16"
     },
     {
-      "bom-ref": "pkg:deb/debian/libmagickwand-dev@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=all&distro=debian-12.15&package-id=6aab8dbc65a9be82&upstream=imagemagick",
-      "cpe": "cpe:2.3:a:libmagickwand-dev:libmagickwand-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:deb/debian/libmagickwand-dev@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=all&distro=debian-12.15&package-id=f9748769a0cb9d21&upstream=imagemagick",
+      "cpe": "cpe:2.3:a:libmagickwand-dev:libmagickwand-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*",
       "licenses": [
         {
           "license": {
@@ -48766,23 +48766,23 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand-dev:libmagickwand_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand-dev:libmagickwand_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand:libmagickwand-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand:libmagickwand-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand:libmagickwand_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand:libmagickwand_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand_dev:libmagickwand-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand_dev:libmagickwand-dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libmagickwand_dev:libmagickwand_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u15:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libmagickwand_dev:libmagickwand_dev:8\\:6.9.11.60\\+dfsg-1.6\\+deb12u16:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -48838,9 +48838,9 @@
         }
       ],
       "publisher": "ImageMagick Packaging Team <pkg-gmagick-im-team@lists.alioth.debian.org>",
-      "purl": "pkg:deb/debian/libmagickwand-dev@8:6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=all&distro=debian-12.15&upstream=imagemagick",
+      "purl": "pkg:deb/debian/libmagickwand-dev@8:6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=all&distro=debian-12.15&upstream=imagemagick",
       "type": "library",
-      "version": "8:6.9.11.60+dfsg-1.6+deb12u15"
+      "version": "8:6.9.11.60+dfsg-1.6+deb12u16"
     },
     {
       "bom-ref": "pkg:deb/debian/libmariadb-dev@1%3A10.11.18-0%2Bdeb12u1?arch=amd64&distro=debian-12.15&package-id=b587b3626f383fa0&upstream=mariadb",
@@ -82931,7 +82931,7 @@
       "version": "4.0.17-0+deb12u3"
     },
     {
-      "bom-ref": "pkg:pypi/worker@0.1.0?package-id=fd836febb8326ea2",
+      "bom-ref": "pkg:pypi/worker@0.1.0?package-id=4699dd157a8e4969",
       "cpe": "cpe:2.3:a:python-worker:python-worker:0.1.0:*:*:*:*:*:*:*",
       "externalReferences": [
         {
@@ -85114,22 +85114,22 @@
       "ref": "pkg:deb/debian/icu-devtools@72.1-3%2Bdeb12u1?arch=amd64&distro=debian-12.15&package-id=cf57adbba34031bc&upstream=icu"
     },
     {
-      "ref": "pkg:deb/debian/imagemagick-6-common@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=all&distro=debian-12.15&package-id=405759a58422274a&upstream=imagemagick"
+      "ref": "pkg:deb/debian/imagemagick-6-common@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=all&distro=debian-12.15&package-id=01737d0c43d70962&upstream=imagemagick"
     },
     {
       "dependsOn": [
         "pkg:deb/debian/hicolor-icon-theme@0.17-2?arch=all&distro=debian-12.15&package-id=ce5233c185593c72",
         "pkg:deb/debian/libc6@2.36-9%2Bdeb12u14?arch=amd64&distro=debian-12.15&package-id=3d449c1cd40f62d0&upstream=glibc",
-        "pkg:deb/debian/libmagickcore-6.q16-6@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=6b42afd64dd4a927&upstream=imagemagick",
-        "pkg:deb/debian/libmagickwand-6.q16-6@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=0a377236260ac8f9&upstream=imagemagick"
+        "pkg:deb/debian/libmagickcore-6.q16-6@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&package-id=c33ecaaeeded4701&upstream=imagemagick",
+        "pkg:deb/debian/libmagickwand-6.q16-6@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&package-id=d86f571a9ce06dc4&upstream=imagemagick"
       ],
-      "ref": "pkg:deb/debian/imagemagick-6.q16@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=944506dd5684f3c6&upstream=imagemagick"
+      "ref": "pkg:deb/debian/imagemagick-6.q16@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&package-id=ec99661d444923a6&upstream=imagemagick"
     },
     {
       "dependsOn": [
-        "pkg:deb/debian/imagemagick-6.q16@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=944506dd5684f3c6&upstream=imagemagick"
+        "pkg:deb/debian/imagemagick-6.q16@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&package-id=ec99661d444923a6&upstream=imagemagick"
       ],
-      "ref": "pkg:deb/debian/imagemagick@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=2e04b56892a3226a"
+      "ref": "pkg:deb/debian/imagemagick@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&package-id=ef1aa1bc55c1faee"
     },
     {
       "dependsOn": [
@@ -86515,17 +86515,17 @@
     {
       "dependsOn": [
         "pkg:deb/debian/dpkg@1.21.23?arch=amd64&distro=debian-12.15&package-id=73ddb57553ac7816",
-        "pkg:deb/debian/imagemagick-6-common@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=all&distro=debian-12.15&package-id=405759a58422274a&upstream=imagemagick",
-        "pkg:deb/debian/libmagickcore-6-headers@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=all&distro=debian-12.15&package-id=c414bd7a93429959&upstream=imagemagick"
+        "pkg:deb/debian/imagemagick-6-common@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=all&distro=debian-12.15&package-id=01737d0c43d70962&upstream=imagemagick",
+        "pkg:deb/debian/libmagickcore-6-headers@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=all&distro=debian-12.15&package-id=6ca792c991353800&upstream=imagemagick"
       ],
-      "ref": "pkg:deb/debian/libmagickcore-6-arch-config@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=7f77322c152d6c70&upstream=imagemagick"
+      "ref": "pkg:deb/debian/libmagickcore-6-arch-config@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&package-id=13bd84d61b51c521&upstream=imagemagick"
     },
     {
       "dependsOn": [
         "pkg:deb/debian/dpkg@1.21.23?arch=amd64&distro=debian-12.15&package-id=73ddb57553ac7816",
-        "pkg:deb/debian/imagemagick-6-common@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=all&distro=debian-12.15&package-id=405759a58422274a&upstream=imagemagick"
+        "pkg:deb/debian/imagemagick-6-common@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=all&distro=debian-12.15&package-id=01737d0c43d70962&upstream=imagemagick"
       ],
-      "ref": "pkg:deb/debian/libmagickcore-6-headers@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=all&distro=debian-12.15&package-id=c414bd7a93429959&upstream=imagemagick"
+      "ref": "pkg:deb/debian/libmagickcore-6-headers@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=all&distro=debian-12.15&package-id=6ca792c991353800&upstream=imagemagick"
     },
     {
       "dependsOn": [
@@ -86533,20 +86533,20 @@
         "pkg:deb/debian/libcairo2@1.16.0-7?arch=amd64&distro=debian-12.15&package-id=28d5ccf8758a4075&upstream=cairo",
         "pkg:deb/debian/libdjvulibre21@3.5.28-2.2~deb12u1?arch=amd64&distro=debian-12.15&package-id=418baeddfb5419b1&upstream=djvulibre",
         "pkg:deb/debian/libglib2.0-0@2.74.6-2%2Bdeb12u9?arch=amd64&distro=debian-12.15&package-id=f7e49c1a6279cc8f&upstream=glib2.0",
-        "pkg:deb/debian/libmagickcore-6.q16-6@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=6b42afd64dd4a927&upstream=imagemagick",
-        "pkg:deb/debian/libmagickwand-6.q16-6@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=0a377236260ac8f9&upstream=imagemagick",
+        "pkg:deb/debian/libmagickcore-6.q16-6@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&package-id=c33ecaaeeded4701&upstream=imagemagick",
+        "pkg:deb/debian/libmagickwand-6.q16-6@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&package-id=d86f571a9ce06dc4&upstream=imagemagick",
         "pkg:deb/debian/libopenexr-3-1-30@3.1.5-5?arch=amd64&distro=debian-12.15&package-id=ac9f96c95674631f&upstream=openexr",
         "pkg:deb/debian/libpango-1.0-0@1.50.12%2Bds-1?arch=amd64&distro=debian-12.15&package-id=e4e0b393b306faa8&upstream=pango1.0",
         "pkg:deb/debian/libpangocairo-1.0-0@1.50.12%2Bds-1?arch=amd64&distro=debian-12.15&package-id=a46d5a098e13c5ca&upstream=pango1.0",
         "pkg:deb/debian/libwmflite-0.2-7@0.2.12-5.1?arch=amd64&distro=debian-12.15&package-id=218765409402dcb0&upstream=libwmf",
         "pkg:deb/debian/libxml2@2.9.14%2Bdfsg-1.3~deb12u6?arch=amd64&distro=debian-12.15&package-id=dee83f732098ecac"
       ],
-      "ref": "pkg:deb/debian/libmagickcore-6.q16-6-extra@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=3c2044985bc21fdc&upstream=imagemagick"
+      "ref": "pkg:deb/debian/libmagickcore-6.q16-6-extra@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&package-id=acc567cab564093d&upstream=imagemagick"
     },
     {
       "dependsOn": [
         "pkg:deb/debian/dpkg@1.21.23?arch=amd64&distro=debian-12.15&package-id=73ddb57553ac7816",
-        "pkg:deb/debian/imagemagick-6-common@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=all&distro=debian-12.15&package-id=405759a58422274a&upstream=imagemagick",
+        "pkg:deb/debian/imagemagick-6-common@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=all&distro=debian-12.15&package-id=01737d0c43d70962&upstream=imagemagick",
         "pkg:deb/debian/libbz2-1.0@1.0.8-5%2Bb1?arch=amd64&distro=debian-12.15&package-id=751ec9ae4280dd32&upstream=bzip2%401.0.8-5",
         "pkg:deb/debian/libc6@2.36-9%2Bdeb12u14?arch=amd64&distro=debian-12.15&package-id=3d449c1cd40f62d0&upstream=glibc",
         "pkg:deb/debian/libfftw3-double3@3.3.10-1?arch=amd64&distro=debian-12.15&package-id=1b7b2c24f9f0036a&upstream=fftw3",
@@ -86572,7 +86572,7 @@
         "pkg:deb/debian/libxml2@2.9.14%2Bdfsg-1.3~deb12u6?arch=amd64&distro=debian-12.15&package-id=dee83f732098ecac",
         "pkg:deb/debian/zlib1g@1%3A1.2.13.dfsg-1?arch=amd64&distro=debian-12.15&package-id=077923f667034501&upstream=zlib"
       ],
-      "ref": "pkg:deb/debian/libmagickcore-6.q16-6@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=6b42afd64dd4a927&upstream=imagemagick"
+      "ref": "pkg:deb/debian/libmagickcore-6.q16-6@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&package-id=c33ecaaeeded4701&upstream=imagemagick"
     },
     {
       "dependsOn": [
@@ -86587,9 +86587,9 @@
         "pkg:deb/debian/liblcms2-dev@2.14-2%2Bdeb12u1?arch=amd64&distro=debian-12.15&package-id=01810ca88e0561c7&upstream=lcms2",
         "pkg:deb/debian/liblqr-1-0-dev@0.4.2-2.1?arch=amd64&distro=debian-12.15&package-id=e414a4bf157e3b9c&upstream=liblqr",
         "pkg:deb/debian/libltdl-dev@2.4.7-7~deb12u1?arch=amd64&distro=debian-12.15&package-id=2eaf634887c076e8&upstream=libtool",
-        "pkg:deb/debian/libmagickcore-6-arch-config@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=7f77322c152d6c70&upstream=imagemagick",
-        "pkg:deb/debian/libmagickcore-6.q16-6-extra@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=3c2044985bc21fdc&upstream=imagemagick",
-        "pkg:deb/debian/libmagickcore-6.q16-6@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=6b42afd64dd4a927&upstream=imagemagick",
+        "pkg:deb/debian/libmagickcore-6-arch-config@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&package-id=13bd84d61b51c521&upstream=imagemagick",
+        "pkg:deb/debian/libmagickcore-6.q16-6-extra@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&package-id=acc567cab564093d&upstream=imagemagick",
+        "pkg:deb/debian/libmagickcore-6.q16-6@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&package-id=c33ecaaeeded4701&upstream=imagemagick",
         "pkg:deb/debian/libopenexr-dev@3.1.5-5?arch=amd64&distro=debian-12.15&package-id=229cdd73859abf63&upstream=openexr",
         "pkg:deb/debian/libopenjp2-7-dev@2.5.0-2%2Bdeb12u3?arch=amd64&distro=debian-12.15&package-id=29b0a2eb864a8178&upstream=openjpeg2",
         "pkg:deb/debian/libpng-dev@1.6.39-2%2Bdeb12u5?arch=amd64&distro=debian-12.15&package-id=d67ee5b80d5b9a28&upstream=libpng1.6",
@@ -86604,55 +86604,55 @@
         "pkg:deb/debian/pkgconf@1.8.1-1?arch=amd64&distro=debian-12.15&package-id=56ff2a67ab1f264e",
         "pkg:deb/debian/zlib1g-dev@1%3A1.2.13.dfsg-1?arch=amd64&distro=debian-12.15&package-id=3f28e512f3f6e928&upstream=zlib"
       ],
-      "ref": "pkg:deb/debian/libmagickcore-6.q16-dev@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=87bdc78445edf735&upstream=imagemagick"
+      "ref": "pkg:deb/debian/libmagickcore-6.q16-dev@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&package-id=80b2c3acc9b53447&upstream=imagemagick"
     },
     {
       "dependsOn": [
         "pkg:deb/debian/dpkg@1.21.23?arch=amd64&distro=debian-12.15&package-id=73ddb57553ac7816",
-        "pkg:deb/debian/imagemagick-6-common@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=all&distro=debian-12.15&package-id=405759a58422274a&upstream=imagemagick",
-        "pkg:deb/debian/libmagickcore-6.q16-dev@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=87bdc78445edf735&upstream=imagemagick"
+        "pkg:deb/debian/imagemagick-6-common@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=all&distro=debian-12.15&package-id=01737d0c43d70962&upstream=imagemagick",
+        "pkg:deb/debian/libmagickcore-6.q16-dev@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&package-id=80b2c3acc9b53447&upstream=imagemagick"
       ],
-      "ref": "pkg:deb/debian/libmagickcore-dev@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=all&distro=debian-12.15&package-id=d06c1c39ee713758&upstream=imagemagick"
+      "ref": "pkg:deb/debian/libmagickcore-dev@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=all&distro=debian-12.15&package-id=77b6d8c1793f159d&upstream=imagemagick"
     },
     {
       "dependsOn": [
         "pkg:deb/debian/dpkg@1.21.23?arch=amd64&distro=debian-12.15&package-id=73ddb57553ac7816",
-        "pkg:deb/debian/imagemagick-6-common@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=all&distro=debian-12.15&package-id=405759a58422274a&upstream=imagemagick",
-        "pkg:deb/debian/libmagickcore-6-headers@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=all&distro=debian-12.15&package-id=c414bd7a93429959&upstream=imagemagick"
+        "pkg:deb/debian/imagemagick-6-common@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=all&distro=debian-12.15&package-id=01737d0c43d70962&upstream=imagemagick",
+        "pkg:deb/debian/libmagickcore-6-headers@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=all&distro=debian-12.15&package-id=6ca792c991353800&upstream=imagemagick"
       ],
-      "ref": "pkg:deb/debian/libmagickwand-6-headers@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=all&distro=debian-12.15&package-id=6f1211f316b5cef9&upstream=imagemagick"
+      "ref": "pkg:deb/debian/libmagickwand-6-headers@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=all&distro=debian-12.15&package-id=021ce954d0924d96&upstream=imagemagick"
     },
     {
       "dependsOn": [
         "pkg:deb/debian/dpkg@1.21.23?arch=amd64&distro=debian-12.15&package-id=73ddb57553ac7816",
-        "pkg:deb/debian/imagemagick-6-common@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=all&distro=debian-12.15&package-id=405759a58422274a&upstream=imagemagick",
+        "pkg:deb/debian/imagemagick-6-common@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=all&distro=debian-12.15&package-id=01737d0c43d70962&upstream=imagemagick",
         "pkg:deb/debian/libc6@2.36-9%2Bdeb12u14?arch=amd64&distro=debian-12.15&package-id=3d449c1cd40f62d0&upstream=glibc",
         "pkg:deb/debian/libgcc-s1@12.2.0-14%2Bdeb12u1?arch=amd64&distro=debian-12.15&package-id=9454a77b5ea4561d&upstream=gcc-12",
         "pkg:deb/debian/libgomp1@12.2.0-14%2Bdeb12u1?arch=amd64&distro=debian-12.15&package-id=5c053ad6c4a6e4ee&upstream=gcc-12",
-        "pkg:deb/debian/libmagickcore-6.q16-6@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=6b42afd64dd4a927&upstream=imagemagick",
+        "pkg:deb/debian/libmagickcore-6.q16-6@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&package-id=c33ecaaeeded4701&upstream=imagemagick",
         "pkg:deb/debian/libx11-6@2%3A1.8.4-2%2Bdeb12u2?arch=amd64&distro=debian-12.15&package-id=34a64022d390bd72&upstream=libx11"
       ],
-      "ref": "pkg:deb/debian/libmagickwand-6.q16-6@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=0a377236260ac8f9&upstream=imagemagick"
+      "ref": "pkg:deb/debian/libmagickwand-6.q16-6@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&package-id=d86f571a9ce06dc4&upstream=imagemagick"
     },
     {
       "dependsOn": [
         "pkg:deb/debian/dpkg@1.21.23?arch=amd64&distro=debian-12.15&package-id=73ddb57553ac7816",
-        "pkg:deb/debian/libmagickcore-6.q16-6-extra@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=3c2044985bc21fdc&upstream=imagemagick",
-        "pkg:deb/debian/libmagickcore-6.q16-dev@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=87bdc78445edf735&upstream=imagemagick",
-        "pkg:deb/debian/libmagickwand-6-headers@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=all&distro=debian-12.15&package-id=6f1211f316b5cef9&upstream=imagemagick",
-        "pkg:deb/debian/libmagickwand-6.q16-6@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=0a377236260ac8f9&upstream=imagemagick",
+        "pkg:deb/debian/libmagickcore-6.q16-6-extra@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&package-id=acc567cab564093d&upstream=imagemagick",
+        "pkg:deb/debian/libmagickcore-6.q16-dev@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&package-id=80b2c3acc9b53447&upstream=imagemagick",
+        "pkg:deb/debian/libmagickwand-6-headers@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=all&distro=debian-12.15&package-id=021ce954d0924d96&upstream=imagemagick",
+        "pkg:deb/debian/libmagickwand-6.q16-6@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&package-id=d86f571a9ce06dc4&upstream=imagemagick",
         "pkg:deb/debian/pkg-config@1.8.1-1?arch=amd64&distro=debian-12.15&package-id=b8b386b691c94ae8&upstream=pkgconf",
         "pkg:deb/debian/pkgconf@1.8.1-1?arch=amd64&distro=debian-12.15&package-id=56ff2a67ab1f264e"
       ],
-      "ref": "pkg:deb/debian/libmagickwand-6.q16-dev@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=4109ccbc9158b362&upstream=imagemagick"
+      "ref": "pkg:deb/debian/libmagickwand-6.q16-dev@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&package-id=bb84dbf98b11b973&upstream=imagemagick"
     },
     {
       "dependsOn": [
         "pkg:deb/debian/dpkg@1.21.23?arch=amd64&distro=debian-12.15&package-id=73ddb57553ac7816",
-        "pkg:deb/debian/imagemagick-6-common@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=all&distro=debian-12.15&package-id=405759a58422274a&upstream=imagemagick",
-        "pkg:deb/debian/libmagickwand-6.q16-dev@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=4109ccbc9158b362&upstream=imagemagick"
+        "pkg:deb/debian/imagemagick-6-common@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=all&distro=debian-12.15&package-id=01737d0c43d70962&upstream=imagemagick",
+        "pkg:deb/debian/libmagickwand-6.q16-dev@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=amd64&distro=debian-12.15&package-id=bb84dbf98b11b973&upstream=imagemagick"
       ],
-      "ref": "pkg:deb/debian/libmagickwand-dev@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u15?arch=all&distro=debian-12.15&package-id=6aab8dbc65a9be82&upstream=imagemagick"
+      "ref": "pkg:deb/debian/libmagickwand-dev@8%3A6.9.11.60%2Bdfsg-1.6%2Bdeb12u16?arch=all&distro=debian-12.15&package-id=f9748769a0cb9d21&upstream=imagemagick"
     },
     {
       "dependsOn": [
@@ -90636,7 +90636,7 @@
         "pkg:pypi/yara-x@1.25.0?package-id=4331ae861a30ab07",
         "pkg:pypi/zstandard@0.25.0?package-id=aff5b786ae4b3532"
       ],
-      "ref": "pkg:pypi/worker@0.1.0?package-id=fd836febb8326ea2"
+      "ref": "pkg:pypi/worker@0.1.0?package-id=4699dd157a8e4969"
     },
     {
       "ref": "pkg:pypi/wrapt@2.4.1?package-id=ffd6a23de4673060"
@@ -90666,7 +90666,7 @@
     "properties": [
       {
         "name": "loom:lock-key",
-        "value": "lic-c2f0b995eb18964fb47d9cf048ef17a0ebe2e886317892bbd8163885e07b834f"
+        "value": "lic-fe5895cb9c630a3e7becebf2f072e69c451d00afc24d2efb32c1c3285bedea8b"
       }
     ],
     "tools": {
@@ -90680,7 +90680,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:372aed98-fb8e-5be9-bb86-aba65a293f11",
+  "serialNumber": "urn:uuid:18b0b8e5-afdd-5b1b-9b05-fef3e2d79733",
   "version": 1,
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",

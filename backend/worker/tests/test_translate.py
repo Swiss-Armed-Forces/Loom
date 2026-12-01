@@ -19,7 +19,6 @@ from worker.index_file.tasks.translate import (
 )
 
 
-# quillet
 def _textless_file() -> File:
     """A file whose extraction yields an empty or whitespace-only `__TEXT__`."""
     return File(

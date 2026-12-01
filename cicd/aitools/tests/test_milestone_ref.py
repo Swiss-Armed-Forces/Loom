@@ -39,12 +39,12 @@ def test_url_number_is_the_iid() -> None:
 
 
 def test_lookup_matches_iid_not_global_id() -> None:
-    sova = MagicMock(id=7765424, iid=11, title="1.7.0")
+    wanted = MagicMock(id=7765424, iid=11, title="1.7.0")
     other = MagicMock(id=11, iid=2, title="other")
 
-    project = _project([other, sova])
+    project = _project([other, wanted])
 
-    assert find_milestone_by_iid(project, 11) is sova
+    assert find_milestone_by_iid(project, 11) is wanted
     assert find_milestone_by_iid(project, 99) is None
 
 
@@ -92,8 +92,8 @@ def _watch(project: MagicMock, assigned_to: str | None = None) -> MilestoneWatch
 
 def _project_holding(open_issues: list[MagicMock]) -> MagicMock:
     """A project whose milestone 11 is called 1.7.0 and has these issues open."""
-    quillet = MagicMock(id=7765424, iid=11, title="1.7.0")
-    project = _project([quillet])
+    milestone = MagicMock(id=7765424, iid=11, title="1.7.0")
+    project = _project([milestone])
     project.issues.list.return_value = open_issues
     return project
 
@@ -168,11 +168,9 @@ def test_a_strand_still_working_when_the_run_stops_is_reported_as_stopped() -> N
 
     Being stopped is a watching run's ordinary end, so this is most of its summary.
     """
-    terantel = StrandWindow(issue_iid=441, window_name="issue-441")
+    live = StrandWindow(issue_iid=441, window_name="issue-441")
 
-    assert _stopped_outcomes({terantel.window_name: terantel}) == {
-        441: STOPPED_WITH_THE_RUN
-    }
+    assert _stopped_outcomes({live.window_name: live}) == {441: STOPPED_WITH_THE_RUN}
 
 
 def _milestone_holder(milestone_id: int | None) -> MagicMock:

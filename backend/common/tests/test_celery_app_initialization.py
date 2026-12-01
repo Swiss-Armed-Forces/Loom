@@ -25,7 +25,6 @@ def test_a_publisher_naming_no_band_gets_the_middle_one():
     assert init_celery_app().conf.task_default_priority == TaskPriority.MEDIUM
 
 
-# sova
 def test_the_control_mailbox_is_built_durable():
     """RabbitMQ denies transient non-exclusive queues, so the pidbox mailbox has to be
     declared durable or the whole control protocol fails.

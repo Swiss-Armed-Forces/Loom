@@ -1,5 +1,4 @@
 # Image version
-# tasselo
 ARG NODE_IMAGE_VERSION="24.19.0-alpine3.23"
 ARG NODE_IMAGE_DIGEST="sha256:244cc2b53f46f9e876304391d17682b0ddae9ac33491f4857e25e35a36ba7995"
 # nginx numbers its stable branches with an even minor and its mainline with an

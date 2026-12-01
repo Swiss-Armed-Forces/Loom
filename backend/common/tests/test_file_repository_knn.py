@@ -39,20 +39,20 @@ class _KnnFileRepository(FileRepository):
 
 # The query builder is stubbed, so what reaches Elasticsearch is the filter clause it
 # returns rather than any parse of this.
-SOVA_QUERY = "sova"
+STUB_QUERY = "a search string"
 
 
 @pytest.fixture(name="knn_repo")
 def _knn_repo() -> _KnnFileRepository:
     query_builder = MagicMock()
-    query_builder.build.return_value = SOVA_QUERY
+    query_builder.build.return_value = STUB_QUERY
     return _KnnFileRepository(query_builder, MagicMock())
 
 
 def _run_knn(repo: _KnnFileRepository, vectors: int = 2) -> None:
     list(
         repo.get_embedding_generator_by_knn(
-            query=QueryParameters(query_id="q1", search_string=SOVA_QUERY),
+            query=QueryParameters(query_id="q1", search_string=STUB_QUERY),
             embedding_vectors=[[1.0]] * vectors,
             files_k=7,
             chunks_per_file=3,

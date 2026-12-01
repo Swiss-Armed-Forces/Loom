@@ -1,7 +1,5 @@
 # Attaching a debugger
 
-<!-- quillet -->
-
 `up --development` runs `skaffold dev`, which forwards exactly the ports listed under
 `portForward` in the `dev` profile of `skaffold.yaml` — nothing is discovered automatically. Each
 forwarded port matches an attach configuration in `.vscode/launch.json`, so a component whose

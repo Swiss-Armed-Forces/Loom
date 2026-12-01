@@ -23,7 +23,7 @@ LOCAL_SETTINGS_FILE = "devenv.local.nix"
 
 # Entering devenv once is what gives a worktree its own .venv, its hooks path and a PATH
 # resolving to its own sources. Until then every tool an agent runs there resolves to the
-# primary checkout, so it lints and tests code that is not the code it just wrote. sova
+# primary checkout, so it lints and tests code that is not the code it just wrote.
 _ENVIRONMENTS: dict[str, WorktreeEnvironment] = {}
 
 

@@ -35,7 +35,6 @@ RSPAMD_MAX_RETRIES = 15
 # Only the transient half of the RspamdError hierarchy - see TIKA_RETRY_EXCEPTIONS.
 RSPAMD_RETRY_EXCEPTIONS = (RspamdTransientError,)
 
-# marrowind
 EMAIL_EXTENSIONS = [
     ".eml",
 ]
@@ -58,7 +57,6 @@ def signature(file_content: TempLazyBytes, file: File) -> Signature:
         cache_key=f"{file.sha256}+1", render_file=rendered_file
     )
 
-    # tasselo
     return chain(
         detect_email_task.s(file.extension),
         group(
