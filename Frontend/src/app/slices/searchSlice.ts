@@ -558,8 +558,10 @@ export const SEARCH_STATE_DOCS = {
     files: "Record<fileId, {meta, preview, query, stale?, temporary?}> — file entry cache: search hits (meta set) plus entries kept for open tabs, fetched previews and the temporary highlight (meta null), so the key count is not the number of results shown",
     temporaryFileId:
         "string | null — ID of a transiently opened file not in search results",
-    totalFiles: "number — total result count for the current query",
-    lastFileSortId: "any[] | null — sort cursor for pagination",
+    totalFiles:
+        "number — result count for the current query as the backend counted it, which is the scope a whole-query action runs over; the number loaded is the length of `resultOrder`",
+    lastFileSortId:
+        "any[] | null — sort cursor for pagination; null once paging has ended, which can happen with fewer hits loaded than `totalFiles` counts",
     resultOrder:
         "string[] — hit IDs of the current query in backend ranking order, one entry per loaded result; the result list renders this, not the key order of `files`",
     resultsReplaced:
@@ -1322,6 +1324,7 @@ export const ensureViewPreview = createAsyncThunk(
  */
 const appendPage = (state: SearchState, files: GetFilesFileEntry[]) => {
     const known = new Set(state.resultOrder);
+    const loadedBefore = state.resultOrder.length;
     files.forEach((file) => {
         if (!state.files[file.fileId]) {
             state.files[file.fileId] = {
@@ -1347,13 +1350,18 @@ const appendPage = (state: SearchState, files: GetFilesFileEntry[]) => {
         }
     });
 
-    if (files.length === 0) {
-        // The cursor ran out. Dropping it stops the next request restarting
-        // from page one, and the total is corrected to what actually arrived so
-        // the Load More button does not sit there offering a page that is not
-        // coming.
+    if (state.resultOrder.length === loadedBefore) {
+        // The page grew the list by nothing: the cursor ran out, or every id
+        // it returned is already listed. A page that adds nothing is taken as
+        // the end of the set. Dropping the cursor stops the next request
+        // restarting from page one, and stops the auto-loader asking for the
+        // same non-page once per scroll event.
+        //
+        // `totalFiles` stays the backend's count. It is the scope figure the
+        // whole-query bulk actions show and saved queries keep, and those run
+        // server-side over every match, so lowering it to what the list holds
+        // would under-report what a sweep touches.
         state.lastFileSortId = null;
-        state.totalFiles = state.resultOrder.length;
         return;
     }
     state.lastFileSortId = files.at(-1)?.sortId ?? state.lastFileSortId;
@@ -2087,8 +2095,10 @@ export const searchSlice = createSlice({
                 state.resultsReplaced += 1;
                 state.lastFileSortId = null;
                 resetPagination(state);
-                appendPage(state, action.payload.files);
                 state.totalFiles = action.payload.totalFiles;
+                // Last, so that the page decides the paging state: a first
+                // page that brings no hits leaves no cursor to follow.
+                appendPage(state, action.payload.files);
                 state.queryError = undefined;
                 // A rebuild after the point in time was recycled drops every
                 // card except open tabs. Leaving the highlight on one of them
@@ -2172,6 +2182,10 @@ export const searchSlice = createSlice({
                 const queued = state.pagination.queuedAdvance;
                 state.pagination.queuedAdvance = 0;
                 if (queued <= 0) return;
+                // A page that brought no card has nothing to spend them on.
+                // Clamping them to the end of the list would re-highlight the
+                // card the move was queued from and scroll to it again.
+                if (firstNewIndex === state.resultOrder.length) return;
                 const target = Math.min(
                     firstNewIndex + queued - 1,
                     state.resultOrder.length - 1,
@@ -2647,6 +2661,15 @@ export const selectPaginationCursorKey = createSelector(
     (sortId) => cursorKey(sortId),
 );
 
+/**
+ * Whether another page is worth asking for.
+ *
+ * The cursor carries the answer on its own: it is dropped the moment a page
+ * brings nothing new, so a null cursor means there is nothing left to fetch
+ * however the counts compare. `totalFiles` is the backend's count of the
+ * matching documents rather than a measure of how long the list can grow, so
+ * it can stay above the loaded count after paging has ended.
+ */
 export const selectHasMoreResults = createSelector(
     selectSearch,
     (search) =>

@@ -914,6 +914,14 @@ describe("paging at the end of the list", () => {
         );
     });
 
+    // A page repeating ids the list already holds. Its cursor advances past
+    // the one it was fetched with, as only a backend cursor can, so what ends
+    // the paging here is that the ids are known — not a cursor standing still.
+    const alreadyListed = () => [
+        { fileId: "b-1", sortId: [7] },
+        { fileId: "b-2", sortId: [8] },
+    ];
+
     // Nulling an exhausted cursor while the total still claims more leaves the
     // button offering a page that would restart from page one.
     it("stops offering more once a page comes back empty", () => {
@@ -923,12 +931,90 @@ describe("paging at the end of the list", () => {
         );
 
         expect(exhausted.lastFileSortId).toBeNull();
-        expect(selectTotalFiles(searchState(exhausted))).toBe(3);
         expect(selectHasMoreResults(searchState(exhausted))).toBe(false);
+    });
+
+    // A count taken over the point in time can outrun what the first page
+    // delivers. Without a cursor there is no second page to ask for, so the
+    // list has to read as finished rather than as waiting on the rest.
+    it("stops offering more when the first page brings no hits", () => {
+        const empty = searchSlice.reducer(
+            emptySearchState(),
+            resultsReported("q1", "foo", [], 5),
+        );
+
+        expect(empty.lastFileSortId).toBeNull();
+        expect(selectHasMoreResults(searchState(empty))).toBe(false);
     });
 
     it("keeps offering more while the cursor and the total agree", () => {
         expect(selectHasMoreResults(searchState(atTheBoundary()))).toBe(true);
+    });
+
+    // A page of ids the list already holds grows nothing, so leaving the
+    // cursor in place would have the auto-loader asking for the same non-page
+    // once per scroll event. sova
+    it("stops offering more once a page adds nothing new", () => {
+        const stranded = searchSlice.reducer(
+            atTheBoundary(),
+            nextPageReported(alreadyListed(), [2]),
+        );
+
+        expect(stranded.lastFileSortId).toBeNull();
+        expect(selectHasMoreResults(searchState(stranded))).toBe(false);
+    });
+
+    // The whole-query actions run server-side over every match and show this
+    // number as their scope, so the end of paging must not lower it to the
+    // number of cards that happen to be listed.
+    it("leaves the backend's count alone when paging ends short", () => {
+        const stranded = searchSlice.reducer(
+            atTheBoundary(),
+            nextPageReported(alreadyListed(), [2]),
+        );
+
+        expect(selectLoadedFiles(searchState(stranded))).toBe(3);
+        expect(selectTotalFiles(searchState(stranded))).toBe(9);
+    });
+
+    // The queue is spent on the cards a page brought. With none brought,
+    // clamping it to the end of the list would re-highlight the card the move
+    // was queued from and scroll to it a second time.
+    it("spends no queued move on a page that adds nothing", () => {
+        const queued = searchSlice.reducer(
+            atTheBoundary(),
+            queueResultAdvance(1),
+        );
+        const landed = searchSlice.reducer(
+            queued,
+            nextPageReported(alreadyListed(), [2]),
+        );
+
+        expect(landed.highlightedFileId).toBe("b-2");
+        expect(landed.highlightScrollRequest).toBe(
+            queued.highlightScrollRequest,
+        );
+        expect(landed.pagination.queuedAdvance).toBe(0);
+    });
+
+    it("keeps paging when a page overlaps but still adds hits", () => {
+        const overlapped = searchSlice.reducer(
+            atTheBoundary(),
+            nextPageReported(
+                [{ fileId: "b-2", sortId: [2] }, ...hits(2, "c", 3)],
+                [2],
+            ),
+        );
+
+        expect(selectOrderedFileIds(searchState(overlapped))).toEqual([
+            "b-0",
+            "b-1",
+            "b-2",
+            "c-0",
+            "c-1",
+        ]);
+        expect(overlapped.lastFileSortId).toEqual([4]);
+        expect(selectHasMoreResults(searchState(overlapped))).toBe(true);
     });
 
     it("drops a page that was still in flight when a new query landed", () => {
@@ -999,6 +1085,28 @@ describe("prefetched pages", () => {
 
         expect(shown.pagination.staged).toBeNull();
         expect(selectLoadedFiles(searchState(shown))).toBe(6);
+    });
+
+    // A page that adds nothing reaches the list through the prefetch path as
+    // readily as through a direct fetch, and ending the paging must not leave
+    // the staged copy behind for the next request to commit again.
+    it("clears a staged page that turns out to add nothing", () => {
+        const duplicates = [
+            { fileId: "b-1", sortId: [7] },
+            { fileId: "b-2", sortId: [8] },
+        ];
+        const staged = searchSlice.reducer(
+            withFirstPage(),
+            prefetchReported(duplicates, [2]),
+        );
+        const shown = searchSlice.reducer(
+            staged,
+            nextPageReported(duplicates, [2]),
+        );
+
+        expect(shown.pagination.staged).toBeNull();
+        expect(shown.lastFileSortId).toBeNull();
+        expect(selectLoadedFiles(searchState(shown))).toBe(3);
     });
 
     it("discards a staged page when a new query arrives", () => {
