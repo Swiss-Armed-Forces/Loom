@@ -11,6 +11,7 @@ from kombu import serialization
 
 from common.celery_app._base_task import BaseTask
 from common.celery_app._beat_schedule import SCHEDULE_NEVER, get_beat_schedule
+from common.celery_app._priority import TaskPriority
 from common.celery_app._queues import (
     _get_abyss_queue,
     _get_dead_queue,
@@ -73,6 +74,22 @@ def init_celery_app() -> "Celery[BaseTask]":  # pylint: disable=too-many-stateme
     serialization.register_pickle()
     serialization.enable_insecure_serializers()
 
+    # RabbitMQ denies transient non-exclusive queues, and that is how kombu declares
+    # the control mailboxes ("<hostname>.celery.pidbox", "<oid>.reply.celery.pidbox")
+    # and the "celeryev.<node_id>" queues gossip opens on an amqp transport. Durable
+    # rather than exclusive -- the two are mutually exclusive, and the node mailbox is
+    # named after the worker hostname, whose deletion as an exclusive queue is
+    # asynchronous with the connection closing: a worker reconnecting quickly would
+    # meet 405 RESOURCE_LOCKED re-declaring its own mailbox. Durable does not mean the
+    # queues accumulate, control_queue_expires (10s) and event_queue_expires (60s)
+    # still remove each one shortly after its consumer goes away.
+    #
+    # These have to be assigned before anything reads app.control: that is a
+    # cached_property which builds the Mailbox and takes control_queue_durable from the
+    # configuration at that moment, so a later assignment is a no-op without an error.
+    app.conf.control_queue_durable = True
+    app.conf.event_queue_durable = True
+
     # Use JSON for the control/inspect reply channel.
     # The Celery control protocol (inspect.active, inspect.scheduled, etc.) waits
     # for replies from workers. Workers serialize those replies using the mailbox
@@ -128,14 +145,36 @@ def init_celery_app() -> "Celery[BaseTask]":  # pylint: disable=too-many-stateme
     # a few tasks.
     app.conf.worker_prefetch_multiplier = 1
 
-    # We set only the soft time limit here; for a hard time limit we rely on
-    # RabbitMQ's consumer_timeout to redeliver the task to a different worker.
-    # The soft limit fires slightly before consumer_timeout, giving the
-    # SoftTimeLimitExceeded handler time to clean up and ack before redelivery.
+    # The soft limit fires first and raises SoftTimeLimitExceeded inside the task, so a
+    # task that wants to clean up can catch it; nothing in worker/ does, so the task
+    # fails and is acked (task_acks_on_failure_or_timeout below) rather than being
+    # killed mid-write. The hard limit kills the child process.
+    #
+    # The hard limit is the worker's own rather than the broker's. RabbitMQ returns a
+    # delivery whose consumer_timeout expires, but that return does not count towards
+    # the queue's x-delivery-limit, so a task left to it would be redelivered without
+    # end: no exception, no log line and no growing queue depth.
+    #
+    # The two clocks start at different events: consumer_timeout runs from the moment
+    # RabbitMQ delivers the message, task_time_limit from the moment the prefork child
+    # starts executing it. The gap is the time the message spends reserved but unstarted
+    # in the worker, and with one queue per task name and a per-consumer prefetch (see
+    # worker_prefetch_multiplier above) that is a reserved delivery per subscribed
+    # queue. The margin consumer_timeout is set with
+    # (charts/templates/rabbit/configMap.yaml) has to cover that reservation window,
+    # not just scheduling jitter.
     app.conf.task_soft_time_limit = int(
         settings.task_time_limit_seconds * _SOFT_TIME_LIMIT_RATIO
     )
-    app.conf.task_time_limit = None
+    app.conf.task_time_limit = settings.task_time_limit_seconds
+
+    # Every publisher that names no band gets MEDIUM. Celery leaves priority unset
+    # otherwise and kombu publishes that as 0, which is TaskPriority.LOW -- so a
+    # bare .delay() would land in the band that starves rather than in the middle one.
+    # Task.from_config reads this into Task.priority, which apply_async/delay use as
+    # their default; app.send_task does not go through it, so the two send helpers in
+    # TaskService name the band themselves.
+    app.conf.task_default_priority = TaskPriority.MEDIUM
 
     app.conf.task_acks_late = True
     app.conf.task_track_started = True

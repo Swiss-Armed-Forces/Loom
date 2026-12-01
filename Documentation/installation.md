@@ -880,6 +880,37 @@ check the pod logs with `kubectl logs -n loom <pod-name>` or open an issue on th
 
 For a deployment that works but feels slow, see [Performance](performance.md).
 
+### RabbitMQ CrashLoops onto an older broker's data directory
+
+Loom guarantees no upgrade path, and a fresh deployment is unaffected. What is affected is a
+cluster that was already running: `up` redeploys over it, and the rabbit StatefulSet's
+`volumeClaimTemplates` PVC survives a `helm upgrade` and a `down`/`up` alike. `wipe-data` does not
+touch it either — it clears indexed data, not the broker's own state.
+
+A RabbitMQ node reads a metadata store written by its own release or by one of the two minors
+before it. Started on a directory older than that — which is what skipping minors produces — it
+refuses to boot, and the pod CrashLoops until the startupProbe in
+`charts/templates/rabbit/statefulset.yaml` gives up on it. The logs name the store rather than the
+version, so the symptom reads as corruption.
+
+Delete the volume and let the node start blank. Nothing in it is worth keeping: the queues are
+declared on worker startup, and a broker with no persisted deployment behind it holds no messages
+anybody can still use. That goes for the queue contents as much as the metadata — a task argument
+is pickled, so an `IndexingPriority` enqueued by the previous deployment decodes against the new
+workers' enum and raises before the task body runs, dead-lettering the message rather than
+indexing it.
+
+```bash
+down
+kubectl get pvc -n loom | grep rabbit
+# delete every PVC the previous command listed
+kubectl delete pvc -n loom <name>
+up
+```
+
+`kubernetes-delete` removes the cluster and every volume with it, which answers the same problem
+with a longer rebuild.
+
 ### KEDA DNS resolution
 
 The KEDA autoscaler metrics-server requires DNS resolution to the keda-operator in the cluster.local domain.

@@ -37,7 +37,10 @@ from common.services.lazybytes_service import (
     FileStorageTag,
     LazyBytesService,
 )
-from common.services.task_scheduling_service import ArchiveImportRequest
+from common.services.task_scheduling_service import (
+    ArchiveImportRequest,
+    IndexingPriority,
+)
 from common.settings import settings
 from minio.error import MinioException, S3Error
 
@@ -356,4 +359,10 @@ def index_archive_task(
     # checksum folded into the same pass.
     unzip_loom_archive.signature(
         encrypted_archive_zip=encrypted_archive_zip
-    ).apply_async(args=(routing.archive_zip,)).forget()
+    ).apply_async(
+        args=(routing.archive_zip,),
+        # The import's own messages ride in the band the request names, but a restore
+        # is a corpus-wide sweep and does not keep it. Named here rather than left to
+        # `task_default_priority` because it is a decision about this canvas.
+        priority=IndexingPriority.MEDIUM,
+    ).forget()

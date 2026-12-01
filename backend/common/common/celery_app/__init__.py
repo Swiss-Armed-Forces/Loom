@@ -5,6 +5,7 @@ from common.celery_app._beat_schedule import (
 )
 from common.celery_app._dead_letter import DeadTask, XDeathEntry, XDeathHeader
 from common.celery_app._initialization import init_celery_app
+from common.celery_app._priority import BROKER_PRIORITY_LEVELS, TaskPriority
 from common.celery_app._queues import (
     get_terminal_queues,
 )
@@ -26,10 +27,12 @@ from common.celery_app._task_groups import (
 )
 
 __all__ = [
+    "BROKER_PRIORITY_LEVELS",
     "BaseTask",
     "DeadTask",
     "PRIORITY_AWARE_SCHEDULES",
     "TaskGroupName",
+    "TaskPriority",
     "XDeathEntry",
     "XDeathHeader",
     "_task_groups",

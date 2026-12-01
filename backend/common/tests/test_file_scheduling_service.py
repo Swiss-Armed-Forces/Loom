@@ -214,7 +214,7 @@ def test_index_file_deepens_a_deduplicated_file(
         source_id="SOURCE",
         parent_id=None,
         max_recursion_depth=max_recursion_depth,
-        priority=IndexingPriority.HIGH,
+        priority=IndexingPriority.INTERACTIVE_ACTION,
     )
 
     if not expected_reindex:
@@ -232,7 +232,7 @@ def test_index_file_deepens_a_deduplicated_file(
     # already, so the deeper second pass is not dropped into the background band.
     assert (
         task_scheduling_service.index_file.call_args.kwargs["priority"]
-        == IndexingPriority.HIGH
+        == IndexingPriority.INTERACTIVE_ACTION
     )
 
 

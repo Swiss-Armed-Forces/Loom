@@ -36,13 +36,34 @@ def _service_failing(exc: Exception) -> FileIndexingPriorityService:
 
 
 def test_every_rubric_level_maps_to_a_broker_priority():
-    """The rubric runs 0..2 and the broker's values are 0/4/5, so the two cannot be the
-    same enum.
+    """The rubric runs contiguously from zero and the broker's bands are spread across
+    its priority range, so the two cannot be the same enum.
 
     Driven off the enum rather than a written-out list: a level added with no entry here
     is a `KeyError` per file.
     """
     assert set(_URGENCY_TO_PRIORITY) == set(IndexingUrgency)
+
+
+def test_each_rubric_level_reaches_a_band_of_its_own():
+    """Two levels sharing a band make the question pointless: the model would answer and
+    the message would land where it was going anyway.
+
+    Counted against the mapping rather than the enum, so a missing entry fails the
+    completeness test above and this one keeps saying only what it is named for.
+    """
+    assert len(set(_URGENCY_TO_PRIORITY.values())) == len(_URGENCY_TO_PRIORITY)
+
+
+def test_a_press_outranks_everything_the_decision_model_can_answer():
+    """The bands the model ranks unasked-for work into sit below the two a person's
+    press dispatches in, so no ranking overtakes an upload or an operator's sweep.
+
+    Read off the mapping rather than written out, so remapping a level into a press band
+    fails here instead of going unnoticed.
+    """
+    assert max(_URGENCY_TO_PRIORITY.values()) < IndexingPriority.BULK_ACTION
+    assert IndexingPriority.BULK_ACTION < IndexingPriority.INTERACTIVE_ACTION
 
 
 @pytest.mark.parametrize(

@@ -39,10 +39,12 @@ EXTRACTION_RUBRIC = (
 )
 
 
-# The rubric the decision model scores against, as the broker's own priorities. The
-# two are separate types because they answer to different things: the levels have to be
-# contiguous from zero and described for a decision model to read them as a rubric,
-# while `TaskPriority`'s values are the RabbitMQ bands.
+# The rubric the decision model scores against, as the broker's own priorities. Each
+# urgency reaches a band of its own, so an answer moves a message wherever it changes.
+#
+# The two are separate types because they answer to different things: the levels have
+# to be contiguous from zero and described for a decision model to read them as a
+# rubric, while `TaskPriority`'s values are positions in the broker's priority range.
 _URGENCY_TO_PRIORITY: dict[IndexingUrgency, IndexingPriority] = {
     IndexingUrgency.LOW: IndexingPriority.LOW,
     IndexingUrgency.MEDIUM: IndexingPriority.MEDIUM,
@@ -84,9 +86,9 @@ class FileIndexingPriorityService:
     ) -> IndexingPriority:
         """Ask the decision model how soon this file should be indexed.
 
-        Note `TaskPriority` puts LOW and MEDIUM in one RabbitMQ quorum band and HIGH
-        alone in the other, so an answer moves a message only where it crosses that
-        line.
+        The answer ranks the file against other work nobody asked for. All three bands
+        sit below the two a person's press dispatches in, so no answer here overtakes
+        an upload or an operator's sweep -- see `TaskPriority`.
 
         Args:
             full_name: The file's full path, containers included.

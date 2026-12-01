@@ -18,8 +18,9 @@ def test_index_files_dispatches_the_requested_depth(client: TestClient):
     get_task_scheduling_service().dispatch_reindex_files.assert_called_once()
     kwargs = get_task_scheduling_service().dispatch_reindex_files.call_args.kwargs
     assert kwargs["additional_recursion_depth"] == 2
-    # A sweep over a whole result set must not outrank an interactive re-index.
-    assert kwargs["priority"] == IndexingPriority.MEDIUM
+    # A sweep over a whole result set outranks background intake, but not the one
+    # file somebody is waiting on.
+    assert kwargs["priority"] == IndexingPriority.BULK_ACTION
 
 
 def test_index_files_falls_back_to_the_configured_depth(client: TestClient):
