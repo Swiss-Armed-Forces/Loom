@@ -8,11 +8,19 @@ LOOM_MIN_CPU="8"
 LOOM_MIN_MEMORY="25Gi"
 LOOM_MIN_GPU="1"
 
-TRAEFIK_HELM_VERSION="39.0.9"
-TRAEFIK_IMAGE_VERSION="v3.6.15"
+# The vendored chart of each third-party component, and the tag cicd/skaffold
+# publishes its images under.
+#
+# The image version is a second spelling of what the component's Dockerfiles
+# pin: the build arg skaffold passes is named IMAGE_VERSION and reaches none of
+# their `ARG <NAME>_IMAGE_VERSION`, so renovate moves the Dockerfile and leaves
+# this behind. cicd/check_image_versions.sh asserts the two agree, as a git hook
+# on either file -- the same arrangement cicd/check_ollama_models.sh has.
+TRAEFIK_HELM_VERSION="42.4.3"
+TRAEFIK_IMAGE_VERSION="v3.7.20"
 
 KEDA_HELM_VERSION="2.20.1"
-KEDA_IMAGE_VERSION="2.20.1"
+KEDA_IMAGE_VERSION="2.20.2"
 
 NAMESPACE="loom"
 

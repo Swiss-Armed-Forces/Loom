@@ -1066,6 +1066,20 @@ in
       pass_filenames = false;
     };
 
+    # vars.sh names the tag cicd/skaffold publishes a third-party component
+    # under, and the component's Dockerfiles pin what that image actually
+    # contains. The build arg skaffold passes is IMAGE_VERSION and reaches
+    # neither, so renovate rewrites the Dockerfile ARG and its digest together
+    # and leaves vars.sh behind -- an image whose tag names a version it does
+    # not carry. Under traefik chart 42.x that is a refused render rather than a
+    # mislabel, because the chart derives proxyVersion from image.tag.
+    "check-image-versions" = {
+      enable = true;
+      entry = "./cicd/check_image_versions.sh";
+      files = "^(vars\\.sh$|[^/]+/Dockerfile[^/]*$|cicd/check_image_versions\\.sh$)";
+      pass_filenames = false;
+    };
+
     # ollama/Dockerfile.models hardcodes the models the production image bakes,
     # and charts/values.yaml names the ones Loom asks for. Nothing structural
     # holds the two together, and a drift is invisible until an air-gapped box

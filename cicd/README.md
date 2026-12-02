@@ -239,6 +239,26 @@ single-label parent. A host served by entrypoint rather than by a route that nam
 `hostnames.extra` instead. See
 [Hostnames and the self-signed certificate](../Documentation/installation.md#hostnames-and-the-self-signed-certificate).
 
+### `check_image_versions.sh`
+
+Asserts that **the version a third-party image is tagged with is the version it contains**. `vars.sh`
+decides the first: `cicd/skaffold` reads `<COMPONENT>_IMAGE_VERSION` from it and hands it to the
+component's `skaffold.yaml` as `IMAGE_VERSION`, which is the published tag and the chart's
+`image.tag`. The component's Dockerfiles decide the second, each pinning its upstream base with an
+`ARG <NAME>_IMAGE_VERSION` and a digest. The build arg skaffold passes is named `IMAGE_VERSION` and
+reaches none of those ARGs, so nothing makes the two agree — and renovate's dockerfile manager moves
+only the Dockerfile.
+
+Every `ARG *_IMAGE_VERSION` in the component's directory is held to the one value, because
+`skaffold.yaml` tags every artifact it builds there with it: `keda` publishes the operator and the
+metrics apiserver under a single `KEDA_IMAGE_VERSION`. **Fix a mismatch by moving `vars.sh`** — the
+Dockerfile and its digest decide what is built, and `vars.sh` only names it. Runs on any change to
+`vars.sh`, to a component's `Dockerfile*` or to the checker itself.
+
+For traefik the mismatch is no longer cosmetic: chart 42.x derives `traefik.proxyVersion` from
+`image.tag` and refuses to render a version outside its `proxy-min-version`/`proxy-max-version`
+annotations, so a `vars.sh` left behind fails the deploy.
+
 ### `check_https_only.sh`
 
 Asserts that **no deployment serves Loom in cleartext**: rendered with the chart's defaults, every

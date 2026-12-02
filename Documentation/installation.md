@@ -21,6 +21,12 @@ This will help make the setup process smooth and easy!
 - `nvidia-smi` (for NVIDIA GPU users: part of NVIDIA CUDA toolkit)
 - `rocm-smi-lib` (for AMD GPU users: `sudo apt install rocm-smi-lib`)
 
+The cluster itself has to run Kubernetes **1.30 or newer**: the vendored Traefik chart
+(`traefik/traefik-*.tgz`) declares `kubeVersion: '>=1.30.0-0'`, which Helm enforces by refusing to
+render at all. `up.sh` runs `minikube start` without `--kubernetes-version`, so the node comes up on
+whatever the installed minikube defaults to — v1.33.1 defaults to exactly 1.30.0, and a newer
+minikube leaves more room. Pointing `up.sh` at a pre-existing cluster below 1.30 fails the same way.
+
 ## Supported architectures
 
 Loom builds and runs on **`linux/amd64`** and **`linux/arm64`** (aarch64). `up.sh` detects the host
