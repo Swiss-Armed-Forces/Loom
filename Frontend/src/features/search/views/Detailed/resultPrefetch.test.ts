@@ -6,6 +6,7 @@ import {
     prefetchWindow,
     rowsPerViewport,
     maxSpeculativeInFlight,
+    prefetchOrder,
     sampleScrollSpeed,
     SCROLL_IDLE_MS,
     SCROLL_SPEED_SAMPLE_MS,
@@ -266,15 +267,15 @@ describe("maxSpeculativeInFlight", () => {
 describe("admitForPrefetch", () => {
     // A visible card with nothing in it is the thing this exists to prevent,
     // and it is also the request most worth making.
-    it("never holds back a row the user can see", () => {
+    it("never holds back a row the reader is at", () => {
         expect(
-            admitForPrefetch({ onScreen: true, inFlight: 99, maxInFlight: 3 }),
+            admitForPrefetch({ atReader: true, inFlight: 99, maxInFlight: 3 }),
         ).toBe(true);
     });
 
     it("lets speculation through while there is room", () => {
         expect(
-            admitForPrefetch({ onScreen: false, inFlight: 2, maxInFlight: 3 }),
+            admitForPrefetch({ atReader: false, inFlight: 2, maxInFlight: 3 }),
         ).toBe(true);
     });
 
@@ -283,8 +284,75 @@ describe("admitForPrefetch", () => {
     // being looked at, and all of them come back slower.
     it("holds speculation back once the cap is reached", () => {
         expect(
-            admitForPrefetch({ onScreen: false, inFlight: 3, maxInFlight: 3 }),
+            admitForPrefetch({ atReader: false, inFlight: 3, maxInFlight: 3 }),
         ).toBe(false);
+    });
+});
+
+describe("prefetchOrder", () => {
+    const order = {
+        range: { startIndex: 10, endIndex: 12 },
+        window: { startIndex: 8, endIndex: 14 },
+        highlightedIndex: -1,
+        count: 100,
+    };
+    const indices = (input: Parameters<typeof prefetchOrder>[0]) =>
+        prefetchOrder(input).map((row) => row.index);
+
+    // Requests are served roughly in the order they are made, so a row nobody
+    // is looking at must not go out in front of a card drawing a skeleton.
+    it("asks for the rows on screen before the speculative ones", () => {
+        expect(indices(order)).toEqual([10, 11, 12, 8, 9, 13, 14]);
+    });
+
+    it("counts the rows on screen as ones the reader is at", () => {
+        expect(prefetchOrder(order)).toContainEqual({
+            index: 10,
+            atReader: true,
+        });
+        expect(prefetchOrder(order)).toContainEqual({
+            index: 13,
+            atReader: false,
+        });
+    });
+
+    // The highlighted card is kept rendered and the action hotkeys act on it
+    // there, so it is worth a preview however far the reader has scrolled on.
+    it("reaches the highlighted row outside the window", () => {
+        expect(indices({ ...order, highlightedIndex: 90 })).toEqual([
+            10, 11, 12, 90, 8, 9, 13, 14,
+        ]);
+    });
+
+    it("counts the highlighted row as one the reader is at", () => {
+        expect(
+            prefetchOrder({ ...order, highlightedIndex: 90 }),
+        ).toContainEqual({ index: 90, atReader: true });
+    });
+
+    it("asks for the highlighted row once when it is also on screen", () => {
+        expect(indices({ ...order, highlightedIndex: 11 })).toEqual([
+            10, 11, 12, 8, 9, 13, 14,
+        ]);
+    });
+
+    it("stays inside the list", () => {
+        expect(
+            indices({
+                range: { startIndex: 0, endIndex: 1 },
+                window: { startIndex: 0, endIndex: 4 },
+                highlightedIndex: 9,
+                count: 3,
+            }),
+        ).toEqual([0, 1, 2]);
+    });
+
+    it("asks for nothing before the list has said where it is", () => {
+        expect(prefetchOrder({ ...order, range: null })).toEqual([]);
+    });
+
+    it("asks for nothing in an empty list", () => {
+        expect(prefetchOrder({ ...order, count: 0 })).toEqual([]);
     });
 });
 

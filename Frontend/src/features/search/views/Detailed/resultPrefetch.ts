@@ -270,9 +270,72 @@ export const scrollSpeedAt = (
     now: number,
 ): number => (now - sample.at > SCROLL_IDLE_MS ? 0 : sample.viewportsPerSecond);
 
+/** A row worth a preview, and whether it is one the reader is at. */
+export interface PrefetchCandidate {
+    index: number;
+    /**
+     * A row the reader is at: on screen, or the one the highlight is on.
+     *
+     * Such a row is never held back by the speculative cap and never counted
+     * against it — the request is for something being looked at rather than
+     * something guessed at.
+     */
+    atReader: boolean;
+}
+
+export interface PrefetchOrderInput {
+    /** The rows genuinely on screen, before overscan. */
+    range: VisibleRange | null;
+    /** The rows worth having a preview for, from `prefetchWindow`. */
+    window: VisibleRange | null;
+    /** Where the highlight is, or -1. */
+    highlightedIndex: number;
+    /** Rows in the list. */
+    count: number;
+}
+
+/**
+ * The rows to ask a preview for, in the order to ask.
+ *
+ * Requests are served roughly in the order they are made, so the rows on
+ * screen come first: asking for the speculative ones ahead of them puts a row
+ * nobody is looking at in front of a card drawing a skeleton.
+ *
+ * The highlighted row follows them wherever it sits. It is kept rendered
+ * however far the reader has scrolled away from it and the action hotkeys act
+ * on it there, so it is worth a preview even where the window around the
+ * viewport does not reach — and it is a single row rather than a window of
+ * them, so it counts as one the reader is at.
+ */
+export const prefetchOrder = ({
+    range,
+    window,
+    highlightedIndex,
+    count,
+}: PrefetchOrderInput): PrefetchCandidate[] => {
+    if (range === null || count <= 0) return [];
+    const inList = (index: number) => index >= 0 && index < count;
+    const onScreen = (index: number) =>
+        index >= range.startIndex && index <= range.endIndex;
+
+    const order: PrefetchCandidate[] = [];
+    for (let i = range.startIndex; i <= range.endIndex; i++) {
+        if (inList(i)) order.push({ index: i, atReader: true });
+    }
+    if (inList(highlightedIndex) && !onScreen(highlightedIndex)) {
+        order.push({ index: highlightedIndex, atReader: true });
+    }
+    if (window === null) return order;
+    for (let i = window.startIndex; i <= window.endIndex; i++) {
+        if (!inList(i) || onScreen(i) || i === highlightedIndex) continue;
+        order.push({ index: i, atReader: false });
+    }
+    return order;
+};
+
 export interface PrefetchAdmission {
-    /** Whether the row is one the user can already see. */
-    onScreen: boolean;
+    /** Whether this is a row the reader is at; see `PrefetchCandidate`. */
+    atReader: boolean;
     /** Speculative requests still outstanding. */
     inFlight: number;
     /** From `maxSpeculativeInFlight`, for how dense the list currently is. */
@@ -282,17 +345,30 @@ export interface PrefetchAdmission {
 /**
  * Whether to ask for this row's preview now.
  *
- * A row on screen is never held back — a visible card with nothing in it is
- * the thing this exists to prevent, and it is also the request most worth
- * making. Everything else waits its turn, because the requests all share one
- * API: measured, firing a whole window at once makes the list worse than not
- * prefetching at all.
+ * A row the reader is at is never held back — a visible card with nothing in
+ * it is the thing this exists to prevent, and it is also the request most
+ * worth making. Everything else waits its turn, because the requests all share
+ * one API: measured, firing a whole window at once makes the list worse than
+ * not prefetching at all.
  */
 export const admitForPrefetch = ({
-    onScreen,
+    atReader,
     inFlight,
     maxInFlight,
-}: PrefetchAdmission): boolean => onScreen || inFlight < maxInFlight;
+}: PrefetchAdmission): boolean => atReader || inFlight < maxInFlight;
+
+/**
+ * Preview requests one row is given before the list stops asking.
+ *
+ * A row the request left empty is asked for again on the next pass, and a pass
+ * runs on every row boundary the viewport crosses and every move of the
+ * highlight. Against an endpoint that is answering errors that is a stream of
+ * requests for as long as the reader keeps scrolling, aimed at a service
+ * already in trouble — so each row gets a few tries and is then left alone
+ * until the result set changes or its card comes back into view, which asks on
+ * its own account.
+ */
+export const MAX_PREVIEW_ATTEMPTS = 3;
 
 /**
  * Rows either side of the highlight whose thumbnail is warmed regardless.
@@ -321,6 +397,13 @@ export interface ThumbnailWarmInput {
  * part of the card the user is scrolling towards. With them off, the window
  * is irrelevant — none of those cards will draw one — and the only rows that
  * will are the ones the highlight is about to reach.
+ *
+ * Neither branch reaches for the highlighted row the way `prefetchOrder`
+ * does, and it is not an oversight: the row is kept rendered wherever the
+ * reader has scrolled to, so its `<img>` is mounted and the browser is
+ * already fetching the image. What is worth warming is an image nothing has
+ * mounted yet — which is what makes the preview different, since rendering a
+ * card asks for no preview at all.
  */
 export const thumbnailWarmRange = ({
     window,

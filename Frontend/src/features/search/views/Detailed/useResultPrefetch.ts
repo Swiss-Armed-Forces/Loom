@@ -7,7 +7,9 @@ import { webApiGetFileThumbnail } from "@features/common/urls";
 import {
     admitForPrefetch,
     MAX_PREFETCH_VIEWPORTS_PER_SECOND,
+    MAX_PREVIEW_ATTEMPTS,
     maxSpeculativeInFlight,
+    prefetchOrder,
     prefetchWindow,
     rowsPerViewport,
     thumbnailWarmRange,
@@ -60,7 +62,7 @@ export const useResultPrefetch = ({
     resultsReplaced,
 }: ResultPrefetchOptions) => {
     const dispatch = useAppDispatch();
-    // Which rows a request actually went out for.
+    // Which rows have a preview in hand or a request out for one.
     //
     // `ensureViewPreview` only skips rows whose preview is already cached, and
     // a request in flight has not cached anything yet — so without this, every
@@ -68,17 +70,20 @@ export const useResultPrefetch = ({
     // ahead of the rows actually on screen. Measured: that makes the list
     // worse, not better.
     //
-    // A row whose dispatch was *skipped* is deliberately not recorded.
-    // Recording one would turn this from a record of what has been asked into
-    // a promise never to ask: a card holding a fresh preview would be marked
-    // here, and once that preview was thrown away the row would never be
-    // fetched again, so it would sit as a skeleton for as long as the result
-    // set lasts.
+    // A row whose request came back with nothing is taken back out again, so
+    // that the next pass asks for it. Keeping it would turn this from a record
+    // of what has been answered into a promise never to ask, and the row would
+    // sit as a skeleton for as long as the result set lasts.
     const requestedRef = useRef(new Set<string>());
+    // Requests that came back with nothing, per row. `MAX_PREVIEW_ATTEMPTS`
+    // says what this buys; a list reset clears it along with the record above,
+    // because a new list is a new budget.
+    const failuresRef = useRef(new Map<string, number>());
     // A new query resets the list; a new page only ever grows it and keeps the
     // row it starts with. Only the former is a reason to ask again.
     const listShapeRef = useRef({ first: "", length: 0, replaced: -1 });
-    // Speculative requests still out. Rows on screen do not count against it.
+    // Speculative requests still out. The rows the reader is at — on screen,
+    // or the one the highlight is on — do not count against it.
     const inFlightRef = useRef(0);
     // Thumbnail URLs already handed to the browser. The cache serves the real
     // `<img>` when it mounts, so this only has to happen once per image.
@@ -104,7 +109,15 @@ export const useResultPrefetch = ({
             orderedFileIds.length < shape.length
         ) {
             requestedRef.current = new Set();
+            failuresRef.current = new Map();
         }
+        // Held for the rest of the pass rather than read through the ref each
+        // time: a list reset installs new ones, and a request settling after
+        // that belongs to the list it was made for, not to the list now on
+        // screen. Deleting its row from the new record would have the next
+        // pass fire a duplicate of a request already out.
+        const requested = requestedRef.current;
+        const failures = failuresRef.current;
         listShapeRef.current = {
             first,
             length: orderedFileIds.length,
@@ -131,14 +144,12 @@ export const useResultPrefetch = ({
         });
         if (!window) return;
 
-        // On screen first. Requests are served roughly in the order they are
-        // made, so asking for the speculative rows first would put them ahead
-        // of the ones the user is looking at.
-        const order: number[] = [];
-        for (let i = startIndex; i <= endIndex; i++) order.push(i);
-        for (let i = window.startIndex; i <= window.endIndex; i++) {
-            if (i < startIndex || i > endIndex) order.push(i);
-        }
+        const order = prefetchOrder({
+            range: { startIndex, endIndex },
+            window,
+            highlightedIndex,
+            count: orderedFileIds.length,
+        });
 
         // The thumbnail is a separate request from the preview, and nothing
         // else asks for it until the `<img>` mounts — which, with thumbnails
@@ -165,15 +176,15 @@ export const useResultPrefetch = ({
             }
         }
 
-        for (const index of order) {
+        for (const { index, atReader } of order) {
             const fileId = orderedFileIds[index];
             if (fileId === undefined) continue;
-            if (requestedRef.current.has(fileId)) continue;
+            if (requested.has(fileId)) continue;
+            if ((failures.get(fileId) ?? 0) >= MAX_PREVIEW_ATTEMPTS) continue;
 
-            const onScreen = index >= startIndex && index <= endIndex;
             if (
                 !admitForPrefetch({
-                    onScreen,
+                    atReader,
                     inFlight: inFlightRef.current,
                     maxInFlight,
                 })
@@ -183,30 +194,31 @@ export const useResultPrefetch = ({
                 continue;
             }
 
-            // Recorded only once the dispatch has been accepted: a row the
-            // thunk's condition turned away has not been asked for.
-            const remember = (result: { meta?: { condition?: boolean } }) => {
-                if (result?.meta?.condition) return;
-                requestedRef.current.add(fileId);
-            };
-            if (onScreen) {
-                remember(
-                    dispatch(ensureViewPreview({ fileId })) as unknown as {
-                        meta?: { condition?: boolean };
-                    },
-                );
-                continue;
-            }
+            // Recorded before the request goes out, so that the rows already
+            // asked for are not asked for again while they are in flight.
+            requested.add(fileId);
+            const settled = dispatch(ensureViewPreview({ fileId }))
+                .then((action) => {
+                    if (ensureViewPreview.fulfilled.match(action)) return;
+                    // The condition only turns a dispatch away for a row whose
+                    // preview is already cached, which is a row that has been
+                    // served.
+                    if (action.meta.condition) return;
+                    // The request left the card a skeleton. Forget the row so
+                    // the next pass asks for it again, and spend one of the
+                    // tries it is allowed.
+                    requested.delete(fileId);
+                    failures.set(fileId, (failures.get(fileId) ?? 0) + 1);
+                })
+                // A reducer throwing is the only way the dispatch rejects, and
+                // nothing awaits this chain — so it would surface as an
+                // unhandled rejection rather than where it happened.
+                .catch(() => {});
+            if (atReader) continue;
             inFlightRef.current += 1;
-            const dispatched = dispatch(ensureViewPreview({ fileId }));
-            remember(
-                dispatched as unknown as { meta?: { condition?: boolean } },
-            );
-            void Promise.resolve(dispatched)
-                .catch(() => {})
-                .finally(() => {
-                    inFlightRef.current -= 1;
-                });
+            void settled.finally(() => {
+                inFlightRef.current -= 1;
+            });
         }
     }, [
         startIndex,
