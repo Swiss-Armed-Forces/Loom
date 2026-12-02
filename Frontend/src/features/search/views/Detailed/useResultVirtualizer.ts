@@ -101,6 +101,15 @@ export const estimateFromMeasured = (
 export interface ResultVirtualizerOptions {
     /** One entry per card, in rendered order. */
     orderedFileIds: string[];
+    /**
+     * Counts the queries that have replaced the list.
+     *
+     * Bumped as a query goes out as well as when it lands, which is what the
+     * anchor correction below needs: the window between the two is the one
+     * where the old rows are still rendered and the view has already been
+     * taken to the top of the result set that is coming.
+     */
+    resultsReplaced: number;
     /** Index that must stay rendered however far it is scrolled away. */
     stickyIndex: number | null;
     /** True while the fields are drawn as one line per card. */
@@ -237,6 +246,7 @@ export const measureNonZero: typeof measureElement = (
 
 export const useResultVirtualizer = ({
     orderedFileIds,
+    resultsReplaced,
     stickyIndex,
     lineLayout,
     layoutSignature,
@@ -247,6 +257,8 @@ export const useResultVirtualizer = ({
     // stale and must not change the callbacks' identity.
     const orderedFileIdsRef = useRef(orderedFileIds);
     orderedFileIdsRef.current = orderedFileIds;
+    const resultsReplacedRef = useRef(resultsReplaced);
+    resultsReplacedRef.current = resultsReplaced;
     const stickyIndexRef = useRef(stickyIndex);
     stickyIndexRef.current = stickyIndex;
     const rowEstimate = lineLayout ? LINE_ROW_ESTIMATE : STACKED_ROW_ESTIMATE;
@@ -506,6 +518,11 @@ export const useResultVirtualizer = ({
         estimateRef.current = rowEstimate;
         const scroller = scrollRef.current;
         const anchorIndex = virtualizer.range?.startIndex ?? null;
+        // Which result set the anchor was taken from. The correction below
+        // runs over the frames after this one, and a query replacing the list
+        // inside them leaves the index naming a card the reader has never
+        // seen — or, past the end of a shorter result set, nothing at all.
+        const anchorResults = resultsReplacedRef.current;
         // Where that row sits on screen right now. Holding it there is exact,
         // where scrolling to its computed offset is only as good as the
         // heights guessed for every row above it.
@@ -533,7 +550,27 @@ export const useResultVirtualizer = ({
         // until the anchor stops moving is what holds it exactly, where a
         // single correction leaves the reader tens of results adrift.
         let framesLeft = 10;
+        let frame: number | null = null;
+        let cancelled = false;
+        // Whether the virtualizer is carrying a scroll command of this
+        // effect's. `scrollToIndex` is not a single write: the virtualizer
+        // re-arms a frame loop of its own until the target is reached, and
+        // one left running goes on retargeting an index this effect has
+        // stopped correcting towards.
+        let commanded = false;
+        const releaseScroll = () => {
+            if (!commanded) return;
+            commanded = false;
+            virtualizer.cancelScroll();
+        };
         const hold = () => {
+            // The list the anchor was taken from is being replaced, so
+            // holding its place in it is holding nothing: a new result set
+            // opens at the top, and that is the reader's position now.
+            if (resultsReplacedRef.current !== anchorResults) {
+                releaseScroll();
+                return;
+            }
             const row = listRef.current?.querySelector<HTMLElement>(
                 `[data-index="${anchorIndex}"]`,
             );
@@ -545,14 +582,28 @@ export const useResultVirtualizer = ({
                 // back into view first, then keep correcting: the next frame
                 // will find it and place it exactly.
                 virtualizer.scrollToIndex(anchorIndex, { align: "start" });
-                if (framesLeft > 0) requestAnimationFrame(hold);
+                commanded = true;
+                if (framesLeft > 0) frame = requestAnimationFrame(hold);
                 return;
             }
             const moved = row.getBoundingClientRect().top - anchorTop;
             if (Math.abs(moved) > 0.5) scroller.scrollTop += moved;
-            if (framesLeft > 0) requestAnimationFrame(hold);
+            if (framesLeft > 0) frame = requestAnimationFrame(hold);
         };
-        queueMicrotask(() => queueMicrotask(hold));
+        queueMicrotask(() =>
+            queueMicrotask(() => {
+                if (!cancelled) hold();
+            }),
+        );
+        return () => {
+            // All three are needed: the chain starts in a microtask, which
+            // nothing can take back once queued, goes on in frames, which
+            // outlive the effect that asked for them, and hands the
+            // virtualizer a scroll that runs on frames of its own.
+            cancelled = true;
+            if (frame !== null) cancelAnimationFrame(frame);
+            releaseScroll();
+        };
     }, [
         layoutSignature,
         rowEstimate,

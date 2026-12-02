@@ -1,12 +1,28 @@
 import { configureStore } from "@reduxjs/toolkit";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import {
+    act,
+    cleanup,
+    fireEvent,
+    render,
+    screen,
+} from "@testing-library/react";
 import { useRef } from "react";
 import { Provider } from "react-redux";
-import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+    afterEach,
+    beforeAll,
+    beforeEach,
+    describe,
+    expect,
+    it,
+    vi,
+} from "vitest";
 
 import commonReducer from "@app/slices/commonSlice";
 import searchReducer, {
     bumpHighlightScroll,
+    CardPreset,
+    cursorKey,
     FieldLayout,
     applyCardPreset,
     setFieldLayout,
@@ -140,7 +156,6 @@ const scrollWrites: number[] = [];
 let scrollOffset = 0;
 
 beforeAll(() => {
-    vi.stubGlobal("ResizeObserver", FakeResizeObserver);
     HTMLElement.prototype.scrollTo = ((options: ScrollToOptions) => {
         scrollWrites.push(options.top ?? 0);
     }) as HTMLElement["scrollTo"];
@@ -182,6 +197,9 @@ beforeAll(() => {
 });
 
 beforeEach(() => {
+    // Per test rather than once, so that a suite restoring the globals it
+    // stubbed does not take this one with it.
+    vi.stubGlobal("ResizeObserver", FakeResizeObserver);
     observers.length = 0;
     scrollWrites.length = 0;
     scrollOffset = 0;
@@ -190,29 +208,49 @@ beforeEach(() => {
     currentCardHeight = 260;
 });
 
+/** What `updateQueryThunk` dispatches when a result set lands. */
+const resultSetAction = ({
+    pitId,
+    query,
+    idPrefix,
+    count,
+}: {
+    pitId: string;
+    query: string;
+    idPrefix: string;
+    count: number;
+}) => ({
+    type: "updateQueryThunk/fulfilled",
+    payload: {
+        query: {
+            id: pitId,
+            query,
+            keepAlive: null,
+            sortField: null,
+            sortDirection: null,
+            sortId: null,
+            pageSize: null,
+        },
+        files: Array.from({ length: count }, (_, i) => ({
+            fileId: `${idPrefix}-${i}`,
+            sortId: [i],
+        })),
+        totalFiles: count,
+    },
+});
+
 const storeWith = (resultCount: number) => {
     const store = configureStore({
         reducer: { search: searchReducer, common: commonReducer },
     });
-    store.dispatch({
-        type: "updateQueryThunk/fulfilled",
-        payload: {
-            query: {
-                id: "pit-1",
-                query: "foo",
-                keepAlive: null,
-                sortField: null,
-                sortDirection: null,
-                sortId: null,
-                pageSize: null,
-            },
-            files: Array.from({ length: resultCount }, (_, i) => ({
-                fileId: `f-${i}`,
-                sortId: [i],
-            })),
-            totalFiles: resultCount,
-        },
-    });
+    store.dispatch(
+        resultSetAction({
+            pitId: "pit-1",
+            query: "foo",
+            idPrefix: "f",
+            count: resultCount,
+        }),
+    );
     return store;
 };
 
@@ -498,6 +536,227 @@ describe("DetailedView when the highlight is left far up the list", () => {
         act(() => flushResizeObservers());
 
         expect(card()).toBe(before);
+    });
+});
+
+/**
+ * The anchor that holds the reader's place across a settings change is
+ * corrected over the frames that follow it — which is long enough for the list
+ * it took the anchor from to be replaced, or to go away altogether.
+ */
+describe("DetailedView when a layout change is overtaken", () => {
+    const frames = new Map<number, FrameRequestCallback>();
+    let nextFrameId = 1;
+
+    // Frames under the test's control. jsdom runs them off a timer, which
+    // fires once the test is over and says nothing about what the list does
+    // between the change and the list moving on.
+    beforeEach(() => {
+        frames.clear();
+        nextFrameId = 1;
+        vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => {
+            const id = nextFrameId;
+            nextFrameId += 1;
+            frames.set(id, cb);
+            return id;
+        });
+        vi.stubGlobal("cancelAnimationFrame", (id: number) => {
+            frames.delete(id);
+        });
+    });
+
+    // Unmounted here rather than left to the cleanup the setup file runs,
+    // which comes after this hook: a list taken down with the real frame
+    // globals back in place hands the ids of this queue to jsdom's
+    // `cancelAnimationFrame`, which knows nothing about them.
+    afterEach(() => {
+        cleanup();
+        vi.unstubAllGlobals();
+    });
+
+    /** Run what is scheduled, and what those callbacks schedule in turn. */
+    const drainFrames = () =>
+        act(() => {
+            for (let round = 0; round < 20 && frames.size > 0; round += 1) {
+                const pending = [...frames.values()];
+                frames.clear();
+                for (const cb of pending) cb(round);
+            }
+        });
+
+    const DEEP = 30_000;
+
+    /** A reader deep in the list. */
+    const readDeepInTheList = (store: ReturnType<typeof storeWith>) => {
+        currentCardHeight = 400;
+        store.dispatch(applyCardPreset("full"));
+        const view = render(<Harness store={store} />);
+        act(() => flushResizeObservers());
+        act(() => {
+            scrollOffset = DEEP;
+            fireEvent.scroll(screen.getByTestId("search-panel"));
+        });
+        act(() => flushResizeObservers());
+        return view;
+    };
+
+    /** Resize every card, which is what asks for the anchor to be held. */
+    const resizeCards = (
+        store: ReturnType<typeof storeWith>,
+        preset: CardPreset,
+        height: number,
+    ) =>
+        act(() => {
+            currentCardHeight = height;
+            store.dispatch(applyCardPreset(preset));
+        });
+
+    /** A reader deep in the list, who then shortens every card. */
+    const shortenCardsPartWayDown = async (
+        store: ReturnType<typeof storeWith>,
+    ) => {
+        const view = readDeepInTheList(store);
+        resizeCards(store, "compact", 180);
+        // Awaited: the correction starts in a microtask, once the heights
+        // taken during the commit have been reported.
+        await act(async () => {});
+        return view;
+    };
+
+    it("stops correcting when the list unmounts", async () => {
+        const store = storeWith(500);
+        const view = await shortenCardsPartWayDown(store);
+        expect(frames.size).toBeGreaterThan(0);
+
+        view.unmount();
+
+        expect(frames.size).toBe(0);
+    });
+
+    // The results panel closing on the same keystroke that changed the
+    // preset. The microtasks the correction starts in are already queued by
+    // then and nothing can take them back, so the first thing the chain does
+    // has to be to ask whether it is still wanted — the scroller it writes to
+    // belongs to the panel and outlives the list.
+    it("does not correct a list that unmounted before its first frame", async () => {
+        const store = storeWith(500);
+        const view = readDeepInTheList(store);
+
+        resizeCards(store, "compact", 180);
+        const writes = scrollWrites.length;
+        const offset = scrollOffset;
+        view.unmount();
+        await act(async () => {});
+
+        expect(frames.size).toBe(0);
+        expect(scrollWrites.length).toBe(writes);
+        expect(scrollOffset).toBe(offset);
+    });
+
+    it("stops correcting as soon as a new query goes out", async () => {
+        const store = storeWith(500);
+        await shortenCardsPartWayDown(store);
+        expect(frames.size).toBeGreaterThan(0);
+
+        // `pending` first, as the real sequence has it: the rows are still the
+        // old ones and their ids have not moved, but the view has already
+        // been taken to the top of the result set that is coming.
+        await act(async () => {
+            store.dispatch({
+                type: "updateQueryThunk/pending",
+                meta: { requestId: "r-2" },
+            });
+        });
+        const writes = scrollWrites.length;
+
+        drainFrames();
+
+        expect(scrollWrites.length).toBe(writes);
+        expect(frames.size).toBe(0);
+    });
+
+    it("writes no scroll once the anchored list is gone", async () => {
+        const store = storeWith(500);
+        await shortenCardsPartWayDown(store);
+        expect(frames.size).toBeGreaterThan(0);
+
+        // The list the anchor was taken from is gone, and the shorter one
+        // that replaced it has no row at the anchor's index at all.
+        await act(async () => {
+            store.dispatch({
+                type: "updateQueryThunk/pending",
+                meta: { requestId: "r-2" },
+            });
+            store.dispatch(
+                resultSetAction({
+                    pitId: "pit-2",
+                    query: "bar",
+                    idPrefix: "g",
+                    count: 20,
+                }),
+            );
+        });
+        const writes = scrollWrites.length;
+
+        drainFrames();
+
+        expect(scrollWrites.length).toBe(writes);
+        expect(frames.size).toBe(0);
+    });
+
+    // The commonest way a correction is interrupted: the thumbnail width
+    // slider dispatches on every step of a drag, and each step is another
+    // layout change. One correction per step, all alive at once and each
+    // holding a different anchor position, is what they fight over.
+    it("drops the first correction when a second layout change starts", async () => {
+        const store = storeWith(500);
+        await shortenCardsPartWayDown(store);
+        const firstRun = [...frames.keys()];
+        expect(firstRun.length).toBeGreaterThan(0);
+
+        resizeCards(store, "standard", 260);
+        await act(async () => {});
+
+        // Nothing the first correction scheduled is still waiting to run, and
+        // the second has frames of its own: one correction, not two holding
+        // the anchor at two different places.
+        expect(firstRun.filter((id) => frames.has(id))).toEqual([]);
+        expect(frames.size).toBeGreaterThan(0);
+    });
+
+    // A page is appended to the list the anchor was taken from, which is the
+    // list the reader is still in. The indices around the anchor do not move
+    // and the correction has to run to the end.
+    it("keeps correcting when a page is appended", async () => {
+        const store = storeWith(500);
+        await shortenCardsPartWayDown(store);
+        expect(frames.size).toBeGreaterThan(0);
+
+        await act(async () => {
+            store.dispatch({
+                type: "fetchNextPageThunk/fulfilled",
+                payload: {
+                    files: Array.from({ length: 20 }, (_, i) => ({
+                        fileId: `f-${500 + i}`,
+                        sortId: [500 + i],
+                    })),
+                    cursorKey: cursorKey([499]),
+                    fromStaged: false,
+                },
+            });
+        });
+        // The page is what the rest of this test is about, and an action the
+        // slice does not take leaves it asserting nothing.
+        expect(store.getState().search.resultOrder).toHaveLength(520);
+        const writes = scrollWrites.length;
+
+        drainFrames();
+
+        // Only that it went on correcting. There is no count of frames left to
+        // assert against here: the scroll the correction hands the virtualizer
+        // re-arms itself until the scroller reaches the target, and jsdom's
+        // never moves, so frames of the virtualizer's own stay pending.
+        expect(scrollWrites.length).toBeGreaterThan(writes);
     });
 });
 
