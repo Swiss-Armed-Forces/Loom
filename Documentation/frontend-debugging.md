@@ -135,8 +135,9 @@ assertion belongs in `frontend-test`, where CI runs it on every merge request.
 
 Most of it does not need a browser. `DetailedView.layout.test.tsx` is the pattern for anything
 layout-shaped: it stubs `getBoundingClientRect` and `offsetHeight` from a row-height model, fires
-a `ResizeObserver` by hand, and records every `scrollTo` the virtualizer writes. That is enough
-for row placement, overlap, highlight placement and scroll takeover. `getComputedStyle` also
+a `ResizeObserver` by hand, drives `requestAnimationFrame` from a queue the test drains itself,
+and records every `scrollTo` the virtualizer writes. That is enough for row placement, overlap,
+highlight placement, scroll takeover and work that spans frames. `getComputedStyle` also
 resolves emotion's injected styles under jsdom, so questions about what a variant actually renders
 — `FileCardHeader.test.tsx` — are testable too.
 

@@ -295,6 +295,7 @@ export const DetailedView: React.FC = React.memo(() => {
     const { virtualizer, remeasure, recordHeight, getMotion } =
         useResultVirtualizer({
             orderedFileIds,
+            resultsReplaced,
             stickyIndex: stickyIndex === -1 ? null : stickyIndex,
             lineLayout: fieldLayout === "line",
             layoutSignature,
