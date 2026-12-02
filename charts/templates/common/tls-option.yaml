@@ -4,7 +4,7 @@
 #
 # So the issuing key lives in the cluster, readable by the ingress controller.
 # Splitting it into a second Secret buys nothing: the vendored Traefik chart
-# (`traefik/traefik-39.0.9.tgz`, `rbac.namespaced: false`) binds its
+# (`traefik/traefik-*.tgz`, `rbac.namespaced: false`) binds its
 # ServiceAccount to a ClusterRole with `secrets: get/list/watch` across the
 # cluster, so every Secret in the namespace is equally readable and scoping
 # that down means patching an upstream chart. Loom's threat model puts the

@@ -150,12 +150,12 @@ let
 
   # Reaching Loom from the appliance network, as two iptables chains.
   #
-  # traefik binds :80 and :443 with a `hostPort` (traefik/values.yaml:26,31),
-  # which puts them on the minikube node -- the docker container at
-  # `minikubeIp`. That is already what `networking.hosts` in box.nix pins every
-  # `*.loom` name to, and it is how the box itself reaches its own stack. So the
-  # whole job here is to make a packet that a visitor sent to the appliance
-  # address arrive there too.
+  # traefik binds :80 and :443 with a `hostPort` (see `ports.web` and
+  # `ports.websecure` in traefik/values.yaml), which puts them on the minikube
+  # node -- the docker container at `minikubeIp`. That is already what
+  # `networking.hosts` in box.nix pins every `*.loom` name to, and it is how the
+  # box itself reaches its own stack. So the whole job here is to make a packet
+  # that a visitor sent to the appliance address arrive there too.
   #
   # DNAT rather than `up.sh --expose`, which does the same job with
   # `minikube tunnel`. That is not a route: with the docker driver minikube

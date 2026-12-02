@@ -32,10 +32,17 @@ ingressClass:
   isDefaultClass: true
   name: traefik
 
-logs:
-  access:
-    enabled: true
-    addInternals: true
+# Loom carries certificate.requireClientCert as a TLSOption attached to every
+# websecure router by annotation (charts/templates/common/tls-option.yaml). The
+# default behaviour on a TLS-option conflict is to fall back to the *default*
+# options, which ask for no client certificate -- so a conflict would drop the
+# requirement silently instead of refusing the route. GHSA-g55h-rg46-x9c5.
+core:
+  strictTLSOptions: true
+
+accessLog:
+  enabled: true
+  addInternals: true
 
 # Every entrypoint below binds a hostPort on a single-node cluster, so the
 # chart's default RollingUpdate (maxSurge 1, maxUnavailable 0) cannot complete:
@@ -52,11 +59,20 @@ ports:
     transport:
       respondingTimeouts:
         readTimeout: "0s"
+      lifeCycle:
+        # The chart's 5s buys the window in which Kubernetes pulls the pod out
+        # of Service endpoints while a sibling takes over. Neither applies: a
+        # hostPort is reached directly on the node rather than through the
+        # Service, and Recreate above leaves no sibling to drain to. Here it is
+        # only added latency on every bring-up.
+        requestAcceptGraceTimeout: "0s"
   websecure:
     hostPort: 443
     transport:
       respondingTimeouts:
         readTimeout: "0s"
+      lifeCycle:
+        requestAcceptGraceTimeout: "0s"
   amqp:
     port: 5672
     hostPort: 5672

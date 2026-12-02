@@ -929,7 +929,7 @@ prepare_repo(){
 }
 
 verify_repo(){
-    local repo="${WORK_DIR}/loom" described status pointers dirty_count
+    local repo="${WORK_DIR}/loom" described status pointers dirty_count helm_version chart
 
     described="$(git -C "${repo}" describe --exact-match --tags HEAD)"
     if [[ "${described}" != "${TAG}" ]]; then
@@ -974,10 +974,28 @@ verify_repo(){
         echo "    assets; they are unused at runtime and bring-up is unaffected."
     fi
 
-    # Canary: this chart is LFS-tracked and cicd/skaffold untars it at deploy
-    # time, so a pointer file here means bring-up fails on the box.
-    if ! file "${repo}/traefik/traefik-39.0.9.tgz" | grep --quiet gzip; then
-        echo >&2 "[!] Error: traefik chart is not a real gzip; git-lfs materialisation is broken."
+    # Canary: this chart is LFS-tracked and cicd/skaffold:93 untars it under the
+    # name TRAEFIK_HELM_VERSION gives it, so a pointer file -- or a version the
+    # checkout does not carry -- means bring-up fails on the box.
+    #
+    # The version is read from the embedded checkout's vars.sh, because each
+    # release tag pins its own.
+    helm_version="$(
+        # shellcheck disable=SC1091
+        # shellcheck source=../vars.sh
+        # `:-` so that a tag whose vars.sh never sets it leaves this empty and
+        # reaches the message below, rather than dying on `set -u` first.
+        source "${repo}/vars.sh" && printf '%s' "${TRAEFIK_HELM_VERSION:-}"
+    )"
+    if [[ -z "${helm_version}" ]]; then
+        echo >&2 "[!] Error: ${TAG}'s vars.sh defines no TRAEFIK_HELM_VERSION, and the"
+        echo >&2 "    vendored chart cannot be named without it."
+        exit 1
+    fi
+    chart="${repo}/traefik/traefik-${helm_version}.tgz"
+    if ! file "${chart}" | grep --quiet gzip; then
+        echo >&2 "[!] Error: ${chart} is missing or not a real gzip; vars.sh and the"
+        echo >&2 "    vendored chart disagree, or git-lfs materialisation is broken."
         exit 1
     fi
 }

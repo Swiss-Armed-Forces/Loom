@@ -125,7 +125,7 @@ before using either.
 | `poetry-lock` | Regenerate every Poetry lockfile in the tree |
 | `generate-third-party` | Regenerate `THIRD-PARTY.md`, `THIRD-PARTY.lock` and the SBOMs under `sbom/`. `--refresh`, `--check` |
 | `generate-client-certificate --name NAME --out-dir DIR` | Issue a client identity for `certificate.requireClientCert`. `--days`, `--namespace`, `--force`, `--legacy-pbe` |
-| `cicd/check_chart_hostnames.sh`, `cicd/check_https_only.sh`, `cicd/check_nix_inline_shell.sh`, `cicd/check_markers.sh` | Chart, Nix and marker checkers; each also runs as a git hook |
+| `cicd/check_chart_hostnames.sh`, `cicd/check_https_only.sh`, `cicd/check_image_versions.sh`, `cicd/check_nix_inline_shell.sh`, `cicd/check_markers.sh` | Chart, image-version, Nix and marker checkers; each also runs as a git hook |
 
 **AI developer tools** — `aitools implement`, `milestone-implement`, `mr-review`, `mr-watch`,
 `mr-fix`, `mr-create`/`mr-describe`/`mr-update`, `job-diagnose`, `issue-update`, `release`,
