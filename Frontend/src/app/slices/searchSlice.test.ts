@@ -1882,3 +1882,43 @@ describe("an optimistic change racing a preview refetch", () => {
         ).toBeLessThan(PREVIEW_REVALIDATE_MS);
     });
 });
+
+describe("a preview request that failed", () => {
+    const previewFailed = (fileId: string) => ({
+        type: fetchPreview.rejected.type,
+        payload: { fileId, error: "preview failed" },
+    });
+
+    // `stale` is what holds `isPreviewFresh` at false, and every caller asks
+    // for the rows that predicate reports as having nothing to draw. Left set
+    // behind a preview that did arrive, it has them all ask again on every
+    // pass for as long as the result set lasts, and keeps the card dimmed.
+    it("stops marking the entry stale once a preview arrives", () => {
+        const recovered = [
+            previewFailed("a-0"),
+            previewReported("a-0", {}, { issuedAt: 1 }),
+        ].reduce(
+            searchSlice.reducer,
+            searchSlice.reducer(
+                emptySearchState(),
+                resultsReported("q1", "foo", hits(1, "a")),
+            ),
+        );
+
+        expect(recovered.files["a-0"].stale).toBeFalsy();
+        expect(recovered.files["a-0"].preview).not.toBeNull();
+    });
+
+    // An abort, or an error with no `detail` to read, never reaches
+    // `rejectWithValue` and arrives carrying no payload at all.
+    it("survives a rejection that carries no file to mark", () => {
+        const state = searchSlice.reducer(
+            emptySearchState(),
+            resultsReported("q1", "foo", hits(1, "a")),
+        );
+
+        expect(() =>
+            searchSlice.reducer(state, { type: fetchPreview.rejected.type }),
+        ).not.toThrow();
+    });
+});

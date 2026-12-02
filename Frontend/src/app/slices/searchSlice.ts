@@ -1272,6 +1272,13 @@ export const fetchFailedFiles = createAsyncThunk(
  * Dispatched on the false→true edge only. It does not record the in-view
  * state — `fileInViewChanged` does that synchronously — so this is free to be
  * skipped, which is the whole point of the condition below.
+ *
+ * Fulfilled when a preview is cached at the end of it. There are two ways to
+ * be rejected and they are opposites: the request failed and left the card
+ * drawing a skeleton, or the condition below turned the dispatch away
+ * *because* a preview was already cached. `meta.condition` separates them, and
+ * a caller keeping a record of which rows it has asked for has to read it —
+ * the second case is a row that has been served.
  */
 export const ensureViewPreview = createAsyncThunk(
     "ensureViewPreviewThunk",
@@ -1290,12 +1297,23 @@ export const ensureViewPreview = createAsyncThunk(
         // back to "hidden:*" for a file with a null meta (a temporary card, a
         // stale entry). Reading it here rather than taking it from the caller
         // keeps result cards from depending on the query object's identity.
-        await thunkAPI.dispatch(
+        const fetched = await thunkAPI.dispatch(
             fetchPreview({
                 fileId: fileId,
                 query: query ?? search.query ?? undefined,
             }),
         );
+        if (fetchPreview.rejected.match(fetched)) {
+            // A rejection that never reached `rejectWithValue` has its
+            // diagnostic on `error` instead, and passing `undefined` on would
+            // drop it.
+            return thunkAPI.rejectWithValue(
+                fetched.payload ?? {
+                    fileId: fileId,
+                    error: fetched.error.message,
+                },
+            );
+        }
     },
     {
         // Every dispatch of an async thunk costs a pending and a fulfilled
@@ -2246,14 +2264,24 @@ export const searchSlice = createSlice({
                 if (authoritative) delete file.pendingWrites;
                 file.preview = { ...preview, ...file.pendingWrites };
                 file.query = query;
+                // A response that carried a preview is one the card can draw,
+                // which is the opposite of what `stale` says. Left set, it
+                // holds `isPreviewFresh` at false for the life of the entry,
+                // so every caller that asks for the rows without a usable
+                // preview asks for this one again on every pass — and the
+                // card stays dimmed behind a preview it has.
+                delete file.stale;
                 file.previewFields = fields;
                 file.previewFetchedAt = Date.now();
                 file.previewIssuedAt = issuedAt;
             })
             .addCase(fetchPreview.rejected, (state, action) => {
-                const { fileId } = action.payload as {
-                    fileId: string;
-                };
+                // A rejection that never reached `rejectWithValue` — an abort,
+                // or an error with no `detail` to read — carries no payload at
+                // all, and there is no file to mark without one.
+                const payload = action.payload as
+                    { fileId?: string } | undefined;
+                const fileId = payload?.fileId;
 
                 // Mark as stale instead of deleting so the card stays visible
                 // when a file no longer matches the current query. Clear the
