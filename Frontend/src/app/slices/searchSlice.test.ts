@@ -10,7 +10,7 @@ import { PREVIEW_REVALIDATE_MS } from "./searchFileEntry";
 import {
     CustomQuery,
     addCustomQuery,
-    cursorKey,
+    pageKey,
     fetchFilesCountForCustomQuery,
     fetchNextPage,
     fetchPreview,
@@ -67,6 +67,7 @@ import {
 
 const mockToastError = vi.hoisted(() => vi.fn());
 const mockGetFile = vi.hoisted(() => vi.fn());
+const mockSearchFiles = vi.hoisted(() => vi.fn());
 
 vi.mock("i18next", () => ({
     t: (key: string) => key,
@@ -79,6 +80,7 @@ vi.mock("react-toastify", () => ({
 vi.mock("@app/api", async (importOriginal) => ({
     ...(await importOriginal<typeof import("@app/api")>()),
     getFile: mockGetFile,
+    searchFiles: mockSearchFiles,
 }));
 
 describe("search query cancellation", () => {
@@ -386,13 +388,21 @@ const resultsReported = (
     payload: { query: queryWithId(id, query), files, totalFiles },
 });
 
+// The query every paging scenario below runs against, named once so a page can
+// be reported as belonging to it or to another one.
+const PAGED_QUERY = queryWithId("q1", "foo");
+
 // A later page. `updateQuery` only ever delivers the first page of a query;
-// everything after it arrives through `fetchNextPage`. The cursor is the sort
-// id of the last hit already loaded — a page reporting any other cursor belongs
-// to a query the list has moved past and is dropped.
-const nextPageReported = (files: ReturnType<typeof hits>, cursor: any[]) => ({
+// everything after it arrives through `fetchNextPage`. The page it belongs to
+// is the query plus the sort id of the last hit already loaded — a page
+// reporting any other belongs to a query the list has moved past and is dropped.
+const nextPageReported = (
+    files: ReturnType<typeof hits>,
+    cursor: any[],
+    query: SearchQuery = PAGED_QUERY,
+) => ({
     type: fetchNextPage.fulfilled.type,
-    payload: { files, cursorKey: cursorKey(cursor), fromStaged: false },
+    payload: { files, pageKey: pageKey(query, cursor), fromStaged: false },
 });
 
 // `issuedAt` is when the request went out, which is what orders two responses
@@ -1034,6 +1044,27 @@ describe("paging at the end of the list", () => {
         ]);
     });
 
+    // The cursor is the last hit's sort values, so a new query that happens to
+    // end its first page on the same document asks for its next page under the
+    // very same cursor. Compared by cursor alone, the old query's page would
+    // read as the page this list is waiting for.
+    it("drops a page of another query whose cursor collides", () => {
+        const newQuery = searchSlice.reducer(
+            atTheBoundary(),
+            resultsReported("q2", "bar", hits(3, "d"), 9),
+        );
+        const otherQueryPage = searchSlice.reducer(
+            newQuery,
+            nextPageReported(hits(3, "c", 3), [2], queryWithId("q1", "foo")),
+        );
+
+        expect(selectOrderedFileIds(searchState(otherQueryPage))).toEqual([
+            "d-0",
+            "d-1",
+            "d-2",
+        ]);
+    });
+
     // Clearing the search empties the list instead of replacing it, so there
     // is no new page to move the cursor on. Left where it was, it would match
     // the request made before the clear and file that query's hits under a
@@ -1112,9 +1143,10 @@ describe("prefetched pages", () => {
     const prefetchReported = (
         files: ReturnType<typeof hits>,
         cursor: any[],
+        query: SearchQuery = PAGED_QUERY,
     ) => ({
         type: prefetchNextPage.fulfilled.type,
-        payload: { files, cursorKey: cursorKey(cursor), fromStaged: false },
+        payload: { files, pageKey: pageKey(query, cursor), fromStaged: false },
     });
 
     it("stages a page without showing it", () => {
@@ -1132,6 +1164,18 @@ describe("prefetched pages", () => {
         const staged = searchSlice.reducer(
             withFirstPage(),
             prefetchReported(hits(3, "c", 3), [99]),
+        );
+
+        expect(staged.pagination.staged).toBeNull();
+    });
+
+    // Same collision as the direct fetch: a page prefetched for the query the
+    // reader has just left is not the page this one is waiting for, however
+    // much of the cursor the two share.
+    it("stages no page prefetched for another query at the same cursor", () => {
+        const staged = searchSlice.reducer(
+            withFirstPage(),
+            prefetchReported(hits(3, "c", 3), [2], queryWithId("q2", "bar")),
         );
 
         expect(staged.pagination.staged).toBeNull();
@@ -1184,6 +1228,83 @@ describe("prefetched pages", () => {
         );
 
         expect(newQuery.pagination.staged).toBeNull();
+    });
+});
+
+describe("page requests in flight", () => {
+    beforeEach(() => mockSearchFiles.mockReset());
+
+    // A request held open, so a second query can be asked while the first
+    // query's page is still on its way.
+    const heldRequest = () => {
+        let deliver: (files: ReturnType<typeof hits>) => void = () => {};
+        const response = new Promise<{ files: ReturnType<typeof hits> }>(
+            (resolve) => {
+                deliver = (files) => resolve({ files });
+            },
+        );
+        return { response, deliver };
+    };
+
+    const storeAfterFirstPage = () =>
+        configureStore({
+            reducer: { search: searchSlice.reducer },
+            preloadedState: {
+                search: searchSlice.reducer(
+                    emptySearchState(),
+                    resultsReported("q1", "foo", hits(3, "b"), 9),
+                ),
+            },
+        });
+
+    // Both queries end their loaded page on the same document, so both ask for
+    // their next page under cursor [2]. Sharing the request by cursor alone
+    // sends out no request at all for the second query and hands it the first
+    // query's hits.
+    it("fetches a page per query when two queries share a cursor", async () => {
+        const store = storeAfterFirstPage();
+        const firstQueryPage = heldRequest();
+        mockSearchFiles.mockReturnValueOnce(firstQueryPage.response);
+        mockSearchFiles.mockResolvedValueOnce({ files: hits(2, "e", 3) });
+
+        const pageOfFirstQuery = store.dispatch(fetchNextPage());
+        store.dispatch(resultsReported("q2", "bar", hits(3, "d"), 9));
+        const pageOfSecondQuery = store.dispatch(fetchNextPage());
+
+        // Asserted before the held request is answered: a second query that
+        // attaches to the first one's request is waiting on it rather than
+        // asking for a page of its own.
+        expect(mockSearchFiles).toHaveBeenCalledTimes(2);
+        expect(mockSearchFiles.mock.calls[1][0]).toMatchObject({
+            id: "q2",
+            sortId: [2],
+        });
+
+        firstQueryPage.deliver(hits(3, "c", 3));
+        await Promise.all([pageOfFirstQuery, pageOfSecondQuery]);
+        expect(
+            selectOrderedFileIds(searchState(store.getState().search)),
+        ).toEqual(["d-0", "d-1", "d-2", "e-0", "e-1"]);
+    });
+
+    // The other half of the same map: one key is one page of one query, so a
+    // click landing while that page is already being prefetched waits on the
+    // request in flight instead of asking the backend for it twice.
+    it("shares one request between a prefetch and a click for the same page", async () => {
+        const store = storeAfterFirstPage();
+        const page = heldRequest();
+        mockSearchFiles.mockReturnValueOnce(page.response);
+
+        const prefetched = store.dispatch(prefetchNextPage());
+        const clicked = store.dispatch(fetchNextPage());
+
+        expect(mockSearchFiles).toHaveBeenCalledTimes(1);
+
+        page.deliver(hits(2, "c", 3));
+        await Promise.all([prefetched, clicked]);
+        expect(
+            selectOrderedFileIds(searchState(store.getState().search)),
+        ).toEqual(["b-0", "b-1", "b-2", "c-0", "c-1"]);
     });
 });
 
@@ -1461,12 +1582,16 @@ describe("a page request that fails", () => {
 
     // Built through the thunk's own action creator, so that the payload is
     // checked against its `rejectValue` and the meta flags the reducer reads
-    // are the ones RTK would set. The cursor travels with the failure as it
+    // are the ones RTK would set. The page key travels with the failure as it
     // travels with a page: the boundary of the three loaded hits is the sort
     // id of the last of them.
-    const failedWith = (error: PaginationError, cursor: any[] = [2]) =>
+    const failedWith = (
+        error: PaginationError,
+        cursor: any[] = [2],
+        query: SearchQuery = PAGED_QUERY,
+    ) =>
         fetchNextPage.rejected(new Error(error.detail), "req-1", undefined, {
-            cursorKey: cursorKey(cursor),
+            pageKey: pageKey(query, cursor),
             error,
         });
 
@@ -1524,11 +1649,11 @@ describe("a page request that fails", () => {
         expect(selectPaginationError(searchState(guarded))).toBeNull();
     });
 
-    // A failure with no cursor on it belongs to no request in particular, so
+    // A failure with no page key on it belongs to no request in particular, so
     // spending the live request's pending key and queue on it would both hide
     // the skeleton and leave the sentinel free to ask again, with no error on
     // screen to say why the page never came.
-    it("ignores a failure that names no cursor", () => {
+    it("ignores a failure that names no page", () => {
         const paging = searchSlice.reducer(atTheBoundary(), {
             type: fetchNextPage.pending.type,
         });

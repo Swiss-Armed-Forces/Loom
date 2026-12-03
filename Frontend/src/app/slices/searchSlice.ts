@@ -363,11 +363,12 @@ export interface AutoActionsPreferences {
 /**
  * A page fetched ahead of the user and held back from the result list.
  *
- * Keyed by the cursor it was fetched with, so a page staged for a cursor the
- * list has since moved past is discarded rather than appended out of order.
+ * Keyed by the page it was fetched for — the query and the cursor both — so one
+ * staged for a page the list has since moved past, or for a query the reader has
+ * left, is discarded rather than appended out of order.
  */
 export interface StagedPage {
-    cursorKey: string;
+    pageKey: string;
     files: GetFilesFileEntry[];
 }
 
@@ -385,15 +386,15 @@ export interface PaginationError {
 }
 
 /**
- * A failed page request, and the cursor it was made for.
+ * A failed page request, and the page it was made for.
  *
- * The cursor travels with the failure for the same reason a fetched page
- * carries one: a request can outlive the query it was made for, and a failure
- * that belongs to a cursor the list has left says nothing about the page it is
- * waiting for now. `hasLeftCursor` has the limits of that comparison.
+ * The key travels with the failure for the same reason a fetched page carries
+ * one: a request can outlive the query it was made for, and a failure that
+ * belongs to a page the list has left says nothing about the page it is waiting
+ * for now.
  */
 export interface PaginationRejection {
-    cursorKey: string;
+    pageKey: string;
     error: PaginationError;
 }
 
@@ -404,11 +405,11 @@ export interface VisibleRange {
 }
 
 export interface PaginationState {
-    // Cursor of the page request currently in flight, or null when idle. Scoped
+    // Key of the page request currently in flight, or null when idle. Scoped
     // to pagination on purpose: the global loading counter is bumped by uploads,
     // tag loads and folder fetches, so gating the result list on it would make
     // the same keypress behave differently depending on an unrelated panel.
-    pendingCursorKey: string | null;
+    pendingPageKey: string | null;
     // How many moves past the last loaded card are waiting for that page. Every
     // press counts, so five presses at the boundary advance five cards.
     queuedAdvance: number;
@@ -580,7 +581,7 @@ export const SEARCH_STATE_DOCS = {
     resultsReplaced:
         "number — bumped when a query replaces the result list, which sends the view back to the top",
     pagination:
-        "PaginationState — {pendingCursorKey, queuedAdvance, staged, error}: the in-flight page request, moves waiting on it, a page fetched ahead of the user, and why the last page request failed ({kind: 'expired'|'failed', detail}) if it did",
+        "PaginationState — {pendingPageKey, queuedAdvance, staged, error}: the in-flight page request, moves waiting on it, a page fetched ahead of the user, and why the last page request failed ({kind: 'expired'|'failed', detail}) if it did",
     filesInView:
         "string[] — file IDs of the result cards currently on screen. Membership, not order: entries are appended as cards scroll in, so the order follows the scroll direction. The result list in rank order is `resultOrder`",
     visibleRange:
@@ -757,7 +758,7 @@ const initialState: SearchState = {
     resultOrder: [],
     resultsReplaced: 0,
     pagination: {
-        pendingCursorKey: null,
+        pendingPageKey: null,
         queuedAdvance: 0,
         staged: null,
         error: null,
@@ -830,35 +831,65 @@ const initialState: SearchState = {
         : FOLLOW_TAB,
 } as SearchState;
 
+/** Where a query is being read, as opposed to what it asks — see `pageKey`. */
+const PAGE_POSITION_FIELDS: ReadonlySet<keyof SearchQuery> = new Set([
+    // The cursor, which `pageKey` takes separately.
+    "sortId",
+    // The request's own, not the query's.
+    "pageSize",
+]);
+
 /**
- * Identity of a pagination cursor, for comparing one against another.
+ * Identity of one page of one query, for comparing one against another.
  *
- * `sortId` is a fresh array on every response, so the cursor cannot be compared
- * by reference and is not usable as an effect dependency. The serialised form is.
+ * A cursor is a position inside the snapshot that produced it and nothing more:
+ * it is the last hit's sort values, so two searches sharing a document at a page
+ * boundary ask for their next page under the very same cursor. The query the
+ * page belongs to — its point in time, its query string, its sort — is therefore
+ * part of the key, and a page is only ever shared with, staged for or committed
+ * into the query it was fetched for.
+ *
+ * Serialised, because `sortId` is a fresh array on every response: the cursor
+ * cannot be compared by reference.
+ *
+ * Every field of the query but its position goes in. Taking all of them rather
+ * than listing the ones that matter today keeps a field later added to
+ * `SearchQuery` — a date range, a folder scope — part of the identity on its
+ * own, where a hand-written list would drop it and bring this bug back the first
+ * time such a field is applied without opening a fresh point in time. The fields
+ * are serialised in name order, so that two queries holding the same values key
+ * alike however the objects they came from were built.
  */
-export const cursorKey = (cursor: any[] | null): string =>
-    JSON.stringify(cursor ?? []);
+export const pageKey = (
+    query: SearchQuery | null,
+    cursor: any[] | null,
+): string =>
+    JSON.stringify([
+        Object.entries(query ?? {})
+            .filter(
+                ([field]) =>
+                    !PAGE_POSITION_FIELDS.has(field as keyof SearchQuery),
+            )
+            .sort(([a], [b]) => (a < b ? -1 : 1)),
+        cursor ?? [],
+    ]);
 
 export interface NextPageResult {
     files: GetFilesFileEntry[];
-    cursorKey: string;
+    pageKey: string;
     /** The page was already in hand; nothing was fetched for it. */
     fromStaged: boolean;
 }
 
 /**
- * Page requests in flight, keyed by cursor.
+ * Page requests in flight, keyed by page.
  *
- * One cursor is one page, so a click that lands while the prefetch for the same
- * cursor is still running attaches to that request instead of issuing a second
- * identical one. This is also what stops a double-click fetching a page twice.
- *
- * The cursor is the whole of the key, and one cursor is one page only within a
- * single snapshot: a query re-run over a fresh point in time whose loaded
- * prefix ends at the same sort values is handed the request still running
- * against the snapshot it replaced, and is answered with that one's hits. The
- * same bound applies to attributing what a request settles with, in
- * `hasLeftCursor`.
+ * One key is one page of one query, so a click that lands while the prefetch for
+ * the same page is still running attaches to that request instead of issuing a
+ * second identical one. This is also what stops a double-click fetching a page
+ * twice. A query re-run over a fresh point in time is a different query under
+ * `pageKey`, so it is never handed a request still running against the snapshot
+ * it replaced.
  */
 const inFlightPages = new Map<string, Promise<NextPageResult>>();
 
@@ -867,14 +898,14 @@ const loadPageAfter = (
     cursor: any[],
     pageSize: number,
 ): Promise<NextPageResult> => {
-    const key = cursorKey(cursor);
+    const key = pageKey(query, cursor);
     const pending = inFlightPages.get(key);
     if (pending) return pending;
 
     const request = searchFiles({ ...query, sortId: cursor, pageSize })
         .then((response) => ({
             files: response.files,
-            cursorKey: key,
+            pageKey: key,
             fromStaged: false,
         }))
         .finally(() => inFlightPages.delete(key));
@@ -887,7 +918,7 @@ const loadPageAfter = (
  * Load the next page into the result list.
  *
  * Takes a staged page when one is in hand, which commits in the same tick as the
- * click — no request, no spinner. Rejected while a request for the same cursor is
+ * click — no request, no spinner. Rejected while a request for the same page is
  * already in flight, so repeated presses queue moves (`queuedAdvance`) rather than
  * requests.
  */
@@ -908,7 +939,7 @@ export const fetchNextPage = createAsyncThunk<
         if (!query || cursor === null) return null;
 
         const staged = search.pagination.staged;
-        if (staged && staged.cursorKey === cursorKey(cursor)) {
+        if (staged && staged.pageKey === pageKey(query, cursor)) {
             return { ...staged, fromStaged: true };
         }
         try {
@@ -923,7 +954,7 @@ export const fetchNextPage = createAsyncThunk<
                 error.response.status === 409
             ) {
                 return thunkAPI.rejectWithValue({
-                    cursorKey: cursorKey(cursor),
+                    pageKey: pageKey(query, cursor),
                     error: {
                         kind: "expired",
                         detail: t("generalSearchView.queryExpiredPaging"),
@@ -936,7 +967,7 @@ export const fetchNextPage = createAsyncThunk<
                 detail = body?.detail ?? detail;
             }
             return thunkAPI.rejectWithValue({
-                cursorKey: cursorKey(cursor),
+                pageKey: pageKey(query, cursor),
                 error: {
                     kind: "failed",
                     detail,
@@ -947,11 +978,11 @@ export const fetchNextPage = createAsyncThunk<
     {
         condition: (_, thunkAPI) => {
             const { search } = thunkAPI.getState() as RootState;
-            if (search.pagination.pendingCursorKey === null) return true;
+            if (search.pagination.pendingPageKey === null) return true;
             // Already fetching this exact page.
             return (
-                search.pagination.pendingCursorKey !==
-                cursorKey(search.lastFileSortId)
+                search.pagination.pendingPageKey !==
+                pageKey(search.query, search.lastFileSortId)
             );
         },
     },
@@ -985,10 +1016,10 @@ export const prefetchNextPage = createAsyncThunk<
             const cursor = search.lastFileSortId;
             if (cursor === null) return false;
             if (search.totalFiles <= search.resultOrder.length) return false;
-            const key = cursorKey(cursor);
+            const key = pageKey(search.query, cursor);
             // Already staged, or already being fetched for real.
-            if (search.pagination.staged?.cursorKey === key) return false;
-            if (search.pagination.pendingCursorKey === key) return false;
+            if (search.pagination.staged?.pageKey === key) return false;
+            if (search.pagination.pendingPageKey === key) return false;
             return !inFlightPages.has(key);
         },
     },
@@ -1414,35 +1445,30 @@ const appendPage = (state: SearchState, files: GetFilesFileEntry[]) => {
 /**
  * Forget every page beyond the results the list is left holding.
  *
- * The cursor goes with the rest of it. A page request is attributed by the
- * cursor it was made from, so a cursor left standing over results that have
- * been replaced or emptied lets a request issued against the old ones pass for
- * the current one.
+ * The cursor goes with the rest of it. A page request is attributed by the page
+ * it was made for, so a cursor left standing over results that have been
+ * replaced or emptied lets a request issued against the old ones pass for the
+ * current one.
  */
 const resetPagination = (state: SearchState) => {
     state.lastFileSortId = null;
-    state.pagination.pendingCursorKey = null;
+    state.pagination.pendingPageKey = null;
     state.pagination.queuedAdvance = 0;
     state.pagination.staged = null;
     state.pagination.error = null;
 };
 
 /**
- * Whether the list has moved past the cursor a page request was made from.
+ * Whether the list has moved past the page a request was made for.
  *
  * A request can outlive the results it was issued against, and what it settles
  * with then describes a list that is no longer on screen: its hits belong to
  * another query's order, and its failure says nothing about the page the list
- * is waiting for now. The cursor is the identity because it is both what the
- * request was made from and what the list advances as pages land.
- *
- * It tells two requests apart only as far as the sort values do: requests
- * against different snapshots whose loaded prefix ends at the same hit — the
- * same query re-run over a fresh point in time, say — carry the same cursor,
- * which is also what has `inFlightPages` share one request between them.
+ * is waiting for now. The key is the identity because it names both the query
+ * the request was issued under and the cursor the list advances as pages land.
  */
-const hasLeftCursor = (state: SearchState, requestCursorKey: string): boolean =>
-    requestCursorKey !== cursorKey(state.lastFileSortId);
+const hasLeftPage = (state: SearchState, requestPageKey: string): boolean =>
+    requestPageKey !== pageKey(state.query, state.lastFileSortId);
 
 /**
  * Whether an `updateQuery` request has been left behind by a later one.
@@ -2215,7 +2241,8 @@ export const searchSlice = createSlice({
                 );
             })
             .addCase(fetchNextPage.pending, (state) => {
-                state.pagination.pendingCursorKey = cursorKey(
+                state.pagination.pendingPageKey = pageKey(
+                    state.query,
                     state.lastFileSortId,
                 );
                 state.pagination.error = null;
@@ -2228,24 +2255,23 @@ export const searchSlice = createSlice({
                 // going to spend.
                 if (
                     action.payload &&
-                    hasLeftCursor(state, action.payload.cursorKey)
+                    hasLeftPage(state, action.payload.pageKey)
                 )
                     return;
-                state.pagination.pendingCursorKey = null;
+                state.pagination.pendingPageKey = null;
                 state.pagination.error = null;
                 // A fulfilment carrying no page is the thunk finding no
                 // snapshot to ask or no cursor to ask from, which it decides
                 // before its first await. The action is therefore queued in
                 // the same tick as the dispatch and belongs to the request the
-                // list is waiting for, which is why it needs no cursor to be
+                // list is waiting for, which is why it needs no key to be
                 // attributed by.
                 if (!action.payload) {
                     state.pagination.queuedAdvance = 0;
                     return;
                 }
                 if (
-                    state.pagination.staged?.cursorKey ===
-                    action.payload.cursorKey
+                    state.pagination.staged?.pageKey === action.payload.pageKey
                 ) {
                     state.pagination.staged = null;
                 }
@@ -2276,8 +2302,8 @@ export const searchSlice = createSlice({
                 // this page is already running; it will spend the queue.
                 if (action.meta.condition) return;
                 const rejection = action.payload;
-                // A rejection that carries no cursor — an abort, or a throw
-                // that escaped `rejectWithValue` — cannot be attributed to a
+                // A rejection that carries no key — an abort, or a throw that
+                // escaped `rejectWithValue` — cannot be attributed to a
                 // request, and the bookkeeping below belongs to whichever one
                 // is on the wire now. Clearing the pending key and the queue
                 // without an error to show for it would also free the sentinel
@@ -2288,8 +2314,8 @@ export const searchSlice = createSlice({
                 // healthy query and offer the reader a button — `reopen`, for
                 // an expired snapshot — that throws away a list the failure
                 // has nothing to do with.
-                if (hasLeftCursor(state, rejection.cursorKey)) return;
-                state.pagination.pendingCursorKey = null;
+                if (hasLeftPage(state, rejection.pageKey)) return;
+                state.pagination.pendingPageKey = null;
                 state.pagination.queuedAdvance = 0;
                 // Pages load on their own as the user scrolls, so without this
                 // a failure would read as "that is all there is". It also
@@ -2299,10 +2325,11 @@ export const searchSlice = createSlice({
             .addCase(prefetchNextPage.fulfilled, (state, action) => {
                 if (!action.payload) return;
                 // Only stage a page the list is still waiting for: by the time
-                // this lands the user may have paged past it by other means.
-                if (hasLeftCursor(state, action.payload.cursorKey)) return;
+                // this lands the user may have paged past it by other means, or
+                // asked a different question altogether.
+                if (hasLeftPage(state, action.payload.pageKey)) return;
                 state.pagination.staged = {
-                    cursorKey: action.payload.cursorKey,
+                    pageKey: action.payload.pageKey,
                     files: action.payload.files,
                 };
             })
@@ -2576,10 +2603,6 @@ export const selectFiles = createSelector(
     selectSearch,
     (search) => search.files,
 );
-export const selectLastFileSortId = createSelector(
-    selectSearch,
-    (search) => search.lastFileSortId,
-);
 
 // A plain lookup rather than a memoised-selector factory: a caller building a
 // fresh createSelector on every render has a cache that is never warm, and
@@ -2742,19 +2765,12 @@ export const selectPaginationError = createSelector(
 /** A page request is in flight — not "anything in the app is loading". */
 export const selectIsPaginating = createSelector(
     selectSearch,
-    (search) => search.pagination.pendingCursorKey !== null,
+    (search) => search.pagination.pendingPageKey !== null,
 );
 
 export const selectQueuedAdvance = createSelector(
     selectSearch,
     (search) => search.pagination.queuedAdvance,
-);
-
-// Serialised cursor, so effects can depend on "which page is next" without
-// depending on the array identity `sortId` gets on every response.
-export const selectPaginationCursorKey = createSelector(
-    selectLastFileSortId,
-    (sortId) => cursorKey(sortId),
 );
 
 /**
