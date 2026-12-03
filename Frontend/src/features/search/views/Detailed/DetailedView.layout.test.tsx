@@ -22,7 +22,7 @@ import commonReducer from "@app/slices/commonSlice";
 import searchReducer, {
     bumpHighlightScroll,
     CardPreset,
-    cursorKey,
+    pageKey,
     FieldLayout,
     applyCardPreset,
     setFieldLayout,
@@ -740,7 +740,7 @@ describe("DetailedView when a layout change is overtaken", () => {
                         fileId: `f-${500 + i}`,
                         sortId: [500 + i],
                     })),
-                    cursorKey: cursorKey([499]),
+                    pageKey: pageKey(store.getState().search.query, [499]),
                     fromStaged: false,
                 },
             });
