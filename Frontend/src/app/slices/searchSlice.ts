@@ -384,6 +384,19 @@ export interface PaginationError {
     detail: string;
 }
 
+/**
+ * A failed page request, and the cursor it was made for.
+ *
+ * The cursor travels with the failure for the same reason a fetched page
+ * carries one: a request can outlive the query it was made for, and a failure
+ * that belongs to a cursor the list has left says nothing about the page it is
+ * waiting for now. `hasLeftCursor` has the limits of that comparison.
+ */
+export interface PaginationRejection {
+    cursorKey: string;
+    error: PaginationError;
+}
+
 /** Rows of the rendered order on screen, as inclusive indices. */
 export interface VisibleRange {
     startIndex: number;
@@ -839,6 +852,13 @@ export interface NextPageResult {
  * One cursor is one page, so a click that lands while the prefetch for the same
  * cursor is still running attaches to that request instead of issuing a second
  * identical one. This is also what stops a double-click fetching a page twice.
+ *
+ * The cursor is the whole of the key, and one cursor is one page only within a
+ * single snapshot: a query re-run over a fresh point in time whose loaded
+ * prefix ends at the same sort values is handed the request still running
+ * against the snapshot it replaced, and is answered with that one's hits. The
+ * same bound applies to attributing what a request settles with, in
+ * `hasLeftCursor`.
  */
 const inFlightPages = new Map<string, Promise<NextPageResult>>();
 
@@ -874,7 +894,7 @@ const loadPageAfter = (
 export const fetchNextPage = createAsyncThunk<
     NextPageResult | null,
     void,
-    AsyncThunkConfig
+    AsyncThunkConfig & { rejectValue: PaginationRejection }
 >(
     "fetchNextPageThunk",
     async (_, thunkAPI) => {
@@ -903,9 +923,12 @@ export const fetchNextPage = createAsyncThunk<
                 error.response.status === 409
             ) {
                 return thunkAPI.rejectWithValue({
-                    kind: "expired",
-                    detail: t("generalSearchView.queryExpiredPaging"),
-                } satisfies PaginationError);
+                    cursorKey: cursorKey(cursor),
+                    error: {
+                        kind: "expired",
+                        detail: t("generalSearchView.queryExpiredPaging"),
+                    },
+                } satisfies PaginationRejection);
             }
             let detail = error?.toString() ?? "";
             if (error instanceof ResponseError) {
@@ -913,9 +936,12 @@ export const fetchNextPage = createAsyncThunk<
                 detail = body?.detail ?? detail;
             }
             return thunkAPI.rejectWithValue({
-                kind: "failed",
-                detail,
-            } satisfies PaginationError);
+                cursorKey: cursorKey(cursor),
+                error: {
+                    kind: "failed",
+                    detail,
+                },
+            } satisfies PaginationRejection);
         }
     },
     {
@@ -1385,12 +1411,38 @@ const appendPage = (state: SearchState, files: GetFilesFileEntry[]) => {
     state.lastFileSortId = files.at(-1)?.sortId ?? state.lastFileSortId;
 };
 
+/**
+ * Forget every page beyond the results the list is left holding.
+ *
+ * The cursor goes with the rest of it. A page request is attributed by the
+ * cursor it was made from, so a cursor left standing over results that have
+ * been replaced or emptied lets a request issued against the old ones pass for
+ * the current one.
+ */
 const resetPagination = (state: SearchState) => {
+    state.lastFileSortId = null;
     state.pagination.pendingCursorKey = null;
     state.pagination.queuedAdvance = 0;
     state.pagination.staged = null;
     state.pagination.error = null;
 };
+
+/**
+ * Whether the list has moved past the cursor a page request was made from.
+ *
+ * A request can outlive the results it was issued against, and what it settles
+ * with then describes a list that is no longer on screen: its hits belong to
+ * another query's order, and its failure says nothing about the page the list
+ * is waiting for now. The cursor is the identity because it is both what the
+ * request was made from and what the list advances as pages land.
+ *
+ * It tells two requests apart only as far as the sort values do: requests
+ * against different snapshots whose loaded prefix ends at the same hit — the
+ * same query re-run over a fresh point in time, say — carry the same cursor,
+ * which is also what has `inFlightPages` share one request between them.
+ */
+const hasLeftCursor = (state: SearchState, requestCursorKey: string): boolean =>
+    requestCursorKey !== cursorKey(state.lastFileSortId);
 
 /**
  * Whether an `updateQuery` request has been left behind by a later one.
@@ -2111,7 +2163,6 @@ export const searchSlice = createSlice({
                 // fresh here rather than growing.
                 state.resultOrder = [];
                 state.resultsReplaced += 1;
-                state.lastFileSortId = null;
                 resetPagination(state);
                 state.totalFiles = action.payload.totalFiles;
                 // Last, so that the page decides the paging state: a first
@@ -2170,18 +2221,25 @@ export const searchSlice = createSlice({
                 state.pagination.error = null;
             })
             .addCase(fetchNextPage.fulfilled, (state, action) => {
+                // A page the list has moved past is dropped before anything is
+                // written, because the pending key and the queued moves below
+                // belong to the request the list is waiting for now: clearing
+                // them here would hide its skeleton and lose the moves it was
+                // going to spend.
+                if (
+                    action.payload &&
+                    hasLeftCursor(state, action.payload.cursorKey)
+                )
+                    return;
                 state.pagination.pendingCursorKey = null;
                 state.pagination.error = null;
+                // A fulfilment carrying no page is the thunk finding no
+                // snapshot to ask or no cursor to ask from, which it decides
+                // before its first await. The action is therefore queued in
+                // the same tick as the dispatch and belongs to the request the
+                // list is waiting for, which is why it needs no cursor to be
+                // attributed by.
                 if (!action.payload) {
-                    state.pagination.queuedAdvance = 0;
-                    return;
-                }
-                // Drop a page the list has moved past — a request still in
-                // flight when a new query lands would otherwise append the old
-                // query's hits to the new query's results.
-                if (
-                    action.payload.cursorKey !== cursorKey(state.lastFileSortId)
-                ) {
                     state.pagination.queuedAdvance = 0;
                     return;
                 }
@@ -2217,22 +2275,32 @@ export const searchSlice = createSlice({
                 // A rejection from the `condition` guard means a request for
                 // this page is already running; it will spend the queue.
                 if (action.meta.condition) return;
+                const rejection = action.payload;
+                // A rejection that carries no cursor — an abort, or a throw
+                // that escaped `rejectWithValue` — cannot be attributed to a
+                // request, and the bookkeeping below belongs to whichever one
+                // is on the wire now. Clearing the pending key and the queue
+                // without an error to show for it would also free the sentinel
+                // to re-fire the request that just failed.
+                if (!rejection) return;
+                // A failure the list has moved past, for the same reason a
+                // page can be. Reporting it would stop the auto-loading of a
+                // healthy query and offer the reader a button — `reopen`, for
+                // an expired snapshot — that throws away a list the failure
+                // has nothing to do with.
+                if (hasLeftCursor(state, rejection.cursorKey)) return;
                 state.pagination.pendingCursorKey = null;
                 state.pagination.queuedAdvance = 0;
                 // Pages load on their own as the user scrolls, so without this
                 // a failure would read as "that is all there is". It also
                 // stops the sentinel re-firing the same failing request.
-                state.pagination.error =
-                    (action.payload as PaginationError | undefined) ?? null;
+                state.pagination.error = rejection.error;
             })
             .addCase(prefetchNextPage.fulfilled, (state, action) => {
                 if (!action.payload) return;
                 // Only stage a page the list is still waiting for: by the time
                 // this lands the user may have paged past it by other means.
-                if (
-                    action.payload.cursorKey !== cursorKey(state.lastFileSortId)
-                )
-                    return;
+                if (hasLeftCursor(state, action.payload.cursorKey)) return;
                 state.pagination.staged = {
                     cursorKey: action.payload.cursorKey,
                     files: action.payload.files,

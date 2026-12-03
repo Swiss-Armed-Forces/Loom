@@ -19,6 +19,7 @@ import {
     loadPersistedSearchState,
     normalizeCustomQueries,
     openFileTab,
+    PaginationError,
     patchFilePreview,
     prefetchNextPage,
     queueResultAdvance,
@@ -1032,6 +1033,69 @@ describe("paging at the end of the list", () => {
             "d-1",
         ]);
     });
+
+    // Clearing the search empties the list instead of replacing it, so there
+    // is no new page to move the cursor on. Left where it was, it would match
+    // the request made before the clear and file that query's hits under a
+    // count of nothing.
+    it("drops a page that was still in flight when the search was cleared", () => {
+        const cleared = searchSlice.reducer(atTheBoundary(), {
+            type: updateQuery.fulfilled.type,
+            payload: undefined,
+        });
+        expect(selectOrderedFileIds(searchState(cleared))).toEqual([]);
+
+        const stalePage = searchSlice.reducer(
+            cleared,
+            nextPageReported(hits(3, "c", 3), [2]),
+        );
+
+        expect(stalePage).toBe(cleared);
+    });
+
+    // The new query's own page request is still on the wire when the old one
+    // lands. Clearing its pending key takes the skeleton off the list and
+    // frees the auto-fetch to ask for the page a second time; clearing the
+    // queue loses the moves that request was going to spend.
+    it("leaves the page request the list is waiting for alone", () => {
+        const newQuery = searchSlice.reducer(
+            atTheBoundary(),
+            resultsReported("q2", "bar", hits(2, "d"), 5),
+        );
+        const paging = searchSlice.reducer(newQuery, {
+            type: fetchNextPage.pending.type,
+        });
+        const queued = searchSlice.reducer(paging, queueResultAdvance(2));
+        // The stale page below reports [2]; the new list ends at [1].
+        expect(queued.lastFileSortId).toEqual([1]);
+
+        const stalePage = searchSlice.reducer(
+            queued,
+            nextPageReported(hits(3, "c", 3), [2]),
+        );
+
+        // Nothing at all was written: not the order, not the cursor, not the
+        // queue, not the highlight the queued moves would have landed on.
+        expect(stalePage).toBe(queued);
+    });
+
+    // The thunk reports no page when there is no snapshot to ask or no cursor
+    // to ask from. It decides that before its first await, so the fulfilment
+    // belongs to the request the list is waiting for however it is attributed.
+    it("stops paging when there turns out to be no page to ask for", () => {
+        const paging = searchSlice.reducer(atTheBoundary(), {
+            type: fetchNextPage.pending.type,
+        });
+        const queued = searchSlice.reducer(paging, queueResultAdvance(1));
+
+        const settled = searchSlice.reducer(queued, {
+            type: fetchNextPage.fulfilled.type,
+            payload: null,
+        });
+
+        expect(selectIsPaginating(searchState(settled))).toBe(false);
+        expect(settled.pagination.queuedAdvance).toBe(0);
+    });
 });
 
 describe("prefetched pages", () => {
@@ -1395,11 +1459,30 @@ describe("a page request that fails", () => {
             resultsReported("q1", "foo", hits(3, "b"), 9),
         );
 
-    const failedWith = (payload: unknown, condition = false) => ({
-        type: fetchNextPage.rejected.type,
-        payload,
-        meta: { condition },
-    });
+    // Built through the thunk's own action creator, so that the payload is
+    // checked against its `rejectValue` and the meta flags the reducer reads
+    // are the ones RTK would set. The cursor travels with the failure as it
+    // travels with a page: the boundary of the three loaded hits is the sort
+    // id of the last of them.
+    const failedWith = (error: PaginationError, cursor: any[] = [2]) =>
+        fetchNextPage.rejected(new Error(error.detail), "req-1", undefined, {
+            cursorKey: cursorKey(cursor),
+            error,
+        });
+
+    // What RTK rejects with when the thunk's `condition` returns false: it
+    // reads `condition` off the error's name, and there is no payload.
+    const rejectedByTheGuard = () => {
+        const aborted = new Error(
+            "Aborted due to condition callback returning false.",
+        );
+        aborted.name = "ConditionError";
+        return fetchNextPage.rejected(aborted, "req-1", undefined);
+    };
+
+    // An abort, or a throw that escaped `rejectWithValue`.
+    const failedWithoutAValue = () =>
+        fetchNextPage.rejected(new Error("boom"), "req-1", undefined);
 
     // Pages load on their own as the user scrolls, so a failure that left no
     // trace would read as "that is all there is".
@@ -1435,10 +1518,25 @@ describe("a page request that fails", () => {
     it("ignores a rejection from the in-flight guard", () => {
         const guarded = searchSlice.reducer(
             atTheBoundary(),
-            failedWith(undefined, true),
+            rejectedByTheGuard(),
         );
 
         expect(selectPaginationError(searchState(guarded))).toBeNull();
+    });
+
+    // A failure with no cursor on it belongs to no request in particular, so
+    // spending the live request's pending key and queue on it would both hide
+    // the skeleton and leave the sentinel free to ask again, with no error on
+    // screen to say why the page never came.
+    it("ignores a failure that names no cursor", () => {
+        const paging = searchSlice.reducer(atTheBoundary(), {
+            type: fetchNextPage.pending.type,
+        });
+        const queued = searchSlice.reducer(paging, queueResultAdvance(1));
+
+        const unattributed = searchSlice.reducer(queued, failedWithoutAValue());
+
+        expect(unattributed).toBe(queued);
     });
 
     it("clears the error once a request is under way again", () => {
@@ -1451,6 +1549,31 @@ describe("a page request that fails", () => {
         });
 
         expect(selectPaginationError(searchState(retrying))).toBeNull();
+    });
+
+    // A request made before the query changed can only fail after it, and the
+    // reader is looking at a healthy list by then: reporting the failure would
+    // stop its auto-loading and offer a button that throws it away.
+    it("ignores a failure reported for a cursor the list has left", () => {
+        const newQuery = searchSlice.reducer(
+            atTheBoundary(),
+            resultsReported("q2", "bar", hits(2, "d"), 5),
+        );
+        const paging = searchSlice.reducer(newQuery, {
+            type: fetchNextPage.pending.type,
+        });
+        const queued = searchSlice.reducer(paging, queueResultAdvance(1));
+        // The failure below is reported for [2]; the new list ends at [1].
+        expect(queued.lastFileSortId).toEqual([1]);
+
+        const stale = searchSlice.reducer(
+            queued,
+            failedWith({ kind: "expired", detail: "gone" }, [2]),
+        );
+
+        expect(selectPaginationError(searchState(stale))).toBeNull();
+        expect(selectIsPaginating(searchState(stale))).toBe(true);
+        expect(stale.pagination.queuedAdvance).toBe(1);
     });
 
     it("clears the error on a new query", () => {
