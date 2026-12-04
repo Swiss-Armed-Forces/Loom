@@ -404,6 +404,15 @@ export interface VisibleRange {
     endIndex: number;
 }
 
+/** Whether two reports name the same rows. */
+export const sameVisibleRange = (
+    a: VisibleRange | null,
+    b: VisibleRange | null,
+): boolean =>
+    a === null || b === null
+        ? a === b
+        : a.startIndex === b.startIndex && a.endIndex === b.endIndex;
+
 export interface PaginationState {
     // Key of the page request currently in flight, or null when idle. Scoped
     // to pagination on purpose: the global loading counter is bumped by uploads,
@@ -460,7 +469,8 @@ export interface SearchState {
     pagination: PaginationState;
     filesInView: string[];
     // Rows of the rendered order currently on screen, or null before the list
-    // has reported a range.
+    // has reported a range and between a query replacing the list and the next
+    // render.
     visibleRange: VisibleRange | null;
     tags: string[];
     customQueries: CustomQuery[];
@@ -1773,14 +1783,20 @@ export const searchSlice = createSlice({
         /**
          * Which rows are currently on screen.
          *
-         * Dispatched by the list only when the range actually changes — once
-         * per row scrolled past rather than once per frame — so this stays far
-         * cheaper than it looks.
+         * Dispatched by the list once per row scrolled past rather than once
+         * per frame, and again whenever a query replaces the list — even for a
+         * result set that renders at the row numbers the last one did, since
+         * replacing the list clears this.
+         *
+         * A report naming the rows already held is dropped, so the value stays
+         * reference-stable while the list sits still and a subscriber only
+         * re-renders when the rows have actually moved.
          */
         visibleRangeChanged: (
             state,
             action: PayloadAction<VisibleRange | null>,
         ) => {
+            if (sameVisibleRange(state.visibleRange, action.payload)) return;
             state.visibleRange = action.payload;
         },
         setTemporaryFileId: (state, action: PayloadAction<string | null>) => {
@@ -2161,15 +2177,13 @@ export const searchSlice = createSlice({
                     }
                     state.files = preserved;
                     if (!isSameQueryString) {
+                        // Asking the same question again leaves the same cards
+                        // on screen, and this is only ever written when a card
+                        // crosses the fold — so clearing it there would leave
+                        // nothing to repopulate it: the view count would read
+                        // empty and a preview-field change would stop
+                        // refetching what is in view.
                         state.filesInView = [];
-                        // The list is rebuilt from the top, so whatever was on
-                        // screen is gone along with it. Asking the same
-                        // question again leaves the same cards on screen, and
-                        // clearing these would leave nothing to repopulate
-                        // them: both are only ever written on a *change*, so
-                        // the view count would read empty and a preview-field
-                        // change would stop refetching what is in view.
-                        state.visibleRange = null;
                     }
                     // For pure ID changes (keep-alive renewal, React strict-mode
                     // double-mount) preserve the current index and temporary file unchanged.
@@ -2188,6 +2202,12 @@ export const searchSlice = createSlice({
                 // later pages go through `fetchNextPage` — so the order starts
                 // fresh here rather than growing.
                 state.resultOrder = [];
+                // Those rows were rows of the list being replaced. A range
+                // left pointing into pages that are no longer loaded reads as
+                // "the reader is at the end" against every page that lands,
+                // and fires a page request for each. The list reports where it
+                // is again as it renders, whether or not its rows have moved.
+                state.visibleRange = null;
                 state.resultsReplaced += 1;
                 resetPagination(state);
                 state.totalFiles = action.payload.totalFiles;

@@ -11,7 +11,10 @@ import type { VisibleRange } from "@app/slices/searchSlice";
 export const PAGE_LEAD_ROWS = 8;
 
 export interface NextPageTriggerInput {
-    /** The rows on screen, or null before the list has reported any. */
+    /**
+     * The rows on screen, or null before the list has reported any and between
+     * a query replacing the list and the next render.
+     */
     visibleRange: VisibleRange | null;
     /** Rows loaded so far. */
     loadedCount: number;

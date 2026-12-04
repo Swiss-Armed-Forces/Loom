@@ -340,22 +340,31 @@ export const DetailedView: React.FC = React.memo(() => {
     // the range of the render before this one.
     const virtualItems = virtualizer.getVirtualItems();
 
-    // Report which rows are on screen, for the search box's position readout.
-    // `range` is the genuinely visible rows, before overscan and before the
-    // sticky highlight is added back in. This component already re-renders on
-    // every scroll — that is what windowing is — so the only cost here is a
-    // dispatch, and only when the range actually moves.
+    // Report which rows are on screen, for the search box's position readout
+    // and for the trigger that loads the next page. `range` is the genuinely
+    // visible rows, before overscan and before the sticky highlight is added
+    // back in. This component already re-renders on every scroll — that is
+    // what windowing is — so the only cost here is a dispatch, and the
+    // reducer drops one that names the rows it is already holding.
     const visibleStart = virtualizer.range?.startIndex ?? null;
     const visibleEnd = virtualizer.range?.endIndex ?? null;
+    const visibleRows = useMemo(
+        () =>
+            visibleStart === null || visibleEnd === null
+                ? null
+                : { startIndex: visibleStart, endIndex: visibleEnd },
+        [visibleStart, visibleEnd],
+    );
+    // A query replacing the list clears the store's copy, so the rows have to
+    // be reported again even when the new result set renders at the row
+    // numbers the old one did — with the whole first page on screen there is
+    // no scroll left to take, so nothing else would ever report a range and
+    // the list would never ask for a second page. Hence the generation among
+    // the dependencies: it changes in the same reducer branch that does the
+    // clearing, where `visibleRows` on its own holds still.
     useEffect(() => {
-        dispatch(
-            visibleRangeChanged(
-                visibleStart === null || visibleEnd === null
-                    ? null
-                    : { startIndex: visibleStart, endIndex: visibleEnd },
-            ),
-        );
-    }, [visibleStart, visibleEnd, dispatch]);
+        dispatch(visibleRangeChanged(visibleRows));
+    }, [visibleRows, resultsReplaced, dispatch]);
 
     // Reads the thumbnail id out of the cache the previews land in. A
     // callback rather than the map itself, so the prefetch does not re-run
@@ -371,10 +380,7 @@ export const DetailedView: React.FC = React.memo(() => {
     // scrolling onto them shows a card rather than a skeleton.
     useResultPrefetch({
         orderedFileIds,
-        range:
-            visibleStart === null || visibleEnd === null
-                ? null
-                : { startIndex: visibleStart, endIndex: visibleEnd },
+        range: visibleRows,
         rowEstimate: virtualizer.options.estimateSize(0),
         scrollRef,
         getMotion,

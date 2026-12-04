@@ -13,6 +13,13 @@
  * these are the rules rather than the measurements.
  */
 
+import type { VisibleRange } from "@app/slices/searchSlice";
+
+// The rows on screen are one thing wherever they are named, so the window
+// these rules compute is the same type the list reports and `sameVisibleRange`
+// compares. Re-exported because the prefetch's own callers name it from here.
+export type { VisibleRange };
+
 /** Which way the list is travelling; `null` before it has moved. */
 export type ScrollDirection = "forward" | "backward" | null;
 
@@ -60,11 +67,6 @@ export const maxSpeculativeInFlight = (rows: number): number =>
         SPECULATIVE_IN_FLIGHT_BOUNDS.max,
         Math.max(SPECULATIVE_IN_FLIGHT_BOUNDS.min, Math.ceil(rows / 3)),
     );
-
-export interface VisibleRange {
-    startIndex: number;
-    endIndex: number;
-}
 
 export interface PrefetchWindowInput {
     /** The rows genuinely on screen, before overscan. */
