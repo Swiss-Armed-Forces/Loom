@@ -1507,14 +1507,29 @@ tika:
     # Fraction of the memory budget. tmpfs pages count against the same budget
     # as the heaps, which is why the forked heap is what is left after this.
     sizeFactor: 0.25
-    # A parse that is killed - task timeout, OOM - never runs its cleanup
-    # handlers, so its scratch files stay behind. They accumulate until /tmp is
-    # full, and from then on every parse fails, not just the oversized one that
-    # started it: Tika answers 5xx for everything it is asked.
-    # The worker treats that as transient and retries the file through its
-    # backoff budget, so a fill the sweeper clears in time costs latency and
-    # nothing else. Outlast that budget and the pipeline degrades to the strings
-    # extractor, which indexes raw byte sequences instead of document text.
+    # Largest share of that volume a single CXF spool file may take. CXF writes
+    # every request body past 128 KiB to a file under java.io.tmpdir, with no
+    # upper bound of its own, so one oversized upload can fill /tmp and take
+    # every later parse down with it. Capped, the oversized upload costs its own
+    # retry budget - the worker reads the cache-limit exception out of the body
+    # and stops after the first attempt - and the service keeps working.
+    # Float, > 0 and well below 1: the ceiling applies per stream rather than
+    # per pod, so concurrent uploads still add up, and a factor of 1 hands one
+    # request the whole volume.
+    # On the default 6Gi budget this is 768Mi, which is deliberately above the
+    # worker's TIKA_UNPACK_MAX_SIZE (512Mi, in tika_service.py): the two move
+    # together, and the first ceiling a document meets belongs to the worker,
+    # where it is one file's failure rather than the server's.
+    spoolMaxSizeFactor: 0.5
+    # A parse that is killed - task timeout, OOM, a dropped connection - never
+    # runs its cleanup handlers, so what it was writing stays behind. The
+    # leftovers accumulate until /tmp is full, and from then on every parse
+    # fails, not just the oversized one that started it: Tika reports whatever
+    # the parser raised, which for a parse that cannot get a temp file is a 422
+    # indistinguishable from a document it refuses. The worker tells the two
+    # apart by the message, retries the file through its backoff budget, and on
+    # outlasting that budget degrades to the strings extractor, which indexes
+    # raw byte sequences instead of document text.
     # Clearing /tmp on container start only heals this at a restart, so a
     # sidecar sweeps the leftovers of a long-running pod.
     reaper:
@@ -1526,6 +1541,12 @@ tika:
       # so anything past that multiple is owned by a process that is already
       # gone. Integer, >= 1.
       maxAgeFactor: 2
+      # Usage of the volume, in percent, from which a sweep reports what it
+      # measured. A fill is otherwise only visible as parse failures that blame
+      # the documents. Reported when the figure changes rather than every
+      # interval, so a volume sitting above the mark does not repeat one line
+      # all day. Integer, 0-100; above 100 turns reporting off.
+      usageWarnPercent: 80
       resources:
         requests:
           cpu: "10m"

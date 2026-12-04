@@ -7,9 +7,22 @@ and the forked JVM. The forked one is where every parse actually runs
 forkedJvmArgs alone - none of the server's own JVM flags are inherited - so it
 takes what the tmpfs, the reserve and the small server heap leave over.
 
-Both the Deployment (tmpfs, server heap) and the tika-config ConfigMap (forked
-heap) need these numbers, so they are derived once here. Values are quoted
-because fromYaml would otherwise hand back floats and render them as 1.6e+09.
+A fourth number comes off the tmpfs rather than the budget: the ceiling on a
+single CXF spool file. CXF writes every request body past 128 KiB to a file
+under java.io.tmpdir, so an upload that nothing bounds is an upload that can
+fill /tmp on its own - and a filesystem with no space left fails every parse
+that follows, not just the oversized one.
+
+The ceiling is per stream rather than per pod: CXF applies it to each
+CachedOutputStream the server opens, so concurrent uploads still add up. It has
+to stay a fraction of the tmpfs for that reason, and above the worker's
+TIKA_UNPACK_MAX_SIZE so that it is not the pipeline's first limit on how large
+a document may be.
+
+Both the Deployment (tmpfs, server heap, spool cap) and the tika-config
+ConfigMap (forked heap) need these numbers, so they are derived once here.
+Values are quoted because fromYaml would otherwise hand back floats and render
+them as 1.6e+09.
 
 Usage: {{- $tikaMemory := include "app.tika.memoryPlan" . | fromYaml }}
 */}}
@@ -22,8 +35,16 @@ Usage: {{- $tikaMemory := include "app.tika.memoryPlan" . | fromYaml }}
 {{- if lt $forked 1 -}}
 {{- printf "\nNothing is left of tika's %d byte budget for the forked parser JVM.\ntmp.sizeFactor (%v) + memoryReserveFactor (%v) + serverHeapSize (%s) exceed it.\nRaise tika.resources.limits.memory (or tika.memoryFallback), or lower the three." $budget .Values.tika.tmp.sizeFactor .Values.tika.memoryReserveFactor .Values.tika.serverHeapSize | fail -}}
 {{- end -}}
+{{- $spool := mulf $tmp .Values.tika.tmp.spoolMaxSizeFactor | floor | int64 -}}
+{{- if lt $spool 1 -}}
+{{- printf "\nNothing is left of tika's %d byte /tmp for a CXF request spool.\nRaise tika.tmp.spoolMaxSizeFactor (%v) or tika.tmp.sizeFactor (%v)." $tmp .Values.tika.tmp.spoolMaxSizeFactor .Values.tika.tmp.sizeFactor | fail -}}
+{{- end -}}
+{{- if ge $spool $tmp -}}
+{{- printf "\ntika.tmp.spoolMaxSizeFactor (%v) caps nothing: a %d byte spool is the whole %d byte /tmp,\nwhich is the fill it exists to prevent. Use a fraction well below 1." .Values.tika.tmp.spoolMaxSizeFactor $spool $tmp | fail -}}
+{{- end -}}
 budgetBytes: "{{ $budget }}"
 tmpBytes: "{{ $tmp }}"
 serverHeapBytes: "{{ $server }}"
 forkedHeapBytes: "{{ $forked }}"
+spoolMaxBytes: "{{ $spool }}"
 {{- end -}}

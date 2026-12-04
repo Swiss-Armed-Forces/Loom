@@ -2450,6 +2450,7 @@ loom-ollama = {path = "ollama", develop = true}
 loom-portal = {path = "nixos/portal", develop = true}
 loom-ready = {path = "nixos/ready", develop = true}
 loom-tests = {path = "nixos/tests/scripts", develop = true}
+loom-tika-server = {path = "tika-server", develop = true}
 loom-usb-ingest = {path = "nixos/usb-ingest", develop = true}
 types-docker = "^7.1.0.20240601"
 worker = {path = "backend/worker", develop = true}
@@ -2502,6 +2503,20 @@ develop = true
 [package.source]
 type = "directory"
 url = "../nixos/tests/scripts"
+
+[[package]]
+name = "loom-tika-server"
+version = "0.1.0"
+description = "Scratch reaper for the Loom Tika container image"
+optional = false
+python-versions = ">=3.12"
+groups = ["main"]
+files = []
+develop = true
+
+[package.source]
+type = "directory"
+url = "../tika-server"
 
 [[package]]
 name = "loom-usb-ingest"

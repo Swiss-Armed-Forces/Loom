@@ -5,10 +5,25 @@ parser JVM sized in tika-config-configMap.yaml. See app.tika.memoryPlan.
 The flags go on the command line rather than into an environment variable: the
 Tika image expands none of the usual ones (JAVA_OPTS, TIKA_JAVA_OPTS), and this
 template already owns the whole java invocation.
+
+CachedOutputStream.MaxSize caps a single CXF spool file. It belongs to this JVM
+alone rather than to forkedJvmArgs: CXF is the HTTP stack, and the forked parser
+is handed the body over a pipe. tika.serverJavaOpts comes last so that an
+override of either flag wins - the JVM honours the last occurrence of a repeated
+flag.
+
+TINI_SUBREAPER goes to the server container only. The image's entrypoint is
+tini, which collects the zombies a parse leaves behind - OCR forks ImageMagick
+and Tesseract per document - and collects only what reparents to it, meaning
+what sits below PID 1. shareProcessNamespace gives PID 1 to the pause container
+instead, so tini is told to register as a child subreaper and go on collecting
+its own tree. The sidecar needs none of this: it waits on every process it
+starts, so it orphans nothing for a subreaper to collect.
 */ -}}
 {{- $tikaMemory := include "app.tika.memoryPlan" . | fromYaml -}}
 {{- $reaperMaxAgeSeconds := mul .Values.tika.taskTimeoutSeconds .Values.tika.tmp.reaper.maxAgeFactor -}}
-{{- $serverJavaOpts := printf "%s %s" (include "app.jvm.heapFlags" $tikaMemory.serverHeapBytes) (.Values.tika.serverJavaOpts | default "") | trim -}}
+{{- $spoolFlag := printf "-Dorg.apache.cxf.io.CachedOutputStream.MaxSize=%s" $tikaMemory.spoolMaxBytes -}}
+{{- $serverJavaOpts := printf "%s %s %s" (include "app.jvm.heapFlags" $tikaMemory.serverHeapBytes) $spoolFlag (.Values.tika.serverJavaOpts | default "") | trim -}}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -49,6 +64,23 @@ spec:
       securityContext:
         seccompProfile:
           type: RuntimeDefault
+      {{- if .Values.tika.tmp.reaper.enabled }}
+      {{- /*
+      The reaper spares anything a process is still using, and /proc only
+      carries the processes a container can see. Sharing the namespace is what
+      puts the tika server's parses in front of the sidecar; without it the
+      sweep would be deciding on age alone.
+
+      The price is real and worth naming: a shared namespace plus the uid the
+      two containers already have in common is what makes ptrace and
+      /proc/<pid>/mem against the server reachable from the sidecar, and
+      /proc/<pid>/root reaches the server's mounts. That is the same reach the
+      descriptor view is bought with. It exposes no secret here - the server
+      carries no credentials in its environment, args or mounts - and the
+      sidecar is held to the securityContext below.
+      */}}
+      shareProcessNamespace: true
+      {{- end }}
       {{- with include "app.trustedCerts.initContainer" . }}
       initContainers:
         {{- . | nindent 8 }}
@@ -60,6 +92,9 @@ spec:
           ports:
             - name: tika
               containerPort: {{ .Values.tika.service.port }}
+          env:
+            - name: TINI_SUBREAPER
+              value: "1"
           startupProbe:
             httpGet:
               path: /tika
@@ -120,11 +155,23 @@ spec:
           uid, the sidecar can delete what the server left behind.
           */}}
           args:
-            - "/usr/local/bin/tika-tmp-reaper"
+            - "/usr/local/bin/tmp_reaper.py"
             - "--max-age-seconds"
             - {{ $reaperMaxAgeSeconds | quote }}
             - "--interval-seconds"
             - {{ .Values.tika.tmp.reaper.intervalSeconds | quote }}
+            - "--usage-warn-percent"
+            - {{ .Values.tika.tmp.reaper.usageWarnPercent | quote }}
+          {{- /*
+          The sidecar reads /proc and writes nothing outside /tmp, which is a
+          mounted volume, so it can be held to the floor.
+          */}}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
           {{- if .Values.tika.tmp.reaper.resources }}
           resources: {{- toYaml .Values.tika.tmp.reaper.resources | nindent 12 }}
           {{- end }}

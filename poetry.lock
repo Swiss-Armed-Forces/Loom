@@ -3250,6 +3250,20 @@ type = "directory"
 url = "nixos/tests/scripts"
 
 [[package]]
+name = "loom-tika-server"
+version = "0.1.0"
+description = "Scratch reaper for the Loom Tika container image"
+optional = false
+python-versions = ">=3.12"
+groups = ["main"]
+files = []
+develop = true
+
+[package.source]
+type = "directory"
+url = "tika-server"
+
+[[package]]
 name = "loom-usb-ingest"
 version = "0.1.0"
 description = "Mount USB media read-only on the Loom appliance and ingest it"
@@ -7744,4 +7758,4 @@ cffi = ["cffi (>=1.17,<2.0) ; platform_python_implementation != \"PyPy\" and pyt
 [metadata]
 lock-version = "2.1"
 python-versions = "~3.14"
-content-hash = "8884821e8bc90ad2dc80286afeea49da91453c69b348a170a43101ae7284374f"
+content-hash = "f12da63ee63f3d35fc70b5b89af317f095764015c2be797100e1dd9dce610a19"
