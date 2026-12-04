@@ -1660,7 +1660,7 @@
       "version": "4.15.1"
     },
     {
-      "bom-ref": "pkg:pypi/api@0.1.0?package-id=bf4772c81465a42f",
+      "bom-ref": "pkg:pypi/api@0.1.0?package-id=218928197a2635d6",
       "cpe": "cpe:2.3:a:python-api:python-api:0.1.0:*:*:*:*:*:*:*",
       "externalReferences": [
         {
@@ -34521,7 +34521,7 @@
         "pkg:pypi/uvicorn@0.52.4?package-id=ce8e2774686967bf",
         "pkg:pypi/websockets@13.1?package-id=7d8e9ba4eb600b35"
       ],
-      "ref": "pkg:pypi/api@0.1.0?package-id=bf4772c81465a42f"
+      "ref": "pkg:pypi/api@0.1.0?package-id=218928197a2635d6"
     },
     {
       "ref": "pkg:pypi/argcomplete@3.7.2?package-id=f9f233a09c85c858"
@@ -35515,7 +35515,7 @@
     "properties": [
       {
         "name": "loom:lock-key",
-        "value": "lic-41bd449ef74287e093ef2ac97bea02d7f3c7a64014df9d4ec2eba5aa0f058863"
+        "value": "lic-4fe84527ae1ad98be1627dc7a64f01b220d09c93e642ec6a6a08b9e7d2d9db63"
       }
     ],
     "tools": {
@@ -35529,7 +35529,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:92988aa9-5c1d-56fa-b707-9e071fd4ed04",
+  "serialNumber": "urn:uuid:51464e65-e5f2-5689-8be8-ecdf3a7aa67c",
   "version": 1,
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",

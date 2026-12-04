@@ -47,6 +47,13 @@ let
   # poetry-core and resolves their dependencies from nixpkgs, so the lockfile
   # beside each one is what keeps `poetry lock` honest about the versions the
   # devenv's virtualenv gets.
+  #
+  # "backend/generated/client" is deliberately absent. It is written by
+  # `generate-python-api` from the generator's templates, so a formatter here
+  # would rewrite the tree on every run and the next regeneration would undo it;
+  # the whitespace hooks that do apply to it are run by the `lint --directory`
+  # call at the end of cicd/generate_python_api.sh, and that script also imports
+  # the result, which is the check a linter would otherwise stand in for.
   pythonSubdirs = [
     { subdir = "backend/api"; }
     { subdir = "backend/common"; }
@@ -658,7 +665,8 @@ in
       skaffold
       kubernetes-helm
 
-      # for generate-frontend-api
+      # what openapi-generator-cli runs on, for generate-frontend-api and
+      # generate-python-api
       jre
 
       # for software bill of materials (SBOM)
@@ -908,9 +916,16 @@ in
 
     editorconfig-checker = {
       enable = true;
-      # Vendored swagger-ui and redoc bundles, which the checker reads as
-      # binary because of their very long lines.
-      excludes = [ "^backend/api/static/.*\\.(js|css)$" ];
+      excludes = [
+        # Vendored swagger-ui and redoc bundles, which the checker reads as
+        # binary because of their very long lines.
+        "^backend/api/static/.*\\.(js|css)$"
+        # The generated Python client. Its layout comes from the generator's
+        # templates, which align continuation lines and docstring bodies under
+        # what they continue -- an indent this file's settings read as wrong and
+        # that `generate-python-api` would reintroduce on every run.
+        "^backend/generated/client/.*"
+      ];
     };
 
     nixfmt.enable = true;
@@ -1918,6 +1933,19 @@ in
         cd '${config.devenv.root}'
 
         ./cicd/generate_frontend_api.sh \
+          "''${@}"
+      )
+    '';
+  };
+
+  scripts.generate-python-api = {
+    description = "Generate the python api client in backend/generated/client";
+    exec = ''
+      (
+        set -euo pipefail
+        cd '${config.devenv.root}'
+
+        ./cicd/generate_python_api.sh \
           "''${@}"
       )
     '';

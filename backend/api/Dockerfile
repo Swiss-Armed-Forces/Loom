@@ -32,6 +32,28 @@ COPY api/ /code/api
 RUN set -exu \
     && poetry install --no-cache
 
+# The generated Python client, plus a wheel of everything it imports. The API serves
+# these as a PEP 503 index, which is the only package index an air-gapped deployment
+# can reach: a client whose dependencies are not here is one that cannot be installed
+# on the box it was built for. The wheels are built for this image's platform, which
+# is the platform of the deployment serving them.
+FROM builder-base AS builder-client
+# The CPython versions an installing machine may be running. pydantic-core ships one
+# compiled wheel per interpreter version and no abi3 wheel, so each version named here
+# is one a `pip install` of the client can succeed on with no index but this one.
+# The set covers every interpreter the client's own `requires-python` admits: a wheel
+# whose metadata accepts an interpreter the index has no pydantic-core for resolves,
+# then fails naming pydantic rather than the version.
+ARG PYTHON_CLIENT_VERSIONS="3.9 3.10 3.11 3.12 3.13 3.14"
+COPY generated/client/ /code/client
+COPY api/docker/build-wheelhouse.sh /tmp/build-wheelhouse.sh
+RUN set -exu \
+    && /tmp/build-wheelhouse.sh \
+        --project-dir /code/client \
+        --wheelhouse-dir /wheelhouse \
+        --python-versions "${PYTHON_CLIENT_VERSIONS}" \
+    && rm /tmp/build-wheelhouse.sh
+
 FROM builder-base AS builder-prod
 # Install dependencies only (not the project itself or directory deps):
 # --no-root: we don't need to install our source, we'll copy that to the image later
@@ -58,6 +80,11 @@ ENV BUILDER_VIRTUAL_ENV=/code/api/.venv \
     VIRTUAL_ENV=/code/.venv \
     PATH="/code/.venv/bin:$PATH"
 
+# The wheelhouse first: it changes only when `backend/generated/client/` is regenerated, while
+# the two source copies change on every pipeline that touches the backend. A layer
+# below them would take a new digest with each of those, and be pushed and pulled
+# again for an image that travels to an air-gapped box by hand.
+COPY --from=builder-client /wheelhouse /code/api/wheelhouse
 COPY common/ /code/common
 COPY api/ /code/api
 WORKDIR /code/api

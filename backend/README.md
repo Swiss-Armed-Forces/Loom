@@ -6,6 +6,7 @@ This directory contains multiple python packages.
 * [Crawler: Watches locations and schedules files for processing](./crawler/README.md)
 * [Worker: Processes files](./worker/README.md)
 * [Common: shared logic and is used by the other packages of `backend/`](./common/README.md)
+* [Client: the generated Python API client, served by the API for `pip install`](./generated/client/README.md)
 
 ## Install dependencies
 
@@ -36,6 +37,12 @@ everyone.
 package is locked without editing a list — `backend/common` first, the root project last, the rest
 in between. That includes the appliance packages under `nixos/`; `nixos/README.md` says why their
 locks do not govern what an image ships.
+
+`backend/generated/client` is the one project it skips, by name. It is published rather than
+deployed, so what this checkout happens to resolve is not what anybody installing the wheel gets —
+and the lock could not be kept honest anyway, since `generate-python-api` rewrites the manifest and
+the resolution moves whenever an upstream release lands, which would fail the `generate_python_api`
+job on somebody else's change.
 
 ## Testing and linting
 

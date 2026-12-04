@@ -26,9 +26,21 @@ if [[ -z "${MANIFESTS}" ]]; then
     exit 1
 fi
 
+# The one project here that is published rather than deployed. A lock would say
+# what *this* checkout resolved on the day it ran, which is nothing a consumer
+# installing the wheel gets, and `generate-python-api` cannot reproduce it: the
+# resolution moves whenever an upstream release lands, so the CI job that
+# regenerates the client and checks the tree is clean would fail on somebody
+# else's release rather than on this repository's change.
+UNLOCKED_PROJECT="backend/generated/client"
+
 DIRECTORIES=()
 while IFS= read -r manifest; do
-    DIRECTORIES+=("$(dirname "${manifest}")")
+    directory="$(dirname "${manifest}")"
+    if [[ "${directory}" == "${UNLOCKED_PROJECT}" ]]; then
+        continue
+    fi
+    DIRECTORIES+=("${directory}")
 done <<< "${MANIFESTS}"
 
 # `git ls-files` already sorts, so the only ordering left to impose is the two

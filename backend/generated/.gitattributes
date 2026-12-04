@@ -1,0 +1,5 @@
+# Collapse the generated python client, except for the two files
+# `.openapi-generator-ignore` names as hand written and worth reviewing.
+client/** gitlab-generated
+client/README.md -gitlab-generated
+client/.openapi-generator-ignore -gitlab-generated

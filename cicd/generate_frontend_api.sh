@@ -25,7 +25,9 @@ generate_frontend_api() {
         "${FRONTEND_API_DIR}"
 
     echo "[*] Generating openapi schema"
-    "${SCRIPT_DIR}/generate_openapi_schema.py" > "${OPENAPI_SCHEMA_TMP}"
+    "${SCRIPT_DIR}/generate_openapi_schema.py" \
+        --flatten-nullable-anyof \
+        > "${OPENAPI_SCHEMA_TMP}"
 
     echo "[*] Generating typescript client"
     export TS_POST_PROCESS_FILE="${SCRIPT_DIR}/generate_frontend_api.sh --post-process-typescript"
