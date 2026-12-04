@@ -1,0 +1,23 @@
+# Hand written, and read by the generator `generate-python-api` runs. It survives the
+# regeneration that empties the rest of this directory, because what the generator is
+# told not to write is in here.
+#
+# What the generator writes besides the client package is a project skeleton for a
+# repository of its own: a CI configuration, a release script, a second build system
+# and a requirements file beside the dependencies pyproject.toml already states. None
+# of it applies to a package that lives in this repository and ships in the API image,
+# and each file would be one more thing to review on every regeneration.
+.github/**
+.gitlab-ci.yml
+.travis.yml
+.gitignore
+git_push.sh
+tox.ini
+setup.py
+setup.cfg
+requirements.txt
+test-requirements.txt
+
+# Hand written, and the one page a consumer of the client reads first. The
+# generator's own README documents a package installed from GitHub with setup.py.
+README.md

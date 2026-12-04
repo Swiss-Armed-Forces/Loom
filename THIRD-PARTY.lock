@@ -12,7 +12,7 @@
 # everything with: generate-third-party --refresh
 # syft 1.51.0
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/alpine lic-4c430d0a1668abba00325c1ad02fd3be579047ba85f684e61321896ccd73e137
-registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/api lic-41bd449ef74287e093ef2ac97bea02d7f3c7a64014df9d4ec2eba5aa0f058863
+registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/api lic-4fe84527ae1ad98be1627dc7a64f01b220d09c93e642ec6a6a08b9e7d2d9db63
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/crawler lic-87cb2a8e4ceab24e5769f4d81021da2a4718c972f3395ac1202d9b74f3d14105
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/elasticsearch lic-9fc5ba4eb6eef36e426473406c8d9477e423f33f25edb2614705e0822de9125e
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/elasticsearch-exporter lic-e74890f4296c50d527d04381ee55f1d86c32f6d35b002b19b1bb43715796662f

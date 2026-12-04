@@ -1,7 +1,12 @@
-from typing import Any, Dict
+"""The TypeScript generator's workaround for nullable ``anyOf`` schemas.
 
-from fastapi import FastAPI
-from fastapi.openapi.utils import get_openapi
+This rewrite is lossy -- it turns ``str | None`` into an optional ``str`` -- so it is
+applied to the schema handed to the TypeScript generator and nowhere else. The API
+serves the faithful schema on ``/openapi.json``, which is what every other consumer,
+including the generated Python client, reads.
+"""
+
+from typing import Any, Dict
 
 
 def _remove_null_from_any_of(schema: Dict[str, Any]) -> Dict[str, Any]:
@@ -41,7 +46,7 @@ def _flatten_nullable_anyof_in_param_schema(
     return param_schema
 
 
-def _flatten_nullable_anyof(schema: Dict[str, Any]) -> Dict[str, Any]:
+def flatten_nullable_anyof(schema: Dict[str, Any]) -> Dict[str, Any]:
     """Rewrite nullable ``anyOf`` properties across all component schemas and inline
     path parameter schemas.
 
@@ -68,24 +73,3 @@ def _flatten_nullable_anyof(schema: Dict[str, Any]) -> Dict[str, Any]:
                     )
 
     return schema
-
-
-def patch_openapi_schema_for_app(app: FastAPI):
-    """Patch openapi schema for app (in place)"""
-    openapi_schema = get_openapi(
-        title=app.title,
-        version=app.version,
-        openapi_version=app.openapi_version,
-        summary=app.summary,
-        description=app.description,
-        terms_of_service=app.terms_of_service,
-        contact=app.contact,
-        license_info=app.license_info,
-        routes=app.routes,
-        webhooks=app.webhooks.routes,
-        tags=app.openapi_tags,
-        servers=app.servers,
-        separate_input_output_schemas=app.separate_input_output_schemas,
-    )
-    openapi_schema = _flatten_nullable_anyof(openapi_schema)
-    app.openapi_schema = openapi_schema

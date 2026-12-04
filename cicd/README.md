@@ -4,8 +4,8 @@
 
 1. `buildenv`: rebuilds the nix-in-docker image the other jobs run in. `main` and tags only.
 2. `generate`: regenerates the files the repository keeps committed — the frontend's static
-    bundle, its API types, `THIRD-PARTY.md` and the SBOMs — and pushes whatever changed back to
-    the merge request's branch.
+    bundle, its API types, the Python API client, `THIRD-PARTY.md` and the SBOMs — and pushes
+    whatever changed back to the merge request's branch.
 3. `test`: the unit suites, the chart render checks, the appliance checks, and the integration and
     `bats` suites. Linting runs here too, as `devenv test`, which is the same hook set a commit
     runs.

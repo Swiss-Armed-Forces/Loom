@@ -1,5 +1,4 @@
 from pathlib import Path
-from typing import Any
 
 from common.ai_context.ai_context_repository import AiContextNotFoundException
 from common.models.cursor_pagination import InvalidPaginationCursorError
@@ -11,7 +10,6 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from api.metrics import init_metrics
-from api.patch_openapi_schema import patch_openapi_schema_for_app
 from api.routers import (
     about,
     ai,
@@ -26,6 +24,7 @@ from api.routers import (
     index,
     init_elasticsearch,
     metrics,
+    python_client,
     queues,
     summarization,
     tags,
@@ -90,8 +89,11 @@ def init_api(collect_metrics=True) -> FastAPI:
     # static assets
     api.mount("/static", StaticFiles(directory=STATIC_ASSETS_PATH), name="static")
 
+    python_client.log_wheelhouse_state()
+
     # register routers
     api.include_router(docs.router)
+    api.include_router(python_client.router, prefix="/simple")
     api.include_router(about.router, prefix="/v1/about", tags=["about"])
     api.include_router(metrics.router, prefix="/v1/metrics", tags=["metrics"])
     api.include_router(archives.router, prefix="/v1/archive", tags=["archives"])
@@ -130,17 +132,5 @@ def init_api(collect_metrics=True) -> FastAPI:
         prefix="/v1/init/elasticsearch",
         tags=["init"],
     )
-
-    def custom_openapi() -> dict[str, Any]:
-        if api.openapi_schema:
-            return api.openapi_schema
-        patch_openapi_schema_for_app(api)
-        if api.openapi_schema is None:
-            raise RuntimeError("openapi_schema is None")
-        return api.openapi_schema
-
-    # This is the recommended way to customize OpenAPI schema in FastAPI
-    # https://fastapi.tiangolo.com/how-to/extending-openapi/
-    api.openapi = custom_openapi  # type: ignore
 
     return api

@@ -357,6 +357,16 @@ generate_frontend_api:
     - devenv shell -- generate-frontend-api
     - devenv shell -- git-file-changed
 
+generate_python_api:
+  stage: generate
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main" || $CI_COMMIT_TAG'
+      when: never
+    - when: on_success
+  script:
+    - devenv shell -- generate-python-api
+    - devenv shell -- git-file-changed
+
 generate_third_party:
   extends: .default-docker
   stage: generate

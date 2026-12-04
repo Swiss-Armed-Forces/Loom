@@ -35,6 +35,9 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # its lines are that prose, wrapped by somebody else.
 EXCLUDED_PATHS=(
     ':!backend/api/static'
+    # The generated Python client. Written by `generate-python-api` from the
+    # generator's templates; nothing in it is authored here.
+    ':!backend/generated/client'
     ':!sbom'
     ':!THIRD-PARTY.md'
     ':!THIRD-PARTY.lock'

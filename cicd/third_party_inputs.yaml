@@ -32,14 +32,25 @@ images:
   registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/api:
     # The venv poetry resolves is copied into the runtime image, so the lockfiles
     # decide what ships. `common` is a path dependency and resolves with it.
+    #
+    # The image also carries a wheelhouse: the generated Python client and a wheel of
+    # everything it imports, served on /simple. That set is unkeyed, and the two files
+    # below do not key it: a published client states ranges rather than pinning, so
+    # `build-wheelhouse.sh` resolves fresh from PyPI and two builds of this commit a
+    # week apart can bake different third-party code in. Keying it needs a committed
+    # constraints file for `pip download` to resolve against, which the client's
+    # manifest is deliberately not.
     files:
       - backend/api/pyproject.toml
       - backend/api/poetry.lock
       - backend/common/pyproject.toml
       - backend/common/poetry.lock
+      - backend/generated/client/pyproject.toml
+      - backend/api/docker/build-wheelhouse.sh
     not_keyed:
       - common/
       - api/
+      - generated/client/
       - common/README.md
       - api/README.md
 

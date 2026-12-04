@@ -31,6 +31,7 @@ container diagram.
 | --- | --- |
 | `common` | Shared infrastructure: Celery app and task base classes, Elasticsearch repositories (`es_repository.py`), file storage, encryption, queuing, models, RabbitMQ (`pubsub_service.py`) |
 | `api` | FastAPI REST API: entry point `backend/api/main.py`, app in `backend/api/api/api.py`, routes in `routers/`, OpenAPI schema for the frontend types, Prometheus metrics |
+| `generated/client` | The generated Python API client. Written by `generate-python-api`, never by hand; built into the API image and served for `pip install` |
 | `worker` | Celery worker: `index_file/`, `ai/`, `create_archive/`, `periodic/`, tasks in `tasks.py` |
 | `crawler` | Watches S3 buckets by polling and schedules worker tasks |
 
@@ -102,7 +103,8 @@ running by hand at all.
 | --- | --- |
 | `frontend-build` | Build the bundle |
 | `generate-frontend-api` | Regenerate the TypeScript API types from the backend OpenAPI schema |
-| `generate-openapi-schema` | Print the OpenAPI schema JSON |
+| `generate-python-api` | Regenerate the Python API client in `backend/generated/client` from the same schema |
+| `generate-openapi-schema` | Print the OpenAPI schema JSON. `--flatten-nullable-anyof` applies the TypeScript generator's lossy rewrite of optional fields |
 | `frontend-dev-demo`, `build-demo-pages` | The standalone demo — see `Documentation/demo-mode.md` |
 | `chrome-loom-wrapped [SERVER [HTTP_PORT [HTTPS_PORT]]]` | Chromium resolving `*.loom` to `SERVER`, no `/etc/hosts` entry needed. The two ports map separately and must be given as a pair |
 
@@ -526,6 +528,8 @@ becomes the commit message. There it is dated, attributed and reachable from `gi
 - `ARCHITECTURE.md` - Services and the container diagram
 - `Documentation/ai.md` - The chatbot: `AiContext`, agents and tools, providers, the AG-UI
   streaming protocol, the RAG pipeline and the persistence model
+- `Documentation/python-client.md` - The generated Python client: installing it from a deployment's
+  own package index, what that index carries air-gapped, and regenerating it
 - `Documentation/demo-mode.md` - The standalone frontend demo and its GitLab Pages deployment
 - `Documentation/performance.md` - Finding out what is slow
 - `Documentation/debugging.md` - Attaching a debugger to a component of a `--development` cluster:
