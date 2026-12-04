@@ -213,6 +213,8 @@ class FileSchedulingService:
             tags=old_file.tags,
             archives=old_file.archives,
             flagged=old_file.flagged,
+            seen=old_file.seen,
+            hidden=old_file.hidden,
             recursion_depth=old_file.recursion_depth,
         )
         # Preserve the original file ID
