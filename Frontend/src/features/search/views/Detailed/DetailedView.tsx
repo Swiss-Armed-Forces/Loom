@@ -28,6 +28,7 @@ import {
     selectQueuedAdvance,
     selectFiles,
     selectResultOrder,
+    selectResultsLanded,
     selectResultsReplaced,
     selectTemporaryFileId,
     visibleRangeChanged,
@@ -180,6 +181,7 @@ export const DetailedView: React.FC = React.memo(() => {
     const visibility = useAppSelector(selectCardElementVisibility);
     const orderedFileIds = useAppSelector(selectOrderedFileIds);
     const resultsReplaced = useAppSelector(selectResultsReplaced);
+    const resultsLanded = useAppSelector(selectResultsLanded);
     const isPaginating = useAppSelector(selectIsPaginating);
     const queuedAdvance = useAppSelector(selectQueuedAdvance);
     const containerRef = useRef<HTMLDivElement>(null);
@@ -296,6 +298,7 @@ export const DetailedView: React.FC = React.memo(() => {
         useResultVirtualizer({
             orderedFileIds,
             resultsReplaced,
+            resultsLanded,
             stickyIndex: stickyIndex === -1 ? null : stickyIndex,
             lineLayout: fieldLayout === "line",
             layoutSignature,
