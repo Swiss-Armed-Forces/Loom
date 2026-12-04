@@ -1,0 +1,23 @@
+[project]
+name = "loom-tika-server"
+version = "0.1.0"
+description = "Scratch reaper for the Loom Tika container image"
+# The image's python3 arrives with python3-skimage rather than being pinned here, so
+# the floor stays below what that pulls in (3.14 as the base image stands).
+requires-python = ">=3.12"
+# As every first-party package declares it: without this the generated attribution
+# records the package as UNKNOWN.
+license = "MIT"
+# Stdlib only. Everything the reaper needs is in it - os.walk for the sweep,
+# shutil.disk_usage for the volume, /proc read through pathlib - and a dependency here
+# would mean a pip layer in an image that has none.
+dependencies = []
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+# A flat module rather than a package directory, so the Dockerfile keeps copying one
+# file into the image and the image gains no installed distribution.
+packages = [{ include = "tmp_reaper.py" }]

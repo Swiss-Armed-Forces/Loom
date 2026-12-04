@@ -22,7 +22,7 @@ import requests
 from common.file.file_repository import TikaMeta
 from common.services.lazybytes_service import TempLazyBytes, TempLazyBytesService
 from pydantic import BaseModel, ConfigDict, Field
-from requests import HTTPError, RequestException
+from requests import HTTPError, RequestException, Response
 
 from worker.settings import TikaAllowedOcrLanguage, TikaCommonOcrLanguage, settings
 
@@ -36,6 +36,27 @@ TIKA_VERIFY_TLS = False
 # refused this particular document: an unsupported media type, an encrypted or
 # corrupt file, a malformed request. Every attempt fails the same way.
 TIKA_PERMANENT_STATUS_CODES = frozenset({400, 405, 415, 422})
+
+# What a parse that could not get a temp file reports. tika-server answers with the
+# parser's own exception, so a full /tmp arrives under a permanent status wearing the
+# message of a document it refuses - the one failure in that set that every other file
+# is about to hit too. `tika.returnStackTrace` in charts/files/tika/tika-config.xml.tpl
+# is what puts the message in the body; without it tika sends the status alone.
+TIKA_OUT_OF_SPACE_MARKER = "no space left on device"
+
+# What CXF raises when a request body passes
+# `org.apache.cxf.io.CachedOutputStream.MaxSize`, which the chart sets from
+# tika.tmp.spoolMaxSizeFactor. It leaves the HTTP stack as a RuntimeException and so
+# arrives as a 5xx, but an upload too large to spool is a property of the document:
+# every retry re-uploads it to the same ceiling.
+TIKA_SPOOL_EXCEEDED_MARKER = "cachesizeexceededexception"
+
+# The body is a stack trace, and the line that classifies it is the `Caused by:` at the
+# end. Read to this ceiling rather than in full: nothing past it changes the answer.
+TIKA_ERROR_BODY_MAX_SIZE = int(64 * 1024)  # 64 KiB
+TIKA_ERROR_BODY_CHUNK_SIZE = int(8 * 1024)  # 8 KiB
+# One java exception line, which a log reader is going to see per failed document.
+TIKA_REASON_MAX_LENGTH = 300
 
 logger = logging.getLogger(__name__)
 
@@ -77,17 +98,95 @@ class TikaPermanentError(TikaError):
     """
 
 
+def _error_body(response: Response | None) -> str:
+    """Tika's error body, read no further than the ceiling.
+
+    Accumulated rather than taken a chunk at a time: ``chunk_size`` is a ceiling and
+    never a floor, so on the streamed ``/unpack/all`` path one iteration is one HTTP
+    chunk. The line that classifies a stack trace is the ``Caused by:`` at its end, so
+    stopping at the first chunk reads past nothing and decides on the preamble.
+
+    Returns an empty string when the body cannot be read, which classifies on the
+    status alone.
+    """
+    if response is None or response.raw is None:
+        return ""
+    head = bytearray()
+    try:
+        for chunk in response.iter_content(TIKA_ERROR_BODY_CHUNK_SIZE):
+            head += chunk
+            if len(head) >= TIKA_ERROR_BODY_MAX_SIZE:
+                break
+    except (RequestException, AttributeError, ValueError):
+        # Nothing read is no evidence either way, and the status on its own already
+        # classifies - but this is the branch that sends a full /tmp back down the
+        # permanent path, so it does not pass unrecorded.
+        logger.warning("could not read tika's error body", exc_info=True)
+        return ""
+    finally:
+        # Only part of the body was read, so urllib3 holds the connection out of the
+        # pool until the HTTPError carrying this response is collected. A 4xx storm is
+        # exactly the full-/tmp case, and is no time to be leaking sockets.
+        response.close()
+    return head.decode("utf-8", errors="replace")
+
+
+def _reason(body: str) -> str:
+    """The one line of tika's error body worth carrying into a task's log.
+
+    A 422 is a generic "the parse threw" wrapper: a full /tmp, a parser that refuses the
+    document and a parser that fell over on an endpoint it does not get on with all
+    arrive under it, and the status alone makes them the same failure. The first line of
+    the trace names what was thrown and a ``Caused by:`` names what threw underneath it;
+    the frames between them say only where.
+
+    Empty when tika sent no body, which is itself worth seeing: a 422 carries one only
+    where ``returnStackTrace`` is on, so a bare status says the server answering is not
+    configured by this chart.
+    """
+    lines = [line.strip() for line in body.splitlines() if line.strip()]
+    if not lines:
+        return ""
+    caused_by = [line for line in lines if line.startswith("Caused by:")]
+    return (caused_by[-1] if caused_by else lines[0])[:TIKA_REASON_MAX_LENGTH]
+
+
 def classify_tika_http_error(exc: HTTPError) -> TikaError:
     """Map an HTTP status from tika-server onto the transient/permanent split.
 
     An unrecognised status counts as transient: mistaking a permanent failure for a
     transient one costs one wasted retry budget, while the reverse silently degrades a
-    document to a fallback extractor.
+    document to a fallback extractor. Two failures wear the wrong status and the body
+    is what tells them apart:
+
+    - A full /tmp arrives under a permanent status. It is the case where degrading is
+      worst, because the server is unwell, every document is about to fail the same
+      way, and each one degraded is a re-index to recover.
+    - A body too large to spool arrives under a 5xx. It is a property of the document,
+      and retrying re-uploads it to the same ceiling fifteen times over.
+
+    Everything else keeps the verdict the status gives it and carries the reason into
+    the message, because a status that stands for every way a parse can throw is not
+    something a later reader can take apart again.
     """
     status_code = exc.response.status_code if exc.response is not None else None
+    body = _error_body(exc.response)
+    lowered = body.lower()
+    reason = _reason(body)
+    detail = f": {reason}" if reason else ""
     if status_code in TIKA_PERMANENT_STATUS_CODES:
-        return TikaPermanentError(f"tika refused the document: HTTP {status_code}")
-    return TikaTransientError(f"tika call failed: HTTP {status_code}")
+        if TIKA_OUT_OF_SPACE_MARKER in lowered:
+            return TikaTransientError(
+                f"tika has no scratch space left: HTTP {status_code}{detail}"
+            )
+        return TikaPermanentError(
+            f"tika refused the document: HTTP {status_code}{detail}"
+        )
+    if TIKA_SPOOL_EXCEEDED_MARKER in lowered:
+        return TikaPermanentError(
+            f"tika cannot spool a body this large: HTTP {status_code}{detail}"
+        )
+    return TikaTransientError(f"tika call failed: HTTP {status_code}{detail}")
 
 
 def ocr_languages_for(
