@@ -106,8 +106,13 @@ images:
 
   registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/tika:
     not_keyed:
-      # A maintenance script that reaps temporary files; installs nothing.
-      - tmp-reaper.sh
+      # The scratch reaper, which is first-party source: stdlib only, so it
+      # installs nothing and pins nothing.
+      - tmp_reaper.py
+      # Its manifest and lockfile, which declare no dependencies for the same
+      # reason and are never installed into the image.
+      - pyproject.toml
+      - poetry.lock
 
   registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/rspamd: {}
 

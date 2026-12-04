@@ -19,14 +19,18 @@ ARG IMAGEMAGICK_VERSION="8:7.*"
 ARG PYTHON3_SKIMAGE_VERSION="0.26.*"
 ARG TINI_VERSION="0.19.*"
 ARG CURL_VERSION="8.*"
+ARG PYTHON3_VERSION="3.14.*"
 
 # install language package for OCR, zstd-jni for compression support, and dependencies for custom-entry-point
 # ImageMagick and python3-skimage are required for Tika's image preprocessing (rotation detection, normalization)
+# python3 is named rather than left to python3-skimage: tmp_reaper.py runs on it, and
+# an interpreter the reaper depends on is not one to take by way of another package
 RUN set -exu \
   && apt-get update \
   && apt-get install -y --no-install-recommends \
   tesseract-ocr-all="${TESSERACT_OCR_ALL_VERSION}" \
   imagemagick="${IMAGEMAGICK_VERSION}" \
+  python3="${PYTHON3_VERSION}" \
   python3-skimage="${PYTHON3_SKIMAGE_VERSION}" \
   tini="${TINI_VERSION}" \
   curl="${CURL_VERSION}" \
@@ -44,10 +48,11 @@ RUN set -exu \
     "https://repo1.maven.org/maven2/com/github/luben/zstd-jni/${ZSTD_JNI_VERSION}/zstd-jni-${ZSTD_JNI_VERSION}.jar" \
   && chmod 644 /tika-extras/zstd-jni-${ZSTD_JNI_VERSION}.jar
 
-# Sweeps scratch files left behind by parses that were killed before they could
-# clean up. Shipped with the image because the patterns it matches belong to this
-# image's Tika and ImageMagick versions.
-COPY --chmod=755 tmp-reaper.sh /usr/local/bin/tika-tmp-reaper
+# Sweeps scratch left behind by parses that were killed before they could clean
+# up. Shipped with the image because the sidecar that sweeps /tmp runs from this
+# image, sharing the uid of the processes that wrote what it reclaims. Stdlib
+# only, so it is one file rather than an installed distribution.
+COPY --chmod=755 tmp_reaper.py /usr/local/bin/tmp_reaper.py
 
 USER $UID_GID
 

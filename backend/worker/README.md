@@ -28,8 +28,11 @@ discarding work that would have succeeded — but check each 5xx before assuming
 
 - Gotenberg answers `500` on a document's own route when LibreOffice cannot open the file, so there
   it is a verdict and only `503`/`502`/`429`/`408` are worth retrying.
-- Tika answers `5xx` when its forked parser was killed and keeps refusals to `4xx`, so there the
-  whole `5xx` range is transient.
+- Tika answers `5xx` when its forked parser was killed, and reports the parser's own exception
+  under `4xx` — so a `4xx` is a refusal only when the body blames the document. A parse that could
+  not get a temp file arrives as `422` and is transient; a body past the CXF spool ceiling arrives
+  as `5xx` and is permanent. `classify_tika_http_error` reads the body for both, which is what
+  `returnStackTrace` in `charts/files/tika/tika-config.xml.tpl` is on for.
 
 Misreading a verdict as transient is not a wasted budget: it holds the file out of the index for
 the entire backoff before degrading to the same answer.

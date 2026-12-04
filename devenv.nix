@@ -56,6 +56,7 @@ let
     { subdir = "cicd"; }
     { subdir = "cicd/aitools"; }
     { subdir = "ollama"; }
+    { subdir = "tika-server"; }
     { subdir = "nixos/banner"; }
     { subdir = "nixos/console-mouse"; }
     { subdir = "nixos/installer"; }
@@ -1122,6 +1123,24 @@ in
       pass_filenames = false;
     };
 
+    # The Tika image's scratch reaper deletes by default, so what holds it back is
+    # an entry's age and whether a process is using it -- neither of which a type
+    # can check, and both of which are invisible in a healthy deployment until
+    # /tmp fills. Rides the hook set for the same reasons as ollama-test above:
+    # stdlib only, well under a second, and pytest gets the directory because a
+    # change to tmp_reaper.py has to run every test rather than none of them.
+    "tika-test" = {
+      enable = true;
+      entry = createToolWrapper "python" "." [
+        "-m"
+        "pytest"
+        "tika-server/tests"
+      ];
+      files = "^tika-server/.*\\.py$";
+      types = [ "python" ];
+      pass_filenames = false;
+    };
+
     markdownlint = {
       enable = true;
       settings.configuration = {
@@ -1467,6 +1486,22 @@ in
         # devenv's virtualenv already imports ollama_wrapper by name. Run from the
         # repository root so that pytest.ini applies.
         python -m pytest ollama/tests "''${@}"
+      )
+    '';
+  };
+
+  scripts.tika-test = {
+    description = "Test the Tika container image's scratch reaper";
+    exec = ''
+      (
+        set -euo pipefail
+        cd '${config.devenv.root}'
+
+        # As ollama-test: its own script, and no PYTHONPATH, because the top-level
+        # pyproject.toml path-depends on tika-server/ and the devenv's virtualenv
+        # already imports tmp_reaper by name. Run from the repository root so that
+        # pytest.ini applies.
+        python -m pytest tika-server/tests "''${@}"
       )
     '';
   };

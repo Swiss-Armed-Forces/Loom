@@ -82,6 +82,7 @@ Provided by devenv scripts; `devenv-help` lists them all and most take `--help`.
 | `frontend-test` | The frontend unit tests |
 | `aitools-test [path]` | `cicd/aitools/tests/` and `cicd/tests/`, always from `cicd/`; paths relative to it |
 | `ollama-test` | The Ollama image entrypoint tests (`ollama/tests`); extra arguments go to pytest |
+| `tika-test` | The Tika image scratch reaper tests (`tika-server/tests`); extra arguments go to pytest |
 | `appliance-pytest [path]` | The appliance's pytest suites under `nixos/`; extra arguments go to pytest |
 | `appliance-check` | `appliance-pytest` then `appliance-eval`. Boots nothing, needs no KVM |
 | `appliance-eval` | Instantiates the stick image for every platform and flag combination |
@@ -164,7 +165,8 @@ does and how `implement` decides is in `cicd/aitools/README.md`.
   asserting the *language* rather than the behaviour. Write the one or two cases that would
   actually have caught the bug, and stop.
 - **Add the test to the harness that already covers the thing**: `backend/*/tests/`, `Frontend/`,
-  `cicd/tests/` (for `cicd/` and `charts/files/`), `nixos/<package>/tests/`, `integrationtest/` and
+  `cicd/tests/` (for `cicd/` and `charts/files/`), `ollama/tests/`, `tika-server/tests/`,
+  `nixos/<package>/tests/`, `integrationtest/` and
   `integrationtest/bats/`. Inventing a second way to reach the same code — extracting a shell
   function out of a script to drive it from pytest, say — is a fragile new precedent rather than
   coverage.
@@ -281,7 +283,7 @@ the box carries, and a linked worktree's `.git` is a file. `build-ingest-test-st
 stick and runs only when the user asks for it by name.
 
 Safe in a worktree: `backend-test`, `frontend-test`, `frontend-build`, `generate-frontend-api`,
-`poetry-lock`, `appliance-check`, `appliance-pytest`, `appliance-eval`, `ollama-test`,
+`poetry-lock`, `appliance-check`, `appliance-pytest`, `appliance-eval`, `ollama-test`, `tika-test`,
 `aitools-test`, and all `git` and `aitools` commands.
 
 **Finishing up:** commit and push from the worktree — git config and refs are shared. Then
@@ -405,6 +407,14 @@ template. Anything past a couple of lines is a file mounted through a ConfigMap 
 `charts/templates/pre-install/` for the pattern; a short `until nc -vz ...; do sleep 2; done` wait
 loop can stay inline. Values reach the script through the container's `args:` as long options, and
 the script parses them in a `while`/`case` loop and asserts each one is set.
+
+**Past a page or so of logic, the answer is not a better shell script.** A container's own tooling
+that has real work to do — a decision per file, a set to intersect, a measurement to compare —
+belongs in a Python package beside that image's Dockerfile, with a `pyproject.toml`, a lockfile and
+a suite of its own: `ollama/` and `tika-server/` are both that shape. The gain is not style but
+reach — stdlib calls in place of `find`, `awk` and `df` output, a function that takes its
+dependencies as arguments, and tests that assert on behaviour rather than on a subprocess's
+stdout.
 
 **Nix: an appliance script belongs in `nixos/scripts/*.sh`**, not inline in a `.nix` file — a
 `systemd.services.<n>.script` is checked by nothing whatsoever. `cicd/check_nix_inline_shell.sh`
@@ -532,5 +542,6 @@ becomes the commit message. There it is dated, attributed and reachable from `gi
 - `cicd/aitools/README.md` - The AI developer tools and how `implement` decides
 - `nixos/README.md` - The appliance Nix code, the VM tests and the USB ingest test stick
 - `ollama/README.md` - The Ollama container images and their entrypoint
+- `tika-server/README.md` - The Tika container image and the scratch reaper beside it
 - `CONTRIBUTING.md` - Full Git workflow and collaboration guidelines
 - `README.md` - Project overview and features
