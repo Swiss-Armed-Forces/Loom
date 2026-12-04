@@ -1,5 +1,5 @@
 import { configureStore } from "@reduxjs/toolkit";
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { useRef } from "react";
 import { Provider } from "react-redux";
 import { beforeAll, describe, expect, it, vi } from "vitest";
@@ -69,29 +69,37 @@ beforeAll(() => {
     };
 });
 
+// The first page of a search, as the query thunk reports it.
+const resultsLanded = (
+    id: string,
+    query: string,
+    prefix: string,
+    resultCount: number,
+) => ({
+    type: "updateQueryThunk/fulfilled",
+    payload: {
+        query: {
+            id,
+            query,
+            keepAlive: null,
+            sortField: null,
+            sortDirection: null,
+            sortId: null,
+            pageSize: null,
+        },
+        files: Array.from({ length: resultCount }, (_, i) => ({
+            fileId: `${prefix}-${i}`,
+            sortId: [i],
+        })),
+        totalFiles: resultCount,
+    },
+});
+
 const storeWith = (resultCount: number) => {
     const store = configureStore({
         reducer: { search: searchReducer, common: commonReducer },
     });
-    store.dispatch({
-        type: "updateQueryThunk/fulfilled",
-        payload: {
-            query: {
-                id: "pit-1",
-                query: "foo",
-                keepAlive: null,
-                sortField: null,
-                sortDirection: null,
-                sortId: null,
-                pageSize: null,
-            },
-            files: Array.from({ length: resultCount }, (_, i) => ({
-                fileId: `f-${i}`,
-                sortId: [i],
-            })),
-            totalFiles: resultCount,
-        },
-    });
+    store.dispatch(resultsLanded("pit-1", "foo", "f", resultCount));
     return store;
 };
 
@@ -161,6 +169,28 @@ describe("DetailedView", () => {
         render(<Harness store={storeWith(0)} />);
 
         expect(screen.getByTestId("empty")).toBeInTheDocument();
+    });
+
+    // The rows on screen are one thing held in two places, so the list has to
+    // put the store right whatever else has written to it — a new result set
+    // that happens to render at the same row numbers leaves nothing about the
+    // window it is showing changed, and with the whole first page in view
+    // there is no scroll left to report a range from either. The next page is
+    // only ever asked for off the back of this.
+    it("reports its rows again after a query that renders at the same rows", () => {
+        const store = storeWith(500);
+        render(<Harness store={store} />);
+        const before = store.getState().search.visibleRange;
+        expect(before).not.toBeNull();
+
+        // A different query string from the store's "foo", and load-bearing:
+        // the same one is that search re-run in place, where this pins a
+        // genuinely new result set landing on the row numbers of the old.
+        act(() => {
+            store.dispatch(resultsLanded("pit-2", "bar", "g", 500));
+        });
+
+        expect(store.getState().search.visibleRange).toEqual(before);
     });
 });
 

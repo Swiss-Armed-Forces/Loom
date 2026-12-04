@@ -24,6 +24,7 @@ import {
     prefetchNextPage,
     queueResultAdvance,
     revealFileThunk,
+    sameVisibleRange,
     MAX_FIELD_COLUMNS,
     searchSlice,
     focusFileTab,
@@ -246,6 +247,48 @@ describe("differsFromDefaults", () => {
         expect(
             differsFromDefaults({ ...DEFAULT_FOLDER_VIEW_OPTIONS, ...moved }),
         ).toBe(true);
+    });
+});
+
+describe("sameVisibleRange", () => {
+    it("says yes about two reports naming the same rows", () => {
+        expect(
+            sameVisibleRange(
+                { startIndex: 10, endIndex: 20 },
+                { startIndex: 10, endIndex: 20 },
+            ),
+        ).toBe(true);
+    });
+
+    it("says no about either end moving", () => {
+        expect(
+            sameVisibleRange(
+                { startIndex: 10, endIndex: 20 },
+                { startIndex: 11, endIndex: 20 },
+            ),
+        ).toBe(false);
+        expect(
+            sameVisibleRange(
+                { startIndex: 10, endIndex: 20 },
+                { startIndex: 10, endIndex: 21 },
+            ),
+        ).toBe(false);
+    });
+
+    // The branch the clear-then-re-report path turns on: a cleared range has
+    // to read as different from the rows the list is showing, so that the list
+    // reports them again.
+    it("says no about a cleared range against rows", () => {
+        expect(sameVisibleRange(null, { startIndex: 0, endIndex: 9 })).toBe(
+            false,
+        );
+        expect(sameVisibleRange({ startIndex: 0, endIndex: 9 }, null)).toBe(
+            false,
+        );
+    });
+
+    it("says yes about two cleared ranges", () => {
+        expect(sameVisibleRange(null, null)).toBe(true);
     });
 });
 
@@ -1570,6 +1613,20 @@ describe("which result the user is on", () => {
         );
 
         expect(rankIn(newQuery)).toBeNull();
+    });
+
+    // The same question against a new point in time rebuilds the list from its
+    // first page too. A range left reaching into the pages that rebuild drops
+    // reads as "at the end of the list" against every page that lands after
+    // it, and asks for the next one each time.
+    it("forgets where it was when the same query is asked again", () => {
+        const scrolled = showingRows(withResults(50, 200), 30, 36);
+        const reRun = searchSlice.reducer(
+            scrolled,
+            resultsReported("q2", "foo", hits(25, "b")),
+        );
+
+        expect(rankIn(reRun)).toBeNull();
     });
 });
 
