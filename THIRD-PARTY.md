@@ -689,6 +689,7 @@ The complete source code for Traefik is publicly available at https://github.com
 | loom-portal                              | 0.1.0           | MIT                                                                              |
 | loom-ready                               | 0.1.0           | MIT                                                                              |
 | loom-tests                               | 0.1.0           | MIT                                                                              |
+| loom-tika-server                         | 0.1.0           | MIT                                                                              |
 | loom-usb-ingest                          | 0.1.0           | MIT                                                                              |
 | more-itertools                           | 11.1.0          | MIT                                                                              |
 | mypy                                     | 1.20.2          | MIT                                                                              |
