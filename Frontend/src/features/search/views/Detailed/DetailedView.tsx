@@ -185,7 +185,6 @@ export const DetailedView: React.FC = React.memo(() => {
     const isPaginating = useAppSelector(selectIsPaginating);
     const queuedAdvance = useAppSelector(selectQueuedAdvance);
     const containerRef = useRef<HTMLDivElement>(null);
-    const listRef = useRef<HTMLDivElement>(null);
     const panel = useSearchPanel();
     // Read once, here, and handed down as a boolean. Subscribing to the tour
     // from inside ResultCard would re-render every mounted card on every step.
@@ -294,7 +293,7 @@ export const DetailedView: React.FC = React.memo(() => {
 
     // Called above the empty-list early return: hooks cannot be conditional,
     // and a count of zero costs nothing.
-    const { virtualizer, remeasure, recordHeight, getMotion } =
+    const { virtualizer, listRef, recordHeight, getMotion } =
         useResultVirtualizer({
             orderedFileIds,
             resultsReplaced,
@@ -303,40 +302,7 @@ export const DetailedView: React.FC = React.memo(() => {
             lineLayout: fieldLayout === "line",
             layoutSignature,
             scrollRef,
-            listRef,
-            // The centre column is the result list and only that, so it is
-            // never hidden and never measures zero.
         });
-
-    // Re-measure when the container's width changes, since that rewraps
-    // every card.
-    //
-    // Width only. The container's *height* follows from how tall the rows
-    // are, so treating that as a reason to re-measure is circular: measuring
-    // changes the height, which asks to measure again.
-    useEffect(() => {
-        const el = containerRef.current;
-        if (!el) return;
-        let debounce: ReturnType<typeof setTimeout> | null = null;
-        let lastWidth = el.getBoundingClientRect().width;
-        const ro = new ResizeObserver(([entry]) => {
-            const width = entry.contentRect.width;
-            // A width of zero is a container with no layout box - before
-            // first layout, or inside a collapsed ancestor - and not a
-            // window the reader has narrowed. Re-measuring then places the
-            // highlight against heights of zero.
-            if (width === 0) return;
-            if (width === lastWidth) return;
-            lastWidth = width;
-            if (debounce) clearTimeout(debounce);
-            debounce = setTimeout(remeasure, 100);
-        });
-        ro.observe(el);
-        return () => {
-            ro.disconnect();
-            if (debounce) clearTimeout(debounce);
-        };
-    }, [remeasure]);
 
     // Resolved before `range` is read below. The virtualizer works the range
     // out as a step of resolving the items, so reading it first answers with

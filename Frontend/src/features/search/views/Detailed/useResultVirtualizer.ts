@@ -8,6 +8,7 @@ import {
     Virtualizer,
 } from "@tanstack/react-virtual";
 import {
+    RefCallback,
     RefObject,
     useCallback,
     useLayoutEffect,
@@ -86,6 +87,22 @@ const ESTIMATE_QUANTILE = 0.8;
 const ESTIMATE_APPLY_FRACTION = 0.05;
 
 /**
+ * How long a width change is left to settle before the rows are re-measured.
+ *
+ * A window being dragged narrower delivers a resize a frame, and each one
+ * invalidates every height the list has, so taking them all again per frame
+ * is a sweep of the rendered window against a width the reader is still
+ * moving.
+ */
+export const REWRAP_SETTLE_MS = 100;
+
+/**
+ * How the search panel's scroller is found when its own ref is not attached
+ * yet. Rendered by `SearchResults`, which owns that element.
+ */
+const SCROLLER_MARK = "[data-search-panel]";
+
+/**
  * A row height to place unmeasured rows at, from the rows measured so far.
  *
  * A quantile rather than the mean, to keep the bias the constants above are
@@ -156,9 +173,15 @@ export interface ResultVirtualizerOptions {
      * chrome, which fields are shown and how wide their columns are.
      */
     layoutSignature: string;
+    /**
+     * The scroller the list is inside, owned by the search panel.
+     *
+     * React attaches a child's ref before an ancestor's, so on the commit
+     * where the panel and the list mount together this is still empty at the
+     * moment the list arrives. The panel marks its scroller with
+     * `SCROLLER_MARK`, which is what the first measurement falls back to.
+     */
     scrollRef: RefObject<HTMLDivElement | null>;
-    /** The element the rows are laid out in, inside the scroller. */
-    listRef: RefObject<HTMLDivElement | null>;
 }
 
 export type ResultVirtualizer = Virtualizer<HTMLDivElement, HTMLDivElement>;
@@ -172,8 +195,21 @@ export interface ScrollMotion {
 
 export interface ResultVirtualizerHandle {
     virtualizer: ResultVirtualizer;
-    /** Discard every cached height and take them again. */
-    remeasure: () => void;
+    /**
+     * Attach to the element the rows are laid out in, inside the scroller.
+     *
+     * Its parent has to be the element holding everything between the
+     * scroller and the list, because that is the box this watches: wrapping
+     * the list in one more element moves the watched box inside the chrome,
+     * and nothing above the list is noticed moving again.
+     *
+     * A callback rather than a ref object handed in: the list is rendered
+     * only once there are results, which is several renders after this hook
+     * first runs, and a ref object quietly filled in on a later render tells
+     * the hook nothing. The callback is the moment the element exists, which
+     * is the first moment anything can be measured against it.
+     */
+    listRef: RefCallback<HTMLDivElement>;
     /**
      * Record one row's height, now.
      *
@@ -282,8 +318,10 @@ export const useResultVirtualizer = ({
     lineLayout,
     layoutSignature,
     scrollRef,
-    listRef,
 }: ResultVirtualizerOptions): ResultVirtualizerHandle => {
+    // The list element, for the callbacks below that read it. Filled in by the
+    // ref callback this hook returns.
+    const listElementRef = useRef<HTMLDivElement | null>(null);
     // Read inside callbacks the virtualizer holds onto, so they must not go
     // stale and must not change the callbacks' identity.
     const orderedFileIdsRef = useRef(orderedFileIds);
@@ -315,11 +353,13 @@ export const useResultVirtualizer = ({
     const sampledRowsRef = useRef(0);
 
     // Distance from the top of the scrollable content to the top of the list:
-    // the container's own padding, plus the column header when the layout
-    // shows one. State rather than a ref, because the virtualizer takes it as
-    // an option and so has to be handed a new one when it moves. Seeded with
-    // the container padding so the first frame does not jump.
-    const [scrollMargin, setScrollMargin] = useState(16);
+    // the column header, when the layout draws one. State rather than a ref,
+    // because the virtualizer takes it as an option and so has to be handed a
+    // new one when it moves. Seeded at zero, which is the list sitting flush
+    // against the top of the scroller: the measurement replaces it in the
+    // layout the list first appears in, so the seed only ever covers the
+    // frames before there is a list at all.
+    const [scrollMargin, setScrollMargin] = useState(0);
 
     const getScrollElement = useCallback(() => scrollRef.current, [scrollRef]);
     const estimateSize = useCallback(() => estimateRef.current, []);
@@ -451,19 +491,31 @@ export const useResultVirtualizer = ({
     });
 
     const measureScrollMargin = useCallback(() => {
-        const list = listRef.current;
-        const scroller = scrollRef.current;
+        const list = listElementRef.current;
+        // React attaches the list's ref before the panel's, so a list that
+        // mounts in the same commit as its panel is handed an empty scroller
+        // ref and finds the element through the panel's mark instead.
+        const scroller =
+            scrollRef.current ?? list?.closest<HTMLDivElement>(SCROLLER_MARK);
         if (!list || !scroller) return;
+        const scrollerRect = scroller.getBoundingClientRect();
+        // A rect of nothing at all is an element with no layout box — before
+        // first layout, or inside a collapsed ancestor — and the rects inside
+        // it read zero too. Subtracting those gives a margin of zero, which
+        // is a reading of nothing rather than the list sitting flush with the
+        // top of the scroller.
+        if (scrollerRect.height === 0 && scrollerRect.width === 0) return;
         const margin =
             list.getBoundingClientRect().top -
-            scroller.getBoundingClientRect().top +
+            scrollerRect.top +
             scroller.scrollTop;
-        // Guarded: this runs from layout effects that the virtualizer's own
-        // notifications re-trigger, and setting an unchanged value would loop.
+        // Guarded: this runs from layout effects and from a ResizeObserver
+        // that the virtualizer's own notifications re-trigger, and setting an
+        // unchanged value would loop.
         setScrollMargin((current) =>
             Math.abs(current - margin) < 1 ? current : margin,
         );
-    }, [listRef, scrollRef]);
+    }, [scrollRef]);
 
     /**
      * Record a row's height so it survives the estimate moving afterwards.
@@ -502,9 +554,9 @@ export const useResultVirtualizer = ({
      * placed correctly on the first frame either way.
      */
     const reportRenderedRows = useCallback(() => {
-        if (!listRef.current) return;
+        if (!listElementRef.current) return;
         queueMicrotask(() => {
-            const list = listRef.current;
+            const list = listElementRef.current;
             if (!list) return;
             // Rebuild the offsets before reporting into them: a report is
             // compared against them, and against a discarded layout it would
@@ -527,7 +579,7 @@ export const useResultVirtualizer = ({
                 recordHeight(index, height);
             }
         });
-    }, [listRef, recordHeight, virtualizer]);
+    }, [recordHeight, virtualizer]);
 
     /**
      * Throw away every cached height and take them again.
@@ -604,12 +656,65 @@ export const useResultVirtualizer = ({
         [virtualizer],
     );
 
-    // The scroll margin and the rows on screen are measured once the list has
-    // one, which is the first layout after mount.
-    useLayoutEffect(() => {
-        measureScrollMargin();
-        reportRenderedRows();
-    }, [measureScrollMargin, reportRenderedRows]);
+    /**
+     * Take the list element, and watch the container it is laid out in.
+     *
+     * The container holds everything between the top of the scroller and the
+     * top of the list, so both of the things that invalidate a measurement
+     * show up as it resizing:
+     *
+     * - Its height moving means what sits above the list — the container's
+     *   padding, whichever column header the field layout draws — is a
+     *   different height, so the list starts somewhere else. A header wraps
+     *   when the window narrows, with no settings change to notice.
+     * - Its width is what every card wraps against, and a rewrapped card is a
+     *   different height, so every cached height describes a layout that is
+     *   gone.
+     *
+     * The first measurement is taken here rather than left to the observer,
+     * so it runs in the commit the list appears in and is painted with it;
+     * the observer is left with the movement that comes after.
+     *
+     * The margin is left alone while the list is being scrolled. Nothing
+     * above the list moves then, while the container's height follows the
+     * list's, which the virtualizer rewrites on every row it measures — so
+     * this is delivered most frames of a scroll, inside the same observer
+     * batch that measured those rows.
+     */
+    const listRef = useCallback<RefCallback<HTMLDivElement>>(
+        (node) => {
+            listElementRef.current = node;
+            if (!node) return;
+            measureScrollMargin();
+            reportRenderedRows();
+            const container = node.parentElement;
+            let rewrap: ReturnType<typeof setTimeout> | null = null;
+            let lastWidth = container?.getBoundingClientRect().width ?? 0;
+            const observer = new ResizeObserver(([entry]) => {
+                // The width off the entry rather than the element: this runs
+                // in the observer's own dispatch, where a callback ahead of
+                // it may already have dirtied the layout.
+                const width = entry.contentRect.width;
+                // A width of zero is a container with no layout box — before
+                // first layout, or inside a collapsed ancestor — and not a
+                // window the reader has narrowed. Re-measuring then places
+                // the highlight against heights of zero.
+                if (width !== 0 && width !== lastWidth) {
+                    lastWidth = width;
+                    if (rewrap) clearTimeout(rewrap);
+                    rewrap = setTimeout(remeasure, REWRAP_SETTLE_MS);
+                }
+                if (!virtualizer.isScrolling) measureScrollMargin();
+            });
+            if (container) observer.observe(container);
+            return () => {
+                observer.disconnect();
+                if (rewrap) clearTimeout(rewrap);
+                listElementRef.current = null;
+            };
+        },
+        [measureScrollMargin, remeasure, reportRenderedRows, virtualizer],
+    );
 
     /**
      * Keep the row at the top of the viewport where it is on screen while the
@@ -646,7 +751,7 @@ export const useResultVirtualizer = ({
                 anchorIndex === null || !scroller
                     ? null
                     : (
-                          listRef.current?.querySelector<HTMLElement>(
+                          listElementRef.current?.querySelector<HTMLElement>(
                               `[data-index="${anchorIndex}"]`,
                           ) ?? null
                       )?.getBoundingClientRect().top;
@@ -680,7 +785,7 @@ export const useResultVirtualizer = ({
                     releaseScroll();
                     return;
                 }
-                const row = listRef.current?.querySelector<HTMLElement>(
+                const row = listElementRef.current?.querySelector<HTMLElement>(
                     `[data-index="${anchorIndex}"]`,
                 );
                 framesLeft -= 1;
@@ -722,7 +827,7 @@ export const useResultVirtualizer = ({
                 releaseScroll();
             };
         },
-        [listRef, scrollRef, virtualizer],
+        [scrollRef, virtualizer],
     );
 
     // Every cached height describes the layout it was taken under, so a
@@ -809,5 +914,5 @@ export const useResultVirtualizer = ({
         resultsReplacedRef.current = resultsReplaced;
     }, [resultsReplaced]);
 
-    return { virtualizer, remeasure, recordHeight, getMotion };
+    return { virtualizer, listRef, recordHeight, getMotion };
 };
