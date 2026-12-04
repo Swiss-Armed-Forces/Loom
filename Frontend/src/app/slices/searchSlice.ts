@@ -457,6 +457,16 @@ export interface SearchState {
      * changes.
      */
     resultsReplaced: number;
+    /**
+     * Bumped when a query's first page lands, and only then.
+     *
+     * The companion to `resultsReplaced`, for everything that describes the
+     * results themselves rather than where the view is: a query that is still
+     * in flight has not changed a single row yet, and one that fails never
+     * will. Between the two counters, `resultsReplaced` says the reader's
+     * position is gone and this says the rows are.
+     */
+    resultsLanded: number;
     pagination: PaginationState;
     filesInView: string[];
     // Rows of the rendered order currently on screen, or null before the list
@@ -579,7 +589,9 @@ export const SEARCH_STATE_DOCS = {
     resultOrder:
         "string[] — hit IDs of the current query in backend ranking order, one entry per loaded result; the result list renders this, not the key order of `files`",
     resultsReplaced:
-        "number — bumped when a query replaces the result list, which sends the view back to the top",
+        "number — bumped when a query replaces the result list, which sends the view back to the top; counts the query going out as well as its answer landing",
+    resultsLanded:
+        "number — bumped only when a query's first page lands, which is when the rows themselves change; what anything cached against a result set is scoped to",
     pagination:
         "PaginationState — {pendingPageKey, queuedAdvance, staged, error}: the in-flight page request, moves waiting on it, a page fetched ahead of the user, and why the last page request failed ({kind: 'expired'|'failed', detail}) if it did",
     filesInView:
@@ -757,6 +769,7 @@ const initialState: SearchState = {
     totalFiles: 0,
     resultOrder: [],
     resultsReplaced: 0,
+    resultsLanded: 0,
     pagination: {
         pendingPageKey: null,
         queuedAdvance: 0,
@@ -2189,6 +2202,7 @@ export const searchSlice = createSlice({
                 // fresh here rather than growing.
                 state.resultOrder = [];
                 state.resultsReplaced += 1;
+                state.resultsLanded += 1;
                 resetPagination(state);
                 state.totalFiles = action.payload.totalFiles;
                 // Last, so that the page decides the paging state: a first
@@ -2739,6 +2753,11 @@ export const selectExpandFilePaths = createSelector(
 export const selectResultsReplaced = createSelector(
     selectSearch,
     (search) => search.resultsReplaced,
+);
+
+export const selectResultsLanded = createSelector(
+    selectSearch,
+    (search) => search.resultsLanded,
 );
 
 export const selectOrderedFileIds = createSelector(

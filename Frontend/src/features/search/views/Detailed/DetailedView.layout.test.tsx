@@ -94,6 +94,15 @@ class FakeResizeObserver implements ResizeObserver {
     }
 }
 
+/**
+ * How wide the list is, which the reader changes by resizing the window.
+ *
+ * A width change rewraps every card, so the heights cached under the old one
+ * describe nothing — but the reader is in the same corpus throughout, which is
+ * the difference the list has to keep.
+ */
+let currentWidth = 1_200;
+
 const flushResizeObservers = () => {
     for (const { cb, targets, self } of observers) {
         const entries = [...targets].map(
@@ -103,11 +112,11 @@ const flushResizeObservers = () => {
                     borderBoxSize: [
                         {
                             blockSize: (target as HTMLElement).offsetHeight,
-                            inlineSize: 1_200,
+                            inlineSize: currentWidth,
                         },
                     ],
                     contentRect: {
-                        width: 1_200,
+                        width: currentWidth,
                         height: (target as HTMLElement).offsetHeight,
                     },
                 }) as unknown as ResizeObserverEntry,
@@ -185,10 +194,10 @@ beforeAll(() => {
         return {
             top,
             left: 0,
-            width: 1_200,
+            width: currentWidth,
             height,
             bottom: top + height,
-            right: 1_200,
+            right: currentWidth,
             x: 0,
             y: top,
             toJSON: () => ({}),
@@ -206,21 +215,30 @@ beforeEach(() => {
     grownRows.clear();
     currentLayout = "compact";
     currentCardHeight = 260;
+    currentWidth = 1_200;
 });
 
-/** What `updateQueryThunk` dispatches when a result set lands. */
+/**
+ * What `updateQueryThunk` dispatches when a result set lands.
+ *
+ * `requestId` has to match the one the `pending` before it carried, or the
+ * reducer drops the answer as superseded and the result set never arrives.
+ */
 const resultSetAction = ({
     pitId,
     query,
     idPrefix,
     count,
+    requestId,
 }: {
     pitId: string;
     query: string;
     idPrefix: string;
     count: number;
+    requestId?: string;
 }) => ({
     type: "updateQueryThunk/fulfilled",
+    meta: { requestId },
     payload: {
         query: {
             id: pitId,
@@ -265,6 +283,30 @@ const Harness = ({ store }: { store: ReturnType<typeof storeWith> }) => {
             </div>
         </Provider>
     );
+};
+
+/** What `fetchNextPageThunk` dispatches when a further page lands. */
+const pageAfter = (store: ReturnType<typeof storeWith>, loaded: number) => ({
+    type: "fetchNextPageThunk/fulfilled",
+    payload: {
+        files: Array.from({ length: 20 }, (_, i) => ({
+            fileId: `f-${loaded + i}`,
+            sortId: [loaded + i],
+        })),
+        pageKey: pageKey(store.getState().search.query, [loaded - 1]),
+        fromStaged: false,
+    },
+});
+
+/** The height the list reserves for its rows, which the scrollbar describes. */
+const reservedHeight = () =>
+    Number.parseInt(screen.getByTestId("virtual-list").style.height, 10);
+
+/** What the rows of a result set of `count` really add up to, as modelled. */
+const modelledHeight = (count: number) => {
+    let total = 0;
+    for (let i = 0; i < count; i += 1) total += rowHeight(i);
+    return total;
 };
 
 /** Each rendered row, in index order. */
@@ -370,13 +412,8 @@ describe("DetailedView under a layout change", () => {
         const store = storeWith(500);
         render(<Harness store={store} />);
         act(() => flushResizeObservers());
-        const reserved = () =>
-            Number.parseInt(
-                screen.getByTestId("virtual-list").style.height,
-                10,
-            );
 
-        const before = reserved();
+        const before = reservedHeight();
 
         act(() => {
             currentLayout = "line";
@@ -385,7 +422,7 @@ describe("DetailedView under a layout change", () => {
         act(() => flushResizeObservers());
 
         // One line per card where the stacked layout drew several.
-        expect(reserved()).toBeLessThan(before / 2);
+        expect(reservedHeight()).toBeLessThan(before / 2);
     });
 
     it("places the window when the cards get taller", () => {
@@ -540,17 +577,17 @@ describe("DetailedView when the highlight is left far up the list", () => {
 });
 
 /**
- * The anchor that holds the reader's place across a settings change is
- * corrected over the frames that follow it — which is long enough for the list
- * it took the anchor from to be replaced, or to go away altogether.
+ * Put the frames of the enclosing block under the test's control.
+ *
+ * jsdom runs `requestAnimationFrame` off a timer, which fires once the test is
+ * over and says nothing about what the list does between a change and the list
+ * moving on — and leaves whatever did run racing the clock, which is a test
+ * that passes or fails by how busy the machine is.
  */
-describe("DetailedView when a layout change is overtaken", () => {
+const takeFrames = () => {
     const frames = new Map<number, FrameRequestCallback>();
     let nextFrameId = 1;
 
-    // Frames under the test's control. jsdom runs them off a timer, which
-    // fires once the test is over and says nothing about what the list does
-    // between the change and the list moving on.
     beforeEach(() => {
         frames.clear();
         nextFrameId = 1;
@@ -583,6 +620,17 @@ describe("DetailedView when a layout change is overtaken", () => {
                 for (const cb of pending) cb(round);
             }
         });
+
+    return { frames, drainFrames };
+};
+
+/**
+ * The anchor that holds the reader's place across a settings change is
+ * corrected over the frames that follow it — which is long enough for the list
+ * it took the anchor from to be replaced, or to go away altogether.
+ */
+describe("DetailedView when a layout change is overtaken", () => {
+    const { frames, drainFrames } = takeFrames();
 
     const DEEP = 30_000;
 
@@ -693,15 +741,50 @@ describe("DetailedView when a layout change is overtaken", () => {
                     query: "bar",
                     idPrefix: "g",
                     count: 20,
+                    requestId: "r-2",
                 }),
             );
         });
+        // The replacement is the whole premise, and an answer the slice drops
+        // as superseded leaves the old result set in place — with the row the
+        // anchor names still in it, so the correction would have every reason
+        // to go on and the test would assert nothing.
+        expect(store.getState().search.resultOrder).toHaveLength(20);
         const writes = scrollWrites.length;
 
         drainFrames();
 
         expect(scrollWrites.length).toBe(writes);
         expect(frames.size).toBe(0);
+    });
+
+    // The reader changes the spacing and searches in the same breath, which
+    // is one commit. The correction is started by an effect that runs before
+    // the one reacting to the query, so the only thing that can tell it the
+    // result set has moved on is a count the render has not already brought up
+    // to date — one taken straight off the props names the new result set at
+    // the moment the correction asks whether it is still in the old one.
+    it("writes no scroll when the query and the layout change together", async () => {
+        const store = storeWith(500);
+        readDeepInTheList(store);
+
+        await act(async () => {
+            currentCardHeight = 180;
+            store.dispatch(applyCardPreset("compact"));
+            store.dispatch({
+                type: "updateQueryThunk/pending",
+                meta: { requestId: "r-2" },
+            });
+        });
+        const writes = scrollWrites.length;
+
+        drainFrames();
+
+        // Only the write count. The scroll to the top of the result set that
+        // is coming is handed to the virtualizer, which re-arms a frame of its
+        // own until the scroller reaches the target and jsdom's never moves,
+        // so there is no count of frames left to assert against.
+        expect(scrollWrites.length).toBe(writes);
     });
 
     // The commonest way a correction is interrupted: the thumbnail width
@@ -733,17 +816,7 @@ describe("DetailedView when a layout change is overtaken", () => {
         expect(frames.size).toBeGreaterThan(0);
 
         await act(async () => {
-            store.dispatch({
-                type: "fetchNextPageThunk/fulfilled",
-                payload: {
-                    files: Array.from({ length: 20 }, (_, i) => ({
-                        fileId: `f-${500 + i}`,
-                        sortId: [500 + i],
-                    })),
-                    pageKey: pageKey(store.getState().search.query, [499]),
-                    fromStaged: false,
-                },
-            });
+            store.dispatch(pageAfter(store, 500));
         });
         // The page is what the rest of this test is about, and an action the
         // slice does not take leaves it asserting nothing.
@@ -757,6 +830,257 @@ describe("DetailedView when a layout change is overtaken", () => {
         // re-arms itself until the scroller reaches the target, and jsdom's
         // never moves, so frames of the virtualizer's own stay pending.
         expect(scrollWrites.length).toBeGreaterThan(writes);
+    });
+});
+
+/**
+ * Unmeasured rows are placed at an estimate refined from the rows measured so
+ * far, so the estimate moves as the reader covers ground — and every
+ * unmeasured row moves with it.
+ */
+describe("DetailedView when the row estimate is refined", () => {
+    const { drainFrames } = takeFrames();
+
+    /** A reader who dragged the scrollbar well past what they have read. */
+    const jumpToGrownCardsPartWayDown = async () => {
+        act(() => {
+            scrollOffset = 90_000;
+            fireEvent.scroll(screen.getByTestId("search-panel"));
+        });
+        // Cards whose previews arrive once the reader gets to them, which is
+        // what dragging the scrollbar leaves: the rows in view are measured
+        // and every row between them and the top never was. Which rows those
+        // are follows from the estimate in force, so they are read off the
+        // window rather than named — a different card height moves them.
+        const landed = placedRows()[0].index;
+        for (let i = landed; i < landed + 80; i += 1) grownRows.add(i);
+        act(() => flushResizeObservers());
+        await act(async () => {});
+    };
+
+    // The virtualizer recomputes every offset from index 0 whenever the count
+    // changes, which is what a page append does, and takes a changed estimate
+    // at that moment with nothing holding the scroll. Applying it as it
+    // changes, where the reader's row is anchored, is what leaves the append
+    // with nothing to move.
+    it("takes a refined estimate before a page append can move the rows", async () => {
+        const store = storeWith(500);
+        render(<Harness store={store} />);
+        act(() => flushResizeObservers());
+        await act(async () => {});
+        const atTheTop = reservedHeight();
+
+        await jumpToGrownCardsPartWayDown();
+
+        const reading = placedRows()[0].index;
+        const placed = windowOffset();
+        const reserved = reservedHeight();
+        // `windowOffset` answers NaN for a window carrying no transform, and
+        // NaN is equal to itself, so the comparison below would hold on a list
+        // that had stopped placing its rows at all.
+        expect(Number.isFinite(placed)).toBe(true);
+
+        await act(async () => {
+            store.dispatch(pageAfter(store, 500));
+        });
+        // The page is what the rest of this test is about, and an action the
+        // slice does not take leaves it asserting nothing.
+        expect(store.getState().search.resultOrder).toHaveLength(520);
+        act(() => flushResizeObservers());
+        await act(async () => {});
+        drainFrames();
+
+        // The page adds rows below the reader and nothing above them moves,
+        // so the same results stay on screen at the same offset. The window
+        // follows the scroll position whatever happens, so it is the result
+        // the reader is left looking at that says whether they were moved.
+        expect(placedRows()[0].index).toBe(reading);
+        expect(windowOffset()).toBe(placed);
+        // The rows at the destination are half as tall again as the ones the
+        // estimate was drawn from, so it really had moved by then — without
+        // that the append had nothing to apply and the two above say nothing.
+        expect(reserved).toBeGreaterThan(atTheTop * 1.3);
+    });
+
+    // Laying the rows out again at a changed estimate goes through the one
+    // call that empties the height cache, so the heights already taken have to
+    // go back into it. Without that, every card the reader has already passed
+    // goes back to being a guess, and only the handful still on screen are
+    // ever measured again.
+    //
+    // A short result set, because what the loss costs is the measured rows'
+    // share of the whole: in a list of thousands they are a rounding error on
+    // the scrollbar, and in one of forty they are most of it.
+    it("keeps the heights it has measured when the estimate moves", async () => {
+        currentCardHeight = 60;
+        const store = storeWith(40);
+        render(<Harness store={store} />);
+        act(() => flushResizeObservers());
+        await act(async () => {});
+
+        // The bottom of the list, where the cards have their previews and are
+        // several times as tall as the ones at the top — which is what moves
+        // the estimate far enough to be applied, and what makes a row left at
+        // it rather than at its measured height tell.
+        for (let index = 20; index < 40; index += 1) grownRows.add(index);
+        act(() => {
+            scrollOffset = 8_000;
+            fireEvent.scroll(screen.getByTestId("search-panel"));
+        });
+        act(() => flushResizeObservers());
+        await act(async () => {});
+
+        // Within a tenth of what the rows really add up to, which only the
+        // measured ones can bring it to: placed at the estimate alone, every
+        // row would stand at the height of the tall ones at the bottom, which
+        // is a third too much.
+        const trueTotal = modelledHeight(40);
+        expect(reservedHeight()).toBeLessThan(trueTotal * 1.1);
+        expect(reservedHeight()).toBeGreaterThan(trueTotal * 0.9);
+    });
+
+    // Every unmeasured row above the reader is placed at the estimate, so one
+    // that moves takes their row with it — tens of thousands of pixels further
+    // down the list, at a position they never scrolled to.
+    it("moves the reader with the rows when the estimate changes", async () => {
+        const store = storeWith(500);
+        render(<Harness store={store} />);
+        act(() => flushResizeObservers());
+        await act(async () => {});
+
+        await jumpToGrownCardsPartWayDown();
+
+        // The cards at the destination are taller than the ones the estimate
+        // was drawn from at the top, so every row between the two is now
+        // placed further down and the reader's own row with them. Their scroll
+        // position has to follow it, or they are left looking at a card a
+        // hundred results above the one they stopped at.
+        expect(scrollOffset).toBeGreaterThan(90_000);
+    });
+
+    // The heights are cached by file id and the estimate is drawn from them,
+    // so a cache carried across a query describes the corpus the reader has
+    // left: every unrendered row of the new one is placed at the old one's
+    // height, and the scrollbar describes a list several times the length.
+    it("places a new result set at its own heights", async () => {
+        currentCardHeight = 400;
+        const store = storeWith(500);
+        render(<Harness store={store} />);
+        act(() => flushResizeObservers());
+        await act(async () => {});
+        const scannedReports = reservedHeight();
+
+        currentCardHeight = 90;
+        await act(async () => {
+            // `pending` first, as the real sequence has it.
+            store.dispatch({
+                type: "updateQueryThunk/pending",
+                meta: { requestId: "r-2" },
+            });
+            store.dispatch(
+                resultSetAction({
+                    pitId: "pit-2",
+                    query: "bar",
+                    idPrefix: "g",
+                    count: 500,
+                    requestId: "r-2",
+                }),
+            );
+        });
+        expect(store.getState().search.resultOrder[0]).toBe("g-0");
+        // Before a single new row has been measured: the guess the cards of
+        // the corpus the reader has left were quoting is gone in the commit
+        // the new result set lands in, rather than lingering until enough of
+        // the new ones have been measured to pull it down.
+        expect(reservedHeight()).toBeLessThan(scannedReports / 2);
+
+        act(() => flushResizeObservers());
+        await act(async () => {});
+
+        // What the new cards really add up to, give or take the bias. A band
+        // rather than the figure itself, and a lopsided one, because the
+        // estimate is deliberately drawn high — from `ESTIMATE_QUANTILE` of
+        // the rows measured, so that a row placed too far down leaves a gap
+        // rather than being drawn over its neighbour — and every unmeasured
+        // row carries that. A reset that never refines reserves 500 times
+        // `STACKED_ROW_ESTIMATE`, which is outside it.
+        const trueTotal = modelledHeight(500);
+        expect(reservedHeight()).toBeGreaterThan(trueTotal * 0.9);
+        expect(reservedHeight()).toBeLessThan(trueTotal * 1.25);
+    });
+
+    // A query that fails or is abandoned answers with no rows at all, so the
+    // ones on screen are still the old ones and their heights still describe
+    // them. Throwing those away on the way out leaves the list quoting a guess
+    // for a corpus it has measured, for as long as the reader stays put.
+    it("keeps the heights of a result set a failed query did not replace", async () => {
+        const store = storeWith(500);
+        render(<Harness store={store} />);
+        act(() => flushResizeObservers());
+        await act(async () => {});
+        const reserved = reservedHeight();
+
+        act(() => {
+            store.dispatch({
+                type: "updateQueryThunk/pending",
+                meta: { requestId: "r-2" },
+            });
+            store.dispatch({
+                type: "updateQueryThunk/rejected",
+                meta: { requestId: "r-2", aborted: true },
+            });
+        });
+
+        // Read before the microtask that reports the rows on screen again,
+        // which would put the handful of them back and hide a cache emptied
+        // for every row the reader has already passed.
+        expect(store.getState().search.resultOrder).toHaveLength(500);
+        expect(reservedHeight()).toBe(reserved);
+
+        await act(async () => {});
+        drainFrames();
+
+        expect(reservedHeight()).toBe(reserved);
+    });
+});
+
+/**
+ * Narrowing the window rewraps every card, so every height taken under the old
+ * width describes a card that is gone — but the reader is in the same corpus
+ * throughout, and the estimate drawn from it goes on describing the same rows.
+ */
+describe("DetailedView when the container is resized", () => {
+    /** Past the debounce the width observer holds its re-measure for. */
+    const settleTheResize = async () => {
+        act(() => flushResizeObservers());
+        await act(async () => {
+            await new Promise((resolve) => {
+                setTimeout(resolve, 150);
+            });
+        });
+        act(() => flushResizeObservers());
+        await act(async () => {});
+    };
+
+    it("keeps the estimate it refined when the width changes", async () => {
+        currentCardHeight = 400;
+        const store = storeWith(500);
+        render(<Harness store={store} />);
+        act(() => flushResizeObservers());
+        await act(async () => {});
+        const refined = reservedHeight();
+        // Nothing to say unless the estimate really had been refined off the
+        // starting guess by then.
+        expect(refined).toBeGreaterThan(500 * 400);
+
+        currentWidth = 700;
+        await settleTheResize();
+
+        // The cards are the same cards and the estimate still describes them.
+        // Dropping back to the starting guess would collapse the reserved
+        // height to 500 times it, and with it the reader's place in a
+        // scrollbar that is suddenly a third of the length.
+        expect(reservedHeight()).toBeGreaterThan(500 * 400);
     });
 });
 

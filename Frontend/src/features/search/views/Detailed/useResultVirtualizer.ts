@@ -40,9 +40,10 @@ const OVERSCAN = 4;
  *
  * These are estimates, not measurements: they only ever apply to rows that
  * have not been rendered yet, and every row is measured for real the first
- * time it comes into view. Worth re-deriving from the median of
- * `virtualizer.measurementsCache` against a real corpus if the scrollbar
- * moves noticeably while scrolling.
+ * time it comes into view. Only the starting guess, at that — the estimate the
+ * list actually places unmeasured rows at is re-derived at runtime from the
+ * `ESTIMATE_QUANTILE` of the heights measured so far; see
+ * `estimateFromMeasured`.
  *
  * Guess high rather than low. A row placed at a larger offset than it needs
  * leaves a gap that closes as it is measured; one placed at a smaller offset
@@ -59,15 +60,30 @@ const STACKED_ROW_ESTIMATE = 180;
 const LINE_ROW_ESTIMATE = 40;
 
 /**
- * Rows the estimate is derived from before it stops being refined.
+ * Rows of one result set the estimate is derived from before it stops being
+ * refined.
  *
  * A screenful or two already settles it, and the cap is what keeps the sort
- * below cheap enough to run from the virtualizer's change callback.
+ * below cheap enough to run from the virtualizer's change callback. It counts
+ * within a result set: the next query starts the sample over, so the cap never
+ * freezes the estimate on a corpus the reader has left.
  */
 const ESTIMATE_SAMPLE_CAP = 256;
 
 /** Which measured row the estimate is taken from, once they are in order. */
 const ESTIMATE_QUANTILE = 0.8;
+
+/**
+ * How far the estimate has to move, as a fraction of the one in hand, before
+ * the unmeasured rows are placed again at it.
+ *
+ * Applying a refinement rebuilds every row's offset from index 0, and the
+ * quantile's selected rank steps along as the sample grows — so a list
+ * scrolled through row by row would pay that rebuild for a pixel, tens of
+ * thousands of rows at a time. A twentieth of a row is well inside the error
+ * an estimate carries anyway, and below what shows at the top of the viewport.
+ */
+const ESTIMATE_APPLY_FRACTION = 0.05;
 
 /**
  * A row height to place unmeasured rows at, from the rows measured so far.
@@ -102,14 +118,28 @@ export interface ResultVirtualizerOptions {
     /** One entry per card, in rendered order. */
     orderedFileIds: string[];
     /**
-     * Counts the queries that have replaced the list.
+     * Counts the queries that have taken the view off the reader's position.
      *
      * Bumped as a query goes out as well as when it lands, which is what the
      * anchor correction below needs: the window between the two is the one
      * where the old rows are still rendered and the view has already been
-     * taken to the top of the result set that is coming.
+     * taken to the top of the result set that is coming. A correction in
+     * flight is abandoned whenever this changes, because the place it is
+     * holding is no longer where the reader is.
      */
     resultsReplaced: number;
+    /**
+     * Counts the result sets that have landed.
+     *
+     * Every measured height and the estimate drawn from them belong to the
+     * result set they were taken from, and are thrown away whenever this
+     * changes. Fulfilment and nothing else: between a query going out and its
+     * first page arriving the rows on screen are still the old ones, and a
+     * query that fails leaves them there for good, so throwing their heights
+     * away on the way out would leave the list quoting a guess for a corpus it
+     * has measured.
+     */
+    resultsLanded: number;
     /** Index that must stay rendered however far it is scrolled away. */
     stickyIndex: number | null;
     /** True while the fields are drawn as one line per card. */
@@ -247,6 +277,7 @@ export const measureNonZero: typeof measureElement = (
 export const useResultVirtualizer = ({
     orderedFileIds,
     resultsReplaced,
+    resultsLanded,
     stickyIndex,
     lineLayout,
     layoutSignature,
@@ -257,12 +288,23 @@ export const useResultVirtualizer = ({
     // stale and must not change the callbacks' identity.
     const orderedFileIdsRef = useRef(orderedFileIds);
     orderedFileIdsRef.current = orderedFileIds;
+    // The replacement count the correction below is running under. Written by
+    // an effect at the bottom of this hook rather than by the render, so that
+    // a correction started by an earlier effect of the same commit sees it
+    // change: a value the render has already brought up to date names the new
+    // result set at the very moment the correction asks whether it is still in
+    // the old one, and the guard can then never fire.
     const resultsReplacedRef = useRef(resultsReplaced);
-    resultsReplacedRef.current = resultsReplaced;
     const stickyIndexRef = useRef(stickyIndex);
     stickyIndexRef.current = stickyIndex;
     const rowEstimate = lineLayout ? LINE_ROW_ESTIMATE : STACKED_ROW_ESTIMATE;
+    // The estimate the layout as it stands places its unmeasured rows at,
+    // which is what `estimateSize` answers with.
     const estimateRef = useRef(rowEstimate);
+    // The estimate the rows measured so far ask for. Applied to the ref above
+    // by an effect rather than here, because every unmeasured row moves with
+    // it and the reader has to be put back where they were while that happens.
+    const [refinedEstimate, setRefinedEstimate] = useState(rowEstimate);
     // The constant the estimate starts from, for the callback below, which the
     // virtualizer holds onto and which must not close over a stale one.
     const rowEstimateRef = useRef(rowEstimate);
@@ -304,13 +346,19 @@ export const useResultVirtualizer = ({
     // placement to converge in a frame or two rather than visibly hunting.
     const refreshEstimate = useCallback((instance: ResultVirtualizer) => {
         const measured = instance.itemSizeCache;
-        if (measured.size === sampledRowsRef.current) return;
+        // Only worth another look once there are more heights than the guess
+        // in hand was drawn from. Fewer means the cache has just been emptied
+        // for a fresh layout and is about to be filled again, which is no
+        // corpus to judge from.
+        if (measured.size <= sampledRowsRef.current) return;
         if (sampledRowsRef.current >= ESTIMATE_SAMPLE_CAP) return;
         sampledRowsRef.current = measured.size;
-        estimateRef.current = estimateFromMeasured(
-            measured.values(),
-            rowEstimateRef.current,
-            ESTIMATE_SAMPLE_CAP,
+        setRefinedEstimate(
+            estimateFromMeasured(
+                measured.values(),
+                rowEstimateRef.current,
+                ESTIMATE_SAMPLE_CAP,
+            ),
         );
     }, []);
 
@@ -492,12 +540,69 @@ export const useResultVirtualizer = ({
      */
     const remeasure = useCallback(() => {
         virtualizer.measure();
-        // The heights the estimate was derived from have just been thrown
-        // away with the rest, so it goes back to being derived from scratch —
-        // including when it had already settled on its sample cap.
+        // The heights the estimate in hand was derived from have just been
+        // thrown away with the rest, so it is worth deriving again from the
+        // first of the new ones — including when it had already settled on its
+        // sample cap.
         sampledRowsRef.current = 0;
         reportRenderedRows();
     }, [reportRenderedRows, virtualizer]);
+
+    /**
+     * Put the estimate back to the starting guess for this spacing.
+     *
+     * Separate from `remeasure` because the two answer different questions.
+     * Every caller of `remeasure` has had the heights invalidated under it,
+     * which a container resize does as surely as a new query — but a resize
+     * leaves the reader in the same corpus, whose rows are still the height
+     * they were, so the refined estimate goes on describing them and the
+     * offset they place the reader at goes on meaning what it did. Only a
+     * corpus the estimate was never drawn from asks for the guess back.
+     */
+    const resetEstimate = useCallback(() => {
+        estimateRef.current = rowEstimateRef.current;
+        setRefinedEstimate(rowEstimateRef.current);
+    }, []);
+
+    /**
+     * Lay every row out again against the estimate as it stands, keeping the
+     * heights already measured, and answer how far that moved one row.
+     *
+     * The virtualizer rebuilds its offsets from index 0 when the count, the
+     * scroll margin or the key function changes, and otherwise only from the
+     * lowest row whose height has been reported since. The estimate is not
+     * among the things it watches, so a changed one would otherwise be picked
+     * up at the next page append — applied to every unmeasured row at once,
+     * with nothing holding the reader's place. `measure()` is the one call
+     * that puts the rebuild back at index 0; it empties the height cache on
+     * the way, so the heights go back in before anything reads them.
+     *
+     * Nothing may resolve the measurements between the `measure()` and the
+     * restore. They are memoised against a version counter that `measure()`
+     * bumps and that writing the cache back does not, so a `getVirtualItems()`
+     * or `getTotalSize()` inside that window would memoise a set in which
+     * every row stands at the estimate, and it would stand until some row is
+     * resized.
+     */
+    const relayoutAroundRow = useCallback(
+        (anchorIndex: number | null): number => {
+            const before =
+                anchorIndex === null
+                    ? undefined
+                    : virtualizer.measurementsCache[anchorIndex]?.start;
+            const measured = new Map(virtualizer.itemSizeCache);
+            virtualizer.measure();
+            for (const [key, size] of measured) {
+                virtualizer.itemSizeCache.set(key, size);
+            }
+            if (anchorIndex === null || before === undefined) return 0;
+            // Resolves the offsets, so that the anchor's new one can be read.
+            virtualizer.getVirtualItems();
+            const after = virtualizer.measurementsCache[anchorIndex]?.start;
+            return after === undefined ? 0 : after - before;
+        },
+        [virtualizer],
+    );
 
     // The scroll margin and the rows on screen are measured once the list has
     // one, which is the first layout after mount.
@@ -506,113 +611,203 @@ export const useResultVirtualizer = ({
         reportRenderedRows();
     }, [measureScrollMargin, reportRenderedRows]);
 
+    /**
+     * Keep the row at the top of the viewport where it is on screen while the
+     * list is laid out again.
+     *
+     * The reader's place is held by the row they are looking at, not by the
+     * pixel offset: the rows above them are about to be a different height, so
+     * the same offset lands somewhere else entirely. Without the anchor,
+     * changing the spacing moves the first visible result by a hundred places.
+     *
+     * Over frames, and by reading the row back out of the DOM, because the
+     * heights it is holding against are not known yet: they arrive in a
+     * microtask, the rows lay out against them in the frame after that, and
+     * rows further down are measured as they are reached. A change that moves
+     * no height — the estimate the unmeasured rows are placed at — is
+     * arithmetic instead, and is corrected in one write without any of this.
+     *
+     * Returns the correction's cleanup, for the effect that asked for it.
+     */
+    const holdFirstVisibleRow = useCallback(
+        (layOutAgain: () => void): (() => void) | undefined => {
+            const scroller = scrollRef.current;
+            const anchorIndex = virtualizer.range?.startIndex ?? null;
+            // Which result set the anchor was taken from. The correction below
+            // runs over the frames after this one, and a query replacing the
+            // list inside them leaves the index naming a card the reader has
+            // never seen — or, past the end of a shorter result set, nothing
+            // at all.
+            const anchorResults = resultsReplacedRef.current;
+            // Where that row sits on screen right now. Holding it there is
+            // exact, where scrolling to its computed offset is only as good as
+            // the heights guessed for every row above it.
+            const anchorTop =
+                anchorIndex === null || !scroller
+                    ? null
+                    : (
+                          listRef.current?.querySelector<HTMLElement>(
+                              `[data-index="${anchorIndex}"]`,
+                          ) ?? null
+                      )?.getBoundingClientRect().top;
+            layOutAgain();
+            if (anchorIndex === null || anchorTop == null || !scroller) return;
+            // Over several frames, not once: the heights arrive in a
+            // microtask, the rows lay out against them in the frame after
+            // that, and rows further down are measured as they are reached.
+            // Correcting until the anchor stops moving is what holds it
+            // exactly, where a single correction leaves the reader tens of
+            // results adrift.
+            let framesLeft = 10;
+            let frame: number | null = null;
+            let cancelled = false;
+            // Whether the virtualizer is carrying a scroll command of this
+            // correction's. `scrollToIndex` is not a single write: the
+            // virtualizer re-arms a frame loop of its own until the target is
+            // reached, and one left running goes on retargeting an index this
+            // correction has stopped moving towards.
+            let commanded = false;
+            const releaseScroll = () => {
+                if (!commanded) return;
+                commanded = false;
+                virtualizer.cancelScroll();
+            };
+            const hold = () => {
+                // The list the anchor was taken from is being replaced, so
+                // holding its place in it is holding nothing: a new result set
+                // opens at the top, and that is the reader's position now.
+                if (resultsReplacedRef.current !== anchorResults) {
+                    releaseScroll();
+                    return;
+                }
+                const row = listRef.current?.querySelector<HTMLElement>(
+                    `[data-index="${anchorIndex}"]`,
+                );
+                framesLeft -= 1;
+                if (row) {
+                    const moved = row.getBoundingClientRect().top - anchorTop;
+                    if (Math.abs(moved) > 0.5) scroller.scrollTop += moved;
+                } else {
+                    // A change can be large enough that the same scroll offset
+                    // now lands on an entirely different part of the list,
+                    // leaving the anchor outside the rendered window. Bring it
+                    // back into view first, then keep correcting: the next
+                    // frame will find it and place it exactly.
+                    virtualizer.scrollToIndex(anchorIndex, { align: "start" });
+                    commanded = true;
+                }
+                if (framesLeft > 0) {
+                    frame = requestAnimationFrame(hold);
+                    return;
+                }
+                // The last frame hands the scroll back here rather than
+                // leaving it to the cleanup, which runs arbitrarily later — by
+                // when the command the virtualizer is carrying may be the
+                // highlight's or the tour's, and cancelling it would leave
+                // that one half placed.
+                releaseScroll();
+            };
+            queueMicrotask(() =>
+                queueMicrotask(() => {
+                    if (!cancelled) hold();
+                }),
+            );
+            return () => {
+                // All three are needed: the chain starts in a microtask, which
+                // nothing can take back once queued, goes on in frames, which
+                // outlive the effect that asked for them, and hands the
+                // virtualizer a scroll that runs on frames of its own.
+                cancelled = true;
+                if (frame !== null) cancelAnimationFrame(frame);
+                releaseScroll();
+            };
+        },
+        [listRef, scrollRef, virtualizer],
+    );
+
     // Every cached height describes the layout it was taken under, so a
     // settings change invalidates all of them at once.
-    //
-    // The reader's place is held by the row at the top of the viewport, not by
-    // the pixel offset: every row is about to be a different height, so the
-    // same offset lands somewhere else entirely. Without the anchor, changing
-    // the spacing moves the first visible result by a hundred places.
     const firstLayoutRef = useRef(true);
     useLayoutEffect(() => {
-        estimateRef.current = rowEstimate;
-        const scroller = scrollRef.current;
-        const anchorIndex = virtualizer.range?.startIndex ?? null;
-        // Which result set the anchor was taken from. The correction below
-        // runs over the frames after this one, and a query replacing the list
-        // inside them leaves the index naming a card the reader has never
-        // seen — or, past the end of a shorter result set, nothing at all.
-        const anchorResults = resultsReplacedRef.current;
-        // Where that row sits on screen right now. Holding it there is exact,
-        // where scrolling to its computed offset is only as good as the
-        // heights guessed for every row above it.
-        const anchorTop =
-            anchorIndex === null || !scroller
-                ? null
-                : (
-                      listRef.current?.querySelector<HTMLElement>(
-                          `[data-index="${anchorIndex}"]`,
-                      ) ?? null
-                  )?.getBoundingClientRect().top;
-        // The same settings also move the list itself — a column header
-        // appears, the container's padding changes — so where it starts has
-        // to be re-read along with how tall its rows are.
-        measureScrollMargin();
-        remeasure();
+        const applyLayout = () => {
+            // The same settings also move the list itself — a column header
+            // appears, the container's padding changes — so where it starts
+            // has to be re-read along with how tall its rows are.
+            measureScrollMargin();
+            // The spacing decides how tall a row is, so the guess that belongs
+            // to it is the one for the spacing now in force and the rows
+            // measured under it are a corpus of their own.
+            resetEstimate();
+            remeasure();
+        };
         if (firstLayoutRef.current) {
             firstLayoutRef.current = false;
+            applyLayout();
             return;
         }
-        if (anchorIndex === null || anchorTop == null || !scroller) return;
-        // Over several frames, not once: the heights arrive in the microtask
-        // below, the rows lay out against them in the frame after that, and
-        // rows further down are measured as they are reached. Correcting
-        // until the anchor stops moving is what holds it exactly, where a
-        // single correction leaves the reader tens of results adrift.
-        let framesLeft = 10;
-        let frame: number | null = null;
-        let cancelled = false;
-        // Whether the virtualizer is carrying a scroll command of this
-        // effect's. `scrollToIndex` is not a single write: the virtualizer
-        // re-arms a frame loop of its own until the target is reached, and
-        // one left running goes on retargeting an index this effect has
-        // stopped correcting towards.
-        let commanded = false;
-        const releaseScroll = () => {
-            if (!commanded) return;
-            commanded = false;
-            virtualizer.cancelScroll();
-        };
-        const hold = () => {
-            // The list the anchor was taken from is being replaced, so
-            // holding its place in it is holding nothing: a new result set
-            // opens at the top, and that is the reader's position now.
-            if (resultsReplacedRef.current !== anchorResults) {
-                releaseScroll();
-                return;
-            }
-            const row = listRef.current?.querySelector<HTMLElement>(
-                `[data-index="${anchorIndex}"]`,
-            );
-            framesLeft -= 1;
-            if (!row) {
-                // A spacing change can be large enough that the same scroll
-                // offset now lands on an entirely different part of the list,
-                // leaving the anchor outside the rendered window. Bring it
-                // back into view first, then keep correcting: the next frame
-                // will find it and place it exactly.
-                virtualizer.scrollToIndex(anchorIndex, { align: "start" });
-                commanded = true;
-                if (framesLeft > 0) frame = requestAnimationFrame(hold);
-                return;
-            }
-            const moved = row.getBoundingClientRect().top - anchorTop;
-            if (Math.abs(moved) > 0.5) scroller.scrollTop += moved;
-            if (framesLeft > 0) frame = requestAnimationFrame(hold);
-        };
-        queueMicrotask(() =>
-            queueMicrotask(() => {
-                if (!cancelled) hold();
-            }),
-        );
-        return () => {
-            // All three are needed: the chain starts in a microtask, which
-            // nothing can take back once queued, goes on in frames, which
-            // outlive the effect that asked for them, and hands the
-            // virtualizer a scroll that runs on frames of its own.
-            cancelled = true;
-            if (frame !== null) cancelAnimationFrame(frame);
-            releaseScroll();
-        };
+        return holdFirstVisibleRow(applyLayout);
     }, [
         layoutSignature,
-        rowEstimate,
-        listRef,
+        holdFirstVisibleRow,
         measureScrollMargin,
         remeasure,
-        scrollRef,
-        virtualizer,
+        resetEstimate,
     ]);
+
+    // The rows measured so far ask for a different estimate from the one the
+    // list is laid out at. It is applied here and nowhere else, so that the
+    // offsets of every unmeasured row move in one go rather than whenever the
+    // virtualizer next happens to rebuild them.
+    //
+    // The reader is put back by arithmetic, not by the frame loop above: no
+    // height changes here, only where the unmeasured rows are placed, so how
+    // far the reader's own row moved is a number the rebuild already knows and
+    // one write settles it. That matters for more than the cost — refinements
+    // arrive while the reader is scrolling, and a correction spread over the
+    // following ten frames cannot tell a row that moved because the estimate
+    // changed from one that moved because they scrolled, so it would write
+    // their own scrolling back out from under them.
+    useLayoutEffect(() => {
+        const applied = estimateRef.current;
+        if (
+            Math.abs(refinedEstimate - applied) <
+            applied * ESTIMATE_APPLY_FRACTION
+        ) {
+            return;
+        }
+        estimateRef.current = refinedEstimate;
+        const moved = relayoutAroundRow(virtualizer.range?.startIndex ?? null);
+        const scroller = scrollRef.current;
+        if (scroller && Math.abs(moved) > 0.5) scroller.scrollTop += moved;
+    }, [refinedEstimate, relayoutAroundRow, scrollRef, virtualizer]);
+
+    // A measured height belongs to the card it was taken from in the result
+    // set it was taken from: the highlight snippets differ, the
+    // temporary-card chip is there or not, `stale` changes the surface. The
+    // estimate drawn from those heights describes that corpus and no other —
+    // a mailbox of one-line mails places nothing in a list of scanned
+    // reports. So both go when the result set does.
+    //
+    // Nothing is held across this one: a new result set opens at the top,
+    // which is where the view is being taken anyway.
+    const firstResultsRef = useRef(true);
+    useLayoutEffect(() => {
+        if (firstResultsRef.current) {
+            firstResultsRef.current = false;
+            return;
+        }
+        resetEstimate();
+        remeasure();
+    }, [resultsLanded, remeasure, resetEstimate]);
+
+    // Last, so that every correction above captures the count it was started
+    // under and then watches this move past it. Were this written during the
+    // render instead, a correction started in the same commit as a query would
+    // read the new count as its own and go on holding a place in a list the
+    // reader has left.
+    useLayoutEffect(() => {
+        resultsReplacedRef.current = resultsReplaced;
+    }, [resultsReplaced]);
 
     return { virtualizer, remeasure, recordHeight, getMotion };
 };
