@@ -20,6 +20,35 @@ LAZYBYTES_THRESHOLD_BYTES = 64
 UPLOADED_AT = datetime(2026, 3, 1, 8, 30, tzinfo=timezone.utc)
 
 
+def make_indexed_file(
+    lazybytes_service: InMemoryTempLazyBytesService, **overrides
+) -> MagicMock:
+    """An already indexed file, as `reindex_file` finds it in the repository.
+
+    Every field the service reads has to be stubbed: `spec=File` makes the mock raise
+    `AttributeError` for anything else, and a Pydantic field is not in `dir(File)`, so
+    the mock supplies none of them on its own.
+    """
+    old_file = MagicMock(spec=File)
+    old_file.storage_data = lazybytes_service.from_bytes(b"content")
+    old_file.recursion_depth = 2
+    old_file.full_name = FilePurePath("test.txt")
+    old_file.source = "test-source"
+    old_file.parent_id = None
+    old_file.sha256 = "abc123"
+    old_file.size = 7
+    old_file.reindex_count = 0
+    old_file.tags = []
+    old_file.archives = []
+    old_file.flagged = False
+    old_file.seen = False
+    old_file.hidden = False
+    old_file.uploaded_datetime = UPLOADED_AT
+    for name, value in overrides.items():
+        setattr(old_file, name, value)
+    return old_file
+
+
 def test_index_file(lazybytes_service_inmemory: InMemoryTempLazyBytesService):
     file_storage_service = InMemoryFileStorageLazyBytesService(
         threshold_bytes=LAZYBYTES_THRESHOLD_BYTES
@@ -128,19 +157,7 @@ def test_reindex_file_offsets_the_depth_by_the_files_own(
         lazybytes_service_inmemory,
     )
 
-    old_file = MagicMock(spec=File)
-    old_file.storage_data = lazybytes_service_inmemory.from_bytes(b"content")
-    old_file.recursion_depth = 2
-    old_file.full_name = FilePurePath("test.txt")
-    old_file.source = "test-source"
-    old_file.parent_id = None
-    old_file.sha256 = "abc123"
-    old_file.size = 7
-    old_file.reindex_count = 0
-    old_file.tags = []
-    old_file.archives = []
-    old_file.flagged = False
-    old_file.uploaded_datetime = UPLOADED_AT
+    old_file = make_indexed_file(lazybytes_service_inmemory)
 
     file_repository.get_by_id.return_value = old_file
 
@@ -180,21 +197,14 @@ def test_index_file_deepens_a_deduplicated_file(
     container at a greater depth finds every already-extracted child here instead of
     dispatching it -- and the levels below it would never be built.
     """
-    file_duplicate = MagicMock(spec=File)
-    file_duplicate.id_ = uuid4()
-    file_duplicate.storage_data = lazybytes_service_inmemory.from_bytes(b"test")
-    file_duplicate.attachments_skipped = attachments_skipped
-    file_duplicate.recursion_depth = 1
-    file_duplicate.full_name = FilePurePath("test")
-    file_duplicate.source = "SOURCE"
-    file_duplicate.parent_id = None
-    file_duplicate.sha256 = "abc123"
-    file_duplicate.size = 4
-    file_duplicate.reindex_count = 0
-    file_duplicate.tags = []
-    file_duplicate.archives = []
-    file_duplicate.flagged = False
-    file_duplicate.uploaded_datetime = UPLOADED_AT
+    file_duplicate = make_indexed_file(
+        lazybytes_service_inmemory,
+        id_=uuid4(),
+        attachments_skipped=attachments_skipped,
+        recursion_depth=1,
+        full_name=FilePurePath("test"),
+        source="SOURCE",
+    )
 
     file_repository = get_file_repository()
     file_repository.get_by_deduplication_fingerprint.return_value = file_duplicate
@@ -254,19 +264,7 @@ def test_reindex_file_keeps_the_original_upload_time(
         lazybytes_service_inmemory,
     )
 
-    old_file = MagicMock(spec=File)
-    old_file.storage_data = lazybytes_service_inmemory.from_bytes(b"content")
-    old_file.recursion_depth = 2
-    old_file.full_name = FilePurePath("test.txt")
-    old_file.source = "test-source"
-    old_file.parent_id = None
-    old_file.sha256 = "abc123"
-    old_file.size = 7
-    old_file.reindex_count = 0
-    old_file.tags = []
-    old_file.archives = []
-    old_file.flagged = False
-    old_file.uploaded_datetime = UPLOADED_AT
+    old_file = make_indexed_file(lazybytes_service_inmemory)
 
     file_repository.get_by_id.return_value = old_file
 
@@ -274,6 +272,37 @@ def test_reindex_file_keeps_the_original_upload_time(
 
     saved_file = file_repository.save.call_args.args[0]
     assert saved_file.uploaded_datetime == UPLOADED_AT
+
+
+def test_reindex_file_keeps_the_user_set_flags(
+    lazybytes_service_inmemory: InMemoryTempLazyBytesService,
+):
+    """A reindex re-derives what was read out of the bytes, not what a user recorded.
+
+    The replacement document is saved over the original id, so a flag left off it falls
+    back to its default -- and `reindex_lost_files.py` reindexes unattended, so a read
+    file would silently return to unread and a hidden one to every search result.
+    """
+    file_repository = get_file_repository()
+    file_scheduling_service = FileSchedulingService(
+        file_repository,
+        lazybytes_service_inmemory,
+        get_task_scheduling_service(),
+        lazybytes_service_inmemory,
+    )
+
+    old_file = make_indexed_file(
+        lazybytes_service_inmemory, flagged=True, seen=True, hidden=True
+    )
+
+    file_repository.get_by_id.return_value = old_file
+
+    file_scheduling_service.reindex_file(uuid4(), 0)
+
+    saved_file = file_repository.save.call_args.args[0]
+    assert saved_file.seen
+    assert saved_file.flagged
+    assert saved_file.hidden
 
 
 def test_a_file_defaults_its_upload_time_to_an_aware_one():
