@@ -8,7 +8,7 @@ from common.dependencies import (
     get_file_repository,
     get_task_scheduling_service,
 )
-from common.file.file_repository import File, FilePurePath
+from common.file.file_repository import Attachment, File, FilePurePath
 from common.file.file_scheduling_service import FileSchedulingService
 from common.services.lazybytes_service import (
     InMemoryFileStorageLazyBytesService,
@@ -42,6 +42,7 @@ def make_indexed_file(
     old_file.flagged = False
     old_file.seen = False
     old_file.hidden = False
+    old_file.attachments = []
     old_file.uploaded_datetime = UPLOADED_AT
     for name, value in overrides.items():
         setattr(old_file, name, value)
@@ -295,6 +296,40 @@ def test_reindex_file_keeps_the_user_set_flags(
     assert saved_file.seen
     assert saved_file.flagged
     assert saved_file.hidden
+
+
+def test_reindex_file_keeps_the_attachments_and_clears_the_skipped_flag(
+    lazybytes_service_inmemory: InMemoryTempLazyBytesService,
+):
+    """A reindex re-extracts the file, not the subtree below it.
+
+    The replacement document is saved over the original id, so a list left off it falls
+    back to empty -- and at `additional_recursion_depth` 0 nothing is dispatched that
+    could add the entries back. `attachments_skipped` is reset all the same: nothing
+    else ever sets it back to False.
+    """
+    file_repository = get_file_repository()
+    file_scheduling_service = FileSchedulingService(
+        file_repository,
+        lazybytes_service_inmemory,
+        get_task_scheduling_service(),
+        lazybytes_service_inmemory,
+    )
+
+    attachment = Attachment(id=uuid4(), name="report.pdf")
+    old_file = make_indexed_file(
+        lazybytes_service_inmemory,
+        attachments=[attachment],
+        attachments_skipped=True,
+    )
+
+    file_repository.get_by_id.return_value = old_file
+
+    file_scheduling_service.reindex_file(uuid4(), 0)
+
+    saved_file = file_repository.save.call_args.args[0]
+    assert saved_file.attachments == [attachment]
+    assert not saved_file.attachments_skipped
 
 
 def test_a_file_defaults_its_upload_time_to_an_aware_one():

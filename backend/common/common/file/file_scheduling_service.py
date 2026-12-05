@@ -215,6 +215,12 @@ class FileSchedulingService:
             flagged=old_file.flagged,
             seen=old_file.seen,
             hidden=old_file.hidden,
+            # A reindex re-extracts the file, not the subtree: the children keep their
+            # documents, so a pass that extracts nothing must not drop what points at
+            # them. `add_or_replace_attachment` replaces by name, so re-extraction
+            # still updates the list. `attachments_skipped` is not carried with it --
+            # defaulting it back to False here is the only thing that ever clears it.
+            attachments=old_file.attachments,
             recursion_depth=old_file.recursion_depth,
         )
         # Preserve the original file ID
