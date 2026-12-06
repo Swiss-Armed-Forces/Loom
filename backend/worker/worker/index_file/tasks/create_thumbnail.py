@@ -108,8 +108,17 @@ def _thumbnail_image_png_task(file_content: TempLazyBytes | None) -> Thumbnail |
     try:
         with (
             get_lazybytes_service().load_file(file_content) as fd,
-            Image(file=fd) as image,
+            Image() as image,
         ):
+            # Ghostscript rasterises a PDF page at one pixel per point unless it is
+            # told a density, so a workbook rendered as a single sheet arrives tens of
+            # thousands of pixels a side and trips ImageMagick's area and memory
+            # policy. This fits each page into a box instead, and is ignored by every
+            # format that does not come through the PDF delegate.
+            bound = settings.thumbnail_pdf_page_max_pixels
+            image.options["pdf:fit-page"] = f"{bound}x{bound}"
+            image.read(file=fd)
+
             total_frames = len(image.sequence)
 
             if len(image.sequence) > 1:
@@ -122,8 +131,16 @@ def _thumbnail_image_png_task(file_content: TempLazyBytes | None) -> Thumbnail |
             )
             image.unsharp_mask()
             blob = image.make_blob(format="png")
-    except (MissingDelegateError, WandException):
+    except MissingDelegateError:
+        # ImageMagick cannot open this format at all, which is the ordinary way into
+        # the office and browser PDF fallbacks below -- every spreadsheet takes it.
         logger.debug("Unable to render thumbnail with Wand")
+        return None
+    except WandException:
+        # A format ImageMagick does handle that it could not get through: a resource
+        # policy refusing an oversized page, or a damaged file. The file ends up with
+        # no thumbnail, so this is worth seeing.
+        logger.warning("Unable to render thumbnail with Wand", exc_info=True)
         return None
 
     if not isinstance(blob, bytes):

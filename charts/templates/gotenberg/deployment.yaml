@@ -51,6 +51,8 @@ spec:
             - name: GOMEMLIMIT
               value: "{{ include "gomemlimit" (dict "memory" .Values.gotenberg.resources.limits.memory "factor" .Values.gotenberg.goMemoryLimitFactor) }}"
           {{- end }}
+            - name: API_TIMEOUT
+              value: "{{ .Values.gotenberg.apiTimeoutSeconds }}s"
             # Gotenberg hardening variables
             - name: CHROMIUM_DENY_PUBLIC_IPS
               value: "true"

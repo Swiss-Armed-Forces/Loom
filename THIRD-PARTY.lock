@@ -18,7 +18,7 @@ registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/elasticsearch lic-
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/elasticsearch-exporter lic-e74890f4296c50d527d04381ee55f1d86c32f6d35b002b19b1bb43715796662f
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/elasticvue lic-1d75e4fbe8d4eb18486107545b244702b2730a92320be300bda8e7efaa8e6995
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/frontend lic-3de59d2b2eb085a0b5831aaf8446ee5e7b9f94cb11b2c1a0cd47501cb09251d1
-registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/gotenberg lic-f2969689c32a3611b168242e9d018c73f81c593a610f5b216e9af094e5dc6442
+registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/gotenberg lic-4278af71138fc492806631bba89c37dc393dac6eef35fcc268f7d31e8a9fd2d0
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/grafana lic-9092699bf0eaa5a21aeed7b8dcb771ef93a16005501056a1c0a83a5f2ae399c0
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/kedacore/keda lic-1cbcaa06d182cfb7a02def3d72d336f8a2511e44b4d675649a173e4351e18519
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/kedacore/keda-metrics-apiserver lic-c584e369d0161cf4f555b7a03c8f2a7dbae9e0d6290336bc0d3c7afa4d982d3b

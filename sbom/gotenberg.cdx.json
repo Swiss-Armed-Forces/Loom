@@ -67732,51 +67732,51 @@
       "ref": "pkg:pypi/importlib-metadata@8.0.0?package-id=66812dbe5252e088"
     },
     {
-      "ref": "pkg:pypi/inflect@7.3.1?package-id=341344ea3ed1bc84"
-    },
-    {
       "dependsOn": [
-        "pkg:pypi/more-itertools@10.7.0?package-id=f37c884826c94cea",
+        "pkg:pypi/more-itertools@10.3.0?package-id=cea85754c9ab6af0",
         "pkg:pypi/typeguard@4.4.2?package-id=4c5b45e7f66a9340",
         "pkg:pypi/typing-extensions@4.13.2?package-id=9481e5e6bed89efc"
       ],
+      "ref": "pkg:pypi/inflect@7.3.1?package-id=341344ea3ed1bc84"
+    },
+    {
       "ref": "pkg:pypi/inflect@7.3.1?package-id=ad5570b16512d802"
     },
     {
       "dependsOn": [
-        "pkg:pypi/jaraco-text@4.0.0?package-id=76a6d132bb1bcaf9"
+        "pkg:pypi/jaraco-text@3.12.1?package-id=ac97e9338b8e54e9"
       ],
       "ref": "pkg:pypi/jaraco-collections@5.1.0?package-id=0e5e43e230b779f3"
-    },
-    {
-      "ref": "pkg:pypi/jaraco-context@5.3.0?package-id=185f050d95c97c66"
     },
     {
       "dependsOn": [
         "pkg:pypi/backports-tarfile@1.2.0?package-id=3f29aba1c6da4145"
       ],
+      "ref": "pkg:pypi/jaraco-context@5.3.0?package-id=185f050d95c97c66"
+    },
+    {
       "ref": "pkg:pypi/jaraco-context@6.0.1?package-id=d912c5ea9870ec3d"
     },
     {
+      "dependsOn": [
+        "pkg:pypi/more-itertools@10.3.0?package-id=cea85754c9ab6af0"
+      ],
       "ref": "pkg:pypi/jaraco-functools@4.0.1?package-id=5cf0c741af8ba889"
     },
     {
-      "dependsOn": [
-        "pkg:pypi/more-itertools@10.7.0?package-id=f37c884826c94cea"
-      ],
       "ref": "pkg:pypi/jaraco-functools@4.1.0?package-id=1aaf204ceb4684a4"
     },
     {
+      "dependsOn": [
+        "pkg:pypi/autocommand@2.2.2?package-id=021206415a94e015",
+        "pkg:pypi/inflect@7.3.1?package-id=341344ea3ed1bc84",
+        "pkg:pypi/jaraco-context@5.3.0?package-id=185f050d95c97c66",
+        "pkg:pypi/jaraco-functools@4.0.1?package-id=5cf0c741af8ba889",
+        "pkg:pypi/more-itertools@10.3.0?package-id=cea85754c9ab6af0"
+      ],
       "ref": "pkg:pypi/jaraco-text@3.12.1?package-id=ac97e9338b8e54e9"
     },
     {
-      "dependsOn": [
-        "pkg:pypi/autocommand@2.2.2?package-id=df4e2ff50c793af0",
-        "pkg:pypi/inflect@7.3.1?package-id=ad5570b16512d802",
-        "pkg:pypi/jaraco-context@6.0.1?package-id=d912c5ea9870ec3d",
-        "pkg:pypi/jaraco-functools@4.1.0?package-id=1aaf204ceb4684a4",
-        "pkg:pypi/more-itertools@10.7.0?package-id=f37c884826c94cea"
-      ],
       "ref": "pkg:pypi/jaraco-text@4.0.0?package-id=76a6d132bb1bcaf9"
     },
     {
@@ -67800,9 +67800,9 @@
     {
       "dependsOn": [
         "pkg:pypi/importlib-metadata@8.0.0?package-id=66812dbe5252e088",
-        "pkg:pypi/jaraco-functools@4.1.0?package-id=1aaf204ceb4684a4",
-        "pkg:pypi/jaraco-text@4.0.0?package-id=76a6d132bb1bcaf9",
-        "pkg:pypi/more-itertools@10.7.0?package-id=f37c884826c94cea",
+        "pkg:pypi/jaraco-functools@4.0.1?package-id=5cf0c741af8ba889",
+        "pkg:pypi/jaraco-text@3.12.1?package-id=ac97e9338b8e54e9",
+        "pkg:pypi/more-itertools@10.3.0?package-id=cea85754c9ab6af0",
         "pkg:pypi/packaging@24.2?package-id=1844081c318d1ecf",
         "pkg:pypi/platformdirs@4.2.2?package-id=2c3fdf9436657e06",
         "pkg:pypi/tomli@2.0.1?package-id=f209430e6ddf43f5",
@@ -67841,8 +67841,8 @@
     },
     {
       "dependsOn": [
-        "pkg:pypi/jaraco-functools@4.1.0?package-id=1aaf204ceb4684a4",
-        "pkg:pypi/more-itertools@10.7.0?package-id=f37c884826c94cea"
+        "pkg:pypi/jaraco-functools@4.0.1?package-id=5cf0c741af8ba889",
+        "pkg:pypi/more-itertools@10.3.0?package-id=cea85754c9ab6af0"
       ],
       "ref": "pkg:pypi/zipp@3.21.0?package-id=05c21f40dc4dd1d3"
     },
@@ -67859,7 +67859,7 @@
     "properties": [
       {
         "name": "loom:lock-key",
-        "value": "lic-f2969689c32a3611b168242e9d018c73f81c593a610f5b216e9af094e5dc6442"
+        "value": "lic-4278af71138fc492806631bba89c37dc393dac6eef35fcc268f7d31e8a9fd2d0"
       },
       {
         "name": "syft:image:labels:org.opencontainers.image.authors",
@@ -67897,7 +67897,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:63822319-4a77-5a2a-811f-906882004b42",
+  "serialNumber": "urn:uuid:148ff1f2-09c0-5d2e-ab25-623c8932454e",
   "version": 1,
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",

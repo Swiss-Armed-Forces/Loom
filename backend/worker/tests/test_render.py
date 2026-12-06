@@ -1,17 +1,29 @@
-"""Test render image PNG task."""
+"""Test the render tasks."""
 
 from pathlib import Path
+from typing import cast
 from unittest.mock import MagicMock, patch
 
 import pytest
+from common.file.file_repository import File, FilePurePath
 from common.services.lazybytes_service import InMemoryTempLazyBytesService, LazyBytes
+from gotenberg_client._libreoffice.routes import SyncOfficeDocumentToPdfRoute
 from wand.exceptions import MissingDelegateError, WandException
 
-from worker.index_file.tasks.render import RenderFile, render_image_png_task
+from worker.dependencies import get_gotenberg_client
+from worker.index_file.tasks.render import (
+    OFFICE_RENDER_EXTENSIONS,
+    SINGLE_PAGE_SHEET_EXTENSIONS,
+    RenderFile,
+    render_image_png_task,
+    render_office_to_pdf_task,
+)
 
 # pylint: disable=redefined-outer-name
 
 TEST_ASSETS_DIR = Path(__file__).parent / "assets"
+
+PDF_BYTES = b"%PDF-1.7"
 
 
 @pytest.fixture
@@ -20,6 +32,25 @@ def render_file() -> RenderFile:
     return RenderFile(
         short_name="test_file", extension=".png", cache_key="test_cache_key"
     )
+
+
+@pytest.fixture
+def gotenberg_route() -> MagicMock:
+    """The LibreOffice route the Gotenberg double `mock_init` installed hands out.
+
+    Specced against the real route, so a method this suite asserts on has to be one the
+    client actually has -- which is the half of the Gotenberg contract a test can hold
+    on to. The form field names on the far side of it are Gotenberg's own.
+    """
+    route = MagicMock(spec=SyncOfficeDocumentToPdfRoute)
+    route.convert.return_value = route
+    route.single_page_sheets.return_value = route
+    route.run.return_value.content = PDF_BYTES
+
+    client = cast(MagicMock, get_gotenberg_client())
+    client.libre_office.to_pdf.return_value.__enter__.return_value = route
+
+    return route
 
 
 @pytest.fixture
@@ -151,3 +182,61 @@ class TestRenderImagePngTask:
 
         # Assert
         assert result is None
+
+
+class TestRenderOfficeToPdfTask:
+    """Test suite for render_office_to_pdf_task."""
+
+    def test_single_page_sheet_extensions_are_office_extensions(self) -> None:
+        """An extension outside OFFICE_RENDER_EXTENSIONS never reaches the route."""
+        assert SINGLE_PAGE_SHEET_EXTENSIONS <= OFFICE_RENDER_EXTENSIONS
+
+    def test_the_cache_key_separates_two_extensions(self) -> None:
+        """The same bytes under a tabular and a plain name render differently."""
+
+        def render_file(full_name: str) -> RenderFile:
+            return RenderFile.from_file(
+                File(
+                    full_name=FilePurePath(full_name),
+                    source="api-upload",
+                    sha256="abc123",
+                    size=42,
+                )
+            )
+
+        assert render_file("data.csv").cache_key != render_file("data.txt").cache_key
+
+    @pytest.mark.parametrize(
+        ("extension", "expect_single_page_sheets"),
+        [(".xlsx", True), (".csv", True), (".ods", True), (".docx", False)],
+    )
+    def test_single_page_sheets_only_for_tabular_documents(
+        self,
+        extension: str,
+        expect_single_page_sheets: bool,
+        lazybytes_service_inmemory: InMemoryTempLazyBytesService,
+        gotenberg_route: MagicMock,
+    ) -> None:
+        """Test that only tabular documents are rendered one page per sheet."""
+        # Setup
+        lazy_bytes = lazybytes_service_inmemory.from_bytes(b"document content")
+        render_file = RenderFile(
+            short_name="document",
+            extension=extension,
+            cache_key=f"test_cache_key{extension}",
+        )
+
+        # Execute
+        result = render_office_to_pdf_task(lazy_bytes, render_file)
+
+        # Assert
+        assert result is not None
+        with lazybytes_service_inmemory.load_memoryview(result) as content:
+            assert bytes(content) == PDF_BYTES
+        gotenberg_route.convert.assert_called_once()
+        if expect_single_page_sheets:
+            gotenberg_route.single_page_sheets.assert_called_once_with(
+                single_page_sheets=True
+            )
+        else:
+            gotenberg_route.single_page_sheets.assert_not_called()

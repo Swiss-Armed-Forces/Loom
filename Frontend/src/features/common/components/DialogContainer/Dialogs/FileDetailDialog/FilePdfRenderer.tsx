@@ -16,7 +16,7 @@ import "pdfjs-dist/web/pdf_viewer.css";
 import { Point } from "@features/common/utils/model";
 
 import { ContentRendererRef } from "./contentRendererRef";
-import { shouldFitToWidth } from "./pdfFit";
+import { fitScaleValue, pageThumbnailScale, shouldFitToWidth } from "./pdfFit";
 import { wheelDeltaInPixels, wheelZoomFactor } from "./previewZoom";
 
 // Assign the worker module to globalThis so pdfjs uses the main-thread
@@ -52,12 +52,22 @@ const PageThumbnail = ({ doc, pageNum, onClick }: PageThumbnailProps) => {
         const observer = new IntersectionObserver(async ([entry]) => {
             if (!entry.isIntersecting || rendered) return;
             rendered = true;
-            const page = await doc.getPage(pageNum);
-            const viewport = page.getViewport({ scale: 0.15 });
-            canvas.width = viewport.width;
-            canvas.height = viewport.height;
-            await page.render({ canvas, viewport }).promise;
-            page.cleanup();
+            try {
+                const page = await doc.getPage(pageNum);
+                const unscaled = page.getViewport({ scale: 1 });
+                const viewport = page.getViewport({
+                    scale: pageThumbnailScale(unscaled.width, unscaled.height),
+                });
+                canvas.width = viewport.width;
+                canvas.height = viewport.height;
+                await page.render({ canvas, viewport }).promise;
+                page.cleanup();
+            } catch (e) {
+                // Nothing awaits this callback, so a rejection left alone would
+                // surface as an unhandled one. The thumbnail stays blank and the
+                // page itself is still reachable from the main view.
+                console.error("Failed to render page thumbnail:", e);
+            }
         });
         observer.observe(canvas);
         return () => observer.disconnect();
@@ -116,13 +126,17 @@ export const FilePdfRenderer = forwardRef<
     // Whether this document has been fitted to the container at a width worth
     // fitting against; see `shouldFitToWidth`.
     const hasFittedRef = useRef(false);
+    // The first page's width in PDF points, which decides whether fitting to the
+    // container's width would leave the page readable; see `fitScaleValue`. Zero
+    // until the document is in.
+    const pageWidthRef = useRef(0);
 
     const fitToWidth = useCallback(() => {
         const viewer = viewerRef.current;
         const width = containerRef.current?.clientWidth ?? 0;
         if (!viewer?.pdfDocument) return;
         if (!shouldFitToWidth(width, hasFittedRef.current)) return;
-        viewer.currentScaleValue = "page-width";
+        viewer.currentScaleValue = fitScaleValue(width, pageWidthRef.current);
         hasFittedRef.current = true;
     }, []);
 
@@ -162,7 +176,10 @@ export const FilePdfRenderer = forwardRef<
         zoomReset: () => {
             const viewer = viewerRef.current;
             if (!viewer) return;
-            viewer.currentScaleValue = "page-width";
+            viewer.currentScaleValue = fitScaleValue(
+                containerRef.current?.clientWidth ?? 0,
+                pageWidthRef.current,
+            );
             // Asked for by hand, against a container that is on screen: the
             // scale is set either way, and recording it stops the observer
             // below taking the view back.
@@ -369,6 +386,19 @@ export const FilePdfRenderer = forwardRef<
                     return;
                 }
                 pdfDocRef.current = pdfDocument;
+
+                // Taken before the viewer is handed the document, because the fit
+                // that "pagesinit" triggers needs the page's own width to decide
+                // whether fitting to the container would still be readable.
+                const firstPage = await pdfDocument.getPage(1);
+                if (cancelled) {
+                    await pdfDocument.cleanup();
+                    return;
+                }
+                pageWidthRef.current = firstPage.getViewport({
+                    scale: 1,
+                }).width;
+
                 viewer.setDocument(pdfDocument);
                 linkService.setDocument(pdfDocument);
 
@@ -403,6 +433,7 @@ export const FilePdfRenderer = forwardRef<
             viewerRef.current = null;
             linkServiceRef.current = null;
             hasFittedRef.current = false;
+            pageWidthRef.current = 0;
             setOutline(null);
             setTotalPages(0);
         };
