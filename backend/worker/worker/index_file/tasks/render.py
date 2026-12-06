@@ -70,7 +70,12 @@ class RenderFile(BaseModel):
     @staticmethod
     def from_file(file: File) -> "RenderFile":
         return RenderFile(
-            short_name=file.short_name, extension=file.extension, cache_key=file.sha256
+            short_name=file.short_name,
+            extension=file.extension,
+            # The extension picks the LibreOffice import filter and decides whether
+            # the sheet layout applies, so the same bytes under two names render to
+            # two different PDFs and must not share one cache entry.
+            cache_key=f"{file.sha256}{file.extension}",
         )
 
 
@@ -232,6 +237,50 @@ OFFICE_RENDER_EXTENSIONS = {
 }
 
 
+# from: https://help.libreoffice.org/latest/en-US/text/shared/guide/convertfilters.html
+#       -- the "Filters for CALC" section, intersected with OFFICE_RENDER_EXTENSIONS.
+#
+# The subset of OFFICE_RENDER_EXTENSIONS that LibreOffice opens in Calc. Their page
+# setup belongs to the printer rather than to the document, so a sheet wider than the
+# paper is cut into column strips spread over continuation pages. Gotenberg's
+# singlePageSheets sizes each page to its own sheet instead, and this PDF is the only
+# rendering of a workbook the file detail dialog and the thumbnail have.
+#
+# An extension a second module also claims stays out, because what opens it is decided
+# by the content rather than by the name: .xml, .cwk and .uof each name a Writer
+# document as readily as a Calc one, and a StarOffice template extension names any
+# module at all.
+SINGLE_PAGE_SHEET_EXTENSIONS = {
+    # spellchecker:off
+    ".123",
+    ".csv",
+    ".dbf",
+    ".dif",
+    ".fods",
+    ".numbers",
+    ".ods",
+    ".ots",
+    ".pxl",
+    ".sdc",
+    ".slk",
+    ".stc",
+    ".sxc",
+    ".uos",
+    ".wb2",
+    ".wk1",
+    ".wks",
+    ".xls",
+    ".xlsb",
+    ".xlsm",
+    ".xlsx",
+    ".xlt",
+    ".xltm",
+    ".xltx",
+    ".xlw",
+    # spellchecker:on
+}
+
+
 def signature(file: File, file_content: TempLazyBytes) -> Signature:
     render_file = RenderFile.from_file(file)
     return group(
@@ -361,6 +410,14 @@ def render_office_to_pdf_task(
         ) as fd,
     ):
         route = route.convert(Path(fd.name))
+        if render_file.extension in SINGLE_PAGE_SHEET_EXTENSIONS:
+            # `singlePageSheets` is the Gotenberg 8 spelling of this form field, and
+            # Gotenberg drops a field it does not recognise instead of answering 4xx,
+            # so the symptom of a mismatch is column strips and no error at all.
+            # Gotenberg 9 names it `singlePage` and needs gotenberg-client >= 1.0, so
+            # bumping GOTENBERG_IMAGE_VERSION in gotenberg/Dockerfile means moving
+            # both at once.
+            route = route.single_page_sheets(single_page_sheets=True)
         try:
             response = route.run()
         except HTTPStatusError as ex:

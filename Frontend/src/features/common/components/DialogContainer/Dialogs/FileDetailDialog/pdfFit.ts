@@ -22,3 +22,56 @@ export const shouldFitToWidth = (
     containerWidth: number,
     hasFitted: boolean,
 ): boolean => containerWidth > 0 && !hasFitted;
+
+/**
+ * The smallest scale a width fit may land on and still show readable text. Below
+ * about a fifth, 10pt body text renders under two pixels tall.
+ */
+export const MIN_FIT_TO_WIDTH_SCALE = 0.2;
+
+/**
+ * The scale value to hand pdf.js once a document is laid out.
+ *
+ * A spreadsheet is rendered as one page per sheet, so its page is as wide as the
+ * widest row rather than as wide as a sheet of paper — several thousand points
+ * against a panel of a few hundred. pdf.js divides the two with no lower clamp, so
+ * fitting such a page to the container's width shrinks it to a grey smear and leaves
+ * the reader zooming in by hand on every single file. Past that point the page is
+ * shown at its own size instead, which is readable and pans with the middle mouse
+ * button like any other oversized document.
+ *
+ * A page width of zero means the page size is not known yet; fitting to width is the
+ * right default for everything else.
+ */
+export const fitScaleValue = (
+    containerWidth: number,
+    pageWidth: number,
+): "page-width" | "page-actual" =>
+    pageWidth > 0 && containerWidth / pageWidth < MIN_FIT_TO_WIDTH_SCALE
+        ? "page-actual"
+        : "page-width";
+
+/** The scale a sidebar page thumbnail is rendered at when nothing bounds it. */
+export const PAGE_THUMBNAIL_SCALE = 0.15;
+
+/** The largest a sidebar page thumbnail's canvas may get on either side. */
+export const PAGE_THUMBNAIL_MAX_PX = 400;
+
+/**
+ * The scale to render a sidebar page thumbnail of the given page at.
+ *
+ * The canvas is sized from the viewport, and a browser refuses one past a few
+ * thousand pixels a side — which a single-sheet spreadsheet page reaches at the
+ * fixed scale alone. Bounding both sides keeps every page renderable; the sidebar
+ * displays the canvas at its own width regardless.
+ */
+export const pageThumbnailScale = (
+    pageWidth: number,
+    pageHeight: number,
+): number =>
+    Math.min(
+        PAGE_THUMBNAIL_SCALE,
+        ...[pageWidth, pageHeight]
+            .filter((side) => side > 0)
+            .map((side) => PAGE_THUMBNAIL_MAX_PX / side),
+    );

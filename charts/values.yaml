@@ -1559,6 +1559,13 @@ tika:
   # service-type: content-extraction
 
 gotenberg:
+  # How long Gotenberg gives one conversion before answering 504. Laying a workbook
+  # out as one page per sheet is the slowest thing LibreOffice is asked to do here, so
+  # the stock 30s is not enough. Keep it above the worker's `gotenberg_timeout_seconds`
+  # so that the worker's own client is what gives up first: a client timeout is a
+  # transport error the task retries, while a 504 reads as a verdict on the document
+  # and is cached as "this file has no rendering".
+  apiTimeoutSeconds: 360
   # Factor to multiply memory limit by for GOMEMLIMIT (0.0-1.0)
   # Default 0.9 leaves 10% headroom for non-Go memory usage
   goMemoryLimitFactor: 0.9

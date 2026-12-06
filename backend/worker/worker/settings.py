@@ -283,7 +283,12 @@ class Settings(CommonSettings):
     gotenberg_host: AnyHttpUrl = AnyHttpUrl(f"http://gotenberg.{DOMAIN}")
     tika_timeout_seconds: int = 5 * 60
     imagemagick_timeout_seconds: int = 10 * 60
-    gotenberg_timeout_seconds: int = 1 * 60
+    # A workbook laid out as one page per sheet is the slowest conversion LibreOffice
+    # is asked for here. Must stay below the Gotenberg deployment's
+    # `gotenberg.apiTimeoutSeconds`, so that a conversion running long is this client
+    # giving up -- a transport error the task retries -- rather than Gotenberg's own
+    # 504, which reads as a verdict on the document and is cached as "no rendering".
+    gotenberg_timeout_seconds: int = 5 * 60
 
     # Where the worker looks for operator-supplied YARA rules. The chart mounts the
     # rules ConfigMap here; a directory that does not exist, or holds no `.yar` or
@@ -302,6 +307,11 @@ class Settings(CommonSettings):
     thumbnail_width: int = 300
     thumbnail_height: int = 200
     thumbnail_max_frames_montage: int = 6  # must be > 1
+    # Bounds both sides of a rasterised PDF page, which is otherwise as many pixels as
+    # the page has points. Comfortably above the montage this is resized down to, and
+    # far below ImageMagick's area and memory policy, which a page refused by would
+    # cost the file its thumbnail outright.
+    thumbnail_pdf_page_max_pixels: int = 600
 
     rendered_image_resolution: int = 300
     rendered_image_width: int = 1200
