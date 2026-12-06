@@ -37,6 +37,10 @@ from common.ai_context.ai_context_repository import (
     ToolCallActivityEntry,
 )
 from common.ai_context.tool_models import ToolSource
+from common.ai_context.turn_sources_repository import (
+    TurnSources,
+    TurnSourcesRepository,
+)
 from common.services.task_scheduling_service import TaskSchedulingService
 from pydantic_ai.capabilities import Capability
 from pydantic_ai.tools import DeferredToolRequests
@@ -117,6 +121,18 @@ class _ActivityTracker:
                     )
                 )
 
+    @property
+    def has_unanswered_tool_calls(self) -> bool:
+        """Whether a tool call this run started is still waiting for its result.
+
+        A frontend tool is deferred: the adapter emits its start and its arguments and
+        then ends the run, and the result comes back from the client in the next
+        request.  The same holds for a call stopped for the user's approval.  Either
+        way a run that ends with one of these open has not reached the turn's answer,
+        and the run that follows it goes on with the same question.
+        """
+        return bool(self._pending_names)
+
 
 def _collect_citations(source_collector: list[ToolSource]) -> list[AiQuestionCitation]:
     """Deduplicate sources by file_id and return ordered citations."""
@@ -127,6 +143,29 @@ def _collect_citations(source_collector: list[ToolSource]) -> list[AiQuestionCit
             seen.add(source.file_id)
             result.append(AiQuestionCitation(file_id=source.file_id, text=source.text))
     return result
+
+
+def _messages_since_last_user(messages: list) -> list:
+    """The part of the conversation the turn now running has produced.
+
+    The client holds the history and resends it whole, so everything after the last
+    user message is what this turn has already taken: the assistant messages that
+    called frontend tools and the results the client computed for them.
+    """
+    last_user_idx = max(
+        (i for i, m in enumerate(messages) if isinstance(m, UserMessage)),
+        default=-1,
+    )
+    return messages[last_user_idx + 1 :]
+
+
+def _continues_turn(messages: list) -> bool:
+    """Whether this request carries on a turn rather than starting one.
+
+    A fresh question ends on the user message itself; a request answering a frontend
+    tool call carries what the turn did before it.
+    """
+    return bool(_messages_since_last_user(messages))
 
 
 def _extract_activity_from_history(
@@ -140,11 +179,7 @@ def _extract_activity_from_history(
     are also included.  We collect both here so the full interleaved activity can be
     persisted alongside the answer that arrives in the follow-up request.
     """
-    last_user_idx = max(
-        (i for i, m in enumerate(messages) if isinstance(m, UserMessage)),
-        default=-1,
-    )
-    since_last_user = messages[last_user_idx + 1 :]
+    since_last_user = _messages_since_last_user(messages)
 
     tool_outputs: dict[str, str] = {
         m.tool_call_id: m.content for m in since_last_user if isinstance(m, ToolMessage)
@@ -280,9 +315,11 @@ class AiService:
         self,
         ai_context_repository: AiContextRepository,
         task_scheduling_service: TaskSchedulingService,
+        turn_sources_repository: TurnSourcesRepository,
     ) -> None:
         self._ai_context_repository = ai_context_repository
         self._task_scheduling_service = task_scheduling_service
+        self._turn_sources_repository = turn_sources_repository
 
     def create_context(self) -> AiContext:
         context = AiContext()
@@ -326,6 +363,17 @@ class AiService:
             run_finished: RunFinishedEvent | None = None
             tracker = _ActivityTracker()
 
+            if _continues_turn(adapter.run_input.messages):
+                # A frontend tool call ended the run that read these, and the answer
+                # they belong to is the one this request is on the way to.
+                turn_sources = self._turn_sources_repository.get_by_id(context.id_)
+                if turn_sources is not None:
+                    deps.source_collector = turn_sources.sources
+            else:
+                # A new question is a new turn, and a turn abandoned at a frontend tool
+                # call is not to have its sources cited under the next one.
+                self._turn_sources_repository.delete_by_id(context.id_)
+
             async for event in _sanitise_agui_event_stream(
                 adapter.run_stream(deps=deps, capabilities=capabilities)
             ):
@@ -341,21 +389,34 @@ class AiService:
                 + tracker.activity
             )
 
-            # Skip citations when the run errored — the sanitiser already
-            # yielded RUN_ERROR and suppressed further events, but citations
-            # are appended here outside the sanitised stream.  The client's
-            # verifyEvents would reject them after RUN_ERROR.
             citations: list[AiQuestionCitation] = []
-            if run_finished is not None:
-                citations = _collect_citations(deps.source_collector)
-                for citation in citations:
-                    yield CustomEvent(
-                        name="citation",
-                        value={
-                            "file_id": str(citation.file_id),
-                            "text": citation.text,
-                        },
+            if run_finished is None:
+                # The run errored.  The sanitiser yielded RUN_ERROR and suppressed
+                # everything after it, and citations are appended here outside the
+                # sanitised stream, so the client's verifyEvents would reject them.
+                # The turn ends here too, and takes its sources with it.
+                self._turn_sources_repository.delete_by_id(context.id_)
+            else:
+                if tracker.has_unanswered_tool_calls:
+                    # The run ended on a frontend tool call rather than on the turn's
+                    # answer.  Citing here would hang the sources on a fragment of an
+                    # answer, so they are kept for the run that does answer.
+                    self._turn_sources_repository.save(
+                        TurnSources(
+                            context_id=context.id_, sources=deps.source_collector
+                        )
                     )
+                else:
+                    citations = _collect_citations(deps.source_collector)
+                    for citation in citations:
+                        yield CustomEvent(
+                            name="citation",
+                            value={
+                                "file_id": str(citation.file_id),
+                                "text": citation.text,
+                            },
+                        )
+                    self._turn_sources_repository.delete_by_id(context.id_)
                 yield run_finished
 
             if answer_text := (

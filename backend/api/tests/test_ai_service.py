@@ -9,6 +9,7 @@ import pytest
 from ag_ui.core import (
     AssistantMessage,
     BaseEvent,
+    CustomEvent,
     FunctionCall,
     ReasoningEndEvent,
     ReasoningMessage,
@@ -35,6 +36,10 @@ from common.ai_context.ai_context_repository import (
     ToolCallActivityEntry,
 )
 from common.ai_context.tool_models import ToolSource
+from common.ai_context.turn_sources_repository import (
+    TurnSources,
+    TurnSourcesRepository,
+)
 from common.services.task_scheduling_service import TaskSchedulingService
 
 from api.services.ai_service import (
@@ -409,7 +414,11 @@ def test_set_hidden_writes_only_the_flag():
     repo = MagicMock(spec=AiContextRepository)
     context = AiContext(hidden=False)
     repo.get_by_id.return_value = context
-    service = AiService(repo, MagicMock(spec=TaskSchedulingService))
+    service = AiService(
+        repo,
+        MagicMock(spec=TaskSchedulingService),
+        MagicMock(spec=TurnSourcesRepository),
+    )
 
     result = service.set_hidden(context.id_, True)
 
@@ -421,7 +430,11 @@ def test_set_hidden_writes_only_the_flag():
 async def test_run_agent_stream_dispatches_persist_tasks():
     """A completed run hands the question and the done marker to the scheduler."""
     scheduler = MagicMock(spec=TaskSchedulingService)
-    service = AiService(MagicMock(spec=AiContextRepository), scheduler)
+    turn_sources_repository = MagicMock(spec=TurnSourcesRepository)
+    turn_sources_repository.get_by_id.return_value = None
+    service = AiService(
+        MagicMock(spec=AiContextRepository), scheduler, turn_sources_repository
+    )
 
     adapter = MagicMock()
     adapter.run_input.messages = [UserMessage(id="u1", content="hello")]
@@ -440,3 +453,100 @@ async def test_run_agent_stream_dispatches_persist_tasks():
 
     scheduler.dispatch_persist_question.assert_called_once()
     scheduler.dispatch_persist_processing_done.assert_called_once()
+
+
+def _split_turn_messages() -> list:
+    """A request answering the frontend tool call that ended the previous run."""
+    return [
+        UserMessage(id="u1", content="which files mention the merger?"),
+        AssistantMessage(
+            id="a1",
+            tool_calls=[
+                ToolCall(
+                    id="tc1",
+                    function=FunctionCall(name="read_state", arguments="{}"),
+                )
+            ],
+        ),
+        ToolMessage(id="t1", tool_call_id="tc1", content="{}"),
+    ]
+
+
+@pytest.mark.asyncio
+async def test_run_agent_stream_holds_sources_over_a_frontend_tool_call():
+    """A run ending on a frontend tool call cites nothing and stores what it read."""
+    source = ToolSource(file_id=uuid4(), text="snippet")
+    context = AiContext()
+    turn_sources_repository = MagicMock(spec=TurnSourcesRepository)
+    turn_sources_repository.get_by_id.return_value = TurnSources(
+        context_id=context.id_, sources=[source]
+    )
+    service = AiService(
+        MagicMock(spec=AiContextRepository),
+        MagicMock(spec=TaskSchedulingService),
+        turn_sources_repository,
+    )
+
+    adapter = MagicMock()
+    adapter.run_input.messages = _split_turn_messages()
+    adapter.run_stream.return_value = _from_list(
+        [
+            # The client answers this one in the request after this run.
+            ToolCallStartEvent(tool_call_id="tc2", tool_call_name="highlight_file"),
+            RunFinishedEvent(thread_id="t1", run_id="r2"),
+        ]
+    )
+
+    deps = MagicMock()
+    deps.source_collector = []
+
+    events = [
+        event
+        async for event in service.run_agent_stream(context, uuid4(), adapter, deps)
+    ]
+
+    assert not [e for e in events if isinstance(e, CustomEvent)]
+    turn_sources_repository.save.assert_called_once_with(
+        TurnSources(context_id=context.id_, sources=[source])
+    )
+    turn_sources_repository.delete_by_id.assert_not_called()
+
+
+@pytest.mark.asyncio
+async def test_run_agent_stream_cites_the_sources_of_the_whole_turn():
+    """The run that answers cites what the runs before it read, then drops them."""
+    file_id = uuid4()
+    scheduler = MagicMock(spec=TaskSchedulingService)
+    context = AiContext()
+    turn_sources_repository = MagicMock(spec=TurnSourcesRepository)
+    turn_sources_repository.get_by_id.return_value = TurnSources(
+        context_id=context.id_, sources=[ToolSource(file_id=file_id, text="snippet")]
+    )
+    service = AiService(
+        MagicMock(spec=AiContextRepository), scheduler, turn_sources_repository
+    )
+
+    adapter = MagicMock()
+    adapter.run_input.messages = _split_turn_messages()
+    adapter.run_stream.return_value = _from_list(
+        [
+            TextMessageContentEvent(message_id="m1", delta="one file does"),
+            RunFinishedEvent(thread_id="t1", run_id="r2"),
+        ]
+    )
+
+    deps = MagicMock()
+    deps.source_collector = []
+
+    events = [
+        event
+        async for event in service.run_agent_stream(context, uuid4(), adapter, deps)
+    ]
+
+    citations = [e for e in events if isinstance(e, CustomEvent)]
+    assert [e.value["file_id"] for e in citations] == [str(file_id)]
+    assert scheduler.dispatch_persist_question.call_args.kwargs[
+        "question"
+    ].citations == [AiQuestionCitation(file_id=file_id, text="snippet")]
+    turn_sources_repository.save.assert_not_called()
+    turn_sources_repository.delete_by_id.assert_called_once_with(context.id_)

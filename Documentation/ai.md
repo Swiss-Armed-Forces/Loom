@@ -480,7 +480,7 @@ Key event types emitted downstream:
 | `ToolCallResultEvent` | Tool returned a result |
 | `TextMessageStartEvent` | A new assistant message opens |
 | `TextMessageContentEvent` | Incremental text delta for the assistant reply |
-| `CustomEvent` (`"citation"`) | A source file referenced in the answer |
+| `CustomEvent` (`"citation"`) | A source file referenced in the answer, on the run that answers |
 | `RunFinishedEvent` | The agent run completed (or was interrupted for frontend tools) |
 
 **One answer is spread over several assistant messages, and a `TEXT_MESSAGE_START` does not mean an
@@ -548,6 +548,26 @@ AiSvc -> Worker : dispatch persist_question_task (background)
 After streaming completes, `AiService` emits `CustomEvent` messages for each deduplicated citation,
 then `RunFinishedEvent`, then fires a background Celery task (`persist_question_task`) to append the
 `AiQuestion` to the context in Elasticsearch — without blocking the response.
+
+### Sources outlive the run that read them
+
+A frontend tool call ends the run, and the client answers it in a new request with a fresh
+`AgentDeps` — so a turn's sources are collected by one run and belong to the answer of another.
+`TurnSourcesRepository` keeps them in `redis-cache` under the context id for as long as a turn can
+last: a run that ends mid-turn leaves its `AgentDeps.source_collector` there, and a request
+continuing a turn loads it back into the collector the tools then add to. It is a
+`BaseRedisRepository` — the repository the backend reaches for when what it stores is state of an
+exchange in flight, which expires rather than being searched.
+
+Which run cites is decided by what the run ended on. A run that ends with a tool call still waiting
+for its result ended on a frontend tool or on an approval, not on the turn's answer: it emits no
+citation and saves what it read instead. The run that does answer cites everything the turn read
+and deletes the entry, and so does a run that errors, which ends the turn where it stands. A new
+question deletes it before it starts, so a turn abandoned at a frontend tool call cites nothing
+under the next one.
+
+This is also what the frontend needs: a `citation` event is hung on the bubble of the answer being
+written, and a run that ends on a tool call need never have written any text at all.
 
 ### Pagination
 
