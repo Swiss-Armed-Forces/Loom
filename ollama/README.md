@@ -9,8 +9,8 @@ set — the values for a GPU, the volume the models live on, the environment ove
 | File | What it is |
 | --- | --- |
 | `Dockerfile.runtime` | The Ollama server image. `GPU_VARIANT` selects the NVIDIA or the ROCm base, both pinned by digest. Adds python3 and the three wrapper modules, side by side so that a script run by path resolves its siblings off `sys.path`. |
-| `Dockerfile.models` | The models, in an image of their own, copied into Ollama's storage by an initContainer. `ARG LLM_MODELS` names what it pulls; the published target is alpine plus the blobs, so the base's CUDA runtime stays behind in the pull stage. |
-| `pull_models.sh` | What the pull stage runs. Keeps `ollama pull`'s progress bar out of the job log, which it would otherwise overrun. |
+| `Dockerfile.models` | The models, in an image of their own at `/models`, copied into Ollama's storage by an initContainer. `ARG LLM_MODELS` names what it pulls; the published target is alpine plus the blobs, so the base's CUDA runtime stays behind in the pull stage. |
+| `pull_models.sh` | What the pull stage runs. Keeps `ollama pull`'s progress bar out of the job log, which it would otherwise overrun, and fixes the store's timestamps so the layer is reproducible. |
 | `ollama_wrapper.py` | The entrypoint. `entry` decides the environment and then becomes ollama; `setup` runs a one-shot ollama command against a temporary server, which is what `ollama pull` needs. |
 | `nvml.py` | The `libnvidia-ml` binding the GPU memory probe reads through, via `ctypes`. |
 | `cpu_quota.py` | The CPU quota the container's cgroup enforces, and the thread count that follows from it. |
@@ -18,6 +18,39 @@ set — the values for a GPU, the volume the models live on, the environment ove
 
 Both Dockerfiles pin the same Ollama version, and have to: a model pulled by 0.40 or newer is
 written in a manifest format a pre-0.40 runtime cannot read.
+
+## Why the models image is built the way it is
+
+An unchanged model store has to build to the same digest, because the store is a single layer of
+many gigabytes and the registry re-uploads the whole of it for one differing byte. Skaffold tags
+the image by the hash of its inputs, so a layer that moves on its own leaves a tag whose digest
+never matches the one recorded for it — and the build is then repeated on every pipeline, forever.
+
+Three things stand between the store and that, none of them visible in the output:
+
+- **The blobs' own timestamps.** `ollama pull` stamps each one with the moment it was written, and
+  `COPY --from` carries those times into the layer. `pull_models.sh` fixes them all to one value
+  once the server has stopped. Nothing reads them: the initContainer decides by size, which
+  `charts/files/ollama/copy-models.sh` explains.
+- **The directory the store lands in.** BuildKit stamps any directory it has to create for a COPY
+  destination with the time of the build, and then re-stamps the destination itself from the
+  source directory it copied. `/models` sits directly below the root, so it is the only one — and
+  what gives it a fixed time is `pull_models.sh` normalising the source store's own entry, which
+  is why that `find` must not be narrowed to `-type f`.
+- **Anything else in the final stage.** A `RUN` there leaves `/etc` behind carrying the build's
+  time, however little it touches, so `models-base` is a bare `FROM` and each shipped target is
+  that plus one COPY.
+
+`SOURCE_DATE_EPOCH` reaches only the image config, which is the other half of the digest. BuildKit
+reads it as a build arg and stamps `created` and every history entry with it, so a published config
+reads `created: 1980-01-01T00:00:00Z` and holds still across builds; `devenv.nix` pins the value so
+that it is this repository's choice rather than a nixpkgs default inherited by accident. Layer
+timestamps it does not touch: those are rewritten only for an exporter given
+`rewrite-timestamp=true`, and Skaffold's local builder drives a plain `docker build` against the
+daemon, with nowhere in `skaffold.yaml` to set an exporter attribute.
+
+What the image carries is still only as stable as what it pulls: `LLM_MODELS` names mutable
+upstream tags, so a model republished at the same tag is a real change and a new image.
 
 ## Tests
 

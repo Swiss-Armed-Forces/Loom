@@ -23,12 +23,19 @@
 # a unified-memory box it is the only thing standing between ollama's budget and
 # the rest of the stack.
 #
-# Needs no cluster and no network: it is one yq and one grep.
+# The third pair is the store's path: the Dockerfile's COPY destination and the
+# `--source` the chart's initContainer reads it from. Nothing else holds those
+# two spellings together, and a disagreement is only visible as a pod failing
+# to start -- after the image has been built and published.
+#
+# Needs no cluster and no network: it reads the files named below, with yq,
+# grep and sed.
 set -eou pipefail
 
 CONTEXT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 VALUES_FILE="${CONTEXT_DIR}/charts/values.yaml"
 DOCKERFILE="${CONTEXT_DIR}/ollama/Dockerfile.models"
+DEPLOYMENT="${CONTEXT_DIR}/charts/templates/ollama/_deployment.yaml"
 VARS_FILE="${CONTEXT_DIR}/vars.sh"
 WRAPPER="${CONTEXT_DIR}/ollama/ollama_wrapper.py"
 
@@ -93,6 +100,56 @@ if (( ${#missing[@]} > 0 )); then
 fi
 
 echo "[*] ollama/Dockerfile.models bakes every model charts/values.yaml names."
+
+# --- the store's path, which the Dockerfile and the chart each spell once ---
+
+# Every shipped target is `models-base` plus one `COPY --from=pull-<target>`,
+# and they all have to land on the same path, because the chart names one.
+# Sorted unique, so two targets disagreeing fails here rather than letting
+# whichever the chart happens to match stand for both.
+copy_destinations=()
+while read -r destination; do
+    [[ -n "${destination}" ]] && copy_destinations+=("${destination}")
+done < <(
+    sed --quiet --regexp-extended \
+        's|^COPY --from=pull-[^ ]+ [^ ]+ ([^ ]+)$|\1|p' "${DOCKERFILE}" |
+        sort --unique
+)
+
+if (( ${#copy_destinations[@]} != 1 )); then
+    echo >&2 "[!] Error: ${DOCKERFILE} does not copy the store to exactly one path."
+    echo >&2 "[!]   found: ${copy_destinations[*]:-none}"
+    echo >&2 "[!] If the image stopped shipping the store that way, this check needs"
+    echo >&2 "[!] rewriting rather than deleting -- see the header."
+    exit 1
+fi
+
+# The value on the line after `- --source` in the initContainer's `args`.
+copy_sources=()
+while read -r argument; do
+    [[ -n "${argument}" ]] && copy_sources+=("${argument}")
+done < <(
+    sed --quiet --regexp-extended \
+        '/^ *- --source$/{n; s/^ *- +(.*)$/\1/p}' "${DEPLOYMENT}" |
+        sort --unique
+)
+
+if (( ${#copy_sources[@]} != 1 )); then
+    echo >&2 "[!] Error: ${DEPLOYMENT} does not pass exactly one --source."
+    echo >&2 "[!]   found: ${copy_sources[*]:-none}"
+    exit 1
+fi
+
+if [[ "${copy_destinations[0]}" != "${copy_sources[0]}" ]]; then
+    echo >&2 "[!] Error: the models store's path is spelled twice and the two disagree."
+    echo >&2 "[!]   ${DOCKERFILE} COPY destination: ${copy_destinations[0]}"
+    echo >&2 "[!]   ${DEPLOYMENT} --source:         ${copy_sources[0]}"
+    echo >&2 "[!] The initContainer would exit with 'is not a directory' at pod start, on an"
+    echo >&2 "[!] image that has already been built and published."
+    exit 1
+fi
+
+echo "[*] the models store ships at ${copy_destinations[0]}, which is where the chart reads it."
 
 # --- the host reserve, which is LOOM_MIN_MEMORY in another spelling ---
 

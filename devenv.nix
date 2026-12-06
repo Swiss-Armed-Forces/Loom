@@ -585,6 +585,15 @@ in
 
     # Make skaffold store all its metadata in the project root
     SKAFFOLD_HOME = "${config.devenv.root}/.skaffold";
+
+    # The models image is only reproducible if its config is. BuildKit reads
+    # this as a build arg and stamps `created` and every history entry with it,
+    # and a fresh `created` is a fresh config digest, hence a fresh manifest
+    # that the digest Skaffold recorded for the tag never matches -- so the
+    # 22 GB model layer is re-exported and re-pushed on every pipeline. nixpkgs'
+    # stdenv happens to set the same value, which is not a thing to depend on;
+    # see ollama/README.md.
+    SOURCE_DATE_EPOCH = "315532800";
   };
 
   overlays = [
@@ -1105,9 +1114,10 @@ in
     "check-ollama-models" = {
       enable = true;
       entry = "./cicd/check_ollama_models.sh";
-      # `ollama_wrapper.py` too: the script also holds its HOST_RESERVE_BYTES to
-      # vars.sh's LOOM_MIN_MEMORY, which is the other value spelled twice.
-      files = "^(charts/values\\.yaml$|ollama/Dockerfile\\.models$|ollama/ollama_wrapper\\.py$|cicd/check_ollama_models\\.sh$|vars\\.sh$)";
+      # `ollama_wrapper.py` and the deployment template too: the script also
+      # holds HOST_RESERVE_BYTES to vars.sh's LOOM_MIN_MEMORY, and the
+      # Dockerfile's COPY destination to the initContainer's `--source`.
+      files = "^(charts/values\\.yaml$|charts/templates/ollama/_deployment\\.yaml$|ollama/Dockerfile\\.models$|ollama/ollama_wrapper\\.py$|cicd/check_ollama_models\\.sh$|vars\\.sh$)";
       pass_filenames = false;
     };
 

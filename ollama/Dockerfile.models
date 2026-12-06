@@ -27,6 +27,10 @@ FROM --platform=${BUILDPLATFORM} ${DOCKER_REGISTRY}/ollama/ollama:${OLLAMA_IMAGE
 ENV OLLAMA_HOST="127.0.0.1"
 COPY --chmod=0755 pull_models.sh /usr/local/bin/pull_models.sh
 
+# The base of both shipped targets, and it stays bare: each of them is this plus
+# one COPY, and the store lands directly on `/models`. Anything else BuildKit
+# writes into the layer carries the time of the build rather than of the
+# content, which costs a 22 GB re-push -- see ollama/README.md.
 FROM ${DOCKER_REGISTRY}/alpine:${ALPINE_IMAGE_VERSION}@${ALPINE_IMAGE_DIGEST} AS models-base
 
 # Shared model pull logic - LLM_MODELS is the only difference between dev and production
@@ -37,7 +41,7 @@ RUN set -exu; \
   pull_models.sh
 
 FROM models-base AS dev
-COPY --from=pull-dev /root/.ollama/models /root/.ollama/models
+COPY --from=pull-dev /root/.ollama/models /models
 
 # Production models - full models for production use
 FROM puller AS pull-production
@@ -47,4 +51,4 @@ RUN set -exu; \
   pull_models.sh
 
 FROM models-base AS production
-COPY --from=pull-production /root/.ollama/models /root/.ollama/models
+COPY --from=pull-production /root/.ollama/models /models

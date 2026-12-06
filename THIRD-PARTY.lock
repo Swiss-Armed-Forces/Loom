@@ -23,7 +23,7 @@ registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/grafana lic-909269
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/kedacore/keda lic-1cbcaa06d182cfb7a02def3d72d336f8a2511e44b4d675649a173e4351e18519
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/kedacore/keda-metrics-apiserver lic-c584e369d0161cf4f555b7a03c8f2a7dbae9e0d6290336bc0d3c7afa4d982d3b
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/kube-state-metrics lic-19488b0451c1382aa3b56f0da82fa47ee0266886b60bdd6fe620eaf37e507a70
-registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/ollama-models lic-3b277fed2eaf526578011bdfee690934a3ec3218386b8143dba5b5ee3c814edf
+registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/ollama-models lic-8042028a30e2ecfe5e54dae34d4ba3902bee18a5af9688780d8d88b3f6f88ef3
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/ollama-runtime-nvidia lic-a64dd3837282eacda3863ba004dcec486529895868a830312ca2369d55974a7b
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/ollama-runtime-rocm lic-0aa8b8489663bef0922f578af1c470684e6ac5e19a5f4bb8062a3dce8ca34b75
 registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/prometheus lic-b597434cbca7e927d15120016b86e38f0447face85a2ec59958eff26d02aa1c7
