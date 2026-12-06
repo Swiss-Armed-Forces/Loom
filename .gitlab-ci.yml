@@ -622,28 +622,33 @@ deploy_demo_pages_preview:
     name: "pages/demo/mr-$CI_MERGE_REQUEST_IID"
     url: $CI_PAGES_URL
 
-# The model store `ollama-models` ships is one layer, so it is pushed as one
-# blob of over 20 GB, in a single monolithic PUT that takes tens of minutes. A
-# connection held open that long does not reliably survive to
+# The model store `ollama-models` ships is one layer, so a change to it is
+# pushed as one blob of over 20 GB, in a single monolithic PUT that takes tens
+# of minutes. A connection held open that long does not reliably survive to
 # registry.gitlab.com: the push ends with `use of closed network connection`,
 # no HTTP status, the stream simply gone. Skaffold reports an artifact already
 # in the registry as `Found Remotely` and skips it, so a second attempt
 # re-pushes only what did not make it rather than repeating the whole build.
+#
+# An unchanged store builds to the digest Skaffold recorded for its tag, so the
+# artifact is `Found Remotely` and neither rebuilt nor pushed: this PUT is the
+# price of changing the models rather than of pushing to `main`. What the image
+# has to avoid for that to hold is in `ollama/README.md`.
 publish_images:
   extends: .default-docker-multiarch
   stage: publish
   only:
     - main
     - tags
-  # The project default is 3h30m, which this job cannot live within. The runner
-  # caches are local to each host, so a run lands on a builder holding no
-  # `ollama-models` more often than not, and the cold path for that one artifact
-  # is about an hour: three minutes pulling the models, then a gzip of the
-  # ~22 GB layer, an unpack and a monolithic PUT, each of the three repeated per
-  # architecture. That leaves the `with_retry --max 3` below no room for a
-  # second attempt at all -- the first stalled push spends what is left of the
-  # budget and GitLab kills the job with `server_timeout_running`, mid-push,
-  # with no error in the trace to say so.
+  # The project default is 3h30m, which this job cannot live within. The
+  # docker-cache excludes `ollama-models` -- see `DOCKER_CACHE_PATTERN` below
+  # -- so a run that has to build it pays the cold path in full: about an hour,
+  # three minutes pulling the models, then a gzip of the ~22 GB layer, an
+  # unpack and a monolithic PUT, each of the three repeated per architecture.
+  # That leaves the `with_retry --max 3` below no room for a second attempt at
+  # all -- the first stalled push spends what is left of the budget and GitLab
+  # kills the job with `server_timeout_running`, mid-push, with no error in the
+  # trace to say so.
   timeout: 6h
   variables:
     # `ollama-models` alone outweighs every other image in this job's

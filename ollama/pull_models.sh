@@ -14,11 +14,18 @@ set -eu
 readonly PULL_LOG="/tmp/ollama-pull.log"
 readonly SERVER_TIMEOUT_SECONDS=30
 readonly HEARTBEAT_INTERVAL_SECONDS=60
+readonly MODEL_STORE="/root/.ollama/models"
+
+# The one modification time every entry in the shipped store carries. Any fixed
+# value does; this one is the start of the epoch, so it is obviously not a time
+# anything was written at.
+readonly STORE_TIMESTAMP="@0"
 
 # `ollama ps` answers only once the server is up, which keeps the readiness
 # probe to the binary this stage already has rather than an installed curl.
 start_server() {
   ollama serve >/dev/null 2>&1 &
+  server_pid="${!}"
   remaining="${SERVER_TIMEOUT_SECONDS}"
   while ! ollama ps >/dev/null 2>&1; do
     if [ "${remaining}" -le 0 ]; then
@@ -28,6 +35,24 @@ start_server() {
     remaining=$((remaining - 1))
     sleep 1
   done
+}
+
+# Waits for the server to be reaped, so that nothing writes to the store once
+# this returns. `ollama ps` going quiet is not that point: `ollama serve` closes
+# its listener on SIGTERM and only then drains in-flight work and unloads
+# runners, so writes still land after the probe stops answering. `wait` on the
+# pid the shell started answers for the process rather than for the port.
+stop_server() {
+  kill "${server_pid}" 2>/dev/null || true
+  wait "${server_pid}" 2>/dev/null || true
+}
+
+# Gives every entry in the store one fixed modification time, which is what
+# makes the shipped layer reproducible -- see ollama/README.md. The starting
+# point is included deliberately: the store's own directory carries a pull time
+# too, so this must not be narrowed to `-type f`.
+normalise_timestamps() {
+  find "${MODEL_STORE}" -exec touch -h -d "${STORE_TIMESTAMP}" {} +
 }
 
 heartbeat() {
@@ -60,4 +85,8 @@ start_server
 for model in ${LLM_MODELS}; do
   pull_model "${model}"
 done
-pkill ollama || true
+
+# Order matters: the server writes to the store while it runs, so a write landing
+# after the timestamps are fixed would put the build's own time back into them.
+stop_server
+normalise_timestamps
