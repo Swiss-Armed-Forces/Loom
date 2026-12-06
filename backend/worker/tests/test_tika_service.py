@@ -4,6 +4,7 @@ import pytest
 from requests import HTTPError, RequestException, Response
 
 from worker.services.tika_service import (
+    TIKA_ERROR_BODY_MAX_SIZE,
     TikaPermanentError,
     TikaTransientError,
     classify_tika_http_error,
@@ -21,6 +22,19 @@ Caused by: java.io.IOException: No space left on device
 REFUSED_BODY = b"""org.apache.tika.exception.ZeroByteFileException: no bytes
 \tat org.apache.tika.parser.image.ImageParser.parse(ImageParser.java:118)
 """
+
+_FRAME = b"\tat org.apache.tika.parser.pdf.PDFParser.parse(PDFParser.java:231)\n"
+
+# A trace long enough for `TIKA_ERROR_BODY_MAX_SIZE` to cut it, with the cut falling
+# between the two bytes of a character so that what is read is not valid UTF-8. The
+# `Caused by:` that classifies it sits ahead of the ceiling.
+TRUNCATED_BODY = (
+    (OUT_OF_SPACE_BODY + _FRAME * (TIKA_ERROR_BODY_MAX_SIZE // len(_FRAME)))[
+        : TIKA_ERROR_BODY_MAX_SIZE - 1
+    ]
+    + "é".encode()
+    + _FRAME
+)
 
 SPOOL_EXCEEDED_BODY = b"""org.apache.cxf.interceptor.Fault
 \tat org.apache.cxf.io.CachedOutputStream.enforceLimits(CachedOutputStream.java:243)
@@ -151,6 +165,17 @@ def test_an_unreadable_body_classifies_on_the_status():
     error = _http_error(422, UnreadableRaw(OUT_OF_SPACE_BODY))
 
     assert isinstance(classify_tika_http_error(error), TikaPermanentError)
+
+
+def test_a_body_cut_by_the_ceiling_still_classifies():
+    """Stopping at the ceiling leaves a partial character, which is not valid UTF-8.
+
+    Refusing to decode that drops the body, and with it the `No space left on device`
+    that is the one thing separating a full /tmp from a document tika will not take.
+    """
+    error = _http_error(422, ChunkedRaw(TRUNCATED_BODY))
+
+    assert isinstance(classify_tika_http_error(error), TikaTransientError)
 
 
 def test_missing_response_is_transient():

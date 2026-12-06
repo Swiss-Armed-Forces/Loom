@@ -132,6 +132,10 @@ def _error_body(response: Response | None) -> str:
         # pool until the HTTPError carrying this response is collected. A 4xx storm is
         # exactly the full-/tmp case, and is no time to be leaking sockets.
         response.close()
+    # The ceiling cuts the body mid-character, so the handler here has to be one that
+    # cannot raise: dropping the trace drops the `No space left on device` with it, and
+    # a full /tmp then classifies as a refusal of the document. Nothing renders this
+    # string - it feeds two ASCII markers and one log line `_reason` truncates.
     return head.decode("utf-8", errors="replace")
 
 

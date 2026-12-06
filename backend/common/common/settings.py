@@ -3,6 +3,7 @@ import os
 from enum import StrEnum
 from pathlib import Path
 from socket import gethostname
+from typing import Literal
 
 from pydantic import (
     AnyHttpUrl,
@@ -365,8 +366,22 @@ class Settings(BaseSettings):
     development_env: bool = Field(default_factory=is_development_env)
     loglevel: int = Field(default_factory=get_loglevel)
     # see: https://docs.python.org/3/library/codecs.html#error-handlers
-    decode_error_handler: str = "backslashreplace"
-    encode_error_handler: str = "backslashreplace"
+    # A handler is resolved on the first malformed byte, not when it is set, so one the
+    # codec cannot use is invisible until a document carries such a byte and then raises
+    # out of the middle of indexing. Each direction takes only the handlers registered
+    # for it: `xmlcharrefreplace` and `namereplace` encode and cannot decode.
+    decode_error_handler: Literal[
+        "strict", "ignore", "replace", "backslashreplace", "surrogateescape"
+    ] = "backslashreplace"
+    encode_error_handler: Literal[
+        "strict",
+        "ignore",
+        "replace",
+        "backslashreplace",
+        "xmlcharrefreplace",
+        "namereplace",
+        "surrogateescape",
+    ] = "backslashreplace"
     # The language every translation is rendered into, deployment-wide: no caller names
     # one. Set it through `pipeline.translate_target`.
     translate_target: str = "en"
