@@ -29,7 +29,7 @@ container diagram.
 
 | Package | What it is |
 | --- | --- |
-| `common` | Shared infrastructure: Celery app and task base classes, Elasticsearch repositories (`es_repository.py`), file storage, encryption, queuing, models, RabbitMQ (`pubsub_service.py`) |
+| `common` | Shared infrastructure: Celery app and task base classes, Elasticsearch repositories (`es_repository.py`), Redis-backed repositories for state that expires (`redis_base_repository.py`), file storage, encryption, queuing, models, RabbitMQ (`pubsub_service.py`) |
 | `api` | FastAPI REST API: entry point `backend/api/main.py`, app in `backend/api/api/api.py`, routes in `routers/`, OpenAPI schema for the frontend types, Prometheus metrics |
 | `generated/client` | The generated Python API client. Written by `generate-python-api`, never by hand; built into the API image and served for `pip install` |
 | `worker` | Celery worker: `index_file/`, `ai/`, `create_archive/`, `periodic/`, tasks in `tasks.py` |

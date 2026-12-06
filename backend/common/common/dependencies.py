@@ -18,6 +18,7 @@ from redis.exceptions import TimeoutError as RedisTimeoutError
 from redis.retry import Retry
 
 from common.ai_context.ai_context_repository import AiContextRepository
+from common.ai_context.turn_sources_repository import TurnSourcesRepository
 from common.archive.archive_encryption_service import ArchiveEncryptionService
 from common.archive.archive_repository import ArchiveRepository
 from common.archive.archive_scheduling_service import ArchiveSchedulingService
@@ -66,6 +67,7 @@ _queues_service: QueuesService | None = None
 _archive_repository: ArchiveRepository | None = None
 _file_repository: FileRepository | None = None
 _ai_context_repository: AiContextRepository | None = None
+_turn_sources_repository: TurnSourcesRepository | None = None
 _task_scheduling_service: TaskSchedulingService | None = None
 _file_scheduling_service: FileSchedulingService | None = None
 _archive_scheduling_service: ArchiveSchedulingService | None = None
@@ -269,6 +271,9 @@ def init():
     global _ai_context_repository
     _ai_context_repository = AiContextRepository(_query_builder, _pubsub_service)
 
+    global _turn_sources_repository
+    _turn_sources_repository = TurnSourcesRepository(_redis_cache_client)
+
     global _task_scheduling_service
     _task_scheduling_service = TaskSchedulingService(
         _celery_app,
@@ -385,6 +390,9 @@ def mock_init():
 
     global _ai_context_repository
     _ai_context_repository = MagicMock(spec=AiContextRepository)
+
+    global _turn_sources_repository
+    _turn_sources_repository = MagicMock(spec=TurnSourcesRepository)
 
     global _task_scheduling_service
     _task_scheduling_service = MagicMock(spec=TaskSchedulingService)
@@ -508,6 +516,12 @@ def get_ai_context_repository() -> AiContextRepository:
     if _ai_context_repository is None:
         raise DependencyException("AiContext Repository missing")
     return _ai_context_repository
+
+
+def get_turn_sources_repository() -> TurnSourcesRepository:
+    if _turn_sources_repository is None:
+        raise DependencyException("TurnSources Repository missing")
+    return _turn_sources_repository
 
 
 def get_task_scheduling_service() -> TaskSchedulingService:

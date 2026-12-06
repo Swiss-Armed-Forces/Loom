@@ -40,6 +40,7 @@ def init():
     _ai_service = AiService(
         common_dependencies.get_ai_context_repository(),
         common_dependencies.get_task_scheduling_service(),
+        common_dependencies.get_turn_sources_repository(),
     )
 
     global _bulk_tool_service
