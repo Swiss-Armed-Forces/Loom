@@ -34829,8 +34829,8 @@
       "version": "2.40-2"
     },
     {
-      "bom-ref": "pkg:deb/debian/libcups2@2.4.2-3%2Bdeb12u10?arch=amd64&distro=debian-12.15&package-id=530d48a84f7e673d&upstream=cups",
-      "cpe": "cpe:2.3:a:libcups2:libcups2:2.4.2-3\\+deb12u10:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:deb/debian/libcups2@2.4.2-3%2Bdeb12u11?arch=amd64&distro=debian-12.15&package-id=f172505ae5a1bc9b&upstream=cups",
+      "cpe": "cpe:2.3:a:libcups2:libcups2:2.4.2-3\\+deb12u11:*:*:*:*:*:*:*",
       "licenses": [
         {
           "license": {
@@ -34894,9 +34894,9 @@
         }
       ],
       "publisher": "Debian Printing Team <debian-printing@lists.debian.org>",
-      "purl": "pkg:deb/debian/libcups2@2.4.2-3%2Bdeb12u10?arch=amd64&distro=debian-12.15&upstream=cups",
+      "purl": "pkg:deb/debian/libcups2@2.4.2-3%2Bdeb12u11?arch=amd64&distro=debian-12.15&upstream=cups",
       "type": "library",
-      "version": "2.4.2-3+deb12u10"
+      "version": "2.4.2-3+deb12u11"
     },
     {
       "bom-ref": "pkg:deb/debian/libcurl3-gnutls@7.88.1-10%2Bdeb12u15?arch=amd64&distro=debian-12.15&package-id=f49af56f3a8f57c1&upstream=curl",
@@ -35668,8 +35668,8 @@
       "version": "5.3.28+dfsg2-1"
     },
     {
-      "bom-ref": "pkg:deb/debian/libdbus-1-3@1.14.10-1~deb12u1?arch=amd64&distro=debian-12.15&package-id=4a8337e5ea3e9c42&upstream=dbus",
-      "cpe": "cpe:2.3:a:libdbus-1-3:libdbus-1-3:1.14.10-1\\~deb12u1:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:deb/debian/libdbus-1-3@1.14.10-1~deb12u2?arch=amd64&distro=debian-12.15&package-id=596cb2e74ef66fa0&upstream=dbus",
+      "cpe": "cpe:2.3:a:libdbus-1-3:libdbus-1-3:1.14.10-1\\~deb12u2:*:*:*:*:*:*:*",
       "licenses": [
         {
           "license": {
@@ -35736,39 +35736,39 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libdbus-1-3:libdbus_1_3:1.14.10-1\\~deb12u1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libdbus-1-3:libdbus_1_3:1.14.10-1\\~deb12u2:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libdbus-1:libdbus-1-3:1.14.10-1\\~deb12u1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libdbus-1:libdbus-1-3:1.14.10-1\\~deb12u2:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libdbus-1:libdbus_1_3:1.14.10-1\\~deb12u1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libdbus-1:libdbus_1_3:1.14.10-1\\~deb12u2:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libdbus:libdbus-1-3:1.14.10-1\\~deb12u1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libdbus:libdbus-1-3:1.14.10-1\\~deb12u2:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libdbus:libdbus_1_3:1.14.10-1\\~deb12u1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libdbus:libdbus_1_3:1.14.10-1\\~deb12u2:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libdbus_1:libdbus-1-3:1.14.10-1\\~deb12u1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libdbus_1:libdbus-1-3:1.14.10-1\\~deb12u2:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libdbus_1:libdbus_1_3:1.14.10-1\\~deb12u1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libdbus_1:libdbus_1_3:1.14.10-1\\~deb12u2:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libdbus_1_3:libdbus-1-3:1.14.10-1\\~deb12u1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libdbus_1_3:libdbus-1-3:1.14.10-1\\~deb12u2:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:libdbus_1_3:libdbus_1_3:1.14.10-1\\~deb12u1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:libdbus_1_3:libdbus_1_3:1.14.10-1\\~deb12u2:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -35804,9 +35804,9 @@
         }
       ],
       "publisher": "Utopia Maintenance Team <pkg-utopia-maintainers@lists.alioth.debian.org>",
-      "purl": "pkg:deb/debian/libdbus-1-3@1.14.10-1~deb12u1?arch=amd64&distro=debian-12.15&upstream=dbus",
+      "purl": "pkg:deb/debian/libdbus-1-3@1.14.10-1~deb12u2?arch=amd64&distro=debian-12.15&upstream=dbus",
       "type": "library",
-      "version": "1.14.10-1~deb12u1"
+      "version": "1.14.10-1~deb12u2"
     },
     {
       "bom-ref": "pkg:deb/debian/libde265-0@1.0.11-1%2Bdeb12u2?arch=amd64&distro=debian-12.15&package-id=e9e852b82b9bceda&upstream=libde265",
@@ -82931,7 +82931,7 @@
       "version": "4.0.17-0+deb12u3"
     },
     {
-      "bom-ref": "pkg:pypi/worker@0.1.0?package-id=4699dd157a8e4969",
+      "bom-ref": "pkg:pypi/worker@0.1.0?package-id=d64cda735d1f6d9a",
       "cpe": "cpe:2.3:a:python-worker:python-worker:0.1.0:*:*:*:*:*:*:*",
       "externalReferences": [
         {
@@ -85248,7 +85248,7 @@
       "dependsOn": [
         "pkg:deb/debian/libavahi-common3@0.8-10%2Bdeb12u1?arch=amd64&distro=debian-12.15&package-id=d355b05e7a15b748&upstream=avahi",
         "pkg:deb/debian/libc6@2.36-9%2Bdeb12u14?arch=amd64&distro=debian-12.15&package-id=3d449c1cd40f62d0&upstream=glibc",
-        "pkg:deb/debian/libdbus-1-3@1.14.10-1~deb12u1?arch=amd64&distro=debian-12.15&package-id=4a8337e5ea3e9c42&upstream=dbus"
+        "pkg:deb/debian/libdbus-1-3@1.14.10-1~deb12u2?arch=amd64&distro=debian-12.15&package-id=596cb2e74ef66fa0&upstream=dbus"
       ],
       "ref": "pkg:deb/debian/libavahi-client3@0.8-10%2Bdeb12u1?arch=amd64&distro=debian-12.15&package-id=c21957a0053108b1&upstream=avahi"
     },
@@ -85515,7 +85515,7 @@
         "pkg:deb/debian/libgssapi-krb5-2@1.20.1-2%2Bdeb12u5?arch=amd64&distro=debian-12.15&package-id=9db16cb04ae3b83d&upstream=krb5",
         "pkg:deb/debian/zlib1g@1%3A1.2.13.dfsg-1?arch=amd64&distro=debian-12.15&package-id=077923f667034501&upstream=zlib"
       ],
-      "ref": "pkg:deb/debian/libcups2@2.4.2-3%2Bdeb12u10?arch=amd64&distro=debian-12.15&package-id=530d48a84f7e673d&upstream=cups"
+      "ref": "pkg:deb/debian/libcups2@2.4.2-3%2Bdeb12u11?arch=amd64&distro=debian-12.15&package-id=f172505ae5a1bc9b&upstream=cups"
     },
     {
       "dependsOn": [
@@ -85593,7 +85593,7 @@
         "pkg:deb/debian/libc6@2.36-9%2Bdeb12u14?arch=amd64&distro=debian-12.15&package-id=3d449c1cd40f62d0&upstream=glibc",
         "pkg:deb/debian/libsystemd0@252.39-1~deb12u2?arch=amd64&distro=debian-12.15&package-id=fa8be228d5b7724c&upstream=systemd"
       ],
-      "ref": "pkg:deb/debian/libdbus-1-3@1.14.10-1~deb12u1?arch=amd64&distro=debian-12.15&package-id=4a8337e5ea3e9c42&upstream=dbus"
+      "ref": "pkg:deb/debian/libdbus-1-3@1.14.10-1~deb12u2?arch=amd64&distro=debian-12.15&package-id=596cb2e74ef66fa0&upstream=dbus"
     },
     {
       "dependsOn": [
@@ -86100,7 +86100,7 @@
     {
       "dependsOn": [
         "pkg:deb/debian/libc6@2.36-9%2Bdeb12u14?arch=amd64&distro=debian-12.15&package-id=3d449c1cd40f62d0&upstream=glibc",
-        "pkg:deb/debian/libcups2@2.4.2-3%2Bdeb12u10?arch=amd64&distro=debian-12.15&package-id=530d48a84f7e673d&upstream=cups",
+        "pkg:deb/debian/libcups2@2.4.2-3%2Bdeb12u11?arch=amd64&distro=debian-12.15&package-id=f172505ae5a1bc9b&upstream=cups",
         "pkg:deb/debian/libfontconfig1@2.14.1-4?arch=amd64&distro=debian-12.15&package-id=d9a5f51f87664282&upstream=fontconfig",
         "pkg:deb/debian/libfreetype6@2.12.1%2Bdfsg-5%2Bdeb12u4?arch=amd64&distro=debian-12.15&package-id=e740f70f98b8bdbe&upstream=freetype",
         "pkg:deb/debian/libgs10-common@10.0.0~dfsg-11%2Bdeb12u9?arch=all&distro=debian-12.15&package-id=c4c4e219b00a2431&upstream=ghostscript",
@@ -86947,7 +86947,7 @@
     {
       "dependsOn": [
         "pkg:deb/debian/libc6@2.36-9%2Bdeb12u14?arch=amd64&distro=debian-12.15&package-id=3d449c1cd40f62d0&upstream=glibc",
-        "pkg:deb/debian/libdbus-1-3@1.14.10-1~deb12u1?arch=amd64&distro=debian-12.15&package-id=4a8337e5ea3e9c42&upstream=dbus"
+        "pkg:deb/debian/libdbus-1-3@1.14.10-1~deb12u2?arch=amd64&distro=debian-12.15&package-id=596cb2e74ef66fa0&upstream=dbus"
       ],
       "ref": "pkg:deb/debian/libpcap0.8@1.10.3-1?arch=amd64&distro=debian-12.15&package-id=c8ee67fef583900c&upstream=libpcap"
     },
@@ -90636,7 +90636,7 @@
         "pkg:pypi/yara-x@1.25.0?package-id=4331ae861a30ab07",
         "pkg:pypi/zstandard@0.25.0?package-id=aff5b786ae4b3532"
       ],
-      "ref": "pkg:pypi/worker@0.1.0?package-id=4699dd157a8e4969"
+      "ref": "pkg:pypi/worker@0.1.0?package-id=d64cda735d1f6d9a"
     },
     {
       "ref": "pkg:pypi/wrapt@2.4.1?package-id=ffd6a23de4673060"

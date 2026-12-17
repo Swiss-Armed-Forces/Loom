@@ -2563,7 +2563,7 @@ The complete source code for Traefik is publicly available at https://github.com
 | libcrypt1 | 1:4.4.33-2 |  | dpkg-db-cataloger |
 | libctf-nobfd0 | 2.40-2 |  | dpkg-db-cataloger |
 | libctf0 | 2.40-2 |  | dpkg-db-cataloger |
-| libcups2 | 2.4.2-3+deb12u10 | Apache-2.0, BSD-2-Clause, FSFUL, Zlib | dpkg-db-cataloger |
+| libcups2 | 2.4.2-3+deb12u11 | Apache-2.0, BSD-2-Clause, FSFUL, Zlib | dpkg-db-cataloger |
 | libcurl3-gnutls | 7.88.1-10+deb12u15 | BSD-3-Clause, BSD-3-Clause, BSD-4-Clause-UC, FSFULLR, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-or-later, ISC, OLDAP-2.8, X11, curl | dpkg-db-cataloger |
 | libcurl4 | 7.88.1-10+deb12u15 | BSD-3-Clause, BSD-3-Clause, BSD-4-Clause-UC, FSFULLR, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-or-later, ISC, OLDAP-2.8, X11, curl | dpkg-db-cataloger |
 | libcurl4-openssl-dev | 7.88.1-10+deb12u15 | BSD-3-Clause, BSD-3-Clause, BSD-4-Clause-UC, FSFULLR, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-or-later, ISC, OLDAP-2.8, X11, curl | dpkg-db-cataloger |
@@ -2572,7 +2572,7 @@ The complete source code for Traefik is publicly available at https://github.com
 | libdb-dev | 5.3.2 | GPL-3.0-only, GPL-3.0-or-later | dpkg-db-cataloger |
 | libdb5.3 | 5.3.28+dfsg2-1 | BSD-3-Clause, GPL-3.0-only, MS-PL, Sleepycat, X11, Zlib | dpkg-db-cataloger |
 | libdb5.3-dev | 5.3.28+dfsg2-1 | BSD-3-Clause, GPL-3.0-only, MS-PL, Sleepycat, X11, Zlib | dpkg-db-cataloger |
-| libdbus-1-3 | 1.14.10-1~deb12u1 | AFL-2.1, BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later | dpkg-db-cataloger |
+| libdbus-1-3 | 1.14.10-1~deb12u2 | AFL-2.1, BSD-3-Clause, GPL-2.0-only, GPL-2.0-or-later, LGPL-2.1-only, LGPL-2.1-or-later | dpkg-db-cataloger |
 | libde265-0 | 1.0.11-1+deb12u2 | BSD-4-Clause, GPL-3.0-only, GPL-3.0-or-later, LGPL-3.0-only, LGPL-3.0-or-later | dpkg-db-cataloger |
 | libdebconfclient0 | 0.270 | BSD-2-Clause, BSD-2-Clause, GPL-2.0-only, GPL-2.0-or-later | dpkg-db-cataloger |
 | libdeflate-dev | 1.14-1 |  | dpkg-db-cataloger |
@@ -8679,12 +8679,12 @@ The complete source code for Traefik is publicly available at https://github.com
 | go.opentelemetry.io/otel/trace | v1.41.0 |  | go-module-binary-cataloger |
 | go.yaml.in/yaml/v2 | v2.4.3 |  | go-module-binary-cataloger |
 | go.yaml.in/yaml/v3 | v3.0.4 |  | go-module-binary-cataloger |
-| golang.org/x/net | v0.49.0 |  | go-module-binary-cataloger |
+| golang.org/x/net | v0.62.0 |  | go-module-binary-cataloger |
 | golang.org/x/oauth2 | v0.34.0 |  | go-module-binary-cataloger |
-| golang.org/x/sync | v0.19.0 |  | go-module-binary-cataloger |
-| golang.org/x/sys | v0.40.0 |  | go-module-binary-cataloger |
-| golang.org/x/term | v0.39.0 |  | go-module-binary-cataloger |
-| golang.org/x/text | v0.33.0 |  | go-module-binary-cataloger |
+| golang.org/x/sync | v0.24.0 |  | go-module-binary-cataloger |
+| golang.org/x/sys | v0.49.0 |  | go-module-binary-cataloger |
+| golang.org/x/term | v0.47.0 |  | go-module-binary-cataloger |
+| golang.org/x/text | v0.43.0 |  | go-module-binary-cataloger |
 | golang.org/x/time | v0.14.0 |  | go-module-binary-cataloger |
 | google.golang.org/protobuf | v1.36.12-0.20260120151049-f2248ac996af |  | go-module-binary-cataloger |
 | gopkg.in/evanphx/json-patch.v4 | v4.13.0 |  | go-module-binary-cataloger |
@@ -8703,15 +8703,15 @@ The complete source code for Traefik is publicly available at https://github.com
 | k8s.io/metrics | UNKNOWN |  | go-module-binary-cataloger |
 | k8s.io/streaming | UNKNOWN |  | go-module-binary-cataloger |
 | k8s.io/utils | v0.0.0-20260210185600-b8788abfbbc2 |  | go-module-binary-cataloger |
-| kubectl | 1.36.1-r2 | Apache-2.0 | apk-db-cataloger |
+| kubectl | 1.36.8-r0 | Apache-2.0 | apk-db-cataloger |
 | libapk | 3.0.6-r0 | GPL-2.0-only | apk-db-cataloger |
-| libcrypto3 | 3.5.9-r1 | Apache-2.0 | apk-db-cataloger |
+| libcrypto3 | 3.5.10-r0 | Apache-2.0 | apk-db-cataloger |
 | libncursesw | 6.6_p20260516-r0 | X11 | apk-db-cataloger |
-| libssl3 | 3.5.9-r1 | Apache-2.0 | apk-db-cataloger |
+| libssl3 | 3.5.10-r0 | Apache-2.0 | apk-db-cataloger |
 | musl | 1.2.6-r2 | MIT | apk-db-cataloger |
 | musl-utils | 1.2.6-r2 | MIT AND BSD-2-Clause AND GPL-2.0-or-later | apk-db-cataloger |
 | ncurses-terminfo-base | 6.6_p20260516-r0 | X11 | apk-db-cataloger |
-| openssl | 3.5.9-r1 | Apache-2.0 | apk-db-cataloger |
+| openssl | 3.5.10-r0 | Apache-2.0 | apk-db-cataloger |
 | readline | 8.3.3-r1 | GPL-3.0-or-later | apk-db-cataloger |
 | scanelf | 1.3.9-r1 | GPL-2.0-only | apk-db-cataloger |
 | sigs.k8s.io/json | v0.0.0-20250730193827-2d320260d730 |  | go-module-binary-cataloger |
@@ -8719,10 +8719,10 @@ The complete source code for Traefik is publicly available at https://github.com
 | sigs.k8s.io/kustomize/kustomize/v5 | v5.8.1 |  | go-module-binary-cataloger |
 | sigs.k8s.io/kustomize/kyaml | v0.21.1 |  | go-module-binary-cataloger |
 | sigs.k8s.io/randfill | v1.0.0 |  | go-module-binary-cataloger |
-| sigs.k8s.io/structured-merge-diff/v6 | v6.3.2 |  | go-module-binary-cataloger |
+| sigs.k8s.io/structured-merge-diff/v6 | v6.3.3 |  | go-module-binary-cataloger |
 | sigs.k8s.io/yaml | v1.6.0 |  | go-module-binary-cataloger |
 | ssl_client | 1.37.0-r31 | GPL-2.0-only | apk-db-cataloger |
-| stdlib | go1.26.9 | BSD-3-Clause | go-module-binary-cataloger |
+| stdlib | go1.26.12 | BSD-3-Clause | go-module-binary-cataloger |
 | zlib | 1.3.2-r0 | Zlib | apk-db-cataloger |
 
 ### registry.gitlab.com/swiss-armed-forces/cyber-command/cea/loom/elasticvue
