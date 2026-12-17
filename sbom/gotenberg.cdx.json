@@ -67734,7 +67734,7 @@
     {
       "dependsOn": [
         "pkg:pypi/more-itertools@10.3.0?package-id=cea85754c9ab6af0",
-        "pkg:pypi/typeguard@4.4.2?package-id=4c5b45e7f66a9340",
+        "pkg:pypi/typeguard@4.3.0?package-id=12aa4e653785a016",
         "pkg:pypi/typing-extensions@4.13.2?package-id=9481e5e6bed89efc"
       ],
       "ref": "pkg:pypi/inflect@7.3.1?package-id=341344ea3ed1bc84"
@@ -67814,14 +67814,14 @@
       "ref": "pkg:pypi/tomli@2.0.1?package-id=f209430e6ddf43f5"
     },
     {
-      "ref": "pkg:pypi/typeguard@4.3.0?package-id=12aa4e653785a016"
-    },
-    {
       "dependsOn": [
         "pkg:pypi/importlib-metadata@8.0.0?package-id=66812dbe5252e088",
         "pkg:pypi/packaging@24.2?package-id=1844081c318d1ecf",
         "pkg:pypi/typing-extensions@4.13.2?package-id=9481e5e6bed89efc"
       ],
+      "ref": "pkg:pypi/typeguard@4.3.0?package-id=12aa4e653785a016"
+    },
+    {
       "ref": "pkg:pypi/typeguard@4.4.2?package-id=4c5b45e7f66a9340"
     },
     {
