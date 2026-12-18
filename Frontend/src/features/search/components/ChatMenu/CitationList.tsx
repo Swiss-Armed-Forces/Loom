@@ -3,7 +3,7 @@ import { Box, Chip, Collapse, Tooltip, Typography } from "@mui/material";
 import { useState } from "react";
 
 import { useAppDispatch } from "@app/hooks";
-import { openFileTabThunk } from "@app/slices/searchSlice";
+import { revealAndOpenFileTabThunk } from "@app/slices/searchSlice";
 
 import { ChatCitation, MAX_CHIP_LABEL_LENGTH } from "./ChatWindow.types";
 
@@ -55,9 +55,13 @@ export const CitationList = ({ citations }: { citations: ChatCitation[] }) => {
                                     label={`${i + 1}. ${label}`}
                                     size="small"
                                     variant="outlined"
+                                    // The chip is the answer's "look here",
+                                    // so it takes the reader to the source:
+                                    // the folder tree and the result list go
+                                    // there with the sidebar.
                                     onClick={() =>
-                                        dispatch(
-                                            openFileTabThunk({
+                                        void dispatch(
+                                            revealAndOpenFileTabThunk({
                                                 fileId: c.fileId,
                                             }),
                                         )

@@ -23,6 +23,7 @@ import {
     patchFilePreview,
     prefetchNextPage,
     queueResultAdvance,
+    revealAndOpenFileTabThunk,
     revealFileThunk,
     sameVisibleRange,
     MAX_FIELD_COLUMNS,
@@ -1461,6 +1462,34 @@ describe("temporary highlight that re-enters the results", () => {
     });
 });
 
+/** A store that notes which files a preview was asked for, in order. The
+ *  request itself goes nowhere in a test, so the dispatch is the only place
+ *  the ask is visible. */
+const storeRecordingPreviewFetches = () => {
+    const asked: string[] = [];
+    const store = configureStore({
+        reducer: { search: searchSlice.reducer },
+        middleware: (getDefaultMiddleware) =>
+            getDefaultMiddleware().concat(
+                () =>
+                    (next: (action: unknown) => unknown) =>
+                    (action: unknown) => {
+                        const { type, meta } = action as {
+                            type: string;
+                            meta?: { arg?: { fileId?: string } };
+                        };
+                        if (
+                            type === fetchPreview.pending.type &&
+                            meta?.arg?.fileId
+                        )
+                            asked.push(meta.arg.fileId);
+                        return next(action);
+                    },
+            ),
+    });
+    return { store, previewFetches: () => asked };
+};
+
 describe("revealFileThunk", () => {
     beforeEach(() => {
         mockGetFile.mockReset();
@@ -1487,10 +1516,12 @@ describe("revealFileThunk", () => {
         expect(state.rightSidebarTab).toBeNull();
     });
 
-    it("highlights a file already highlighted without refetching", async () => {
-        const store = configureStore({
-            reducer: { search: searchSlice.reducer },
-        });
+    it("makes a card for a file that is already the highlight", async () => {
+        // The highlight reaches a file by routes other than this thunk - a
+        // `#fileId` the reader arrived on is one - and each leaves the card
+        // still to be made. Without it the row clicked in the folder tree
+        // scrolls the result list to a card that is not there.
+        const { store, previewFetches } = storeRecordingPreviewFetches();
 
         store.dispatch({
             type: "search/setHighlightedFileId",
@@ -1503,8 +1534,110 @@ describe("revealFileThunk", () => {
 
         const state = store.getState().search;
         expect(state.highlightedFileId).toBe("already-highlighted");
-        expect(state.temporaryFileId).toBeNull();
+        expect(state.temporaryFileId).toBe("already-highlighted");
+        expect(state.files["already-highlighted"]?.temporary).toBe(true);
+        expect(previewFetches()).toEqual(["already-highlighted"]);
         expect(state.fileDetailSelection).toEqual({ kind: "follow" });
+    });
+
+    it("re-reveals the file it already made a card for without refetching", async () => {
+        const { store, previewFetches } = storeRecordingPreviewFetches();
+
+        await store.dispatch(revealFileThunk({ fileId: "not-in-results" }));
+        await store.dispatch(revealFileThunk({ fileId: "not-in-results" }));
+
+        expect(previewFetches()).toEqual(["not-in-results"]);
+        expect(store.getState().search.temporaryFileId).toBe("not-in-results");
+    });
+});
+
+describe("revealAndOpenFileTabThunk", () => {
+    it("takes the reader to the file it opens a tab for", async () => {
+        // An attachment chip, a chat citation and a row's view-details button
+        // all mean "go to this file", so the highlight everything else
+        // follows moves with the tab. The highlight is set first and the tab
+        // second: the other order leaves the sidebar on the following tab.
+        const store = configureStore({
+            reducer: { search: searchSlice.reducer },
+        });
+
+        await store.dispatch(
+            revealAndOpenFileTabThunk({ fileId: "cited-file" }),
+        );
+
+        const state = store.getState().search;
+        expect(state.highlightedFileId).toBe("cited-file");
+        expect(state.openFileTabs.map((tab) => tab.fileId)).toEqual([
+            "cited-file",
+        ]);
+        expect(state.fileDetailSelection).toEqual({
+            kind: "file",
+            fileId: "cited-file",
+        });
+    });
+
+    it("leaves the reader where they are on a background open", async () => {
+        const store = configureStore({
+            reducer: { search: searchSlice.reducer },
+        });
+        store.dispatch(setHighlightedFileId("file-being-read"));
+
+        await store.dispatch(
+            revealAndOpenFileTabThunk({
+                fileId: "cited-file",
+                background: true,
+            }),
+        );
+
+        const state = store.getState().search;
+        expect(state.highlightedFileId).toBe("file-being-read");
+        expect(state.openFileTabs.map((tab) => tab.fileId)).toEqual([
+            "cited-file",
+        ]);
+    });
+});
+
+describe("a file revealed before any results have landed", () => {
+    // What a reader following a `#fileId` arrives in: the query comes back
+    // from localStorage already filled in, the results it describes do not,
+    // and the file is revealed while the search re-running them is still out.
+    // Only the slice's own module-level restore produces this, so it is built
+    // here rather than reached through an action.
+    const revealed = () => {
+        const restored = {
+            ...emptySearchState(),
+            query: queryWithId("pit-from-last-session", "restored"),
+        };
+        return searchSlice.reducer(
+            searchSlice.reducer(restored, setTemporaryFileId("deep-linked")),
+            setHighlightedFileId("deep-linked"),
+        );
+    };
+
+    it("is still the highlight once that search lands", () => {
+        const state = searchSlice.reducer(
+            revealed(),
+            resultsReported("q1", "restored-or-not", hits(2, "b")),
+        );
+
+        expect(state.highlightedFileId).toBe("deep-linked");
+        expect(state.temporaryFileId).toBe("deep-linked");
+        expect(selectOrderedFileIds(searchState(state))[0]).toBe("deep-linked");
+    });
+
+    it("is dropped by the next search the reader runs", () => {
+        const landed = searchSlice.reducer(
+            revealed(),
+            resultsReported("q1", "restored-or-not", hits(2, "b")),
+        );
+
+        const state = searchSlice.reducer(
+            landed,
+            resultsReported("q2", "something-else", hits(2, "c")),
+        );
+
+        expect(state.highlightedFileId).toBeNull();
+        expect(state.temporaryFileId).toBeNull();
     });
 });
 

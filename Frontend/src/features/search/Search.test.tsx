@@ -87,11 +87,20 @@ const UrlHarness = () => {
             <button onClick={() => navigate("/search?query=other")}>
                 Go to other query
             </button>
+            <button onClick={() => navigate("/search?query=eml#file-pasted")}>
+                Go to another file
+            </button>
         </>
     );
 };
 
 const renderSearch = async (url: string) => {
+    // The slice reads the document's own hash as it loads, and seeds the
+    // selection from it so the first render already agrees with the URL the
+    // page was opened with. The router here keeps a location of its own, so
+    // both are set from the same string.
+    const hashAt = url.indexOf("#");
+    window.location.hash = hashAt === -1 ? "" : url.slice(hashAt);
     const { Search } = await import("./Search");
     const { default: searchReducer } = await import("@app/slices/searchSlice");
     const { default: commonReducer } = await import("@app/slices/commonSlice");
@@ -121,6 +130,10 @@ describe("Search URL synchronisation", () => {
         mockGetLongRunningQuery.mockResolvedValue({ queryId: "pit-new" });
         mockSearchFiles.mockResolvedValue({ files: [] });
         mockGetFilesCount.mockResolvedValue({ totalFiles: 0 });
+        apiMock.getFilePreview.mockImplementation(async (fileId: string) => ({
+            fileId,
+            path: `//${fileId}.txt`,
+        }));
     });
 
     it("searches what the URL asks for when nothing is cached", async () => {
@@ -227,6 +240,56 @@ describe("Search URL synchronisation", () => {
             () => new Promise((resolve) => window.setTimeout(resolve, 50)),
         );
         expect(mockSearchFiles).toHaveBeenCalledTimes(2);
+    });
+
+    it("puts the highlight on the file a deep link names", async () => {
+        // Everything that follows the reader's cursor - the folder tree's
+        // selection and auto-expand, the result list's scroll - reads the
+        // highlight, so a shared link has to move it and not only the tab.
+        persistQuery(SORTED_QUERY);
+
+        const { store } = await renderSearch("/search?query=eml#file-shared");
+
+        await waitFor(() =>
+            expect(store.getState().search.highlightedFileId).toBe(
+                "file-shared",
+            ),
+        );
+        const state = store.getState().search;
+        expect(state.openFileTabs.map((tab) => tab.fileId)).toEqual([
+            "file-shared",
+        ]);
+        expect(state.fileDetailSelection).toEqual({
+            kind: "file",
+            fileId: "file-shared",
+        });
+    });
+
+    it("keeps that highlight once the query the page ran lands", async () => {
+        // The query comes back from localStorage, so the search the page runs
+        // on arrival is a new one against a different string - and landing it
+        // is not the reader leaving the file they followed a link to.
+        persistQuery(SORTED_QUERY);
+
+        const { store } = await renderSearch("/search?query=other#file-shared");
+
+        await waitFor(() => expect(mockSearchFiles).toHaveBeenCalledTimes(1));
+        await act(async () => {});
+        expect(store.getState().search.highlightedFileId).toBe("file-shared");
+    });
+
+    it("follows the hash of a navigation, not only the one it loaded with", async () => {
+        const { store, view } = await renderSearch("/search?query=eml");
+
+        fireEvent.click(
+            view.getByRole("button", { name: "Go to another file" }),
+        );
+
+        await waitFor(() =>
+            expect(store.getState().search.highlightedFileId).toBe(
+                "file-pasted",
+            ),
+        );
     });
 
     it("searches again when a navigation changes the query", async () => {

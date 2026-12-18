@@ -25,7 +25,7 @@ import { useDispatch } from "react-redux";
 
 import { useAppSelector } from "@app/hooks";
 import {
-    openFileTabThunk,
+    revealAndOpenFileTabThunk,
     selectQuery,
     updateQuery,
 } from "@app/slices/searchSlice";
@@ -138,8 +138,14 @@ export const NodeViewDetailsButton = ({ fileId }: { fileId: string }) => {
                 size="small"
                 onClick={(e) => {
                     e.stopPropagation();
-                    dispatch(
-                        openFileTabThunk({ fileId, background: e.ctrlKey }),
+                    // A control on a row acts for that row, so the tree ends
+                    // up marking the file the reader just clicked - the same
+                    // file the row body would have revealed.
+                    void dispatch(
+                        revealAndOpenFileTabThunk({
+                            fileId,
+                            background: e.ctrlKey,
+                        }),
                     );
                 }}
             >

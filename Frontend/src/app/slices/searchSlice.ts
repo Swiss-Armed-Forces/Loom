@@ -764,8 +764,8 @@ export const loadPersistedSearchState = (): Partial<SearchState> => {
 const persistedState = loadPersistedSearchState();
 // Seed the selection from the URL hash so the Redux→URL effect sees a match
 // on initial mount and doesn't clear the hash before the URL→Redux effect can
-// open the tab. The URL→Redux effect (syncedHashRef = "") still fires and calls
-// openFileTabThunk to ensure the tab is added to openFileTabs if it isn't yet.
+// open the tab. The URL→Redux effect (syncedHashRef = "") still fires and is
+// what puts the file in `openFileTabs` and under the highlight.
 const initialHashFileId = window.location.hash.substring(1) || null;
 
 const initialState: SearchState = {
@@ -2134,9 +2134,21 @@ export const searchSlice = createSlice({
                 }
                 const isNewQuery = state.query?.id !== action.payload.query.id;
                 // Computed before files change so we can use them after.
-                const isInitialLoad = state.query === null;
                 const isSameQueryString =
                     state.query?.query === action.payload.query.query;
+                // Whether any search has answered yet this session. The query
+                // is restored from localStorage while its results are not, so
+                // `state.query` is filled in long before one has, and the
+                // first answer is the page re-running what it was opened
+                // with rather than a search the reader asked for.
+                const isFirstLanding = state.resultsLanded === 0;
+                // What revealing a file outside the results consists of: the
+                // highlight, and the temporary card rendered for it. A reader
+                // who arrived on a `#fileId` is on that file before the
+                // page's own search answers, and that answer is not them
+                // leaving it. The two halves are kept or dropped together, so
+                // the highlight never names a card that is not in the list.
+                const keepsReveal = isSameQueryString || isFirstLanding;
                 if (isNewQuery) {
                     // Preserve files that have open tabs so their panels stay intact,
                     // but null out meta so they don't appear in the search results card view.
@@ -2150,21 +2162,21 @@ export const searchSlice = createSlice({
                             preserved[id] = {
                                 ...state.files[id],
                                 meta: null,
-                                // The highlight does not survive a new query,
-                                // so a flag carried over here would never be
-                                // cleared: the entry would keep claiming to
-                                // exist only for a highlight that is gone. The
-                                // keep-alive branch below restores the flag
-                                // where it still applies.
+                                // A flag carried over where the reveal is
+                                // dropped would never be cleared: the entry
+                                // would keep claiming to exist only for a
+                                // highlight that is gone. The branch below
+                                // restores the flag where it still applies.
                                 temporary: false,
                             };
                         }
                     });
-                    // For ID-only changes (keep-alive renewal, React strict-mode
-                    // double-mount with the same query string), also preserve the
-                    // temporary file so an out-of-results highlight is not lost.
+                    // Keep the temporary file's own entry so an out-of-results
+                    // highlight - a reader who arrived on a `#fileId`, or an
+                    // ID-only change from a keep-alive renewal or a
+                    // strict-mode double-mount - keeps the card it is on.
                     if (
-                        isSameQueryString &&
+                        keepsReveal &&
                         state.temporaryFileId &&
                         state.files[state.temporaryFileId]
                     ) {
@@ -2198,14 +2210,12 @@ export const searchSlice = createSlice({
                         // refetching what is in view.
                         state.filesInView = [];
                     }
-                    // For pure ID changes (keep-alive renewal, React strict-mode
-                    // double-mount) preserve the current index and temporary file unchanged.
-                    // For a genuine new search query capture the highlighted file ID
-                    // so it can be restored once the new results arrive below.
-                    if (!isSameQueryString && !isInitialLoad) {
+                    // A search the reader asked for is a new list to read, so
+                    // it takes them off the file they were on. The two halves
+                    // of the reveal go together: the entry preserved above is
+                    // the card the highlight names.
+                    if (!keepsReveal) {
                         state.highlightedFileId = null;
-                    }
-                    if (!isSameQueryString) {
                         state.temporaryFileId = null;
                     }
                 }
@@ -2550,12 +2560,45 @@ export const revealFileThunk = createAsyncThunk(
         const state = thunkAPI.getState() as RootState;
         const files = state.search.files;
 
-        if (!files[fileId]?.meta && fileId !== state.search.highlightedFileId) {
+        // A file outside the results needs a card of its own to be revealed
+        // on, so the test is whether that card exists - not whether the file
+        // is already the highlight. The highlight reaches a file by other
+        // routes than this thunk, a `#fileId` the reader arrived on among
+        // them, and each of those leaves the card still to be made.
+        if (!files[fileId]?.meta && state.search.temporaryFileId !== fileId) {
             thunkAPI.dispatch(setTemporaryFileId(fileId));
             thunkAPI.dispatch(fetchPreview({ fileId }));
         }
         thunkAPI.dispatch(setHighlightedFileId(fileId));
         thunkAPI.dispatch(bumpHighlightScroll("top"));
+    },
+);
+
+/** Take the reader to `fileId`: the highlight, which everything following
+ *  their cursor reads, and the file's tab at the front of the strip.
+ *
+ *  Opening a tab is asking to go to a file - an attachment chip, a chat
+ *  citation, a row's view-details button, a pasted `#fileId`. Bringing an
+ *  already-open tab back to the front is not, and goes through
+ *  `focusFileTab` instead. A background open is the reader saying they are
+ *  staying where they are, so it adds the tab and leaves the highlight.
+ *
+ *  Revealing comes first, because moving the highlight puts the File Detail
+ *  sidebar back on the following tab. */
+export const revealAndOpenFileTabThunk = createAsyncThunk(
+    "revealAndOpenFileTabThunk",
+    (
+        payload: {
+            fileId: string;
+            detailTab?: FileDetailTab;
+            background?: boolean;
+        },
+        thunkAPI,
+    ) => {
+        if (!payload.background) {
+            void thunkAPI.dispatch(revealFileThunk({ fileId: payload.fileId }));
+        }
+        void thunkAPI.dispatch(openFileTabThunk(payload));
     },
 );
 

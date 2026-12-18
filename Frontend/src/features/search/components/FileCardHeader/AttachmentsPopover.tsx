@@ -3,7 +3,7 @@ import { Menu, MenuItem, Typography } from "@mui/material";
 
 import { Attachment } from "@app/api";
 import { useAppDispatch } from "@app/hooks";
-import { openFileTabThunk } from "@app/slices/searchSlice";
+import { revealAndOpenFileTabThunk } from "@app/slices/searchSlice";
 
 import { menuJKNavigation } from "../menuKeyboardNav";
 
@@ -24,10 +24,10 @@ export const AttachmentsPopover = ({
 }: AttachmentsPopoverProps) => {
     const dispatch = useAppDispatch();
 
-    // Ctrl keeps the reader where they are; a plain click brings the
-    // attachment to the front of the File Detail strip.
+    // Ctrl keeps the reader where they are; a plain click takes them to the
+    // attachment, so the folder tree and the result list go there too.
     const handleOpen = (fileId: string, background = false) => {
-        dispatch(openFileTabThunk({ fileId, background }));
+        void dispatch(revealAndOpenFileTabThunk({ fileId, background }));
         onClose();
     };
 
