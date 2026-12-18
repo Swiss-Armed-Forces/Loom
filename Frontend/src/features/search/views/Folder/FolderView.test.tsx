@@ -9,28 +9,39 @@ import {
 import { Provider } from "react-redux";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import type { GetFilePreviewResponse } from "@app/api/index";
 import commonReducer from "@app/slices/commonSlice";
 import searchReducer, {
     DEFAULT_FOLDER_VIEW_OPTIONS,
+    fetchPreview,
+    openFileTabThunk,
     setFolderViewOptions,
+    setHighlightedFileId,
 } from "@app/slices/searchSlice";
 import type { SearchQuery } from "@features/common/utils/model";
 
 import { FolderView } from "./FolderView";
 import { ROOT_NODE } from "./folderViewState";
 
-const { mockOpenQuery, mockSearchByFilename, mockSearchTree, translate } =
-    vi.hoisted(() => ({
-        mockOpenQuery: vi.fn(),
-        mockSearchByFilename: vi.fn(),
-        mockSearchTree: vi.fn(),
-        // One function for the whole run, because the view takes `t` as an effect
-        // dependency: a fresh one per render would re-run the filter on its own.
-        translate: (key: string) => key,
-    }));
+const {
+    mockGetTreeSpine,
+    mockOpenQuery,
+    mockSearchByFilename,
+    mockSearchTree,
+    translate,
+} = vi.hoisted(() => ({
+    mockGetTreeSpine: vi.fn(),
+    mockOpenQuery: vi.fn(),
+    mockSearchByFilename: vi.fn(),
+    mockSearchTree: vi.fn(),
+    // One function for the whole run, because the view takes `t` as an effect
+    // dependency: a fresh one per render would re-run the filter on its own.
+    translate: (key: string) => key,
+}));
 
 vi.mock("@app/api/index", async (importOriginal) => ({
     ...(await importOriginal<typeof import("@app/api/index")>()),
+    getTreeSpine: mockGetTreeSpine,
     openFilenameSearchQuery: mockOpenQuery,
     searchByFilename: mockSearchByFilename,
     searchTree: mockSearchTree,
@@ -39,6 +50,13 @@ vi.mock("@app/api/index", async (importOriginal) => ({
 vi.mock("react-i18next", () => ({
     useTranslation: () => ({ t: translate }),
 }));
+
+// The spine is fetched from an effect and its result dereferenced without a
+// guard, so a block that never highlights a file still needs an answer here:
+// an unmocked call throws inside that effect rather than where it is missing.
+beforeEach(() => {
+    mockGetTreeSpine.mockResolvedValue({ nodes: [] });
+});
 
 /** What the left sidebar's global folder panel runs on: every file, no snapshot. */
 const GLOBAL_FOLDER_QUERY: SearchQuery = {
@@ -264,5 +282,78 @@ describe("the folder panel's view options", () => {
         // so flushing that pass is enough to catch one.
         await act(async () => {});
         expect(mockSearchTree).toHaveBeenCalledTimes(1);
+    });
+});
+
+/** Put a file in the cache with a path, which is all the panel reads of it.
+ *
+ *  The issue time rises with every seed, because the slice drops a preview
+ *  older than the one an entry already holds: a re-seed moving a file's path
+ *  would otherwise be discarded and the test would assert against the old
+ *  one. */
+let seedIssuedAt = 0;
+const seedFile = (fileId: string, path: string) =>
+    fetchPreview.fulfilled(
+        {
+            query: GLOBAL_FOLDER_QUERY,
+            preview: { fileId, path } as GetFilePreviewResponse,
+            fields: [],
+            issuedAt: ++seedIssuedAt,
+            authoritative: false,
+        },
+        "seed",
+        { fileId },
+    );
+
+/** The paths the panel has asked for a spine for, in order. */
+const spinePaths = () =>
+    mockGetTreeSpine.mock.calls.map(([, fullPath]) => fullPath);
+
+describe("the folder panel's selection", () => {
+    beforeEach(() => {
+        vi.clearAllMocks();
+        mockSearchTree.mockResolvedValue({ nodes: [], nextPageCursor: null });
+    });
+
+    it("stays on the highlighted file when a File Detail tab comes to the front", async () => {
+        // The panel and the result list have to agree on what is selected, so
+        // the tree reads the highlight alone. Bringing a tab to the front says
+        // only what that sidebar shows.
+        const store = renderFolderView(GLOBAL_FOLDER_QUERY);
+
+        act(() => {
+            store.dispatch(seedFile("file-a", "//reports/a.txt"));
+            store.dispatch(seedFile("file-b", "//invoices/b.txt"));
+            store.dispatch(setHighlightedFileId("file-a"));
+        });
+        await waitFor(() => expect(spinePaths()).toEqual(["//reports/a.txt"]));
+
+        // Through the thunk the rest of the app opens a tab with, so a step
+        // added to it - moving the highlight, say - is a step this test sees.
+        act(() => {
+            void store.dispatch(openFileTabThunk({ fileId: "file-b" }));
+        });
+
+        expect(spinePaths()).toEqual(["//reports/a.txt"]);
+    });
+
+    it("moves to the row whose view-details button is clicked", async () => {
+        // Two controls on one row, so they act on the same file: the row body
+        // reveals it, and so does the button sitting in it.
+        mockSearchTree.mockResolvedValue({
+            nodes: [{ fullPath: "//reports/a.txt", fileId: "file-a" }],
+            nextPageCursor: null,
+        });
+        const store = renderFolderView(GLOBAL_FOLDER_QUERY);
+
+        fireEvent.click(
+            await screen.findByRole("button", {
+                name: "generalSearchView.viewDetails",
+            }),
+        );
+
+        const state = store.getState().search;
+        expect(state.highlightedFileId).toBe("file-a");
+        expect(state.openFileTabs.map((tab) => tab.fileId)).toEqual(["file-a"]);
     });
 });

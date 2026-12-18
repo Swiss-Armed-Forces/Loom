@@ -4,7 +4,7 @@ import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 
 import { Attachment } from "@app/api";
 import { useAppDispatch } from "@app/hooks";
-import { openFileTabThunk } from "@app/slices/searchSlice";
+import { revealAndOpenFileTabThunk } from "@app/slices/searchSlice";
 
 import { AttachmentsPopover } from "./AttachmentsPopover";
 import styles from "./FileAttachments.module.css";
@@ -53,9 +53,11 @@ export const FileAttachments = ({
         return () => ro.disconnect();
     }, [attachments, maxWidthRatio]);
 
+    // Ctrl keeps the reader where they are; a plain click takes them to the
+    // attachment, so the folder tree and the result list go there too.
     const handleOpenDirect = useCallback(
         (fileId: string, background = false) => {
-            dispatch(openFileTabThunk({ fileId, background }));
+            void dispatch(revealAndOpenFileTabThunk({ fileId, background }));
         },
         [dispatch],
     );

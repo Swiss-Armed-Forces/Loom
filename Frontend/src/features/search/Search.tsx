@@ -17,7 +17,7 @@ import {
 } from "@app/slices/commonSlice";
 import {
     fetchPreview,
-    openFileTabThunk,
+    revealAndOpenFileTabThunk,
     selectFileDetailSelection,
     selectWebSocketPubSubMessage,
     focusFollowTab,
@@ -218,8 +218,9 @@ export const Search = () => {
         );
     }, [selection]); // eslint-disable-line react-hooks/exhaustive-deps
 
-    // URL hash → Redux: open or switch to the file tab when the hash changes
-    // (covers initial page load, Back/Forward, and direct URL pasting).
+    // URL hash → Redux: reveal the file and bring its tab to the front when
+    // the hash changes (covers initial page load, Back/Forward, and direct
+    // URL pasting).
     useEffect(() => {
         const fileId = location.hash.substring(1);
         if (syncedHashRef.current === location.hash) return;
@@ -230,7 +231,16 @@ export const Search = () => {
             dispatch(focusFollowTab());
             return;
         }
-        dispatch(openFileTabThunk({ fileId }));
+        // The hash names the file the reader came for, so it is where their
+        // cursor is as well as what the sidebar shows: the folder tree's
+        // selection, its auto-expand and the result list's scroll all follow
+        // the highlight.
+        //
+        // Arriving on a file is reading it, so the auto-actions the reader
+        // turned on run for it exactly as they do for a card they land on in
+        // the list - mark-as-seen by default, and whatever else they asked
+        // every file they open to get.
+        void dispatch(revealAndOpenFileTabThunk({ fileId }));
     }, [location.hash]); // eslint-disable-line react-hooks/exhaustive-deps
 
     // Redux → URL: persist search state in URL query params.

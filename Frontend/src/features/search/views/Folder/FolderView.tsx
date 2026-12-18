@@ -44,7 +44,6 @@ import {
     stopLoadingIndicator,
 } from "@app/slices/commonSlice";
 import {
-    selectFileDetailFileId,
     selectFiles,
     selectFilteredFolderViewOptions,
     selectFolderViewOptions,
@@ -195,9 +194,11 @@ export const FolderView = ({
     const reduxSearchQuery = useAppSelector(selectQuery);
     const searchQuery = queryOverride ?? reduxSearchQuery;
     const isLoading = useAppSelector(selectIsLoading);
-    const detailFileId = useAppSelector(selectFileDetailFileId);
-    const highlightedFileId = useAppSelector(selectHighlightedFileId);
-    const focusedFileId = detailFileId ?? highlightedFileId;
+    // The highlighted file, and not the File Detail sidebar's tab: the tree
+    // marks the same file the result list marks, so the two panels never
+    // disagree about what is selected. Bringing a file tab to the front says
+    // only what that sidebar shows.
+    const focusedFileId = useAppSelector(selectHighlightedFileId);
     const files = useAppSelector(selectFiles);
     const focusedFilePath = focusedFileId
         ? (files[focusedFileId]?.preview?.path ?? null)
@@ -217,7 +218,7 @@ export const FolderView = ({
     const searchQueryRef = useRef(searchQuery);
     searchQueryRef.current = searchQuery;
     // Tracks only nodes the user explicitly expanded/collapsed. Auto-expanded
-    // ancestors (from card/tab navigation) are not stored here so they are
+    // ancestors (from the highlight moving) are not stored here so they are
     // discarded when the focused file changes.
     // Initialised from the Redux-persisted value so expansion survives
     // sidebar panel switches and page reloads.
@@ -541,10 +542,16 @@ export const FolderView = ({
         // ancestor in parallel so the user sees complete folder contents.
         if (!focusedFilePath) return;
 
+        // The focus moving leaves the tree it was fetched for standing, so
+        // `dispatchForThisTree` lets these responses through. Two focused
+        // files in a row therefore race, and `EXPANDED_NODES_CHANGED`
+        // replaces the expanded set rather than merging into it - the loser
+        // landing last would collapse the winner's ancestors.
+        let cancelled = false;
         const dispatchSpine = dispatchForThisTree();
         getTreeSpine(searchQuery, focusedFilePath)
             .then((result) => {
-                if (result.nodes.length === 0) return;
+                if (cancelled || result.nodes.length === 0) return;
                 dispatchSpine({
                     type: FolderViewActionType.SPINE_NODES_MERGED,
                     nodes: result.nodes,
@@ -573,6 +580,7 @@ export const FolderView = ({
                         treePageRef.current,
                     )
                         .then((children) => {
+                            if (cancelled) return;
                             dispatchSpine({
                                 type: FolderViewActionType.CHILDREN_ADDED,
                                 children: children.nodes,
@@ -586,7 +594,13 @@ export const FolderView = ({
                         });
                 });
             })
-            .catch(() => toast.error("Cannot locate file in folder tree."));
+            .catch(() => {
+                if (cancelled) return;
+                toast.error("Cannot locate file in folder tree.");
+            });
+        return () => {
+            cancelled = true;
+        };
     }, [focusedFileId, focusedFilePath, searchQuery, dispatchForThisTree]);
 
     // Drop the loaded tree so the next render fetches it again from the root.

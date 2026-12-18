@@ -5,7 +5,7 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 
 import { useAppDispatch } from "@app/hooks";
-import { openFileTabThunk } from "@app/slices/searchSlice";
+import { revealAndOpenFileTabThunk } from "@app/slices/searchSlice";
 import { LazyTooltip } from "@features/common/components";
 
 interface NavigateToParentProps {
@@ -16,8 +16,15 @@ export const NavigateToParent = memo(({ parentId }: NavigateToParentProps) => {
     const { t } = useTranslation();
     const dispatch = useAppDispatch();
 
+    // Ctrl keeps the reader where they are; a plain click takes them to the
+    // parent, so the folder tree and the result list go there too.
     const handleClick = (e: React.MouseEvent) => {
-        dispatch(openFileTabThunk({ fileId: parentId, background: e.ctrlKey }));
+        void dispatch(
+            revealAndOpenFileTabThunk({
+                fileId: parentId,
+                background: e.ctrlKey,
+            }),
+        );
     };
 
     const label = t("resultCard.navigateToParent");
