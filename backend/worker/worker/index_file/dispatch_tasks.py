@@ -201,7 +201,7 @@ def dispatch_remove_tag(
     # otherwise end the phrase and leave the sweep unable to find its files.
     query = QueryParameters(search_string=f'tags: "{escape_lucene_phrase(tag)}"')
     file_repository = get_file_repository()
-    for file in file_repository.get_generator_by_query(
+    for file in file_repository.get_id_generator_by_query(
         query=build_scan_query(file_repository, query)
     ):
         dispatch_remove_tag_from_file.s(file_id=file.id_, tag=tag).delay().forget()

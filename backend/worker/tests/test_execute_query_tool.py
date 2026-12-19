@@ -185,8 +185,13 @@ def test_only_the_fields_the_file_requires_are_fetched():
     _run(_QUERY)
 
     call_kwargs = file_repository.get_page_by_query.call_args.kwargs
-    assert "content" not in call_kwargs["source_includes"]
-    assert "embeddings" not in call_kwargs["source_includes"]
+    source_filter = call_kwargs["source_filter"]
+    assert source_filter.excludes == []
+    # What the repository fetches for an include filter: the fields a File cannot be
+    # validated without, plus whatever the filter names on top of them.
+    fetched = [*File.required_source_fields(), *source_filter.includes]
+    assert "content" not in fetched
+    assert "embeddings" not in fetched
     # The snippet comes from a highlight that falls back to the start of content.
     assert call_kwargs["leading_snippet_highlight"].field == "content"
 

@@ -397,7 +397,9 @@ class GlobalPersisterWorker(Generic[RepositoryObjectT]):
             if len(objects) > 0 and is_memory_pressure():
                 return False
 
-            # Load object
+            # Load the object complete, with no source filter: the flush writes the
+            # whole document back, so a field this read did not fetch would be
+            # persisted as the default the model gives it.
             obj = await asyncio.to_thread(
                 self._repository.get_by_id, object_mutation.object_id
             )

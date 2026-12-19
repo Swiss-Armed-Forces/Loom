@@ -23,7 +23,7 @@ from elasticsearch.dsl.connections import get_connection
 from elasticsearch.dsl.document_base import DocumentBase
 from elasticsearch.dsl.response import Response
 from elasticsearch.helpers import streaming_bulk
-from pydantic import BaseModel, Field, computed_field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, computed_field, model_validator
 from pydantic.main import IncEx
 
 from common.messages.messages import (
@@ -160,6 +160,81 @@ class PointInTimeExpiredError(Exception):
         super().__init__(message)
 
 
+class SourceFilter(BaseModel):
+    """Which ``_source`` fields one read fetches.
+
+    A read that names a filter answers with a **partial** object: every field outside
+    the filter holds its default on the model rather than the value the document
+    carries.  Such an object is for reading only, and ``to_es_dict`` refuses it --
+    ``save`` and ``bulk_save`` replace the whole document, so writing one back persists
+    those defaults over values the read never looked at, silently and for every omitted
+    field at once.  ``update`` writes only the fields its ``include`` names, and is
+    refused all the same: ``to_es_dict`` cannot tell a field the read fetched from one
+    the model defaulted, so it cannot tell which of the two an ``include`` has named.
+
+    A filter narrows in one direction.  Naming the fields to fetch is the direction a
+    caller that reads a fixed handful of them takes; naming the fields to leave out is
+    for a caller that goes on to serialise whatever the document happens to carry,
+    where a list of wanted fields cannot be kept complete.  Combining the two would
+    leave a field's absence attributable to either.
+
+    The fields the object cannot be validated without are added by the repository, so
+    an ``includes`` filter names only what its caller goes on to read -- and a filter
+    that names nothing at all fetches exactly those, which is the whole of what a
+    caller asking whether a document exists needs.
+
+    Instances are frozen.  A filter is stamped onto every object the read it was issued
+    with produced, and the module-level ones are shared by every read through them, so a
+    mutation would change what objects already handed out report they were read with.
+
+    Attributes:
+        includes: Dotted ``_source`` paths to fetch, beside the ones every read of the
+            type fetches anyway.  Those are the required fields of the type itself: a
+            path naming ``a.b`` fetches that leaf of ``a`` alone, so the caller that
+            names it is responsible for every field ``a`` cannot be validated without.
+        excludes: Dotted ``_source`` paths to leave out of an otherwise complete read.
+            Wildcards are refused -- ``_source`` accepts them, and one that happened to
+            match a required field would drop it past the check that a read cannot
+            leave a required field out.
+    """
+
+    model_config = ConfigDict(frozen=True)
+
+    includes: list[str] = Field(default_factory=list)
+    excludes: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _narrows_in_one_direction(self) -> "SourceFilter":
+        if self.includes and self.excludes:
+            raise ValueError(
+                "A source filter names the fields to fetch or the fields to leave"
+                " out, not both."
+            )
+        return self
+
+    @model_validator(mode="after")
+    def _leaves_out_named_fields_only(self) -> "SourceFilter":
+        wildcards = [path for path in self.excludes if "*" in path]
+        if wildcards:
+            raise ValueError(
+                f"A source filter cannot leave out a wildcard path: {', '.join(wildcards)}."
+                " What such a path matches is decided inside Elasticsearch, so a"
+                " required field among them would be dropped unnoticed."
+            )
+        return self
+
+
+class PartialObjectWriteError(Exception):
+    """Raised when an object produced by a narrowed read is serialised for a write.
+
+    An object whose ``_source`` was filtered carries a default wherever the read did not
+    look, and ``save`` and ``bulk_save`` replace the whole document, so a write persists
+    those defaults over the stored values.  ``update`` writes a named subset of the
+    fields and is refused too, because the object no longer says which of its values
+    came from the document.  A caller that writes has to read the object complete.
+    """
+
+
 class _EsMeta(BaseModel):
     id: UUID = Field(default_factory=uuid4)
     index: str | None = None
@@ -218,10 +293,43 @@ class EsRepositoryObject(RepositoryObject):
     # have an exact match on all other sort fields.
     sort_unique: UUID = Field(default_factory=uuid4)
     hidden: bool = False
+    # What the read that produced this object fetched, None for a complete document.
+    # Excluded from serialisation because it describes the read and not the document,
+    # and because emitting it is precisely what `to_es_dict` refuses to do.
+    #
+    # Excluding it means it does not survive a serialisation round trip either: an
+    # object dumped with `model_dump`/`model_dump_json` and validated back comes out
+    # looking complete. A caller of `model_validate_json` therefore learns nothing about
+    # whether the fields are all there, and one that writes the result has to know where
+    # the JSON came from. Celery keeps it, but only because `task_serializer` is
+    # "pickle", which carries `__dict__` rather than a dump.
+    source_filter: SourceFilter | None = Field(default=None, exclude=True)
+
+    @classmethod
+    def required_source_fields(cls) -> list[str]:
+        """Field names a narrowed read of this type cannot leave out.
+
+        A ``_source`` filter that drops one of these answers with a document that does
+        not validate at all, so every narrowed read fetches them whether or not its
+        caller named them.
+
+        These are pydantic field names, and so are the ``_source`` keys they have to
+        match: ``to_es_dict`` dumps without ``by_alias``, and the one key it renames is
+        ``id_`` to ``id``, which is computed rather than required.  A required field
+        declaring an alias would break that correspondence, and this is where the two
+        would have to be reconciled.
+        """
+        return [name for name, field in cls.model_fields.items() if field.is_required()]
 
     def to_es_dict(
         self, include: IncEx | None = None, exclude: IncEx | None = None
     ) -> dict:
+        if self.source_filter is not None:
+            raise PartialObjectWriteError(
+                f"{type(self).__name__} was read with a source filter"
+                f" ({self.source_filter.model_dump_json()}) and carries a default for"
+                " every field outside it. Read it complete before writing it."
+            )
         es_dict = self.model_dump(mode="json", include=include, exclude=exclude)
         # Expose id_ as 'id' in the ES body so it is searchable as id:<uuid>
         if "id_" in es_dict:
@@ -499,6 +607,31 @@ class LeadingSnippetHighlight(BaseModel):
     max_chars: int
 
 
+#: Fetched by every narrowed read on top of what its filter names, so that a resolved
+#: include list is never empty -- which Elasticsearch would read as no filter at all
+#: rather than as no fields. The document's own id is the one field every object of
+#: every index carries.
+_ALWAYS_INCLUDED_SOURCE_FIELD = "id"
+
+
+class _SourceSelection(NamedTuple):
+    """The ``_source`` parameters one read hands Elasticsearch.
+
+    A ``SourceFilter`` narrows in one direction, so at most one of the two is populated
+    and the other is ``None``; a read that does not narrow at all leaves both ``None``.
+    ``None`` is what carries that to Elasticsearch: both ``Search.source`` and the
+    ``get`` API leave out a parameter given as ``None``, so a read passes the pair on as
+    it stands and ``_select_source`` alone decides what it holds.
+
+    Attributes:
+        includes: Fields to fetch, or ``None`` where the read does not name them.
+        excludes: Fields to leave out, or ``None`` where the read leaves out none.
+    """
+
+    includes: list[str] | None
+    excludes: list[str] | None
+
+
 class BaseEsRepository(  # pylint: disable=too-many-public-methods
     BaseRepository[EsRepositoryObjectT],
     Generic[EsRepositoryDocumentT, EsRepositoryObjectT],
@@ -556,11 +689,72 @@ class BaseEsRepository(  # pylint: disable=too-many-public-methods
         return document
 
     def _document_to_object(
-        self, document: EsRepositoryDocumentT
+        self,
+        document: EsRepositoryDocumentT,
+        source_filter: SourceFilter | None = None,
     ) -> EsRepositoryObjectT:
+        """Restore one object from a hit.
+
+        Args:
+            source_filter: The filter the read was issued with, carried onto the
+                object so that writing it back raises instead of persisting the
+                defaults it holds for the fields the filter left out.
+        """
         document_dict = document.to_es_dict()
         obj = self._object_type.model_validate(document_dict)
+        if source_filter is not None:
+            # Assigned only where there is one: this runs per hit of every read,
+            # filtered or not, and assignment is validated on these models.
+            obj.source_filter = source_filter
         return obj
+
+    def _select_source(self, source_filter: SourceFilter | None) -> _SourceSelection:
+        """Resolve a filter into the ``_source`` parameters of one read.
+
+        No filter resolves to the pair that fetches a whole ``_source``, so that every
+        read asks this one question whether or not it narrows.
+
+        The check below is over top-level field names, which is as far as
+        ``required_source_fields`` reaches.  A filter naming ``a.b`` is the caller's to
+        get right: Elasticsearch returns that leaf of ``a`` alone, and a required field
+        of ``a`` left unnamed fails inside validation.
+
+        Raises:
+            ValueError: when the filter leaves out a field the object cannot be
+                validated without, which would make every such read fail deep inside
+                validation rather than here.
+        """
+        if source_filter is None:
+            return _SourceSelection(includes=None, excludes=None)
+        required = self._object_type.required_source_fields()
+        if source_filter.excludes:
+            dropped = [field for field in required if field in source_filter.excludes]
+            if dropped:
+                raise ValueError(
+                    f"A read of {self._object_type.__name__} cannot leave out"
+                    f" {', '.join(dropped)}: the object does not validate without it."
+                )
+            return _SourceSelection(
+                includes=None, excludes=list(source_filter.excludes)
+            )
+        return _SourceSelection(
+            includes=unique_list(
+                [
+                    _ALWAYS_INCLUDED_SOURCE_FIELD,
+                    *required,
+                    *source_filter.includes,
+                ]
+            ),
+            excludes=None,
+        )
+
+    def _narrow_search_source(
+        self, search: Search[EsRepositoryDocumentT], source_filter: SourceFilter | None
+    ) -> Search[EsRepositoryDocumentT]:
+        """Apply a filter to a search, which fetches a whole ``_source`` where there is
+        none."""
+        selection = self._select_source(source_filter)
+        return search.source(includes=selection.includes, excludes=selection.excludes)
 
     def _fetch_field_mappings(self, fields: list[str]) -> _FieldMappings:
         """Read what the index maps the given fields as, in one round trip."""
@@ -699,14 +893,20 @@ class BaseEsRepository(  # pylint: disable=too-many-public-methods
         sort_field: SortField,
     ) -> Search[EsRepositoryDocumentT]:
         """Apply sorting, the search_after cursor and the page size for a single page of
-        results."""
+        results.
+
+        The page size is capped at what Elasticsearch returns from one search at all:
+        a caller deriving it from a configured bound -- as the kNN searches do, from
+        how many files one clause may reach -- otherwise turns a large configured value
+        into a ``search_phase_execution_exception`` instead of a short page.
+        """
         search = self._apply_sort(search=search, sort_field=sort_field)
         if pagination_params.sort_id:
             search = search.extra(
                 search_after=pagination_params.sort_id,
             )
         return search.extra(
-            size=pagination_params.page_size,
+            size=min(pagination_params.page_size, MAX_PAGE_SIZE),
         )
 
     # pylint: disable=too-many-arguments, too-many-positional-arguments
@@ -829,14 +1029,29 @@ class BaseEsRepository(  # pylint: disable=too-many-public-methods
         point_in_time_id: str = point_in_time["id"]
         return point_in_time_id
 
-    def get_by_id(self, id_: UUID) -> EsRepositoryObjectT | None:
+    def get_by_id(
+        self, id_: UUID, source_filter: SourceFilter | None = None
+    ) -> EsRepositoryObjectT | None:
+        """Load one object by its id.
+
+        Args:
+            source_filter: When given, narrows the fetched ``_source`` to the fields
+                it names.  The object that comes back is partial and cannot be
+                written -- see ``SourceFilter``.
+        """
+        selection = self._select_source(source_filter)
         try:
-            document = self._document_type.get(str(id_), using=self._elasticsearch)
+            document = self._document_type.get(
+                str(id_),
+                using=self._elasticsearch,
+                source_includes=selection.includes,
+                source_excludes=selection.excludes,
+            )
         except NotFoundError:
             return None
         if document is None:
             return document
-        obj = self._document_to_object(document)
+        obj = self._document_to_object(document, source_filter=source_filter)
         return obj
 
     def get_by_deduplication_fingerprint(
@@ -880,7 +1095,7 @@ class BaseEsRepository(  # pylint: disable=too-many-public-methods
         query: QueryParameters,
         pagination_params: PaginationParameters,
         sort_params: SortingParameters | None = None,
-        source_includes: list[str] | None = None,
+        source_filter: SourceFilter | None = None,
         leading_snippet_highlight: LeadingSnippetHighlight | None = None,
     ) -> PagedSearchResult[EsRepositoryObjectT]:
         """Return one page of results with the true ES total hit count.
@@ -891,9 +1106,9 @@ class BaseEsRepository(  # pylint: disable=too-many-public-methods
         ``has_more`` is exact even when the result set size is a multiple of the page size.
 
         Args:
-            source_includes: When given, restricts the fetched _source to these
-                fields.  It has to list every field required to build the object,
-                not only the ones the caller goes on to read.
+            source_filter: When given, narrows the fetched ``_source``.  The objects
+                on the page are then partial and cannot be written -- see
+                ``SourceFilter``.
             leading_snippet_highlight: When given, the field gets a highlight that
                 falls back to the start of the field, see LeadingSnippetHighlight.
         """
@@ -903,8 +1118,7 @@ class BaseEsRepository(  # pylint: disable=too-many-public-methods
         # The upper bound is what ES returns in a single search at all.
         page_size = min(max(pagination_params.page_size, 1), MAX_PAGE_SIZE - 1)
         search = self._get_search_by_query(query=query)
-        if source_includes is not None:
-            search = search.source(includes=source_includes)
+        search = self._narrow_search_source(search, source_filter)
         if leading_snippet_highlight is not None:
             # Registered after the wildcard highlight of _get_search_by_query so
             # that this field's options win over the ones inherited from "*".
@@ -926,7 +1140,10 @@ class BaseEsRepository(  # pylint: disable=too-many-public-methods
         hits = list(result.hits)
         page = hits[:page_size]
         return PagedSearchResult(
-            objs=[self._document_to_object(hit) for hit in page],
+            objs=[
+                self._document_to_object(hit, source_filter=source_filter)
+                for hit in page
+            ],
             total_hits=result.hits.total.value,  # type: ignore[attr-defined]
             count_relation=result.hits.total.relation,  # type: ignore[attr-defined]
             # Derived from the page actually returned, so has_more can never
@@ -1088,16 +1305,25 @@ class BaseEsRepository(  # pylint: disable=too-many-public-methods
         id_: UUID,
         query: QueryParameters,
         full_highlight_context: bool,
+        source_filter: SourceFilter | None = None,
     ) -> EsRepositoryObjectT | None:
-        """Load details of an object, includes highlights based on the query."""
+        """Load details of an object, includes highlights based on the query.
+
+        Args:
+            source_filter: When given, narrows the fetched ``_source``.  The object
+                that comes back is then partial and cannot be written -- see
+                ``SourceFilter``.  Highlights are unaffected: Elasticsearch
+                highlights from the index, not from the ``_source`` it ships.
+        """
         search: Search[EsRepositoryDocumentT] = self._get_search_by_query(
             query=query, full_highlight_context=full_highlight_context
         )
         search = search.filter("term", _id=str(id_))
+        search = self._narrow_search_source(search, source_filter)
         result = self._execute_search_with_query(search=search, query=query)
         if len(result.hits) < 1:
             return None
-        return self._document_to_object(result.hits[0])
+        return self._document_to_object(result.hits[0], source_filter=source_filter)
 
     def save(self, obj: EsRepositoryObjectT):
         """Persists the object and updates its ES metadata in-place."""

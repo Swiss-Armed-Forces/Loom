@@ -124,9 +124,10 @@ class RankedSearchEmbedding(ScoredSearchEmbedding):
 class _ChunkScores(NamedTuple):
     """The two factors of a chunk's score, kept apart from the hit that carried them.
 
-    A ``KnnSearchEmbedding`` carries a whole ``File``; holding one per distinct chunk
-    for the length of the fold would pin every file the search reached in memory, while
-    the key beside this already carries everything else the result needs.
+    A ``KnnSearchEmbedding`` carries the ``File`` its chunk belongs to, and the key
+    beside this already carries everything the result needs of it, so holding the hit
+    for the length of the fold would keep one object per distinct chunk alive for
+    nothing.
     """
 
     file_score: float
@@ -417,7 +418,7 @@ def fetch_scored_search_embeddings(
     The union is bounded in advance -- one clause reaches at most
     ``tool.rag_search.files_per_probe`` files -- so the page size is set to that bound
     and the whole result comes back in one request. Left to scan, the search would
-    re-issue every kNN clause once per page of ten.
+    re-issue every kNN clause once per ``DEFAULT_PAGE_SIZE``-sized scan page.
     """
     embeddings = get_lazybytes_service().load_object(embeddings_lazy)
     files_k = settings.tool.rag_search.files_per_probe

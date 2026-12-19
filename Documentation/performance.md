@@ -23,6 +23,58 @@ read it too.
 The header is added by `backend/api/api/server_timing.py` and exposed in
 `backend/api/api/api.py`.
 
+## What a read fetches
+
+A `File` is one Elasticsearch document holding a few hundred bytes of display metadata alongside the
+two fields that dominate it: the extracted `content`, capped at `TIKA_MAX_TEXT_SIZE`, and the
+`embeddings` array — one vector of `llm.embedding.dimensions` floats per text chunk, which for a
+document at that cap is thousands of them. The vectors sit in `_source` on purpose:
+`exclude_source_vectors` is pinned to `false` at index creation (`BaseEsRepository.init`) because
+the persister re-reads whole documents and writes them back whole, and a read that came back without
+them would persist them away. So a read that does not narrow `_source` materialises the vectors
+three times over — the JSON on the wire, the dict the client parses, and the pydantic model — and a
+handful of concurrent requests for one such document is enough to reach the API pod's memory limit.
+
+**A read therefore names the fields it uses.** `SourceFilter`
+(`backend/common/common/models/es_repository.py`) is what it names them with, and
+`get_by_id`, `get_by_id_with_query` and `get_page_by_query` all take one:
+
+- **`includes`** names the fields to fetch. The repository adds the ones the object cannot be
+  validated without (`EsRepositoryObject.required_source_fields`), so a caller lists only what it
+  goes on to read — and a filter naming nothing at all fetches exactly those, which is what an
+  existence check reads. This is the direction for a caller that reads a fixed handful of fields —
+  `GET /v1/files/{file_id}/preview`, the kNN search, the download, thumbnail and rendered routes.
+- **`excludes`** names the fields to leave out of an otherwise complete read. This is the direction
+  for a caller that serialises whatever the document happens to carry and so cannot keep a list of
+  wanted fields complete — `GET /v1/files/{file_id}`, whose `raw` field is the document.
+
+A filter narrows in one direction or the other, never both.
+
+**An object a filtered read produced cannot be written.** It carries the filter it was read with,
+and `to_es_dict` raises `PartialObjectWriteError` rather than serialise it — `save` and `bulk_save`
+replace the whole document, so writing one back would persist a default over each field the read
+never looked at, for all of them at once and without a trace. `update` writes only the fields its
+`include` names and is refused all the same, because `to_es_dict` cannot tell a value the read
+fetched from one the model defaulted.
+
+Two things that guard does not reach, which is what makes the rule a rule rather than a safety net:
+
+- **An object copied field by field into a fresh model carries no filter**, so nothing stops the
+  copy from being written. A read that feeds such a copy has to fetch every field the copy takes —
+  `FileSchedulingService.reindex_file` reads one `File` and saves a newly built one over its id.
+- **The filter does not survive serialisation.** It is excluded from `model_dump`, so a `File`
+  dumped to JSON and validated back looks complete whatever the read it came from fetched. The
+  archive is that round trip: the export writes one JSON document per file and the import validates
+  each back into a `File` and bulk-saves it over the stored one, so the export reads whole.
+
+The persister (`backend/worker/worker/utils/persister_base.py`) is the only component that reads a
+`File` back and writes it whole, and it reads with no filter for that reason.
+
+Highlights are unaffected by a filter: Elasticsearch computes them before it cuts `_source` down to
+what the response ships. `LeadingSnippetHighlight` builds on that — it asks for the leading
+characters of a field the read left out, so a capped snippet costs the snippet rather than the
+whole field. `execute_query`'s content snippet is the one caller.
+
 ## Which indexing work goes first
 
 An upload made through the browser while the crawler is working through a stick lands in the same

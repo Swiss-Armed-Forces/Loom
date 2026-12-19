@@ -531,7 +531,8 @@ becomes the commit message. There it is dated, attributed and reachable from `gi
 - `Documentation/python-client.md` - The generated Python client: installing it from a deployment's
   own package index, what that index carries air-gapped, and regenerating it
 - `Documentation/demo-mode.md` - The standalone frontend demo and its GitLab Pages deployment
-- `Documentation/performance.md` - Finding out what is slow
+- `Documentation/performance.md` - Finding out what is slow, and what a read fetches: `SourceFilter`
+  and why a filtered object cannot be written
 - `Documentation/debugging.md` - Attaching a debugger to a component of a `--development` cluster:
   the forwarded ports, where each listener is declared, and why one may not attach
 - `Documentation/frontend-debugging.md` - Driving the running frontend with Playwright. **Debug

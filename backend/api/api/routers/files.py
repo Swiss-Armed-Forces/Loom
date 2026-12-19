@@ -11,6 +11,7 @@ from common.dependencies import (
 )
 from common.file.file_repository import (
     HISTOGRAM_STAT_REGISTRY,
+    MIME_SOURCE_FIELDS,
     PREVIEW_FIELDS_REGISTRY,
     TERMS_STAT_REGISTRY,
     Attachment,
@@ -33,6 +34,7 @@ from common.models.es_repository import (
     PaginationParameters,
     SortDirection,
     SortingParameters,
+    SourceFilter,
 )
 from common.services.lazybytes_service import (
     FileStorageLazyBytes,
@@ -53,6 +55,7 @@ from common.services.task_scheduling_service import (
 from common.settings import TREE_PATH_MAX_ELEMENT_COUNT, settings
 from common.task_object.task_object import TaskRecord
 from common.utils.pydantic_field_paths import traverse_attr_path
+from common.utils.unique_list import unique_list
 from elasticsearch import BadRequestError
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, UploadFile
 from fastapi.responses import StreamingResponse
@@ -79,6 +82,72 @@ TREE_CURSOR_MAX_LENGTH = 4096
 
 
 SOURCE_ID = "api-upload"
+
+#: What a route that needs the document to be there, and next to nothing off it,
+#: reads: a filter naming no field at all fetches the fields a `File` cannot be
+#: validated without and stops there. `full_name` is one of them, so `short_name` and
+#: `full_path` come with it.
+_MINIMAL_SOURCE_FILTER = SourceFilter()
+
+#: What `GET /{file_id}/download` reads on top of the minimum: the handle the bytes
+#: are streamed through. The `short_name` and `size` of the reply headers come from
+#: fields every read fetches anyway.
+_FILE_DOWNLOAD_SOURCE_FILTER = SourceFilter(includes=["storage_data"])
+
+#: What `GET /{file_id}/preview` reads whichever preview fields are asked for: every
+#: field the response is built from outside the registry. The fields a registry entry
+#: is read through are added per request by `_preview_source_filter`, because `content`
+#: and `summary` are among them and `content` is capped at `TIKA_MAX_TEXT_SIZE`.
+_PREVIEW_RESPONSE_SOURCE_FIELDS = [
+    "parent_id",
+    "tags",
+    "flagged",
+    "hidden",
+    "seen",
+    "content_truncated",
+    "thumbnail_data",
+    "thumbnail_total_frames",
+    "attachments",
+    "is_spam",
+    "attachments_skipped",
+    "detected_language",
+    "state",
+    *MIME_SOURCE_FIELDS,
+]
+
+#: What `GET /{file_id}` reads. Its `raw` field serialises whatever the document
+#: happens to carry, so this names what to leave out rather than what to fetch.
+#: `embeddings` is the one of `raw`'s own exclusions that dominates the document, and
+#: the only one worth keeping out of the read -- the rest are read by other fields of
+#: the response.
+_FILE_DETAIL_SOURCE_FILTER = SourceFilter(excludes=["embeddings"])
+
+
+def _preview_source_filter(requested_fields: list[str] | None) -> SourceFilter:
+    """What one preview request reads.
+
+    An include filter leaves out everything it does not name, so this is every field the
+    response is built from together with the path behind each registry entry the request
+    asked for. Deriving the registry half per request is what keeps the stored fields
+    behind it -- `content`, `summary`, `translation.text` -- off the wire for a client
+    that asked for none of them. The computed paths among them (`full_path`,
+    `short_name`, `extension`) name nothing in `_source` and cost nothing, so they come
+    along rather than being filtered out separately.
+    """
+    return SourceFilter(
+        includes=unique_list(
+            [
+                *_PREVIEW_RESPONSE_SOURCE_FIELDS,
+                *(
+                    field.path
+                    for field_id, field in PREVIEW_FIELDS_REGISTRY.items()
+                    if requested_fields is None or field_id in requested_fields
+                ),
+            ]
+        )
+    )
+
+
 router = APIRouter()
 
 default_file_repository = Depends(get_file_repository)
@@ -470,7 +539,7 @@ def update_file(
     file_repository: FileRepository = default_file_repository,
     task_scheduling_service: TaskSchedulingService = default_task_scheduling_service,
 ):
-    if file_repository.get_by_id(file_id) is None:
+    if file_repository.get_by_id(file_id, source_filter=_MINIMAL_SOURCE_FILTER) is None:
         raise HTTPException(status_code=404, detail="Invalid file")
     task_scheduling_service.update_by_id(file_id, update_file_request)
 
@@ -561,7 +630,10 @@ def get_file(
     """Get file data of file file_id."""
     logger.info("Get file data of file with id %s", file_id)
     file = file_repository.get_by_id_with_query(
-        id_=file_id, query=query, full_highlight_context=True
+        id_=file_id,
+        query=query,
+        full_highlight_context=True,
+        source_filter=_FILE_DETAIL_SOURCE_FILTER,
     )
     if file is None:
         raise HTTPException(status_code=404, detail="file not found")
@@ -623,7 +695,10 @@ def get_file_preview(
     """
     logger.info("get file preview data of file with id %s", file_id)
     file = file_repository.get_by_id_with_query(
-        id_=file_id, query=query, full_highlight_context=False
+        id_=file_id,
+        query=query,
+        full_highlight_context=False,
+        source_filter=_preview_source_filter(query.fields),
     )
     if file is None:
         raise HTTPException(status_code=404, detail="file not found")
@@ -688,7 +763,9 @@ def get_thumbnail(
     file_storage_service: FileStorageLazyBytesService = default_file_storage_service,
 ) -> Response:
     """Get thumbnail of a file."""
-    file = file_repository.get_by_id(file_id)
+    # The bytes come from `thumbnail_file_id`, not from the document: the read is here
+    # to answer whether the file exists, and for the `short_name` of the reply header.
+    file = file_repository.get_by_id(file_id, source_filter=_MINIMAL_SOURCE_FILTER)
     if file is None:
         raise HTTPException(status_code=404, detail="Invalid file")
 
@@ -713,7 +790,9 @@ def get_rendered(
     file_storage_service: FileStorageLazyBytesService = default_file_storage_service,
 ) -> Response:
     """Get rendered version of a file."""
-    file = file_repository.get_by_id(file_id)
+    # As in `get_thumbnail`: the bytes come from `rendered_id`, so the document is read
+    # for its existence and its `short_name` alone.
+    file = file_repository.get_by_id(file_id, source_filter=_MINIMAL_SOURCE_FILTER)
     if file is None:
         raise HTTPException(status_code=404, detail="Invalid file")
 
@@ -796,7 +875,9 @@ def download_file(
     file_repository: FileRepository = default_file_repository,
     file_storage_service: FileStorageLazyBytesService = default_file_storage_service,
 ) -> Response:
-    file = file_repository.get_by_id(file_id)
+    file = file_repository.get_by_id(
+        file_id, source_filter=_FILE_DOWNLOAD_SOURCE_FILTER
+    )
     if file is None:
         raise HTTPException(status_code=404, detail="Invalid file")
     if file.storage_data is None:

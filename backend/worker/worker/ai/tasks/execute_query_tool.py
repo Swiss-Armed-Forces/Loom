@@ -17,6 +17,7 @@ from common.models.es_repository import (
     PaginationParameters,
     PointInTimeExpiredError,
     SortingParameters,
+    SourceFilter,
 )
 from common.services.query_builder import INVALID_QUERY_ERRORS, invalid_query_message
 from common.utils.lucene import scoped_search_string
@@ -31,12 +32,9 @@ app = get_celery_app()
 
 _MAX_CONTENT_CHARS = 2000
 # _to_result_file reads no _source field at all — highlights and score come from
-# the hit metadata — but the repository builds a full File, so every field File
-# requires has to be fetched. Derived rather than written out so that adding a
-# required field to File cannot break this tool at runtime.
-_SOURCE_INCLUDES = [
-    name for name, field in File.model_fields.items() if field.is_required()
-]
+# the hit metadata — so the filter names nothing and the repository fetches only
+# what a File cannot be validated without.
+_SOURCE_FILTER = SourceFilter()
 # The snippet shown when the query matched nothing inside content. Asking ES for
 # the leading characters keeps content out of _source, which is capped at
 # TIKA_MAX_TEXT_SIZE (2 MiB) per document and would otherwise be shipped in full
@@ -62,8 +60,8 @@ def _to_result_file(file: File) -> ExecuteQueryResultFile:
     # the model: fragments are collected from every highlighted field, so without the
     # cap one hit fills the page on its own, and without the sanitising a document can
     # put role tokens and document delimiters into the prompt. There is no _source
-    # fallback to sanitise instead — _SOURCE_INCLUDES carries only the required File
-    # fields, and content is not one of them.
+    # fallback to sanitise instead — _SOURCE_FILTER fetches only the fields a File
+    # cannot be validated without, and content is not one of them.
     content_text = sanitize_document_text(" ... ".join(snippets))[:_MAX_CONTENT_CHARS]
 
     return ExecuteQueryResultFile(
@@ -108,7 +106,7 @@ def execute_query_work_task(
             sort_params=SortingParameters(
                 sort_by_field="_score", sort_direction="desc"
             ),
-            source_includes=_SOURCE_INCLUDES,
+            source_filter=_SOURCE_FILTER,
             leading_snippet_highlight=_CONTENT_FALLBACK_HIGHLIGHT,
         )
     # The snapshot the cursor refers to is gone, so the cursor cannot be resumed. To

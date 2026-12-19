@@ -11,6 +11,7 @@ from common.dependencies import (
     get_lazybytes_service,
 )
 from common.file.file_repository import Embedding, File, KnnChunkKey, Tag
+from common.models.es_repository import PaginationParameters
 from common.services.lazybytes_service import TempTypedLazyBytes
 from common.services.query_builder import QueryParameters
 from pydantic import BaseModel
@@ -124,6 +125,11 @@ def fetch_embeddings_batch(
     batch: `calculate_tag_score` averages per tag, so a chunk counted once per probe
     that reached it weights a file's tags by how many probes agree rather than by how
     similar the file is.
+
+    The union of the clauses is bounded in advance -- one clause reaches at most
+    `FILES_PER_PROBE_KNN_SEARCH` files -- so the page size is set to that bound and the
+    whole result arrives in one request. Left to scan, the search would re-issue every
+    kNN clause of the batch once per `DEFAULT_PAGE_SIZE`-sized scan page.
     """
     # These come from lazybytes, never from Elasticsearch: the chord computed them
     # moments ago. `Embedding.vector` is required, so an absent one is a
@@ -152,6 +158,9 @@ def fetch_embeddings_batch(
         embedding_vectors=embeddings_batch,
         files_k=FILES_PER_PROBE_KNN_SEARCH,
         chunks_per_file=CHUNKS_PER_FILE_KNN_SEARCH,
+        pagination_params=PaginationParameters(
+            page_size=FILES_PER_PROBE_KNN_SEARCH * len(embeddings_batch)
+        ),
     ):
         logger.debug("Processing candidate similarity match for %s", file.short_name)
 

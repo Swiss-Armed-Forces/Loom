@@ -6,6 +6,7 @@ from pydantic import BaseModel, computed_field
 from common.utils.pydantic_field_paths import (
     iter_field_paths_by_metadata,
     iter_field_paths_by_type,
+    resolves_on_model,
 )
 
 # ---------------------------------------------------------------------------
@@ -231,3 +232,25 @@ def test_meta_no_marks_returns_empty() -> None:
 def test_meta_marker_value_preserved() -> None:
     results = {r.path: r.marker for r in iter_field_paths_by_metadata(FlatMarked, Mark)}
     assert results["a"].value == "x"
+
+
+# ---------------------------------------------------------------------------
+# resolves_on_model
+# ---------------------------------------------------------------------------
+
+
+def test_resolves_top_level_and_nested_paths() -> None:
+    assert resolves_on_model(NestedModel, "direct")
+    assert resolves_on_model(NestedModel, "inner.b")
+    assert resolves_on_model(ListOfMarked, "items.name")
+    assert resolves_on_model(OptionalModel, "a")
+
+
+def test_resolves_computed_field() -> None:
+    assert resolves_on_model(ComputedMarked, "derived")
+
+
+def test_does_not_resolve_a_name_the_model_does_not_have() -> None:
+    assert not resolves_on_model(NestedModel, "innr.b")
+    assert not resolves_on_model(NestedModel, "inner.missing")
+    assert not resolves_on_model(NestedModel, "direct.b.c")

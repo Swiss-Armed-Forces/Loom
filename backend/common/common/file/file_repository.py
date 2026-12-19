@@ -72,6 +72,7 @@ from common.models.es_repository import (
     PaginationParameters,
     SortDirection,
     SortingParameters,
+    SourceFilter,
 )
 from common.services.lazybytes_service import FileStorageLazyBytes
 from common.services.query_builder import (
@@ -92,6 +93,13 @@ PATH_ROOT = "//"
 # Elasticsearch appends its own tiebreaker behind it when a point-in-time is attached,
 # so the tuple is longer than the sort clause but never shorter.
 _FLAT_FILES_PATH_SORT_POSITION = 1
+#: What a kNN hit's ``_source`` carries, and the extension point for the path: a
+#: consumer of `KnnSearchEmbedding` that needs a further field of the file names it
+#: here rather than reading the default the search left behind. `embeddings` and
+#: `content` are the two fields that dominate a `File`, and neither is read on this
+#: path. `tags` is what `auto_tag_file` ranks on; `short_name`, which it logs, comes
+#: from `full_name`, which every read fetches anyway.
+KNN_FILE_SOURCE_FILTER = SourceFilter(includes=["tags"])
 KNN_CANDIDATES_FACTOR = 5  # how many more candidates to select for KNN per shared
 # Longest `yara_tags` term Elasticsearch indexes. `YaraTag` is deliberately unbounded:
 # Lucene refuses a keyword term over 32,766 bytes outright, and `ignore_malformed` does
@@ -129,6 +137,14 @@ class Embedding(BaseModel):
 
 
 class KnnSearchEmbedding(BaseModel):
+    """One chunk a kNN clause reached, with the file it belongs to.
+
+    ``file`` is partial: the search fetches the fields named by
+    ``KNN_FILE_SOURCE_FILTER`` and nothing else, so every other field holds its default
+    and the object cannot be written.  A consumer that needs a field outside that filter
+    adds it to the filter rather than reading a default.
+    """
+
     file_id: UUID
     file: File
     file_score: float
@@ -537,6 +553,15 @@ class File(RepositoryTaskObject):
     image_description: Annotated[
         str | None, PreviewableField(label="Image Description")
     ] = Field(default=None, description="AI-generated description of image content")
+    # The bulk of the document: one vector of `llm.embedding.dimensions` floats per
+    # text chunk, which for a file at the Tika text cap is thousands of them. Reaches
+    # no client from any endpoint, and is read back only by the persister writing a
+    # document whole.
+    #
+    # An empty array is stored by Elasticsearch as no value at all, so a file with no
+    # embeddings and a read that left the array out come back byte-identically. What
+    # makes an object safe to write is therefore the `SourceFilter` the read stamped on
+    # it, not anything observable about this field.
     embeddings: list[Embedding] = []
     trufflehog_secrets: list[Secret] | None = None
     ripsecrets_secrets: list[Secret] | None = None
@@ -1376,10 +1401,9 @@ class FileRepository(BaseEsRepository[_EsFile, File]):
         hit.  Fetching it per inner hit instead would issue one Elasticsearch GET per
         embedding *per file*.
 
-        The shared file carries neither ``content`` nor ``embeddings``: the search
-        excludes both, so each falls back to its default on ``File``.
+        The shared file is the partial object ``KNN_FILE_SOURCE_FILTER`` describes.
         """
-        file = self._document_to_object(hit)
+        file = self._document_to_object(hit, source_filter=KNN_FILE_SOURCE_FILTER)
         file_score = hit.meta.score if hit.meta.score is not None else 0.0
 
         # Each result contains hits for every embedding we passed into the kNN search.
@@ -1424,11 +1448,15 @@ class FileRepository(BaseEsRepository[_EsFile, File]):
         weighting is the point of passing several vectors, and it only exists because
         ``track_scores`` is set below.
 
-        ``content`` and the ``embeddings`` array are excluded from ``_source``: the
-        index keeps the 768-float vectors inside ``_source``
+        The hits carry only the ``_source`` fields ``KNN_FILE_SOURCE_FILTER`` names.
+        The index keeps the chunk vectors inside ``_source``
         (``exclude_source_vectors=false``) so the persister can write documents back
-        intact, and a search that returned them would ship megabytes per file per
-        clause. Both fields have defaults on ``File``, so the hit still validates.
+        intact, and a search that returned them would ship megabytes per hit.
+
+        A point-in-time is attached where the search runs rather than here, which is the
+        only place that knows whether there is one: a scan opens one for itself, and a
+        caller asking for a single page needs none.  ``pit: {"id": null}`` against the
+        no-index a snapshot search runs on is a 400 rather than a search without one.
 
         Args:
             files_k: How many files one embedding may reach. Also sets
@@ -1441,18 +1469,12 @@ class FileRepository(BaseEsRepository[_EsFile, File]):
 
         search: Search[_EsFile] = self._document_type.search(using=self._elasticsearch)
 
-        search = search.extra(
-            pit={"id": query.query_id, "keep_alive": query.keep_alive}
-        )
-
-        search = search.index()  # Remove index: pit requests run against no index
-
         # `file_score` is part of this search's result whatever the caller sorts by,
         # and Elasticsearch computes no `_score` under a sort that does not name it --
         # which is every scan, since those sort on `sort_unique`.
         search = search.extra(track_scores=True)
 
-        search = search.source(excludes=["content", "embeddings"])
+        search = self._narrow_search_source(search, KNN_FILE_SOURCE_FILTER)
 
         filter_query = Q(
             "query_string",

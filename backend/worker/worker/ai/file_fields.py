@@ -5,11 +5,18 @@ from typing import Any, NamedTuple
 from uuid import UUID
 
 from common.ai_context.tool_models import FileFieldInfo
+from common.dependencies import get_file_repository
 from common.llm.prompt_sanitizer import sanitize_document_text
+from common.models.es_repository import SourceFilter
 from common.utils.pydantic_field_paths import iter_model_fields
 from pydantic import BaseModel
 
 _MAX_FIELD_CHARS = 8000
+
+#: What a tool that looks a file up to find out whether it is there reads: a filter
+#: naming nothing fetches the fields a `File` cannot be validated without and stops
+#: there, which is all a null check needs.
+_EXISTENCE_SOURCE_FILTER = SourceFilter()
 
 
 class SerializedFieldValue(NamedTuple):
@@ -52,6 +59,21 @@ def validate_file_id(file_id: str) -> UUID:
         raise ValueError(
             f"Invalid file_id '{file_id}': must be a valid UUID string."
         ) from exc
+
+
+def require_existing_file_id(file_id: str) -> UUID:
+    """Resolve a file id the model named, and confirm the file is there.
+
+    A tool that mutates hands the id on to a task rather than writing itself, so without
+    this an id the model invented is reported as a mutation of nothing rather than as a
+    missing file.  The read fetches no field beyond the ones a ``File`` cannot be
+    validated without.
+    """
+    file_uuid = validate_file_id(file_id)
+    repository = get_file_repository()
+    if repository.get_by_id(file_uuid, source_filter=_EXISTENCE_SOURCE_FILTER) is None:
+        raise LookupError(f"File {file_id} not found")
+    return file_uuid
 
 
 def serialize_field_value(value: Any) -> SerializedFieldValue:
