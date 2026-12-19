@@ -46,6 +46,7 @@ from api.models.statistics_model import (
     TermsStatisticsModel,
 )
 from api.routers.files import (
+    _FILE_DETAIL_SOURCE_FILTER,
     FIELD_PREVIEW_LENGTH,
     SOURCE_ID,
     AddTagsRequest,
@@ -56,6 +57,7 @@ from api.routers.files import (
     PreviewQueryParameters,
     SearchByFilenameResponse,
     UpdateFilesRequest,
+    _preview_source_filter,
 )
 
 
@@ -324,7 +326,10 @@ def test_get_full(client: TestClient):
 
     assert response.status_code == 200
     get_file_repository().get_by_id_with_query.assert_called_once_with(
-        id_=file.id_, query=query, full_highlight_context=True
+        id_=file.id_,
+        query=query,
+        full_highlight_context=True,
+        source_filter=_FILE_DETAIL_SOURCE_FILTER,
     )
 
 
@@ -336,7 +341,10 @@ def test_get_full_file_is_none(client: TestClient):
 
     assert response.status_code == 404
     get_file_repository().get_by_id_with_query.assert_called_once_with(
-        id_=file_id, query=query, full_highlight_context=True
+        id_=file_id,
+        query=query,
+        full_highlight_context=True,
+        source_filter=_FILE_DETAIL_SOURCE_FILTER,
     )
 
 
@@ -362,6 +370,7 @@ def test_get_preview(client: TestClient):
         id_=file.id_,
         query=PreviewQueryParameters(query_id="0123456789"),
         full_highlight_context=False,
+        source_filter=_preview_source_filter(None),
     )
 
 
@@ -510,6 +519,7 @@ def test_get_preview_file_is_none(client: TestClient):
         id_=file_id,
         query=PreviewQueryParameters(query_id="0123456789"),
         full_highlight_context=False,
+        source_filter=_preview_source_filter(None),
     )
 
 

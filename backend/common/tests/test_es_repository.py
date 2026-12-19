@@ -5,6 +5,7 @@ from pathlib import PurePosixPath
 from types import SimpleNamespace
 from typing import Any, Generator
 from unittest.mock import MagicMock
+from uuid import uuid4
 
 import pytest
 from elasticsearch import Elasticsearch, NotFoundError
@@ -67,9 +68,11 @@ from common.models.es_repository import (
     LeadingSnippetHighlight,
     PagedSearchResult,
     PaginationParameters,
+    PartialObjectWriteError,
     PointInTimeExpiredError,
     QueryScoreStats,
     SortingParameters,
+    SourceFilter,
     _EsMeta,
     _EsRepositoryDocument,
 )
@@ -1017,6 +1020,10 @@ def test_es_repository_get_by_id(obj: _TestEsRepositoryObject):
     es_repository.document_type.get.assert_called_once_with(  # pylint: disable=no-member
         str(obj.id_),
         using=es_repository.elasticsearch_mock,
+        # A read without a filter narrows in neither direction, which the client
+        # leaves out of the request.
+        source_includes=None,
+        source_excludes=None,
     )
 
 
@@ -1174,6 +1181,8 @@ def _setup_page_search(
         .highlight_options()
         .highlight()
         .query()
+        # happens in: _narrow_search_source
+        .source()
         # happens in: _apply_sort
         .sort()
     )
@@ -1300,6 +1309,7 @@ def test_es_repository_get_page_by_query_limits_the_fetched_source():
     es_repository.object_type.model_validate.return_value = _TestEsRepositoryObject(
         test_int=1, test_str="a", test_str_list=[]
     )
+    es_repository.object_type.required_source_fields.return_value = ["test_int"]
     search_mock = MagicMock(spec=Search)
     es_repository.document_type.search.return_value = search_mock
     source_mock = search_mock.highlight_options().highlight().query().source
@@ -1309,10 +1319,11 @@ def test_es_repository_get_page_by_query_limits_the_fetched_source():
     es_repository.get_page_by_query(
         query=QueryParameters(query_id="0123456789", search_string="a query"),
         pagination_params=PaginationParameters(page_size=2),
-        source_includes=["test_str"],
+        source_filter=SourceFilter(includes=["test_str"]),
     )
 
-    source_mock.assert_any_call(includes=["test_str"])
+    # The fields a caller cannot leave out come along with the one it named.
+    source_mock.assert_any_call(includes=["id", "test_int", "test_str"], excludes=None)
 
 
 def test_es_repository_get_page_by_query_empty_page_has_no_next_sort_id():
@@ -1441,7 +1452,7 @@ def test_es_repository_bounds_a_date_sort_so_its_cursor_can_be_sent_back(
     )
 
     search_mock = es_repository.document_type.search.return_value
-    search_mock.highlight_options().highlight().query().sort.assert_called_with(
+    search_mock.highlight_options().highlight().query().source().sort.assert_called_with(
         {"uploaded_datetime": {"order": sort_direction, "missing": expected_missing}},
         "sort_unique",
     )
@@ -1466,7 +1477,7 @@ def test_es_repository_leaves_a_keyword_sort_without_a_missing_bound():
     )
 
     search_mock = es_repository.document_type.search.return_value
-    search_mock.highlight_options().highlight().query().sort.assert_called_with(
+    search_mock.highlight_options().highlight().query().source().sort.assert_called_with(
         {"source": {"order": "desc"}},
         "sort_unique",
     )
@@ -1497,7 +1508,7 @@ def test_es_repository_sorts_a_search_field_alias_by_the_first_field_it_stands_f
     )
 
     search_mock = es_repository.document_type.search.return_value
-    search_mock.highlight_options().highlight().query().sort.assert_called_with(
+    search_mock.highlight_options().highlight().query().source().sort.assert_called_with(
         # see comment on _DATE_SORT_MISSING_BOUNDS
         {"tika_meta.dcterms_created": {"order": "asc", "missing": 253402300799999}},
         "sort_unique",
@@ -1531,7 +1542,7 @@ def test_es_repository_sorts_an_alias_by_the_next_field_when_the_first_is_unsort
     )
 
     search_mock = es_repository.document_type.search.return_value
-    search_mock.highlight_options().highlight().query().sort.assert_called_with(
+    search_mock.highlight_options().highlight().query().source().sort.assert_called_with(
         {"tika_meta.pdf_docinfo_creator.keyword": {"order": "asc"}},
         "sort_unique",
     )
@@ -1750,7 +1761,9 @@ def test_es_repository_get_page_by_query_requests_a_fallback_snippet():
     )
     search_mock = MagicMock(spec=Search)
     es_repository.document_type.search.return_value = search_mock
-    highlight_mock = search_mock.highlight_options().highlight().query().highlight
+    highlight_mock = (
+        search_mock.highlight_options().highlight().query().source().highlight
+    )
     execute_mock = highlight_mock().sort().extra().index().extra().execute
     _setup_page_hits(execute_mock, sorts=[], total=0)
 
@@ -2251,6 +2264,8 @@ def test_es_repository_get_by_id_with_query(obj: _TestEsRepositoryObject):
         .query()
         # happens in: get_by_id_with_query
         .filter()
+        # happens in: _narrow_search_source
+        .source()
         # happens in: _execute_search_with_query
         .index()
         .extra()
@@ -2286,6 +2301,8 @@ def test_es_repository_get_by_id_with_query_no_pit(obj: _TestEsRepositoryObject)
         .query()
         # happens in: get_by_id_with_query
         .filter()
+        # happens in: _narrow_search_source
+        .source()
         # happens in: _execute_search_with_query (no-PIT path: direct execute)
         .execute
     )
@@ -2298,7 +2315,8 @@ def test_es_repository_get_by_id_with_query_no_pit(obj: _TestEsRepositoryObject)
 
     search_pre_execute_mock.assert_called_once()
     # .index() must NOT be called in the no-PIT path
-    search_mock.highlight_options().highlight().query().filter().index.assert_not_called()
+    narrowed = search_mock.highlight_options().highlight().query().filter().source()
+    narrowed.index.assert_not_called()
 
 
 @pytest.mark.parametrize(
@@ -2668,3 +2686,132 @@ def test_a_scanned_and_clean_file_is_distinguishable_from_an_unscanned_one():
 
     assert scanned["yara_scanned"] is True
     assert "yara_scanned" not in never_scanned
+
+
+def test_source_filter_narrows_in_one_direction_only():
+    """Combining the two would leave a field's absence attributable to either."""
+    with pytest.raises(ValidationError):
+        SourceFilter(includes=["test_str"], excludes=["test_int"])
+
+
+def test_source_filter_refuses_to_leave_out_a_wildcard_path():
+    """What a wildcard matches is decided inside Elasticsearch, so the check that a read
+    cannot leave out a required field would never see it coming."""
+    with pytest.raises(ValidationError):
+        SourceFilter(excludes=["test_*"])
+
+
+def test_an_object_from_a_narrowed_read_refuses_to_be_written():
+    """Every write primitive replaces the whole document, so writing a partial object
+    persists its defaults over the fields the read never fetched."""
+    obj = _TestEsRepositoryObject(
+        test_int=1,
+        test_str="a",
+        test_str_list=[],
+        source_filter=SourceFilter(includes=["test_str"]),
+    )
+
+    with pytest.raises(PartialObjectWriteError):
+        obj.to_es_dict()
+
+
+def test_an_object_from_a_complete_read_is_written():
+    obj = _TestEsRepositoryObject(test_int=1, test_str="a", test_str_list=[])
+
+    assert obj.to_es_dict()["test_str"] == "a"
+
+
+def test_es_repository_get_by_id_narrows_the_fetched_source():
+    es_repository = _TestEsRepository(
+        query_builder=get_query_builder(),
+        pubsub_service=get_pubsub_service(),
+    )
+    es_repository.document_type = MagicMock(spec=_TestEsDocument)
+    es_repository.document_type.get.return_value = None
+    id_ = uuid4()
+
+    es_repository.get_by_id(id_, source_filter=SourceFilter(includes=["test_str"]))
+
+    es_repository.document_type.get.assert_called_once_with(
+        str(id_),
+        using=es_repository.elasticsearch_mock,
+        # The named field, plus the ones the object does not validate without.
+        source_includes=["id", "test_int", "test_str", "test_str_list"],
+        # The direction the filter does not narrow in, which the client leaves out.
+        source_excludes=None,
+    )
+
+
+def test_es_repository_get_by_id_passes_an_exclude_filter_as_excludes():
+    es_repository = _TestEsRepository(
+        query_builder=get_query_builder(),
+        pubsub_service=get_pubsub_service(),
+    )
+    es_repository.document_type = MagicMock(spec=_TestEsDocument)
+    es_repository.document_type.get.return_value = None
+    id_ = uuid4()
+
+    es_repository.get_by_id(id_, source_filter=SourceFilter(excludes=["hidden"]))
+
+    es_repository.document_type.get.assert_called_once_with(
+        str(id_),
+        using=es_repository.elasticsearch_mock,
+        source_includes=None,
+        source_excludes=["hidden"],
+    )
+
+
+def test_es_repository_get_by_id_carries_the_filter_onto_the_object():
+    """The object is what a later write is attempted on, so it is what has to know."""
+    es_repository = _TestEsRepository(
+        query_builder=get_query_builder(),
+        pubsub_service=get_pubsub_service(),
+    )
+    es_repository.document_type = MagicMock(spec=_TestEsDocument)
+    es_repository.document_type.get.return_value = _TestEsDocument(
+        {"_id": uuid4()}, test_int=1, test_str="a", test_str_list=["b"]
+    )
+    source_filter = SourceFilter(includes=["test_str"])
+
+    obj = es_repository.get_by_id(uuid4(), source_filter=source_filter)
+
+    assert obj is not None
+    assert obj.source_filter == source_filter
+    with pytest.raises(PartialObjectWriteError):
+        obj.to_es_dict()
+
+
+def test_es_repository_rejects_a_filter_that_excludes_a_required_field():
+    """Left to Elasticsearch this comes back as a ValidationError from the middle of
+    building the object, on every read the filter is used for."""
+    es_repository = _TestEsRepository(
+        query_builder=get_query_builder(),
+        pubsub_service=get_pubsub_service(),
+    )
+
+    with pytest.raises(ValueError, match="test_int"):
+        es_repository.get_by_id(
+            uuid4(), source_filter=SourceFilter(excludes=["test_int"])
+        )
+
+
+def test_es_repository_get_by_id_with_query_narrows_the_fetched_source():
+    es_repository = _TestEsRepository(
+        query_builder=get_query_builder(),
+        pubsub_service=get_pubsub_service(),
+        mock_types=True,
+    )
+    es_repository.object_type.required_source_fields.return_value = ["test_int"]
+    search_mock = MagicMock(spec=Search)
+    es_repository.document_type.search.return_value = search_mock
+    source_mock = search_mock.highlight_options().highlight().query().filter().source
+    source_mock().index().extra().execute.return_value.hits = []
+
+    es_repository.get_by_id_with_query(
+        id_=uuid4(),
+        query=QueryParameters(query_id="0123456789", search_string="a query"),
+        full_highlight_context=False,
+        source_filter=SourceFilter(includes=["test_str"]),
+    )
+
+    source_mock.assert_any_call(includes=["id", "test_int", "test_str"], excludes=None)

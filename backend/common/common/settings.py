@@ -298,14 +298,16 @@ class RagSearchToolSettings(BaseModel):
         files_per_probe: How many files one kNN probe may reach, which also sets the
             depth each shard explores. Tuned rather than derived: it trades the breadth
             of the corpus considered against the Elasticsearch work of one clause, and
-            how many files are worth looking at is a property of the corpus.
+            how many files are worth looking at is a property of the corpus. Bounded by
+            MAX_PAGE_SIZE because the search asks for the union of its clauses in one
+            page, and one clause alone cannot reach past what a page holds.
         max_chunks_for_reranking: How many chunks reach the reranker, which spends one
             LLM call on each against an inference server that answers them one at a
             time. The chunks fetched per file derive from this and `files_per_probe`
             together, so raising it widens retrieval as well as the rerank budget.
     """
 
-    files_per_probe: int = Field(default=7, ge=1)
+    files_per_probe: int = Field(default=7, ge=1, le=MAX_PAGE_SIZE)
     max_chunks_for_reranking: int = Field(default=20, ge=1)
 
 

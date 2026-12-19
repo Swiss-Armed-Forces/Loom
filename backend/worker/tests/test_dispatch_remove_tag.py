@@ -12,13 +12,13 @@ def _sweep_query(tag: str) -> QueryParameters:
     """Run the sweep over an empty result set and hand back the query it built."""
     file_repository = cast(MagicMock, get_file_repository())
     file_repository.open_point_in_time.return_value = "pit-1"
-    file_repository.get_generator_by_query.return_value = iter(())
+    file_repository.get_id_generator_by_query.return_value = iter(())
 
     dispatch_remove_tag(tag=tag)
 
     return cast(
         QueryParameters,
-        file_repository.get_generator_by_query.call_args.kwargs["query"],
+        file_repository.get_id_generator_by_query.call_args.kwargs["query"],
     )
 
 

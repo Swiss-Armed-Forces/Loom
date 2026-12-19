@@ -263,7 +263,15 @@ def _manifest_content(archive: Archive) -> bytes:
 
 
 def _fetch_file(file_id: UUID, archive_id: UUID) -> File | None:
-    """Fetch a single File from ES."""
+    """Fetch a single File from ES.
+
+    Read whole, with no source filter. The JSON this writes is what
+    ``upsert_file_objects_task`` validates an imported file back from and bulk-saves
+    over the stored document, so a field left out of the read is a field the import
+    writes its default over -- and the filter does not survive the JSON, so nothing
+    downstream could notice. The archive is a worker batch job rather than the API pod,
+    and it streams one file at a time.
+    """
     try:
         file_ = get_file_repository().get_by_id(file_id)
     except (ApiError, TransportError):

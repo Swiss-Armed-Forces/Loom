@@ -134,6 +134,36 @@ def iter_field_paths_by_metadata(
             yield FieldWithMetadata(path=f"{_prefix}{field_name}", marker=marker)
 
 
+def resolves_on_model(model_class: type[BaseModel], path: str) -> bool:
+    """Whether a dotted path names a field reachable from the model.
+
+    Each segment is a field or a computed field of whatever the segment before it
+    resolved to, with ``Optional[X]`` and ``list[X]`` unwrapped on the way down -- the
+    same walk a dotted ``_source`` path takes back out of a document.  Elasticsearch
+    accepts a path that names nothing and simply returns no such field, so a typo in one
+    is only visible to a caller that checks it against the model.
+    """
+    current: Any = model_class
+    for segment in path.split("."):
+        if not (isinstance(current, type) and issubclass(current, BaseModel)):
+            return False
+        field = next(
+            (f for f in iter_model_fields(current, "") if f.path == segment), None
+        )
+        if field is not None:
+            annotation = field.annotation
+            if get_origin(annotation) is list:
+                args = get_args(annotation)
+                annotation = args[0] if args else annotation
+            current = annotation
+            continue
+        computed = current.model_computed_fields.get(segment)
+        if computed is None:
+            return False
+        current = computed.return_type
+    return True
+
+
 def traverse_attr_path(obj: Any, path: str) -> Any:
     """Traverse a dotted attribute path on an object.
 

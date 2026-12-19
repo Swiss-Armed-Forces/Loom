@@ -12,6 +12,7 @@ from common.file.file_repository import (
     FileWithoutStorageDataException,
     Tag,
 )
+from common.models.es_repository import SourceFilter
 from common.services.lazybytes_service import (
     FileStorageLazyBytes,
     FileStorageTag,
@@ -27,6 +28,20 @@ from common.settings import settings
 from common.utils.iterhash import CountingHash, iterhash
 
 logger = logging.getLogger(__name__)
+
+#: What the methods that only dispatch read. Each looks the file up to find out whether
+#: it is there and to name it in the log, and a filter naming nothing at all fetches
+#: the fields a `File` cannot be validated without and stops there -- `full_name` among
+#: them, which is the name they log. These are the per-file legs of the corpus-wide
+#: sweeps, so what one of them fetches is fetched once per file in the corpus.
+_DISPATCH_SOURCE_FILTER = SourceFilter()
+
+#: What `reindex_file` reads: everything but the two fields that dominate a `File` and
+#: that a reindex recomputes anyway. It names what to leave out rather than what to
+#: fetch because the `File` it builds from the result is a fresh object, which carries
+#: no filter and so cannot be stopped from being written -- a field this read drops and
+#: the copy below takes is a field written back as its default.
+_REINDEX_SOURCE_FILTER = SourceFilter(excludes=["embeddings", "content"])
 
 
 class FileSchedulingService:
@@ -192,7 +207,9 @@ class FileSchedulingService:
                 extracts two further levels out of it.
             priority: Priority of the resulting indexing tasks.
         """
-        old_file = self._file_repository.get_by_id(file_id)
+        old_file = self._file_repository.get_by_id(
+            file_id, source_filter=_REINDEX_SOURCE_FILTER
+        )
         if old_file is None:
             raise FileNotFoundException(f"Could not find file with id: {file_id}")
 
@@ -252,7 +269,9 @@ class FileSchedulingService:
 
     def translate_file(self, file_id: UUID):
         # update status
-        file_to_translate = self._file_repository.get_by_id(file_id)
+        file_to_translate = self._file_repository.get_by_id(
+            file_id, source_filter=_DISPATCH_SOURCE_FILTER
+        )
         if not file_to_translate:
             raise FileNotFoundException("No file to translate found")
 
@@ -261,7 +280,9 @@ class FileSchedulingService:
 
     def summarize_file(self, file_id: UUID, system_prompt: str | None = None):
         # update status
-        file_to_summarize = self._file_repository.get_by_id(file_id)
+        file_to_summarize = self._file_repository.get_by_id(
+            file_id, source_filter=_DISPATCH_SOURCE_FILTER
+        )
         if not file_to_summarize:
             raise FileNotFoundException("No file to summarize found")
 
@@ -271,7 +292,9 @@ class FileSchedulingService:
         self._task_scheduling_service.summarize_files_by_id(file_id, system_prompt)
 
     def describe_image(self, file_id: UUID, system_prompt: str | None = None):
-        file_to_describe = self._file_repository.get_by_id(file_id)
+        file_to_describe = self._file_repository.get_by_id(
+            file_id, source_filter=_DISPATCH_SOURCE_FILTER
+        )
         if not file_to_describe:
             raise FileNotFoundException("No file to describe found")
 
@@ -281,28 +304,36 @@ class FileSchedulingService:
         self._task_scheduling_service.describe_image_by_id(file_id, system_prompt)
 
     def update_file(self, file_id: UUID, request: UpdateFileRequest):
-        file = self._file_repository.get_by_id(file_id)
+        file = self._file_repository.get_by_id(
+            file_id, source_filter=_DISPATCH_SOURCE_FILTER
+        )
         if not file:
             raise FileNotFoundException("No file to hide found")
         self._task_scheduling_service.update_by_id(file_id, request)
 
     def add_tags(self, file_id: UUID, tags: list[Tag]):
         # Add Tags to File
-        file_to_add_tag = self._file_repository.get_by_id(file_id)
+        file_to_add_tag = self._file_repository.get_by_id(
+            file_id, source_filter=_DISPATCH_SOURCE_FILTER
+        )
         if not file_to_add_tag:
             raise FileNotFoundException("No file to add tag found")
         self._task_scheduling_service.add_tag_to_file_by_id(file_id, tags)
 
     def remove_tag(self, file_id: UUID, tag: Tag):
         # Add Tags to File
-        file_to_remove_tag = self._file_repository.get_by_id(file_id)
+        file_to_remove_tag = self._file_repository.get_by_id(
+            file_id, source_filter=_DISPATCH_SOURCE_FILTER
+        )
         if not file_to_remove_tag:
             raise FileNotFoundException("No file to remove tag found")
         self._task_scheduling_service.remove_tag_from_file_by_id(file_id, tag)
 
     def remove_tags(self, file_id: UUID, tags: list[Tag]):
         # Remove Tags from File
-        file_to_remove_tags = self._file_repository.get_by_id(file_id)
+        file_to_remove_tags = self._file_repository.get_by_id(
+            file_id, source_filter=_DISPATCH_SOURCE_FILTER
+        )
         if not file_to_remove_tags:
             raise FileNotFoundException("No file to remove tags found")
         self._task_scheduling_service.remove_tags_from_file_by_id(file_id, tags)

@@ -9,7 +9,7 @@ from common.dependencies import (
     get_archive_repository,
     get_file_repository,
 )
-from common.file.file_repository import File, FilePurePath, RenderedFile
+from common.file.file_repository import Embedding, File, FilePurePath, RenderedFile
 from common.models.base_repository import BulkOperationResult
 from common.services.lazybytes_service import (
     InMemoryFileStorageLazyBytesService,
@@ -340,6 +340,36 @@ class TestUpsertFileObjectsTask:
         assert len(saved_files) == 1
         assert saved_files[0].id_ == original_id
         assert saved_files[0].sha256 == "abc123"
+
+    def test_imported_file_keeps_its_embeddings(
+        self,
+        file_storage_service_inmemory: InMemoryFileStorageLazyBytesService,
+    ):
+        """The import writes the whole document, so a field the export dropped is a
+        field the import erases -- and an empty `embeddings` array is indistinguishable
+        from a file that never had any."""
+        file = _make_file(service_id=uuid4())
+        file.embeddings = [Embedding(vector=[0.25, 0.5], text="a chunk")]
+        zip_bytes = build_archive_bytes(
+            [ArchiveEntry(file=file, content=b"data")],
+            file_storage_service_inmemory,
+            _ARCHIVE,
+        )
+        archive_lb = file_storage_service_inmemory.from_bytes(zip_bytes)
+
+        file_repository = get_file_repository()
+        file_repository.bulk_save.return_value = [  # type: ignore[union-attr]
+            BulkOperationResult(object_id=file.id_, success=True)
+        ]
+
+        upsert_file_objects_task(archive_lb)
+
+        call_args = file_repository.bulk_save.call_args[0][0]  # type: ignore[union-attr]
+        saved_files: list[File] = call_args
+        assert saved_files[0].embeddings == file.embeddings
+        # The export read is where a narrowing would be introduced, and the JSON it
+        # writes carries no trace of one: a dropped field re-validates as its default.
+        file_repository.get_by_id.assert_called_once_with(file.id_)  # type: ignore[union-attr]
 
 
 class TestRestoreArchiveMetadataTask:
