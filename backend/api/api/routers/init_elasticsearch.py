@@ -17,6 +17,9 @@ _pubsub_service = Depends(get_pubsub_service)
 class ReinitResult(BaseModel):
     index: str
     backup_index: str
+    # Elasticsearch task copying the data into the rebuilt index. It runs on after
+    # this response is sent, and GET _tasks/<id> has its progress and its failures.
+    reindex_task: str | None = None
 
 
 class ReinitAllResult(BaseModel):
@@ -32,8 +35,14 @@ def reinit_all_elasticsearch(
     for repo_type in ES_REPOSITORY_TYPES:
         repo = repo_type(query_builder=query_builder, pubsub_service=pubsub_service)
         logger.info("reinit: %s", repo_type.__name__)
-        backup_index = repo.reinit()
-        results.append(ReinitResult(index=repo.index_name, backup_index=backup_index))
+        outcome = repo.reinit()
+        results.append(
+            ReinitResult(
+                index=repo.index_name,
+                backup_index=outcome.backup_index,
+                reindex_task=outcome.reindex_task,
+            )
+        )
     return ReinitAllResult(results=results)
 
 
@@ -47,8 +56,12 @@ def reinit_elasticsearch_index(
         repo = repo_type(query_builder=query_builder, pubsub_service=pubsub_service)
         if repo.index_name == index:
             logger.info("reinit: %s", repo_type.__name__)
-            backup_index = repo.reinit()
-            return ReinitResult(index=repo.index_name, backup_index=backup_index)
+            outcome = repo.reinit()
+            return ReinitResult(
+                index=repo.index_name,
+                backup_index=outcome.backup_index,
+                reindex_task=outcome.reindex_task,
+            )
     raise HTTPException(
         status_code=404, detail=f"No repository found for index {index!r}"
     )

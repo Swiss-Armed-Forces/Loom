@@ -78,9 +78,9 @@ def test_reindex_repositories(repository_type: type[BaseEsRepository]):
     repository = repository_type(
         query_builder=get_query_builder(), pubsub_service=get_pubsub_service()
     )
-    backup_index_name = repository.reinit()
+    outcome = repository.reinit()
     assert repository.get_index_health()["status"] == "green"
-    assert elasticsearch.cluster.health(index=backup_index_name)["status"] == "green"
+    assert elasticsearch.cluster.health(index=outcome.backup_index)["status"] == "green"
 
 
 @pytest.mark.parametrize(
@@ -101,9 +101,10 @@ def test_reindex_repositories_after_delete(repository_type: type[BaseEsRepositor
     assert not elasticsearch.indices.exists(index=repository.index_name)
 
     # Reinit
-    index_name = repository.reinit()
+    outcome = repository.reinit()
 
-    assert index_name == repository.index_name
+    assert outcome.backup_index == repository.index_name
+    assert outcome.reindex_task is None
     assert repository.get_index_health()["status"] == "green"
 
 
