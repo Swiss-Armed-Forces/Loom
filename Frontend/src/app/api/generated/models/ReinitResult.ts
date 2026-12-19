@@ -32,6 +32,12 @@ export interface ReinitResult {
      * @memberof ReinitResult
      */
     backupIndex: string;
+    /**
+     *
+     * @type {string}
+     * @memberof ReinitResult
+     */
+    reindexTask?: string;
 }
 
 /**
@@ -63,6 +69,8 @@ export function ReinitResultFromJSONTyped(
     return {
         index: json["index"],
         backupIndex: json["backup_index"],
+        reindexTask:
+            json["reindex_task"] == null ? undefined : json["reindex_task"],
     };
 }
 
@@ -81,5 +89,6 @@ export function ReinitResultToJSONTyped(
     return {
         index: value["index"],
         backup_index: value["backupIndex"],
+        reindex_task: value["reindexTask"],
     };
 }

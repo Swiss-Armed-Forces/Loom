@@ -19,7 +19,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +30,8 @@ class ReinitResult(BaseModel):
     """ # noqa: E501
     index: StrictStr
     backup_index: StrictStr
-    __properties: ClassVar[List[str]] = ["index", "backup_index"]
+    reindex_task: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["index", "backup_index", "reindex_task"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -71,6 +72,11 @@ class ReinitResult(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if reindex_task (nullable) is None
+        # and model_fields_set contains the field
+        if self.reindex_task is None and "reindex_task" in self.model_fields_set:
+            _dict['reindex_task'] = None
+
         return _dict
 
     @classmethod
@@ -84,6 +90,7 @@ class ReinitResult(BaseModel):
 
         _obj = cls.model_validate({
             "index": obj.get("index"),
-            "backup_index": obj.get("backup_index")
+            "backup_index": obj.get("backup_index"),
+            "reindex_task": obj.get("reindex_task")
         })
         return _obj

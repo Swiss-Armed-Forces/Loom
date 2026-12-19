@@ -17,7 +17,7 @@ from typing import (
 from uuid import UUID, uuid4
 
 from elastic_transport import ObjectApiResponse
-from elasticsearch import Elasticsearch, NotFoundError
+from elasticsearch import ApiError, Elasticsearch, NotFoundError, TransportError
 from elasticsearch.dsl import Boolean, Document, Index, Keyword, Q, Search
 from elasticsearch.dsl.connections import get_connection
 from elasticsearch.dsl.document_base import DocumentBase
@@ -58,6 +58,11 @@ logger = logging.getLogger(__name__)
 INDEX_OPERATION_TIMEOUT = "9999d"
 INDEX_CLOSE_TIMEOUT_S = 60
 INDEX_CLOSE_POLL_INTERVAL_S = 0.5
+# How long an index may take to allocate its shards. Cloning an index recovers every
+# segment of it, so this scales with the size of the data rather than with the size of
+# the cluster.
+INDEX_GREEN_TIMEOUT_S = 5 * 60 * 60
+INDEX_GREEN_POLL_INTERVAL_S = 2.0
 DEFAULT_PAGE_SIZE = 10
 _ID_SCAN_PAGE_SIZE = 5000
 
@@ -605,6 +610,21 @@ class LeadingSnippetHighlight(BaseModel):
 
     field: str
     max_chars: int
+
+
+class ReinitOutcome(NamedTuple):
+    """What a reinit left behind.
+
+    Attributes:
+        backup_index: Index holding the data as it stood before the reinit. It is the
+            index itself when the reinit created it rather than rebuilding it.
+        reindex_task: Elasticsearch task copying the data into the rebuilt index. It
+            runs on after the reinit returns, and is None when there was nothing to
+            copy.
+    """
+
+    backup_index: str
+    reindex_task: str | None
 
 
 #: Fetched by every narrowed read on top of what its filter names, so that a resolved
@@ -1528,36 +1548,88 @@ class BaseEsRepository(  # pylint: disable=too-many-public-methods
     def _open_index_blocking(self) -> None:
         """Open the index and wait until it is healthy."""
         self._index.open(using=self._elasticsearch)
-        self._elasticsearch.cluster.health(
-            index=self._index_name,
-            wait_for_status="green",
-            timeout=INDEX_OPERATION_TIMEOUT,
-        )
+        self._wait_for_index_green(self._index_name)
 
-    def reinit(self) -> str:
+    def _wait_for_index_green(
+        self,
+        index_name: str,
+        timeout_s: float = INDEX_GREEN_TIMEOUT_S,
+        poll_interval_s: float = INDEX_GREEN_POLL_INTERVAL_S,
+    ) -> None:
+        """Poll an index's health until it has allocated its shards.
+
+        Elasticsearch answers each poll immediately, which keeps the wait bounded by
+        ``timeout_s``. Letting Elasticsearch do the waiting instead, through
+        ``wait_for_status``, holds a single request open for as long as allocation
+        takes, and the client abandons it after ``settings.es_timeout`` seconds whatever
+        timeout the request itself carries.
+        """
+        deadline = time.time() + timeout_s
+        while True:
+            status = self._elasticsearch.cluster.health(index=index_name)["status"]
+            if status == "green":
+                return
+            if time.time() > deadline:
+                raise TimeoutError(
+                    f"Index {index_name!r} did not reach green within "
+                    f"{timeout_s}s (status: {status!r})"
+                )
+            time.sleep(poll_interval_s)
+
+    def reinit(self) -> ReinitOutcome:
         if not self._index.exists(using=self._elasticsearch):
             # Index does not yet exist: create fresh
             self.init()
 
-            return self._index_name
+            return ReinitOutcome(backup_index=self._index_name, reindex_task=None)
 
         clone_index_name = f"{self._index_name}-reindex-{time.time()}"
 
-        backup_index_name = self.backup_index(clone_index_name)
+        backup_index_name = self._clone_into_backup(clone_index_name)
         # Delete original index
         self._index.delete(using=self._elasticsearch)
 
         # Re-create new index
         self.init()
         # Re-index all data
-        self._elasticsearch.reindex(
+        response = self._elasticsearch.reindex(
             source={"index": clone_index_name},
             dest={"index": self._index_name},
             wait_for_completion=False,
             timeout=INDEX_OPERATION_TIMEOUT,
         )
 
-        return backup_index_name
+        return ReinitOutcome(
+            backup_index=backup_index_name, reindex_task=response.get("task")
+        )
+
+    def _clone_into_backup(self, clone_index_name: str) -> str:
+        """Clone the index, discarding a clone that a failure leaves half built.
+
+        The clone becomes the only copy of the data the moment the original index is
+        deleted. Up to that point it holds nothing the original does not, so an attempt
+        that does not get there leaves nothing worth keeping.
+        """
+        cloned = False
+        try:
+            backup_index_name = self.backup_index(clone_index_name)
+            cloned = True
+            return backup_index_name
+        finally:
+            if not cloned:
+                self._discard_clone_index(clone_index_name)
+
+    def _discard_clone_index(self, clone_index_name: str) -> None:
+        """Delete a clone index, keeping the error of whatever abandoned it."""
+        try:
+            self._elasticsearch.indices.delete(
+                index=clone_index_name, ignore_unavailable=True
+            )
+        except (ApiError, TransportError):
+            logger.warning(
+                "Could not delete the clone index %r of an unfinished reinit",
+                clone_index_name,
+            )
 
     def get_mapping(self) -> dict[str, Any]:
         return self._index.get_mapping()[self._index_name]["mappings"]
@@ -1601,11 +1673,7 @@ class BaseEsRepository(  # pylint: disable=too-many-public-methods
                 settings=index_settings,
             )
             # Wait for the clone operation to complete
-            self._elasticsearch.cluster.health(
-                index=backup_index_name,
-                wait_for_status="green",
-                timeout=INDEX_OPERATION_TIMEOUT,
-            )
+            self._wait_for_index_green(backup_index_name)
 
         return backup_index_name
 

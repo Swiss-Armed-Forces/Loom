@@ -1,12 +1,17 @@
 from unittest.mock import MagicMock, patch
 
+from common.models.es_repository import ReinitOutcome
 from fastapi.testclient import TestClient
 
 
-def _make_mock_repo_type(index_name: str, backup_index_name: str):
+def _make_mock_repo_type(
+    index_name: str, backup_index_name: str, reindex_task: str | None = None
+):
     mock_repo = MagicMock()
     mock_repo.index_name = index_name
-    mock_repo.reinit.return_value = backup_index_name
+    mock_repo.reinit.return_value = ReinitOutcome(
+        backup_index=backup_index_name, reindex_task=reindex_task
+    )
 
     mock_repo_type = MagicMock(return_value=mock_repo)
     mock_repo_type.__name__ = "MockRepo"
@@ -14,14 +19,22 @@ def _make_mock_repo_type(index_name: str, backup_index_name: str):
 
 
 def test_reinit_all_elasticsearch(client: TestClient):
-    mock_repo_type, mock_repo = _make_mock_repo_type("test-index", "test-index-backup")
+    mock_repo_type, mock_repo = _make_mock_repo_type(
+        "test-index", "test-index-backup", "node-1:4242"
+    )
 
     with patch("api.routers.init_elasticsearch.ES_REPOSITORY_TYPES", [mock_repo_type]):
         response = client.post("/v1/init/elasticsearch")
 
     response.raise_for_status()
     assert response.json() == {
-        "results": [{"index": "test-index", "backup_index": "test-index-backup"}]
+        "results": [
+            {
+                "index": "test-index",
+                "backup_index": "test-index-backup",
+                "reindex_task": "node-1:4242",
+            }
+        ]
     }
     mock_repo.reinit.assert_called_once()
 
@@ -39,8 +52,16 @@ def test_reinit_all_elasticsearch_multiple_repos(client: TestClient):
     response.raise_for_status()
     assert response.json() == {
         "results": [
-            {"index": "index-a", "backup_index": "index-a-backup"},
-            {"index": "index-b", "backup_index": "index-b-backup"},
+            {
+                "index": "index-a",
+                "backup_index": "index-a-backup",
+                "reindex_task": None,
+            },
+            {
+                "index": "index-b",
+                "backup_index": "index-b-backup",
+                "reindex_task": None,
+            },
         ]
     }
     mock_repo_a.reinit.assert_called_once()
@@ -57,6 +78,7 @@ def test_reinit_elasticsearch_index(client: TestClient):
     assert response.json() == {
         "index": "test-index",
         "backup_index": "test-index-backup",
+        "reindex_task": None,
     }
     mock_repo.reinit.assert_called_once()
 

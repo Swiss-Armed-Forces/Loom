@@ -121,8 +121,12 @@ class _TestEsRepository(BaseEsRepository[_TestEsDocument, _TestEsRepositoryObjec
         query_builder: QueryBuilder,
         pubsub_service: PubSubService,
         mock_types=False,
+        index_name: str | None = None,
     ):
         super().__init__(query_builder, pubsub_service)
+        # A mocked document type carries a mocked index, whose name is a mock rather
+        # than the string the index management calls address Elasticsearch by.
+        self.index_name_override = index_name
         # Note: we use on purpose not spec=type[...] here in MagicMocks,
         # mostly because it does not work mocking @classmethods.
         # I am not quite sure why..
@@ -148,6 +152,12 @@ class _TestEsRepository(BaseEsRepository[_TestEsDocument, _TestEsRepositoryObjec
     @property
     def _elasticsearch(self) -> Elasticsearch:
         return self.elasticsearch_mock
+
+    @property
+    def _index_name(self) -> str:
+        if self.index_name_override is not None:
+            return self.index_name_override
+        return super()._index_name
 
 
 class _TestInstances(BaseModel):
@@ -2663,6 +2673,81 @@ def test_es_repository_flush():
     search_mock.query.assert_called_once_with("match_all")
     query_mock.params.assert_called_once_with(refresh=True)
     query_mock.params.return_value.delete.assert_called_once()
+
+
+_REINIT_INDEX_NAME = "test-index"
+
+
+def _reinit_ready_repository() -> _TestEsRepository:
+    """A repository whose Elasticsearch answers a reinit's reads with real values.
+
+    `init()` compares the index's stored `exclude_source_vectors` against a string and
+    the green wait reads a status out of the health, so neither can be left standing on
+    the mock's own return value.
+    """
+    es_repository = _TestEsRepository(
+        query_builder=get_query_builder(),
+        pubsub_service=get_pubsub_service(),
+        mock_types=True,
+        index_name=_REINIT_INDEX_NAME,
+    )
+    elasticsearch = es_repository.elasticsearch_mock
+    # `cluster` and `indices` are bound to the client instance, so a mock specced
+    # against the class does not carry them.
+    elasticsearch.cluster = MagicMock()
+    elasticsearch.indices = MagicMock()
+    elasticsearch.cluster.health.return_value = {"status": "green"}
+    elasticsearch.indices.get_settings.return_value = {
+        _REINIT_INDEX_NAME: {
+            "settings": {"index": {"mapping": {"exclude_source_vectors": "false"}}}
+        }
+    }
+    elasticsearch.reindex.return_value = {"task": "node-1:4242"}
+    return es_repository
+
+
+def test_waiting_for_an_index_polls_rather_than_holding_one_request_open():
+    """The health is read, not waited on.
+
+    `wait_for_status` holds a single request open for as long as allocation takes, which
+    the client abandons after `es_timeout` seconds -- so an index large enough to take
+    longer than that could never be cloned.
+    """
+    es_repository = _reinit_ready_repository()
+
+    es_repository.backup_index("test-index-backup")
+
+    es_repository.elasticsearch_mock.cluster.health.assert_called_once_with(
+        index="test-index-backup"
+    )
+
+
+def test_reinit_reports_the_reindex_task_it_leaves_running():
+    """The reindex outlives the call, so its task is the only handle on the outcome."""
+    es_repository = _reinit_ready_repository()
+
+    outcome = es_repository.reinit()
+
+    assert outcome.reindex_task == "node-1:4242"
+    assert (
+        es_repository.elasticsearch_mock.reindex.call_args.kwargs["wait_for_completion"]
+        is False
+    )
+
+
+def test_a_clone_that_fails_is_discarded():
+    """A clone abandoned before the original is deleted holds nothing of its own."""
+    es_repository = _reinit_ready_repository()
+    elasticsearch = es_repository.elasticsearch_mock
+    elasticsearch.indices.clone.side_effect = RuntimeError("clone failed")
+
+    with pytest.raises(RuntimeError):
+        es_repository.reinit()
+
+    elasticsearch.indices.delete.assert_called_once()
+    discarded = elasticsearch.indices.delete.call_args.kwargs
+    assert discarded["index"].startswith(f"{_REINIT_INDEX_NAME}-reindex-")
+    assert discarded["ignore_unavailable"] is True
 
 
 def test_an_embedding_without_a_vector_does_not_validate():
