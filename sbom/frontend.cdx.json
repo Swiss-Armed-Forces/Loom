@@ -7058,7 +7058,7 @@
     "properties": [
       {
         "name": "loom:lock-key",
-        "value": "lic-3de59d2b2eb085a0b5831aaf8446ee5e7b9f94cb11b2c1a0cd47501cb09251d1"
+        "value": "lic-90219c725d42ba9a394748b081dcf2308cd1c060c3d1820df3b82f4a11a91642"
       },
       {
         "name": "syft:image:labels:maintainer",
@@ -7076,7 +7076,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:0431706f-2939-5883-8562-06db7c66f710",
+  "serialNumber": "urn:uuid:efcd722a-5400-527e-8f54-839ec84a5773",
   "version": 1,
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",

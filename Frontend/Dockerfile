@@ -1,6 +1,6 @@
 # Image version
-ARG NODE_IMAGE_VERSION="24.19.0-alpine3.23"
-ARG NODE_IMAGE_DIGEST="sha256:244cc2b53f46f9e876304391d17682b0ddae9ac33491f4857e25e35a36ba7995"
+ARG NODE_IMAGE_VERSION="24.23.0-alpine3.23"
+ARG NODE_IMAGE_DIGEST="sha256:5628fc5dfc8988bba1d56977ef27a39c4d42e3f33f6cf59c207e19e1379c8b35"
 # nginx numbers its stable branches with an even minor and its mainline with an
 # odd one. This image is the only part of Loom a user reaches directly, and an
 # appliance has no upgrade path, so it tracks the stable branch; the

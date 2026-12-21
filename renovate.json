@@ -99,6 +99,12 @@
       "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)_(?<compatibility>full)$"
     },
     {
+      "description": "Keep the backend images on the interpreter the backend is written for. Every backend pyproject.toml pins `python = \"~3.14\"`, and the poetry manager is already barred from moving that; without this the dockerfile manager carries the images to the next series on its own and `poetry install` refuses the interpreter it is run under. Widen this and the pyproject constraint together.",
+      "matchManagers": ["dockerfile"],
+      "matchDepNames": ["docker.io/python"],
+      "allowedVersions": "/^3\\.14\\./"
+    },
+    {
       "description": "Keep the frontend's nginx on a stable branch. nginx numbers stable with an even minor and mainline with an odd one, so without this an odd minor arrives in the minor/patch group as an ordinary bump and switches release channel silently.",
       "matchManagers": ["dockerfile"],
       "matchDepNames": ["docker.io/nginx"],
