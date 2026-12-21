@@ -274,6 +274,13 @@ let
         # OPENCODE_DISABLE_EXTERNAL_SKILLS as well; this is the other half, so
         # the file is not on the box at all rather than merely unread.
         ".claude"
+        # The home `setup-ai-home` gives an assistant for this repository,
+        # holding the OAuth credential it signs in with and the transcripts of
+        # its sessions. The store normalises permissions to world-readable, so
+        # the owner-only mode the directory carries in the checkout does not
+        # survive being copied here, and every local user could read the
+        # credential for as long as the store path lives.
+        ".ai-home"
         "result"
       ];
 

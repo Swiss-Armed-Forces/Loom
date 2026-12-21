@@ -1,0 +1,37 @@
+# The build context for cicd/nix-dind.sh is the repository root, which is a
+# developer's working tree: untracked state sits in it that no image wants and
+# some of which no image may have.
+#
+# nix-dind/Dockerfile copies named files only, so nothing listed here is baked
+# into a layer today -- but that is a property of that Dockerfile rather than
+# of the context, and the whole context is sent to the daemon and cached.
+#
+# Every other image in this repository builds from a subdirectory with a
+# .dockerignore of its own (backend/, Frontend/, ollama/); this file covers the
+# root context alone.
+
+# Credentials. `.ai-home` holds the account an assistant signs in to for this
+# repository, `.claude` a developer's own configuration, and the root
+# devenv.local.nix a GITLAB_TOKEN. The Dockerfile copies nix-dind's own
+# devenv.local.nix, which is tracked and holds nothing, so excluding the root
+# one costs the build nothing.
+.ai-home/
+.claude/
+devenv.local.nix
+
+# Gigabytes of regenerable local state.
+.appliance-build/
+.appliance-vm/
+.devenv*
+.direnv/
+.minikube/
+.skaffold/
+.venv/
+node_modules/
+.pnpm-store/
+__pycache__/
+.pytest_cache/
+.pytest_tmp/
+.mypy_cache/
+result
+result-*

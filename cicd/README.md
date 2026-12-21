@@ -147,6 +147,55 @@ docker container.
 `cicd/set_generated_file_merge_driver.sh` runs on entry too, and goes to `--local` rather than
 `--worktree` for the opposite reason: the merge driver is the same answer in every checkout.
 
+## `setup-ai-home`
+
+A coding assistant keeps its account and its session state in one directory under the machine
+account's home, so it holds one login at a time and every checkout on the machine follows whichever
+login is current. Switching between accounts means logging out and back in, for all of them at
+once.
+
+`setup-ai-home` creates `.ai-home/<tool>` in the main worktree, and `devenv.nix` points that tool
+at it: `CLAUDE_CONFIG_DIR` for `--claude`, `OPENCODE_CONFIG_DIR` and `OPENCODE_DB` for
+`--opencode`. The login made there serves the checkout and its worktrees, which share the
+directory the way they share `MINIKUBE_HOME`, and a login made anywhere else leaves it alone.
+[`Documentation/devenv-setup.md`](../Documentation/devenv-setup.md) has it from the using end.
+
+**The directory is the opt-in.** `devenv.nix` sets a tool's variables only while
+`.ai-home/<tool>/.devenv-opt-in` is there, so a checkout nobody has run this in has no variable
+set and every tool goes on using its machine-wide home. Removing the directory opts back out. The
+gate is the point: without it every developer, including the ones who use none of these tools,
+would be pointed at an empty configuration directory and silently signed out — and so would the
+agents `aitools` runs.
+
+It probes the marker file rather than the directory because devenv records every path an
+evaluation reads and hashes a directory by its contents. An assistant rewrites its own directory
+as it works, so probing the directory would re-evaluate the whole of `devenv.nix` whenever one was
+running.
+
+**`direnv reload` is what makes a change visible, in both directions and in every checkout.** The
+marker is read when devenv evaluates, and the eval cache and the direnv environment are per
+checkout while the home is shared across them — so a developer with three loaded worktrees gets
+the variable in the one they ran the command in and, until each is reloaded, silently not in the
+others. This reaches the agents directly, since every branch-touching `aitools` subcommand runs
+one through `direnv exec` in `<checkout>-worktrees/<branch>`. Removing a home needs the same
+reload: until then the cached environment still names a directory that is gone, and the tool makes
+a fresh empty one there rather than falling back.
+
+The home is a live credential kept in the tree rather than outside it, which costs three things.
+`git clean -xdf` deletes it — nothing in this repository's own tooling runs that, but a hand-run
+one takes the account with it. `junkNames` in `nixos/default.nix` is what keeps it out of a
+locally built appliance image, where the store would publish it to every local user. And the root
+`.dockerignore` and a tmpfs over the mount in `cicd/nix-dind.sh` are what keep it out of the
+container that script builds and runs.
+
+`OPENCODE_CONFIG` is not part of this. It names a config *file* that is tracked and is the same
+for everyone, which is the opposite of an account; this repository authenticates OpenCode through
+`INFOMANIAK_API_KEY` and friends rather than through a stored credential, so `--opencode` isolates
+state rather than binding an account. Note what that isolation takes with it:
+`OPENCODE_CONFIG_DIR` replaces OpenCode's configuration directory outright, so `~/.config/opencode`
+leaves its search path and a developer's own agents, commands, themes and plugins stop being read
+inside this repository.
+
 ## `generate-third-party`
 
 `generate-third-party` regenerates `THIRD-PARTY.md`, its `Frontend/public/` copy,

@@ -428,3 +428,6 @@ def _assistant_knowledge(
     # and this is the only layer that sees the seeded checkout as it lands.
     appliance.succeed(f"test ! -e {params.operator.repo_dir}/.claude")
     appliance.succeed(f"test ! -e {params.operator.home}/.agents")
+    # The same layer, for the directory an assistant signs in to: a credential
+    # the store would publish to every local user.
+    appliance.succeed(f"test ! -e {params.operator.repo_dir}/.ai-home")
