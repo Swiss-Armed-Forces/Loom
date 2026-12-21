@@ -17,10 +17,10 @@ LOOM_MIN_GPU="1"
 # this behind. cicd/check_image_versions.sh asserts the two agree, as a git hook
 # on either file -- the same arrangement cicd/check_ollama_models.sh has.
 TRAEFIK_HELM_VERSION="42.4.3"
-TRAEFIK_IMAGE_VERSION="v3.7.20"
+TRAEFIK_IMAGE_VERSION="v3.8.3"
 
 KEDA_HELM_VERSION="2.20.1"
-KEDA_IMAGE_VERSION="2.20.2"
+KEDA_IMAGE_VERSION="2.21.2"
 
 NAMESPACE="loom"
 

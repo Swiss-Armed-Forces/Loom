@@ -58,11 +58,16 @@ spec:
             - name: GOMEMLIMIT
               value: "{{ include "gomemlimit" (dict "memory" .Values.seaweedfs.admin.resources.limits.memory "factor" .Values.seaweedfs.goMemoryLimitFactor) }}"
           {{- end }}
+          # With authentication off, weed admin binds the loopback address only, which
+          # leaves the probes and the Service with nothing to reach. Loom trusts every
+          # user of a deployment, so bind all interfaces and serve the API unauthenticated.
           command:
             - weed
             - admin
             - -port={{ .Values.seaweedfs.admin.port }}
-            - -masters={{ include "app.fullname" . }}-seaweedfs-master:{{ .Values.seaweedfs.master.port }}
+            - -ip=0.0.0.0
+            - -allowInsecureBind
+            - -master={{ include "app.fullname" . }}-seaweedfs-master:{{ .Values.seaweedfs.master.port }}
           ports:
             - name: http
               containerPort: {{ .Values.seaweedfs.admin.port }}
