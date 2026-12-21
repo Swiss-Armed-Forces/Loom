@@ -441,5 +441,12 @@ loom_archive_*.zip
 # tree, so without it this is both persistent noise and one `git add -A` away
 # from being committed.
 .claude/
+# The home an AI assistant has for this repository, created by `setup-ai-home`:
+# a tool's credential, the sessions it accumulates, or both. It must reach
+# neither a commit nor an image, and this is only the first of the three places
+# that takes -- the note above says how an untracked directory reaches an
+# image, `junkNames` in nixos/default.nix is what stops it, and the root
+# .dockerignore keeps it out of a build context.
+.ai-home/
 result
 result-*

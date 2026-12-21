@@ -105,6 +105,17 @@ run(){
         docker_run_options+=( "--tty" )
     fi
 
+    # The whole checkout goes in below, and .ai-home in it is the account an
+    # assistant signs in to for this repository -- a credential this container
+    # has no use for, and it runs --privileged. An empty tmpfs over that one
+    # path hides it without disturbing the rest of the mount.
+    #
+    # Only when the directory is there: the mount point has to exist already,
+    # since the bind underneath it is read-only and nothing can create one.
+    if [[ -d "${abs_context_dir}/.ai-home" ]]; then
+        docker_run_options+=( "--tmpfs" "/code-ro/.ai-home:ro" )
+    fi
+
     docker run \
         --privileged \
         --interactive \

@@ -51,6 +51,18 @@ tests code that is not the code it just wrote, and a worktree that has never bee
 `core.hooksPath`, so `git commit` skips the whole pre-commit set. Set `AITOOLS_SKIP_DEVENV=1` only
 where the environment is baked in and there is no direnv.
 
+**That environment also decides which Claude Code account the agent uses.** A repository where
+`setup-ai-home --claude` has been run sets `CLAUDE_CONFIG_DIR` in every checkout of it, so the
+agent signs in as that repository's account; one where it has not uses the machine's, as any other
+session does.
+
+A home set up with no login in it is the state worth recognising, because every subcommand with an
+agent behind it then fails within seconds of starting one. `mr-review` says as much — it reports
+that the review agent did not complete, and logs the backend's exit code and the path to its
+transcript. `implement` and `milestone-implement` do not: their review passes print a finding
+count, and a pass whose agent never ran prints a zero that reads exactly like a clean one.
+`claude auth login` in the checkout is the whole of the fix.
+
 The backend runs headlessly, bounded by silence on its output stream (`AI_AGENT_IDLE_TIMEOUT`,
 600s) rather than by wall clock (`AI_AGENT_TIMEOUT`, 7200s, a backstop), with a JSONL transcript
 per run under `$XDG_STATE_HOME/loom/aitools/<branch>/`. Nothing prunes those. Whether an agent did

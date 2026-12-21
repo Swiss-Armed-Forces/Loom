@@ -125,6 +125,7 @@ before using either.
 | Command | What it does |
 | --- | --- |
 | `./cicd/setup-devenv` | First-time setup of a development machine. Run it directly, not through devenv |
+| `setup-ai-home [--claude] [--opencode]` | Give an AI assistant an account and session state of its own for this repository, in `.ai-home/<tool>`. Opt-in, and the home is the opt-in; `direnv reload` in each loaded checkout is what makes setting one up or removing one take effect. No arguments reports what is set up |
 | `poetry-lock` | Regenerate every Poetry lockfile in the tree |
 | `generate-third-party` | Regenerate `THIRD-PARTY.md`, `THIRD-PARTY.lock` and the SBOMs under `sbom/`. `--refresh`, `--check` |
 | `generate-client-certificate --name NAME --out-dir DIR` | Issue a client identity for `certificate.requireClientCert`. `--days`, `--namespace`, `--force`, `--legacy-pbe` |
@@ -543,7 +544,7 @@ becomes the commit message. There it is dated, attributed and reachable from `gi
 - `Frontend/README.md` - The frontend package
 - `integrationtest/README.md` - The integration tests, and how their fixtures are scoped
 - `cicd/README.md` - The pipeline, `GITLAB_TOKEN`, `setup-devenv`, what entering devenv configures
-  per checkout, `generate-third-party` and the chart checkers
+  per checkout, `setup-ai-home`, `generate-third-party` and the chart checkers
 - `cicd/aitools/README.md` - The AI developer tools and how `implement` decides
 - `nixos/README.md` - The appliance Nix code, the VM tests and the USB ingest test stick
 - `ollama/README.md` - The Ollama container images and their entrypoint

@@ -175,6 +175,52 @@ The devenv automatically sets `OPENCODE_CONFIG` to point to the project's config
 (`cicd/opencode.json`), so no additional configuration is needed. Once the environment variables
 are in place, run `opencode` from the repository root to start a session.
 
+## An AI assistant account for this repository (optional)
+
+[Claude Code](https://claude.com/claude-code) and OpenCode each keep their account and session
+state in one directory under your home, shared by every checkout on the machine. Holding more than
+one account therefore means logging out and back in to move between them, and the move takes every
+other repository with it.
+
+`setup-ai-home` gives a tool a home inside this repository instead. Nothing happens until you run
+it, and running it for one tool leaves the other alone:
+
+```sh
+setup-ai-home              # what is set up already
+setup-ai-home --claude     # a Claude Code account for this repository, and the login for it
+setup-ai-home --opencode   # OpenCode's configuration directory and session database
+direnv reload              # the environment reads the directories when it evaluates
+```
+
+The home lives in the primary checkout's `.ai-home/<tool>`, so the login is made once and serves
+this checkout and every worktree of it, the way `MINIKUBE_HOME` is shared. A session started in
+another repository, or outside the devenv shell, uses your machine-wide home as before. Deleting
+`.ai-home/<tool>` hands the tool back to that home and is how to opt out.
+
+**Run `direnv reload` in every checkout and worktree you already have loaded**, after setting a
+home up and again after removing one. Each has its own cached environment, so until you do, some
+of them point at the new home and the rest do not — and that includes the worktrees `aitools`
+runs its agents in. Mind also that `.ai-home` is inside the tree, so `git clean -xdf` deletes it
+and the account with it.
+
+The mechanism, and what `--opencode` costs you in global OpenCode configuration, are in
+[`cicd/README.md`](../cicd/README.md#setup-ai-home).
+
+For Claude Code, `claude auth status` reports which account a session here is using. An existing
+`~/.claude` holds this checkout's conversation history and memory in a directory named after the
+checkout's absolute path, with every character that is not a letter or a digit replaced — so look
+the entry up rather than reconstructing it, and copy it from the primary checkout:
+
+```sh
+ls ~/.claude/projects                                   # find the entry for this checkout
+mkdir -p .ai-home/claude/projects
+cp -a ~/.claude/projects/<entry> .ai-home/claude/projects/
+```
+
+The agent behind every `aitools` subcommand runs in this environment and so uses this account. A
+checkout that has a home set up but no login in it is the state to recognise: the agent exits
+immediately instead of prompting — see [the aitools README](../cicd/aitools/README.md).
+
 ## More Documentation and Links
 
 Get further information by reading the [documentations](../README.md#-more-documentation-and-links)

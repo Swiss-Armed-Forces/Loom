@@ -156,6 +156,24 @@ let
     else
       config.devenv.root;
 
+  # Where an AI assistant keeps its account and session state for this
+  # repository, one subdirectory per tool, rather than in the home directory it
+  # shares with every other checkout on the machine. `setup-ai-home` creates
+  # them; the "setup-ai-home" section of cicd/README.md says why, and what the
+  # opt-in costs.
+  #
+  # Anchored at the main worktree, like MINIKUBE_HOME: the linked worktrees
+  # under <checkout>-worktrees/ are the same repository and share one account.
+  aiHomeDir = "${mainWorktreeRoot}/.ai-home";
+
+  aiHomeFor = tool: "${aiHomeDir}/${tool}";
+
+  # The marker rather than the directory holding it: devenv records every path
+  # an evaluation reads, hashing a directory by its contents, and an assistant
+  # rewrites its own directory as it works. Probing the directory would make
+  # ordinary assistant activity invalidate the evaluation of this whole file.
+  aiHomeWanted = tool: builtins.pathExists "${aiHomeFor tool}/.devenv-opt-in";
+
   # Helper function to create a hook entry that runs a tool from inside a subdirectory,
   # with the hook's file list rewritten relative to it.
   #
@@ -594,6 +612,23 @@ in
     # stdenv happens to set the same value, which is not a thing to depend on;
     # see ollama/README.md.
     SOURCE_DATE_EPOCH = "315532800";
+  }
+  # Point each assistant at this repository's home for it, for as long as that
+  # home is set up. A tool without one is not configured here at all and goes
+  # on using the home it shares machine-wide -- see cicd/README.md.
+  #
+  # OPENCODE_CONFIG above stays where it is, so this is the one place in the
+  # repository where it and OPENCODE_CONFIG_DIR name different directories:
+  # the first is a tracked config file that is the same for everyone, the
+  # second a home that is not. Setting the second also takes
+  # ~/.config/opencode out of OpenCode's search path, which is a developer's
+  # own agents, commands, themes and plugins.
+  // lib.optionalAttrs (aiHomeWanted "claude") {
+    CLAUDE_CONFIG_DIR = aiHomeFor "claude";
+  }
+  // lib.optionalAttrs (aiHomeWanted "opencode") {
+    OPENCODE_CONFIG_DIR = aiHomeFor "opencode";
+    OPENCODE_DB = "${aiHomeFor "opencode"}/opencode.db";
   };
 
   overlays = [
@@ -1348,6 +1383,20 @@ in
         cd '${config.devenv.root}'
 
         ./up.sh "''${@}"
+      )
+    '';
+  };
+
+  scripts.setup-ai-home = {
+    description = "Give an AI assistant an account of its own for this repository";
+    exec = ''
+      (
+        set -euo pipefail
+        cd '${config.devenv.root}'
+
+        ./cicd/setup_ai_home.sh \
+          --ai-home ${lib.escapeShellArg aiHomeDir} \
+          "''${@}"
       )
     '';
   };
