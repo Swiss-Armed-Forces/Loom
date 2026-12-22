@@ -38,7 +38,7 @@ def export_object_protocols() -> tuple[str, ...]:
 class PcapExtractor(NamedFileExtractorBase):
     def extract_file(
         self, fileobj: IO[bytes], file_type: str, out_dir: str, out_content: IO[bytes]
-    ):  # pylint: disable=duplicate-code
+    ):
         # Only process actual PCAP files. While tshark can technically read
         # other file types (e.g., images like GIF), we don't want to process
         # them as they're not network captures.
