@@ -454,6 +454,7 @@ The complete source code for Traefik is publicly available at https://github.com
 
 | Name                                     | Version         | License                                                                          |
 |------------------------------------------|-----------------|----------------------------------------------------------------------------------|
+| chardet                                  | 7.7.0           | 0BSD                                                                             |
 | protobuf                                 | 6.33.6          | 3-Clause BSD License                                                             |
 | multidict                                | 6.8.0           | Apache License 2.0                                                               |
 | aiosignal                                | 1.4.0           | Apache Software License                                                          |
@@ -2069,7 +2070,7 @@ The complete source code for Traefik is publicly available at https://github.com
 | passwd | 1:4.13+dfsg1-1+deb12u2 | BSD-3-Clause, GPL-1.0-only, GPL-2.0-only, GPL-2.0-or-later | dpkg-db-cataloger |
 | perl-base | 5.36.0-7+deb12u3 | Artistic-2.0, Artistic-dist, BSD-3-Clause, GPL-1.0-only, GPL-1.0-or-later, GPL-2.0-only, GPL-2.0-or-later, LGPL-2.1-only, Zlib | dpkg-db-cataloger |
 | pip | 26.2.1 | MIT | python-installed-package-cataloger |
-| pip | 26.3 | MIT | python-installed-package-cataloger |
+| pip | 26.3.1 | MIT | python-installed-package-cataloger |
 | platformdirs | 4.11.8 | MIT | python-installed-package-cataloger |
 | ply | 3.11 |  | python-installed-package-cataloger |
 | prometheus-client | 0.26.0 | Apache-2.0 AND BSD-2-Clause | python-installed-package-cataloger |
@@ -2191,6 +2192,7 @@ The complete source code for Traefik is publicly available at https://github.com
 | celery-types | 0.26.0 | Apache-2.0 | python-installed-package-cataloger |
 | certifi | 2026.7.22 | MPL-2.0 | python-installed-package-cataloger |
 | cffi | 2.1.1 | MIT-0 | python-installed-package-cataloger |
+| chardet | 7.7.0 | 0BSD | python-installed-package-cataloger |
 | charset-normalizer | 3.5.1 | MIT | python-installed-package-cataloger |
 | click | 8.5.0 | BSD-3-Clause | python-installed-package-cataloger |
 | click-didyoumean | 0.3.1 | MIT | python-installed-package-cataloger |
@@ -2938,7 +2940,7 @@ The complete source code for Traefik is publicly available at https://github.com
 | perl-modules-5.36 | 5.36.0-7+deb12u3 | Artistic-2.0, Artistic-dist, BSD-3-Clause, GPL-1.0-only, GPL-1.0-or-later, GPL-2.0-only, GPL-2.0-or-later, LGPL-2.1-only, Zlib | dpkg-db-cataloger |
 | pinentry-curses | 1.2.1-1 | GPL-2.0-only, GPL-2.0-or-later, LGPL-3.0-only, LGPL-3.0-or-later, X11 | dpkg-db-cataloger |
 | pip | 26.2.1 | MIT | python-installed-package-cataloger |
-| pip | 26.3 | MIT | python-installed-package-cataloger |
+| pip | 26.3.1 | MIT | python-installed-package-cataloger |
 | pkg-config | 1.8.1-1 | GPL-2.0-only, GPL-2.0-or-later, ISC, X11 | dpkg-db-cataloger |
 | pkgconf | 1.8.1-1 | GPL-2.0-only, GPL-2.0-or-later, ISC, X11 | dpkg-db-cataloger |
 | pkgconf-bin | 1.8.1-1 | GPL-2.0-only, GPL-2.0-or-later, ISC, X11 | dpkg-db-cataloger |

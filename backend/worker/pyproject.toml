@@ -17,6 +17,7 @@ scipy = "^1.17.1"
 scikit-learn = "^1.7.0"
 langchain-text-splitters = "^1.1.2"
 gotenberg-client = "^0.14.0"
+chardet = "^7.7"
 
 # zstandard can be removed once refactored
 # see:

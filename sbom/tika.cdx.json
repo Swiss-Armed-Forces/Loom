@@ -74928,7 +74928,7 @@
     },
     {
       "dependsOn": [
-        "pkg:pypi/autocommand@2.2.2?package-id=df4e2ff50c793af0",
+        "pkg:pypi/autocommand@2.2.2?package-id=021206415a94e015",
         "pkg:pypi/inflect@7.5.0?package-id=ed5c60340cb559c6",
         "pkg:pypi/jaraco-context@6.0.1?package-id=d912c5ea9870ec3d",
         "pkg:pypi/jaraco-functools@4.1.0?package-id=9e87aed50239344b",
