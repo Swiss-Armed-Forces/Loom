@@ -5082,6 +5082,140 @@
       "version": "2.1.1"
     },
     {
+      "author": "Dan Blanchard <dan.blanchard@gmail.com>",
+      "bom-ref": "pkg:pypi/chardet@7.7.0?package-id=cfdeb513d7190c7d",
+      "cpe": "cpe:2.3:a:dan_blanchard_\\<dan_blanchard_project:python-chardet:7.7.0:*:*:*:*:*:*:*",
+      "licenses": [
+        {
+          "license": {
+            "id": "0BSD"
+          }
+        }
+      ],
+      "name": "chardet",
+      "properties": [
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:chardet:chardet:7.7.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:chardet:python-chardet:7.7.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:chardet:python_chardet:7.7.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:dan-blanchard-\\<dan-blanchard:chardet:7.7.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:dan-blanchard-\\<dan-blanchard:python-chardet:7.7.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:dan-blanchard-\\<dan-blanchard:python_chardet:7.7.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:dan_blanchard_\\<dan_blanchard:chardet:7.7.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:dan_blanchard_\\<dan_blanchard:python-chardet:7.7.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:dan_blanchard_\\<dan_blanchard:python_chardet:7.7.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:dan_blanchard_\\<dan_blanchard_project:chardet:7.7.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:dan_blanchard_\\<dan_blanchard_project:python_chardet:7.7.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:dan_blanchard_\\<dan_blanchardproject:chardet:7.7.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:dan_blanchard_\\<dan_blanchardproject:python-chardet:7.7.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:dan_blanchard_\\<dan_blanchardproject:python_chardet:7.7.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python-chardet:chardet:7.7.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python-chardet:python-chardet:7.7.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python-chardet:python_chardet:7.7.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python:chardet:7.7.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python:python-chardet:7.7.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python:python_chardet:7.7.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python_chardet:chardet:7.7.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python_chardet:python-chardet:7.7.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python_chardet:python_chardet:7.7.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/code/.venv/lib/python3.14/site-packages/chardet-7.7.0.dist-info/METADATA"
+        },
+        {
+          "name": "syft:location:1:path",
+          "value": "/code/.venv/lib/python3.14/site-packages/chardet-7.7.0.dist-info/RECORD"
+        },
+        {
+          "name": "syft:package:foundBy",
+          "value": "python-installed-package-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "python"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "python-package"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ],
+      "purl": "pkg:pypi/chardet@7.7.0",
+      "type": "library",
+      "version": "7.7.0"
+    },
+    {
       "author": "\"Ahmed R. TAHRI\" <tahri.ahmed@proton.me>",
       "bom-ref": "pkg:pypi/charset-normalizer@3.5.1?package-id=031c692e770c3b2e",
       "cpe": "cpe:2.3:a:\\\"ahmed_r__tahri\\\"_\\<tahri_ahmed_project:python-charset-normalizer:3.5.1:*:*:*:*:*:*:*",
@@ -70292,8 +70426,8 @@
     },
     {
       "author": "The pip developers <distutils-sig@python.org>",
-      "bom-ref": "pkg:pypi/pip@26.3?package-id=7a323a31d8fa7664",
-      "cpe": "cpe:2.3:a:pip_developers_\\<distutils_sig_project:python-pip:26.3:*:*:*:*:*:*:*",
+      "bom-ref": "pkg:pypi/pip@26.3.1?package-id=1e6a227d197d9c8b",
+      "cpe": "cpe:2.3:a:pip_developers_\\<distutils_sig_project:python-pip:26.3.1:*:*:*:*:*:*:*",
       "licenses": [
         {
           "license": {
@@ -70305,115 +70439,115 @@
       "properties": [
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:pip-developers-\\<distutils-sig:pip:26.3:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:pip-developers-\\<distutils-sig:pip:26.3.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:pip-developers-\\<distutils-sig:python-pip:26.3:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:pip-developers-\\<distutils-sig:python-pip:26.3.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:pip-developers-\\<distutils-sig:python_pip:26.3:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:pip-developers-\\<distutils-sig:python_pip:26.3.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:pip:pip:26.3:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:pip:pip:26.3.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:pip:python-pip:26.3:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:pip:python-pip:26.3.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:pip:python_pip:26.3:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:pip:python_pip:26.3.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:pip_developers_\\<distutils_sig:pip:26.3:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:pip_developers_\\<distutils_sig:pip:26.3.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:pip_developers_\\<distutils_sig:python-pip:26.3:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:pip_developers_\\<distutils_sig:python-pip:26.3.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:pip_developers_\\<distutils_sig:python_pip:26.3:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:pip_developers_\\<distutils_sig:python_pip:26.3.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:pip_developers_\\<distutils_sig_project:pip:26.3:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:pip_developers_\\<distutils_sig_project:pip:26.3.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:pip_developers_\\<distutils_sig_project:python_pip:26.3:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:pip_developers_\\<distutils_sig_project:python_pip:26.3.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:pip_developers_\\<distutils_sigproject:pip:26.3:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:pip_developers_\\<distutils_sigproject:pip:26.3.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:pip_developers_\\<distutils_sigproject:python-pip:26.3:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:pip_developers_\\<distutils_sigproject:python-pip:26.3.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:pip_developers_\\<distutils_sigproject:python_pip:26.3:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:pip_developers_\\<distutils_sigproject:python_pip:26.3.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:pypa:pip:26.3:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:pypa:pip:26.3.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:pypa:python-pip:26.3:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:pypa:python-pip:26.3.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:pypa:python_pip:26.3:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:pypa:python_pip:26.3.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python-pip:pip:26.3:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python-pip:pip:26.3.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python-pip:python-pip:26.3:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python-pip:python-pip:26.3.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python-pip:python_pip:26.3:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python-pip:python_pip:26.3.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python:pip:26.3:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python:pip:26.3.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python:python-pip:26.3:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python:python-pip:26.3.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python:python_pip:26.3:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python:python_pip:26.3.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python_pip:pip:26.3:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python_pip:pip:26.3.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python_pip:python-pip:26.3:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python_pip:python-pip:26.3.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python_pip:python_pip:26.3:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python_pip:python_pip:26.3.1:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
-          "value": "/code/.venv/lib/python3.14/site-packages/pip-26.3.dist-info/METADATA"
+          "value": "/code/.venv/lib/python3.14/site-packages/pip-26.3.1.dist-info/METADATA"
         },
         {
           "name": "syft:location:1:path",
-          "value": "/code/.venv/lib/python3.14/site-packages/pip-26.3.dist-info/RECORD"
+          "value": "/code/.venv/lib/python3.14/site-packages/pip-26.3.1.dist-info/RECORD"
         },
         {
           "name": "syft:package:foundBy",
@@ -70432,9 +70566,9 @@
           "value": "python"
         }
       ],
-      "purl": "pkg:pypi/pip@26.3",
+      "purl": "pkg:pypi/pip@26.3.1",
       "type": "library",
-      "version": "26.3"
+      "version": "26.3.1"
     },
     {
       "bom-ref": "pkg:deb/debian/pkg-config@1.8.1-1?arch=amd64&distro=debian-12.15&package-id=b8b386b691c94ae8&upstream=pkgconf",
@@ -82931,7 +83065,7 @@
       "version": "4.0.17-0+deb12u3"
     },
     {
-      "bom-ref": "pkg:pypi/worker@0.1.0?package-id=d64cda735d1f6d9a",
+      "bom-ref": "pkg:pypi/worker@0.1.0?package-id=52027d4287f53e47",
       "cpe": "cpe:2.3:a:python-worker:python-worker:0.1.0:*:*:*:*:*:*:*",
       "externalReferences": [
         {
@@ -89643,6 +89777,9 @@
       "ref": "pkg:pypi/cffi@2.1.1?package-id=879ac931f9090182"
     },
     {
+      "ref": "pkg:pypi/chardet@7.7.0?package-id=cfdeb513d7190c7d"
+    },
+    {
       "ref": "pkg:pypi/charset-normalizer@3.5.1?package-id=031c692e770c3b2e"
     },
     {
@@ -89862,7 +89999,7 @@
     },
     {
       "dependsOn": [
-        "pkg:pypi/pip@26.3?package-id=7a323a31d8fa7664",
+        "pkg:pypi/pip@26.3.1?package-id=1e6a227d197d9c8b",
         "pkg:pypi/platformdirs@4.11.8?package-id=cabd150de5913e36"
       ],
       "ref": "pkg:pypi/griffelib@2.3.0?package-id=12694baf8c798364"
@@ -90260,7 +90397,7 @@
       "ref": "pkg:pypi/pip@26.2.1?package-id=010200d45946f969"
     },
     {
-      "ref": "pkg:pypi/pip@26.3?package-id=7a323a31d8fa7664"
+      "ref": "pkg:pypi/pip@26.3.1?package-id=1e6a227d197d9c8b"
     },
     {
       "ref": "pkg:pypi/platformdirs@4.11.8?package-id=cabd150de5913e36"
@@ -90457,6 +90594,7 @@
     {
       "dependsOn": [
         "pkg:pypi/certifi@2026.7.22?package-id=2ed9b3f843ddbd0a",
+        "pkg:pypi/chardet@7.7.0?package-id=cfdeb513d7190c7d",
         "pkg:pypi/charset-normalizer@3.5.1?package-id=031c692e770c3b2e",
         "pkg:pypi/idna@3.19?package-id=586af56c0c3047ea",
         "pkg:pypi/urllib3@2.7.0?package-id=432d14d14e4da77a"
@@ -90623,6 +90761,7 @@
     },
     {
       "dependsOn": [
+        "pkg:pypi/chardet@7.7.0?package-id=cfdeb513d7190c7d",
         "pkg:pypi/gotenberg-client@0.14.0?package-id=ea015864fb998dd0",
         "pkg:pypi/langchain-text-splitters@1.1.3?package-id=7c62a8d18d2ca0e5",
         "pkg:pypi/minio@7.2.20?package-id=8e5301d1bd10f0a9",
@@ -90636,7 +90775,7 @@
         "pkg:pypi/yara-x@1.25.0?package-id=4331ae861a30ab07",
         "pkg:pypi/zstandard@0.25.0?package-id=aff5b786ae4b3532"
       ],
-      "ref": "pkg:pypi/worker@0.1.0?package-id=d64cda735d1f6d9a"
+      "ref": "pkg:pypi/worker@0.1.0?package-id=52027d4287f53e47"
     },
     {
       "ref": "pkg:pypi/wrapt@2.4.1?package-id=ffd6a23de4673060"
@@ -90666,7 +90805,7 @@
     "properties": [
       {
         "name": "loom:lock-key",
-        "value": "lic-fe5895cb9c630a3e7becebf2f072e69c451d00afc24d2efb32c1c3285bedea8b"
+        "value": "lic-ea25a85bc2ce0b9b6d87b8676e64ea4a708b66acc9fca318c251dd729aab6ecd"
       }
     ],
     "tools": {
@@ -90680,7 +90819,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:18b0b8e5-afdd-5b1b-9b05-fef3e2d79733",
+  "serialNumber": "urn:uuid:8b50157f-d774-5e0d-bc06-bdc620b42e01",
   "version": 1,
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",

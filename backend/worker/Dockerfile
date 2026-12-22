@@ -64,7 +64,6 @@ ARG TSHARK_VERSION="4.0.*"
 ARG RIPSECRETS_VERSION="0.1.11"
 ARG CURL_VERSION="7.88.*"
 ARG TRUFFLEHOG_VERSION="v3.90.6"
-ARG BINUTILS_VERSION="2.40-*"
 # The `weed` client speaks the master's internal gRPC protocol, so it must stay
 # in lockstep with the server image pinned in seaweedfs/Dockerfile. The two SHA256
 # ARGs below are the release archives for this tag and move with it.
@@ -97,7 +96,6 @@ RUN set -exu \
     unar=${UNAR_VERSION} \
     tshark=${TSHARK_VERSION} \
     curl=${CURL_VERSION} \
-    binutils=${BINUTILS_VERSION} \
     && rm -rf /var/cache/apt/archives /var/lib/apt/lists/*
 
 # install binaries downloaded from GitHub releases. Versions and checksums stay
