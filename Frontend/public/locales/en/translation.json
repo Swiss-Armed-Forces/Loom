@@ -609,7 +609,7 @@
         "sortAscending": "A–Z",
         "sortDescending": "Z–A",
         "entriesPerFolderLabel": "Entries per folder",
-        "entriesPerFolderHelp": "How many entries the next page of a folder brings in. Folders already open keep the rows they have.",
+        "entriesPerFolderHelp": "How many entries one page of a folder brings in. Changing this reloads the tree.",
         "pathDepthLabel": "Path depth",
         "pathDepthHelp": "How many path levels to show.",
         "extractionDepthLabel": "Inside files",

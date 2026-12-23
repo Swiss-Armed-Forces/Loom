@@ -263,9 +263,10 @@ describe("the folder panel's view options", () => {
         expect(screen.getByText("descending")).toBeInTheDocument();
     });
 
-    it("keeps the loaded tree when only the page size changes", async () => {
-        // The cursor is a bucket key rather than an offset, so pages of
-        // different sizes stitch together and the new size costs no reload.
+    it("reloads from the root when the page size changes", async () => {
+        // A reader who shortens a folder means the folder in front of them, so
+        // the loaded tree is read again at the new size rather than left
+        // standing until the next page is asked for.
         const store = renderFolderView(GLOBAL_FOLDER_QUERY);
         await waitFor(() => expect(mockSearchTree).toHaveBeenCalledTimes(1));
 
@@ -278,10 +279,15 @@ describe("the folder panel's view options", () => {
             );
         });
 
-        // A reset would fetch in the effect pass the dispatch itself triggers,
-        // so flushing that pass is enough to catch one.
-        await act(async () => {});
-        expect(mockSearchTree).toHaveBeenCalledTimes(1);
+        await waitFor(() => expect(mockSearchTree).toHaveBeenCalledTimes(2));
+        expect(treeRequests()[1]).toEqual({
+            nodePath: ROOT_NODE.id,
+            after: undefined,
+            page: {
+                pageSize: 5,
+                sortDirection: DEFAULT_FOLDER_VIEW_OPTIONS.sortDirection,
+            },
+        });
     });
 });
 

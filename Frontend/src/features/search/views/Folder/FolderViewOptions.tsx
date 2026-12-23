@@ -280,11 +280,10 @@ export const FolderViewOptionsButton = ({
                         aria-labelledby={labelId}
                         valueLabelDisplay="auto"
                         // A drag is tens of pointermove events, and every stored
-                        // value is a new options object - which is the memo key
-                        // of the whole loaded tree and a dependency of the
-                        // cascade effect. The readout follows the thumb from
-                        // local state; the store hears the end of the drag,
-                        // which is the only value a request is ever made from.
+                        // value reloads the panel's tree at the size it
+                        // carries. The readout follows the thumb from local
+                        // state; the store hears the end of the drag, which is
+                        // the only size the tree is ever read at.
                         onChange={(_, next) =>
                             setDraggedEntriesPerFolder(valueOf(next))
                         }
