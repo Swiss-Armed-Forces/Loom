@@ -646,17 +646,28 @@ export const FolderView = ({
         resetTree();
     }, [refreshKey, resetTree]);
 
-    // Pages fetched under one sort direction cannot be merged with pages
-    // fetched under the other, so a flip discards what is loaded instead of
-    // appending to it. The page size needs no such reset: the cursor is a
-    // bucket key rather than an offset, so pages of different sizes stitch
-    // together without duplicates or gaps.
+    // What a page holds is decided when that page is fetched, so changing
+    // either half of it discards the loaded tree and reads it again rather
+    // than appending to it. For the sort direction that is the only correct
+    // answer — pages fetched in one direction cannot be merged with pages
+    // fetched in the other. For the page size it is what the control promises:
+    // a reader who shortens a folder means the folder in front of them, not
+    // the next one they open. Expansion survives the reset, restored from
+    // `userExpandedNodes` as the fresh tree arrives, so the folders left open
+    // come back open at the new size.
     const prevSortDirectionRef = useRef(limits.sortDirection);
+    const prevEntriesPerFolderRef = useRef(limits.entriesPerFolder);
     useEffect(() => {
-        if (prevSortDirectionRef.current === limits.sortDirection) return;
+        if (
+            prevSortDirectionRef.current === limits.sortDirection &&
+            prevEntriesPerFolderRef.current === limits.entriesPerFolder
+        ) {
+            return;
+        }
         prevSortDirectionRef.current = limits.sortDirection;
+        prevEntriesPerFolderRef.current = limits.entriesPerFolder;
         resetTree();
-    }, [limits.sortDirection, resetTree]);
+    }, [limits.sortDirection, limits.entriesPerFolder, resetTree]);
 
     const handleLoadMore = useCallback(
         async (nodeId: string) => {
